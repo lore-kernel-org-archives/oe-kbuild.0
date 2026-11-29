@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795940232;
-	b=to9L5zeGWIYqcOUDwnvOZTjb4jMN9pvnLO+VEBRDIcGVtxWAq3b3yiL049OgM1e65uNS
-	 pofO/6RJBGHsFUyjYc7TDltSTZMUUvDkePt7PBkETDJVtd3kdkIIkD+VKIMQEMuln49yZ
-	 9IHG1PlzbFnbyDllOw6ZpyRw1by4L158x6MfXmwWpZW3VKRBw39QrD7xsiOi5e4slYGgy
-	 tj1cCHuMW2taWCcq7hk+tsZFznAURHO1/TciqzoGg70DoaR5Gfi6nWivj11Nshao9icEi
-	 kL2JAdVQ1Qnt492L5TY6ZkuxL078DW7FDzp7mIZAO2HSHAtsG+vdTfj9Q7MCLWV6whw==
+	t=1795946897;
+	b=OJswaDgXs9O6uWqQrVxbjvx1cFfmfRCjdFaY0YF7HGpDDhuWRngAxoy0Y8Ei8Wg1RUoM
+	 gozdv3YgAgkXBaXsHJ2MFZKbUTC+0fBksOIY3N4F9KFn2xeIFuqf1IQVGpjDVYdEvC2Fx
+	 pB98VCNc1q6hqoBXmBNleb4OnjrCKU1W/giGPJXrFTGQj9jyREULXVCf4fw/lIKkryYen
+	 Md+tCe+g+KiEj9yizt2k2LGCxx7Q/u2U0ywQJjKAkmt0azTOlYrigZh6xHwDE0Or1+beX
+	 ALivnIlD7/OHxCsqbygGqXKkBm+DaYmr6NZ2KIBUwSFPAI13Oce1z5PjO9jakQBuN3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946897;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=8y5vEtxw6JiiayFMIBRIEItNAEt23ORZjpNjAifFjZI=;
-	b=Y7cJsava3uZ0ZewBYtqWff0W4s+d7jcXQFutvncWcxmizpf7aR58SkW1RXa0p3ZMBbuz
-	 +dWsvrCQRSUKw0cBg8ZuSov55sW5wQALrPLNBhCvk7RGVgxTL8ppzEt5Ol7hJLqZwBIlP
-	 iENjWOmAdok3PxBi+b+4NkH5XGQBhJxbQkpoZq/gXxb7zkBM7abJjnTtR+0yW84dDxe6k
-	 5jJoPZHr1f6kAcIVhfZhulX+RWaMOWvIPkDCRvysT35MH4Y5k72sKIMpfML95dJiQZcbp
-	 C4hiqNbcULNEo0T0+J8ZVVPfzHvtYtGxim+tOHw1rxwLL2VVALf02maSiQj+/7qcDhQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=5tuupBO/Hq42JJVKQll2b8FQlxiBivBt36FEhaf4nYM=;
+	b=mXXSBWbaM5tDQjSOQWpjsav0fYk8Edjz29NamEISCxjZ95G8Qn1YwsTQY3zMp3XbAzow
+	 z2z/E4s0jss14zjyWchxpX7+GeJdTBY4f6TFvEPRk+jpYH/Y5bnP/MEygWa6K5zX643Zr
+	 LwRCMPJbExYGvhTHUUZV/xxNaUx4aMzRW659KR2EiRnia83eSXweptgDFn7O5Sv/Kh0DY
+	 8iN+gIPZFvn3+/q46x3OOmH1MZkjnwnPabz9M5E5Sj1oU5X6Sfol6t5RKDdx5YrPdZkIe
+	 y/HaTALi9PWSA36bqQcv/s/KO+c9p4gAsReAOxRFQlQTd8TUccwutZ4VzL6Ni19iKOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OcRkkIZQ;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="gIK/+SPC";
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C29C606A323
-	for <oe-kbuild@lists.linux.dev>; Sun, 29 Nov 2026 08:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C29C606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD28606A31C
+	for <oe-kbuild@lists.linux.dev>; Sun, 29 Nov 2026 10:08:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD28606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OcRkkIZQ
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gIK/+SPC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795940233; x=1827476233;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=MKgFT80uF0XoE+4OPjbOwHZfUQnTl4xVq2NlSnOnKxo=;
-  b=OcRkkIZQrhHKnxfYm5eQPB5g9LKxgruD6D3muf3jiZjq4M5EOGdTOzHn
-   3wm/aEL5uKiDwT7IO4pUDgtKJVGscFRe/Xkmdqxu0NtUzRvoy5x1krDpG
-   b0xJNoZ3mGVg+8Ps3F70cbX9E4FKLEgnJifYs9PC+pUnOuejDPdZK9/Zx
-   FBx/VoRJZZfnYBIvC7zhElv4EW50M6cIDJoMzMW8rvaJhXaVaoloKW/iS
-   1D+kT4PWAT25i/8FbaOOL5/oLvGsQ961Chkt8uKUsSZfj88TX3dS6Q1HJ
-   9MDm8E6rN0nroVQ8qTbK1Li2R4j9vZjF2GFMFb0ao1MbMmwHTisiipa89
-   g==;
-X-CSE-ConnectionGUID: axeHhOrCQl+SjEuPYHxiIQ==
-X-CSE-MsgGUID: 46cVCfCxRceof25gDAbHeQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4628849"
+  t=1795946896; x=1827482896;
+  h=date:from:to:cc:subject:message-id;
+  bh=NDyxrrbczkByH5Xa2PqU+oTIIgF4ggBXDJTQ9m29G14=;
+  b=gIK/+SPCSNqn9hTAJjVVyYwTk5ZAXenAn+LPQYcqhbvI+cIS4Enrs4Br
+   U3juxIJMbSsqgRa1bOPD94mcl0NODDZKkPhKZ+I672KE+ycGho3qRwzH7
+   GLH/jkVra5iHceabee459w8ddYXKKPLydujB8KpdNWqqA+KRCnrLRnADF
+   UxaXWDurGTBgA2kz3ygLWfyIqmm7VNV4bJGR1744I38jIhoUlQfZ0Z82A
+   23a7eitzK7xsOqTL/L/DQvQib7zqNdcPRk8VBFY/s4NQC2CiVeHOhRgGo
+   Z75KORnnIXxCMzb0PkryZcaEnqJDywwYgX3BdwfYdRJmBJmmScXzWJBtM
+   A==;
+X-CSE-ConnectionGUID: hIWfkPCASO28ZrD33j0hKg==
+X-CSE-MsgGUID: 67Dqc7sCQ9CHF37ItVubeg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4798137"
 X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="4628849"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 00:17:12 -0800
-X-CSE-ConnectionGUID: np6r75qLTnWpTmehaKx1UA==
-X-CSE-MsgGUID: tclcBNLFQjyR/rQPnuh84Q==
+   d="scan'208";a="4798137"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 02:08:15 -0800
+X-CSE-ConnectionGUID: BflcOwEbSnS6cHTUi7IYUw==
+X-CSE-MsgGUID: zmwfzWznSzqdAqx2eH91cw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="14443125"
+   d="scan'208";a="12750140"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 29 Nov 2026 00:17:11 -0800
+  by orviesa006.jf.intel.com with ESMTP; 29 Nov 2026 02:08:14 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXa5s-000000000yg-1L17;
-	Sun, 29 Nov 2026 08:17:08 +0000
-Date: Sun, 29 Nov 2026 09:16:38 +0100
+	id 1xXbpL-00000000122-47dQ;
+	Sun, 29 Nov 2026 10:08:11 +0000
+Date: Sun, 29 Nov 2026 11:07:59 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: Re: [PATCH 1/2] compiler.h: Use the symbol's own pointer type in
- __ADDRESSABLE()
-Message-ID: <20261129091029.VOYaTAQ6-lkp@intel.com>
+Subject: [kkdwivedi:sock-copy 53/57] net/core/sock_copy.c:274
+ sock_copy_run() error: buffer overflow 'sock_copy_queues' 64 <= u32max
+Message-ID: <20261129110227.hqaiIoSh-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -78,101 +79,102 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
 Unfiltered warning: this smatch report is sent as-is and has not been
 reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261127142346.788995-5-ardb+git@google.com>
-References: <20261127142346.788995-5-ardb+git@google.com>
-TO: Ard Biesheuvel <ardb+git@google.com>
-TO: x86@kernel.org
-TO: linux-kernel@vger.kernel.org
-CC: Ard Biesheuvel <ardb@kernel.org>
-CC: Uros Bizjak <ubizjak@gmail.com>
-CC: Nathan Chancellor <nathan@kernel.org>
-CC: Nick Desaulniers <ndesaulniers@google.com>
-CC: llvm@lists.linux.dev
+TO: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-Hi Ard,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on tip/x86/core]
-[also build test WARNING on tip/master tip/x86/asm linus/master v7.4-rc4 next-20261127]
-[cannot apply to tip/auto-latest]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Ard-Biesheuvel/compiler-h-Use-the-symbol-s-own-pointer-type-in-__ADDRESSABLE/20261127-152348
-base:   tip/x86/core
-patch link:    https://lore.kernel.org/r/20261127142346.788995-5-ardb%2Bgit%40google.com
-patch subject: [PATCH 1/2] compiler.h: Use the symbol's own pointer type in __ADDRESSABLE()
-:::::: branch date: 2 days ago
-:::::: commit date: 2 days ago
-config: sh-randconfig-2200-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129091029.VOYaTAQ6-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 10.5.0
+tree:   https://github.com/kkdwivedi/linux sock-copy
+head:   bc98958cae1e859b7deaa9d24e1dfee59760b9e7
+commit: b99a63ee7b6d5203ce14049aede8bd21d03a0735 [53/57] net: Split the copy of a socket's send over BPF kthreads
+:::::: branch date: 9 hours ago
+:::::: commit date: 9 hours ago
+config: xtensa-randconfig-2200-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129110227.hqaiIoSh-lkp@intel.com/config)
+compiler: xtensa-linux-gcc (GCC) 16.2.0
 smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261129091029.VOYaTAQ6-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261129110227.hqaiIoSh-lkp@intel.com/
 
-smatch warnings:
-arch/sh/drivers/dma/dma-api.c:130 dma_wait_for_completion() error: 'channel' dereferencing possible ERR_PTR()
-arch/sh/drivers/dma/dma-api.c:157 dma_xfer() error: 'channel' dereferencing possible ERR_PTR()
+New smatch warnings:
+net/core/sock_copy.c:274 sock_copy_run() error: buffer overflow 'sock_copy_queues' 64 <= u32max
+net/core/sock_copy.c:274 sock_copy_run() error: buffer overflow 'sock_copy_queues' 64 <= u32max
+net/core/sock_copy.c:274 sock_copy_run() error: buffer overflow 'sock_copy_queues' 64 <= u32max
 
-vim +/channel +130 arch/sh/drivers/dma/dma-api.c
+Old smatch warnings:
+arch/xtensa/include/asm/thread_info.h:97 current_thread_info() warn: inconsistent indenting
 
-^1da177e4c3f41 Linus Torvalds 2005-04-16  124  
-^1da177e4c3f41 Linus Torvalds 2005-04-16  125  void dma_wait_for_completion(unsigned int chan)
-^1da177e4c3f41 Linus Torvalds 2005-04-16  126  {
-^1da177e4c3f41 Linus Torvalds 2005-04-16  127  	struct dma_info *info = get_dma_info(chan);
-db9b99d461ddbb Mark Glaisher  2006-11-24  128  	struct dma_channel *channel = get_dma_channel(chan);
-^1da177e4c3f41 Linus Torvalds 2005-04-16  129  
-^1da177e4c3f41 Linus Torvalds 2005-04-16 @130  	if (channel->flags & DMA_TEI_CAPABLE) {
-^1da177e4c3f41 Linus Torvalds 2005-04-16  131  		wait_event(channel->wait_queue,
-^1da177e4c3f41 Linus Torvalds 2005-04-16  132  			   (info->ops->get_residue(channel) == 0));
-^1da177e4c3f41 Linus Torvalds 2005-04-16  133  		return;
-^1da177e4c3f41 Linus Torvalds 2005-04-16  134  	}
-^1da177e4c3f41 Linus Torvalds 2005-04-16  135  
-^1da177e4c3f41 Linus Torvalds 2005-04-16  136  	while (info->ops->get_residue(channel))
-^1da177e4c3f41 Linus Torvalds 2005-04-16  137  		cpu_relax();
-^1da177e4c3f41 Linus Torvalds 2005-04-16  138  }
-db9b99d461ddbb Mark Glaisher  2006-11-24  139  EXPORT_SYMBOL(dma_wait_for_completion);
-db9b99d461ddbb Mark Glaisher  2006-11-24  140  
-^1da177e4c3f41 Linus Torvalds 2005-04-16  141  void dma_configure_channel(unsigned int chan, unsigned long flags)
-^1da177e4c3f41 Linus Torvalds 2005-04-16  142  {
-^1da177e4c3f41 Linus Torvalds 2005-04-16  143  	struct dma_info *info = get_dma_info(chan);
-db9b99d461ddbb Mark Glaisher  2006-11-24  144  	struct dma_channel *channel = get_dma_channel(chan);
-^1da177e4c3f41 Linus Torvalds 2005-04-16  145  
-^1da177e4c3f41 Linus Torvalds 2005-04-16  146  	if (info->ops->configure)
-^1da177e4c3f41 Linus Torvalds 2005-04-16  147  		info->ops->configure(channel, flags);
-^1da177e4c3f41 Linus Torvalds 2005-04-16  148  }
-db9b99d461ddbb Mark Glaisher  2006-11-24  149  EXPORT_SYMBOL(dma_configure_channel);
-^1da177e4c3f41 Linus Torvalds 2005-04-16  150  
-^1da177e4c3f41 Linus Torvalds 2005-04-16  151  int dma_xfer(unsigned int chan, unsigned long from,
-^1da177e4c3f41 Linus Torvalds 2005-04-16  152  	     unsigned long to, size_t size, unsigned int mode)
-^1da177e4c3f41 Linus Torvalds 2005-04-16  153  {
-^1da177e4c3f41 Linus Torvalds 2005-04-16  154  	struct dma_info *info = get_dma_info(chan);
-db9b99d461ddbb Mark Glaisher  2006-11-24  155  	struct dma_channel *channel = get_dma_channel(chan);
-^1da177e4c3f41 Linus Torvalds 2005-04-16  156  
-^1da177e4c3f41 Linus Torvalds 2005-04-16 @157  	channel->sar	= from;
-^1da177e4c3f41 Linus Torvalds 2005-04-16  158  	channel->dar	= to;
-^1da177e4c3f41 Linus Torvalds 2005-04-16  159  	channel->count	= size;
-^1da177e4c3f41 Linus Torvalds 2005-04-16  160  	channel->mode	= mode;
-^1da177e4c3f41 Linus Torvalds 2005-04-16  161  
-^1da177e4c3f41 Linus Torvalds 2005-04-16  162  	return info->ops->xfer(channel);
-^1da177e4c3f41 Linus Torvalds 2005-04-16  163  }
-db9b99d461ddbb Mark Glaisher  2006-11-24  164  EXPORT_SYMBOL(dma_xfer);
-db9b99d461ddbb Mark Glaisher  2006-11-24  165  
+vim +/sock_copy_queues +274 net/core/sock_copy.c
+
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  256  
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  257  /**
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  258   * sock_copy_run() - copy what the send has planned and not copied
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  259   * @copy: the send's copy
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  260   *
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  261   * The bytes are cut into pieces of at least SOCK_COPY_PIECE_MIN, one the
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  262   * caller's and one for each of the socket's queues that has a thread. Returns
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  263   * once all are copied.
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  264   */
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  265  void sock_copy_run(struct sock_copy *copy)
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  266  {
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  267  	size_t total = copy->planned - copy->done, each, off;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  268  	unsigned int pieces = 1, i;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  269  	u64 since;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  270  
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  271  	if (!total)
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  272  		return;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  273  	for (i = 0; i < copy->nr && pieces <= SOCK_COPY_MAX; i++)
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28 @274  		if (rcu_access_pointer(sock_copy_queues[copy->first + i].thread))
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  275  			copy->piece[pieces++].queue = copy->first + i;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  276  	pieces = clamp_t(unsigned int, total / SOCK_COPY_PIECE_MIN, 1, pieces);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  277  	each = round_up(DIV_ROUND_UP(total, pieces), L1_CACHE_BYTES);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  278  
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  279  	atomic_set(&copy->pending, 0);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  280  	for (i = 1, off = copy->done + each; i < pieces && off < copy->planned; i++, off += each) {
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  281  		struct sock_copy_piece *piece = &copy->piece[i];
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  282  
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  283  		piece->copy = copy;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  284  		piece->off = off;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  285  		piece->len = min(each, copy->planned - off);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  286  		INIT_LIST_HEAD(&piece->node);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  287  		atomic_inc(&copy->pending);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  288  		if (!sock_copy_queue_piece(piece)) {
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  289  			atomic_dec(&copy->pending);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  290  			sock_copy_piece_run(piece);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  291  		}
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  292  	}
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  293  	pieces = i;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  294  
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  295  	copy->piece[0].copy = copy;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  296  	copy->piece[0].off = copy->done;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  297  	copy->piece[0].len = min(each, total);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  298  	sock_copy_piece_run(&copy->piece[0]);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  299  
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  300  	/* Pairs with the release in sock_copy_poll(): a piece done is copied. */
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  301  	since = local_clock();
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  302  	while (atomic_read_acquire(&copy->pending)) {
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  303  		if (local_clock() - since > SOCK_COPY_TAKE_NS) {
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  304  			for (i = 1; i < pieces; i++) {
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  305  				if (sock_copy_take(&copy->piece[i])) {
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  306  					sock_copy_piece_run(&copy->piece[i]);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  307  					atomic_dec(&copy->pending);
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  308  				}
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  309  			}
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  310  			/* What is left runs on a thread, which may be preempted. */
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  311  			cond_resched();
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  312  			since = local_clock();
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  313  		}
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  314  		cpu_relax();
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  315  	}
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  316  	copy->done = copy->planned;
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  317  }
+b99a63ee7b6d52 Kumar Kartikeya Dwivedi 2026-11-28  318  
 
 -- 
 0-DAY CI Kernel Test Service
