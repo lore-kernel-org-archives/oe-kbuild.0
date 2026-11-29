@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795915205;
-	b=f8SfpfvJBuxuhmoqaSLI46H4IdaCNF3FTHM0qEBVCoVyZ3UvV/DUFNyJPx73c0PWa/t2
-	 MLOwTIpalzVIpfcKLOpLKaHBG1pdUW2PAuPgT6xD4wGcd9fm+3JrlkGBc3R5T9zy8FaEV
-	 d4T46g0+daxzshr0B695dEnbqEjfHA0Q8nuGyQcNXhiAv1pXmeIDiBiZczBlzU7r0EXjG
-	 xRug5VdUsdRxUDtuNjX3Yu0fIFt7MlKFjlFYqnd7pvqYjnjZ5j/+E5+09UcxPQB9wm/VI
-	 nILj4tUultNpzNx2ZgpMRos5g4CiAtCqw40Z12K+g7CnvvVs+6DSpfzOdo9NkIXhm9A==
+	t=1795920788;
+	b=p9E746quGC0vwOBdgdipDkvQ9b6gvO402tZCIIy2i/AAzxfzKbgXpJrpKaDDxeKNKDI9
+	 wzglBKAZSKHNk4CgHNLMAG48QC8BsBMLW8/ruGUyOwmkoL8egzYzKrOmqhF+nZGstz3MG
+	 PAl6SABUqkADViQAdLshhUlegp57LVbAa/j3+Cb+1/n5NNpJ3PpDzyR06+p12umDsj/8H
+	 LDy9PQQavawUjwwrePiVH4utFdcWXJwW806URVbXuUC609CdnfvWO7oNp28s5U8WrMY2c
+	 6M9s2roGIOqtc2qi+gMaTqKHRjBygqHPg9nvPx8oSzR2Usf1T77JREQY+Lf+f1Sg7uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795915205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795920788;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=rPDUOQsuiAffF7FDhKnuYYPBZn2ebQeCc2X7ddnJXXU=;
-	b=vNvLCiXfuGE7aA/ZX8KNbjiV50ItjfRQJRtoob7+buUnwhJO41JuO/Z+9BpLWPRYfKSq
-	 gurY3sqNikWKD57bZK6YEbLa++BfvXNLBW/MJEh5ueB1WiBYZWzzOs6bLFmkv3P+x+X/W
-	 /nJq3mGyxCkwbp/3Vmfwpe7kMD16Wez0mzY6sxdqTVuCI6nylm3E5kz8pgEf3Wdwx0zFm
-	 FrYOC3E4E2ARaecIvI1IP9yjaraIVm/pqY6Zp2AmgjMk6umTzR81d2C4ELoF6yRelAsTL
-	 REiDzlTE2DQSSboIYHd/s6jR1zFWOonkngYDqyVpqer/Z3yHVBYv7T/rFSc4WDCgatg==
+	bh=USWiWf4Z86epWry7Va3ytDcp1S69+gFOrhBceecHa6U=;
+	b=MjQLfW6iIfAPBE1UUgrJiOG9xaxF+iBb0YfLWboBWHL65ruDyv0g2gBI1sRe5hJhh++l
+	 YJo/0gV6+bRfmOc83OsbiI/c8Ird+HwcQfe/L+P6saN0qeFoBVxVanOeywmrEMs7QUKja
+	 m8kkZzM6UoWU73LzO0OI49I3HToB1RFvZFmaAPHOHZPXwwu99JEXOSUouGgC+lc7s/pyV
+	 rQMnnRMB0usiS41I5dNvLKEbIVLbRoQ/grqKDYgdswnbGU0BgwYYo0svicC/vjqEKzn7j
+	 jTHvI0q885fvWyzPYcmpoUWzdogclVy23Vckvfdt4FNnA5hj5DhV5Da6/PGGYJn8idg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="RYyJ+DF/";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H9lN9TbA;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B36F606A323
-	for <oe-kbuild@lists.linux.dev>; Sun, 29 Nov 2026 01:20:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B36F606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3506606A31C
+	for <oe-kbuild@lists.linux.dev>; Sun, 29 Nov 2026 02:53:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3506606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RYyJ+DF/
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H9lN9TbA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795915204; x=1827451204;
+  t=1795920786; x=1827456786;
   h=date:from:to:cc:subject:message-id;
-  bh=aTMSkWd5oXd9kKj/b13GfgVuEAj77pjjByUqRAvCpes=;
-  b=RYyJ+DF/dShptGhmDf1cjGOPWZs81BnwXy+I4DGHugorn2DzPzAbOB4H
-   HX7HPsJbrDUZyYHxsFQTcgxgN+a88ygS54urWLJueFlQ8byiMxt247kNo
-   NGryPmsGYnZBzPb0ObWSM6072uoXxd82+NPznaBSzpz49xh65h+Q9Y2D+
-   PdQOexuSCmg5a0wueIqGvs3gVwAHWHkS+SRC6E/PFbnFUY6zmzvL8Xyln
-   SCK3GsoogjegEOvagfNkUaT6PQYmV8NwE6/cBunRMG4jnH7Fx1ZCZLdoK
-   4Vc8U2B/IQfgeqjtxXbWBFZOTtJtN1hLa68B2gfwjeqAZiZcHGcphlE1T
+  bh=JMeWseHAB3BFcAP8Dh797bvQZCDHz8eNBZAmHEaN/9M=;
+  b=H9lN9TbA230jyxpeDI3ozezDTFs6knu1z98tk/vyzcPaM0QqF0KdCz9O
+   dhXuQ3aFScHjSiM74SjhfnZx4IJEjWPJN+9ozA/40GLCsli232o1tr0k7
+   D1qh08qpuapDxSiPz8b57da5TvmJLMqHv4ESTzWUwOsMlLiAE4YFilh0n
+   DSrbwPFkFCFLVtoubSLaC54PgQLdH/MDvmWw+fCQkOc4OzaG+zLzMOnd4
+   1vgEanrBHAomIzjlHeEUf+molfimwe4DAMUeWBqkkugEzVqJZSgiMi79I
+   sPc8tLUe7MCKt5JzrRmUp7Gp5+plNQUivmNl/rhtkG6ie4c92gYWCEdZ6
    A==;
-X-CSE-ConnectionGUID: 1FyR8NXQSzib4hmlThLwfg==
-X-CSE-MsgGUID: ZTRbOGhzQgGdPJMkxKuDCQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4702423"
+X-CSE-ConnectionGUID: 3Tt/V8tYRr2Eq+MlMOdl5w==
+X-CSE-MsgGUID: PR9GKmR6Qv6egy5nvBtWtw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4785860"
 X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="4702423"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 17:20:04 -0800
-X-CSE-ConnectionGUID: BCw1fwtnSHKqgqSM303hUg==
-X-CSE-MsgGUID: CJBanp9ATvONduKU6A+bkg==
+   d="scan'208";a="4785860"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 18:53:05 -0800
+X-CSE-ConnectionGUID: udpvX/1kSpKNtkgv2mR2LA==
+X-CSE-MsgGUID: M70SH2oIQriCXOi5tzBUCA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="13009653"
+   d="scan'208";a="14406391"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 28 Nov 2026 17:20:03 -0800
+  by fmviesa011.fm.intel.com with ESMTP; 28 Nov 2026 18:53:04 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXTaC-000000000tO-3mih;
-	Sun, 29 Nov 2026 01:20:00 +0000
-Date: Sun, 29 Nov 2026 02:19:50 +0100
+	id 1xXV2E-000000000ug-1n54;
+	Sun, 29 Nov 2026 02:53:02 +0000
+Date: Sun, 29 Nov 2026 03:52:08 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/media/i2c/maxim-serdes/max96717.c:607:9: error: call
- to '__compiletime_assert_540' declared with 'error' attribute: field_prep:
- value too large for the field
-Message-ID: <20261129021502.vG4FeIZE-lkp@intel.com>
+Subject: [rockchip:v7.5-armsoc/dts64 96/97]
+ arch/arm64/boot/dts/rockchip/rk3582-radxa-e52c.dtb: dfi@fe060000
+ (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+Message-ID: <20261129035122.YLbJ3BPp-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,138 +82,621 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "__compiletime_assert_NNN"
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Cosmin Tanislav <demonsingur@gmail.com>
-CC: Sakari Ailus <sakari.ailus@linux.intel.com>
+CC: linux-arm-kernel@lists.infradead.org
+CC: linux-rockchip@lists.infradead.org
+TO: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+CC: Heiko Stuebner <heiko@sntech.de>
+CC: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-Hi Cosmin,
-
-FYI, the error/warning still remains.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   946d9ed1aa021d572467a1cdcdc2991f89b788a1
-commit: ea15bcd94f0f916b46bb1ba200ca84d2bd67ec5e media: i2c: maxim-serdes: add MAX96717 driver
-date:   8 weeks ago
-:::::: branch date: 3 hours ago
-:::::: commit date: 8 weeks ago
-config: s390-randconfig-r2107-20261128 (https://download.01.org/0day-ci/archive/20261129/20261129021502.vG4FeIZE-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129021502.vG4FeIZE-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git v7.5-armsoc/dts64
+head:   b4f857a1d2ca5999295247933d29ebaf3b5377db
+commit: 6046a394edaff1e6f67911ebe4ef0f508a9f82cf [96/97] arm64: dts: rockchip: add dfi clocks on RK3588
+:::::: branch date: 29 hours ago
+:::::: commit date: 29 hours ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261129/20261129035122.YLbJ3BPp-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129035122.YLbJ3BPp-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: ea15bcd94f0f ("media: i2c: maxim-serdes: add MAX96717 driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261129021502.vG4FeIZE-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261129035122.YLbJ3BPp-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
-
->> drivers/media/i2c/maxim-serdes/max96717.c:607:9: error: call to '__compiletime_assert_540' declared with 'error' attribute: field_prep: value too large for the field
-     607 |                 val = field_prep(mask, arg ? en_val : ~en_val);
-         |                       ^
-   include/linux/bitfield.h:296:32: note: expanded from macro 'field_prep'
-     296 |         (__builtin_constant_p(mask) ? __FIELD_PREP(mask, val, "field_prep: ") \
-         |                                       ^
-   include/linux/bitfield.h:91:3: note: expanded from macro '__FIELD_PREP'
-      91 |                 __BF_FIELD_CHECK_MASK(mask, val, pfx);                  \
-         |                 ^
-   include/linux/bitfield.h:70:3: note: expanded from macro '__BF_FIELD_CHECK_MASK'
-      70 |                 BUILD_BUG_ON_MSG(__builtin_constant_p(_val) ?           \
-         |                 ^
-   note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/linux/compiler_types.h:690:2: note: expanded from macro '_compiletime_assert'
-     690 |         __compiletime_assert(condition, msg, prefix, suffix)
-         |         ^
-   include/linux/compiler_types.h:683:4: note: expanded from macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^
-   <scratch space>:206:1: note: expanded from here
-     206 | __compiletime_assert_540
-         | ^
-   1 error generated.
-
-
-vim +607 drivers/media/i2c/maxim-serdes/max96717.c
-
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  576  
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  577  static int max96717_conf_pin_config_set_one(struct max96717_priv *priv,
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  578  					    unsigned int offset,
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  579  					    unsigned long config)
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  580  {
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  581  	u32 param = pinconf_to_config_param(config);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  582  	u32 arg = pinconf_to_config_argument(config);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  583  	unsigned int reg, mask, val, en_val;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  584  	int ret;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  585  
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  586  	ret = max96717_get_pin_config_reg(offset, param, &reg, &mask, &en_val);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  587  	if (ret)
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  588  		return ret;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  589  
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  590  	switch (param) {
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  591  	case PIN_CONFIG_DRIVE_OPEN_DRAIN:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  592  	case PIN_CONFIG_DRIVE_PUSH_PULL:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  593  	case PIN_CONFIG_BIAS_DISABLE:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  594  	case PIN_CONFIG_BIAS_PULL_DOWN:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  595  	case PIN_CONFIG_BIAS_PULL_UP:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  596  		val = field_prep(mask, en_val);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  597  
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  598  		ret = regmap_update_bits(priv->regmap, reg, mask, val);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  599  		break;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  600  	case MAX96717_PINCTRL_JITTER_COMPENSATION_EN:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  601  	case MAX96717_PINCTRL_PULL_STRENGTH_HIGH:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  602  	case MAX96717_PINCTRL_TX_EN:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  603  	case MAX96717_PINCTRL_RX_EN:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  604  	case PIN_CONFIG_OUTPUT_ENABLE:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  605  	case PIN_CONFIG_INPUT_ENABLE:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  606  	case PIN_CONFIG_LEVEL:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30 @607  		val = field_prep(mask, arg ? en_val : ~en_val);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  608  
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  609  		ret = regmap_update_bits(priv->regmap, reg, mask, val);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  610  		break;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  611  	case MAX96717_PINCTRL_TX_ID:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  612  	case MAX96717_PINCTRL_RX_ID:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  613  	case PIN_CONFIG_SLEW_RATE:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  614  		val = field_prep(mask, arg);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  615  
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  616  		ret = regmap_update_bits(priv->regmap, reg, mask, val);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  617  		break;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  618  	default:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  619  		return -ENOTSUPP;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  620  	}
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  621  
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  622  	if (ret)
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  623  		return ret;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  624  
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  625  	switch (param) {
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  626  	case PIN_CONFIG_BIAS_PULL_DOWN:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  627  	case PIN_CONFIG_BIAS_PULL_UP:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  628  		arg = arg >= MAX96717_BIAS_PULL_STRENGTH_1000000_OHM;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  629  		config = pinconf_to_config_packed(MAX96717_PINCTRL_PULL_STRENGTH_HIGH, arg);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  630  		return max96717_conf_pin_config_set_one(priv, offset, config);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  631  	case PIN_CONFIG_LEVEL:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  632  		config = pinconf_to_config_packed(PIN_CONFIG_OUTPUT_ENABLE, 1);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  633  		return max96717_conf_pin_config_set_one(priv, offset, config);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  634  	case PIN_CONFIG_OUTPUT_ENABLE:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  635  		config = pinconf_to_config_packed(MAX96717_PINCTRL_RX_EN, 0);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  636  		return max96717_conf_pin_config_set_one(priv, offset, config);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  637  	case MAX96717_PINCTRL_TX_ID:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  638  		config = pinconf_to_config_packed(MAX96717_PINCTRL_TX_EN, 1);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  639  		return max96717_conf_pin_config_set_one(priv, offset, config);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  640  	case MAX96717_PINCTRL_RX_ID:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  641  		config = pinconf_to_config_packed(MAX96717_PINCTRL_RX_EN, 1);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  642  		return max96717_conf_pin_config_set_one(priv, offset, config);
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  643  	default:
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  644  		break;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  645  	}
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  646  
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  647  	return 0;
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  648  }
-ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  649  
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm64/boot/dts/rockchip/rk3582-radxa-e52c.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3582-radxa-e52c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3582-radxa-e52c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3582-radxa-e52c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3582-radxa-e54c.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3582-radxa-e54c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3582-radxa-e54c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3582-radxa-e54c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+   arch/arm64/boot/dts/rockchip/rk3582-radxa-e54c.dtb: ethernet-switch@29 (realtek,rtl8365mb): False schema does not allow {'#address-cells': 1, '#size-cells': 0, 'ethernet-phy@0': {'reg': [[0]], 'interrupt-parent': [[164]], 'interrupts': [[0]], 'phandle': 166}, 'ethernet-phy@1': {'reg': [[1]], 'interrupt-parent': [[164]], 'interrupts': [[1]], 'phandle': 168}, 'ethernet-phy@2': {'reg': [[2]], 'interrupt-parent': [[164]], 'interrupts': [[2]], 'phandle': 170}, 'ethernet-phy@3': {'reg': [[3]], 'interrupt-parent': [[164]], 'interrupts': [[3]], 'phandle': 172}, 'ethernet-phy@4': {'reg': [[4]], 'interrupt-parent': [[164]], 'interrupts': [[4]]}}
+   	from schema $id: http://devicetree.org/schemas/net/dsa/realtek.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-armsom-w3.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-armsom-w3.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-armsom-w3.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-armsom-w3.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-axelera-embedded-111c.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-axelera-embedded-111c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-axelera-embedded-111c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-axelera-embedded-111c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-evb.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-evb.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-evb.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-evb.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-io.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-io.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-evb2-v10.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-evb2-v10.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-evb2-v10.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-evb2-v10.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[30, 726], [30, 727], [30, 728], [30, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-firefly-itx-3588j.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-firefly-itx-3588j.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-firefly-itx-3588j.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-firefly-itx-3588j.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-friendlyelec-cm3588-nas.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-friendlyelec-cm3588-nas.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-friendlyelec-cm3588-nas.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-friendlyelec-cm3588-nas.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-jaguar.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-lubancat-5io.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-lubancat-5io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-lubancat-5io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-lubancat-5io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-mnt-reform2.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-mnt-reform2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-mnt-reform2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-mnt-reform2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6-lts.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6-lts.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6-lts.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6-lts.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-ok3588-c.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-ok3588-c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-ok3588-c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-ok3588-c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-max.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-max.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-max.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-max.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-ultra.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-ultra.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-ultra.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-ultra.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-rock-5-itx.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5-itx.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5-itx.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5-itx.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-rock-5b.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-rock-5t.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5t.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5t.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5t.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-tiger-displayport-carrier.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-tiger-displayport-carrier.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-tiger-displayport-carrier.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-tiger-displayport-carrier.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-toybrick-x0.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-toybrick-x0.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-toybrick-x0.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-toybrick-x0.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-turing-rk1.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-turing-rk1.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-turing-rk1.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-turing-rk1.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-vicharak-axon.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-vicharak-axon.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-vicharak-axon.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-vicharak-axon.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-vicharak-vaaman2.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-vicharak-vaaman2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-vicharak-vaaman2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-vicharak-vaaman2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-armsom-sige7s.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-armsom-sige7s.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-armsom-sige7s.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-armsom-sige7s.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-coolpi-4b.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-coolpi-4b.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-coolpi-4b.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-coolpi-4b.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-evb1-v10.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-evb1-v10.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-evb1-v10.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-evb1-v10.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[30, 726], [30, 727], [30, 728], [30, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-gameforce-ace.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-gameforce-ace.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-gameforce-ace.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-gameforce-ace.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-khadas-edge2.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-khadas-edge2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-khadas-edge2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-khadas-edge2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-nanopi-m6v1.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-m6v1.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-m6v1.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-m6v1.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-nanopi-m6v2.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-m6v2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-m6v2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-m6v2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6s.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6s.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6s.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6s.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6c.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5b.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5b.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5b.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5b.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-pro.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-pro.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-pro.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-pro.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-orangepi-cm5-base.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-cm5-base.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-cm5-base.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-orangepi-cm5-base.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-radxa-cm5-io.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-radxa-cm5-io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-radxa-cm5-io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-radxa-cm5-io.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-roc-pc.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-roc-pc.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-roc-pc.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-roc-pc.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-rock-5a.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-rock-5a.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-rock-5a.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-rock-5a.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588s-rock-5c.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-rock-5c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-rock-5c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588s-rock-5c.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-wifi.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-wifi.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-wifi.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-wifi.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-wifi.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-wifi.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-wifi.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-wifi.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-jaguar-can1-can2-uart4.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar-can1-can2-uart4.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar-can1-can2-uart4.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar-can1-can2-uart4.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-jaguar-ethernet-switch.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar-ethernet-switch.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar-ethernet-switch.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar-ethernet-switch.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-jaguar-pre-ict-tester.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar-pre-ict-tester.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar-pre-ict-tester.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-jaguar-pre-ict-tester.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtb: pcie-ep@fe150000 (rockchip,rk3588-pcie-ep): Unevaluated properties are not allowed ('vpcie3v3-supply' was unexpected)
+   	from schema $id: http://devicetree.org/schemas/pci/rockchip-dw-pcie-ep.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus-radxa-4k-cam.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus-radxa-4k-cam.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus-radxa-4k-cam.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus-radxa-4k-cam.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+--
+   arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou-haikou-video-demo.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou-haikou-video-demo.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou-haikou-video-demo.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou-haikou-video-demo.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
 
 -- 
 0-DAY CI Kernel Test Service
