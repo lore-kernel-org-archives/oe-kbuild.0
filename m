@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795971683;
-	b=31fGCPHreb5F6xXb7nzRhi/pG3mRTppmOWRcHLaEe9NGuTEl0FmeZv25hyJimHtjm+K+
-	 dF660eHEYeAGix/8AXqAj4wi/INpQOiBBHBSaw2v1DQslLDob+wUtTm4MnyWU64fYIGfU
-	 4QaRYBTavdwp9cBAqSTvfu76Fzc06DYOf+zL93mciQlUigK28FbOxKJT3P8DoNWPK2aKY
-	 vuBhK8/dn5k4bCV2cwsSjnAav/n4gSz/MeoIc0HTB6nYKVxHeKQpTxHqmhFnB76YRDwGN
-	 7FwYwucb8EPc57CZ02WITnamPO8FJr3pNPU2EKsCAK7akd1XMS2fuYPBy1GcF+PxheQ==
+	t=1795992393;
+	b=tBX1M3Ts6GcBgbjhyfQYsm1ikcpeIhFnoPcSL5QcyBfFkaKrFjqK11LtBRyn9zEz7max
+	 2Po9aE8s6XpAhwCbrqUyCbXNd//UWR/R/PYV6rc5Lftqc5BfPplvS8TMqSuPyM2v7GxsH
+	 VLlYrZOkGHq6nj/IyZTyiK6QLhD/MU4wzs+mo/q5zTTLR1mQY5p+JtGjzhlwBopSyee5j
+	 eJAoi/RQ+ekCbCybTEuHrSqWEGPUqPmdt/nvStq1MwP+9PkIvCCuXv3FuiqohOZ4SRwrx
+	 W8Ky76wSR7e5teWM1VpYwq1GiCbLLSa/HIiRnMB96hgmdrX7lxdWesGDgZ0hBuvpcAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795971683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795992393;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=0u84B9HZZiFHSZsFFZe4Eog8UFZ8tGtQR/FY396jUO4=;
-	b=rJ0h/6D1rN7hfaO2BPmAqpJYeM9pHg/PFa2+VOgS6EvCLhD6xf75l3YRqj/6QW+N0Psb
-	 r1OAbQKtgipUAGZLvVVmnT3E/BlTZP0IO9pD24qFGK0vlXomwOVXjULVFqJkASStja3nv
-	 qhEMJg9XiqjPzl6L+WzEZR2JTDRqjvIhu71htKFkA6nTY1lq02hPUitZkYUxi/EbEVuB7
-	 xTFj0b0kp1n1m5rKkrkIiU4vlzCacTVoowYd4RGc8GsHXpBycvA4VnWLi1tnX/4bf9Svy
-	 W9l/mAJvK8g10OJjszK3wmsGE014rNoebA4UcfsqHohaV833nQHZf20It/cHyypWfuQ==
+	bh=9egi5i8Kyw20dO6r6ZUk5yG6lG1yXVcwJqDalEEjRGg=;
+	b=WABRVr99FrvqA+sWeOa21x9L7CiftYYUsZqd8pOPspk9eiXM6stzaVb1qHP7dn7GhrEp
+	 eqiGj3YMi/JAvCMj6NzhMBX5ADlTFJT2HnOgAE8oiAe5O1jvTRH6cjF8kl53jq5oiEhtA
+	 hA59LYNd9YvQ3Ehgzcy/t1i35YfYG8vtwd3HnSADldG4hGxcay5TarP1Q116lpm4V1es5
+	 1IC4ac4DyBUqWamh0HrOx6lmEo4pHrrD2TlRlJfL9/vIKLvGpRNFCxqKQ6zV5XR242qU1
+	 PqtUFzB5SvdU4EozuhYuLrrA2bN5AWw40hIjs9oAdBiGXpCADRlNCrFo0QitgOE12og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUI8e0Yy;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g4GgxDE5;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6190606A31C
-	for <oe-kbuild@lists.linux.dev>; Sun, 29 Nov 2026 17:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6190606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD51B606A31C
+	for <oe-kbuild@lists.linux.dev>; Sun, 29 Nov 2026 22:46:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD51B606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUI8e0Yy
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g4GgxDE5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795971682; x=1827507682;
+  t=1795992391; x=1827528391;
   h=date:from:to:cc:subject:message-id;
-  bh=GQZ9n7AWyuk1AIyNmDZhMOIjR5KubhHJ6a/LzbY26KE=;
-  b=FUI8e0Yy1HzCdEvoVxqebmeao4Ktz8hgJ1ng56TPm8FXZWIILwLLc5J6
-   IEaj35B9ym+fizHYR+Y8w8BZp2eP7/YJC18kU2fi+PeRIORUqmgR//4Ez
-   1YlmlPAIQmyHRxPZ29dHBSibPFZUPGJuL6Ge3wWzD7OAr4UNvXtfjaVd6
-   ZWQLT6Kze9X2Z45NRaysNJ0fDEH4IAqTFhDPHoXHKJE6A1FmrSZFop3Uu
-   jnCSuInUIJFLWgek47VkW0NtUu7ZIYYnSLHqc1oumW9vAuD5jq8MkoGad
-   45HJrFxixkNv5k2dO6sVm1Ld+OUozlPuo1oWCwTRhr5vJj1v6WISnYfiR
-   A==;
-X-CSE-ConnectionGUID: qniIrViERxOJ6YdP7Yr6Wg==
-X-CSE-MsgGUID: dgVZ47soQeqpmzsAfk1ipg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4898404"
+  bh=dt70vWiRxZTejemweORnV2QIeMmZObRxDKox+f/Tl3U=;
+  b=g4GgxDE5hqyWFxDyIjaxZs1WPA86NE0TlX8xFNWklE9i4Mzqbap8Tk++
+   srp81hND/ixQuzVsOfUzed8dVUgy8XhTCxtMYP1UofqGT3aWa3T3LPA+O
+   Eau8e3O7XIrYsLMkCry/NyA5iyMGeVNrDf74ffoNsN1XGGMszNLwSTrB+
+   AKc6MRvo698e/BrScpfoLWqhT+ZPKIOmy9Db/A9E6KT0ImL2vm7sJ+2ag
+   ug6XSFP5j4+xSXEMwZW06M/SMSbTX+ktFWOwnnkv2NntDXnHTci5U5CPx
+   L8x8e4iqJY/fEobPbbiWGOOVH18+7K+SjIaCLqYQMrOT/Zy2w8HXoea6U
+   w==;
+X-CSE-ConnectionGUID: Vg6FmCkJTHa+vRBt4Lg3Aw==
+X-CSE-MsgGUID: olxJ4jobQnmGJHDGU9pisg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4812986"
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4898404"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 09:01:21 -0800
-X-CSE-ConnectionGUID: i93mHzGWSAir95fv9bqsEw==
-X-CSE-MsgGUID: EqOjHmsAR3GUb8+0DTFRCw==
+   d="scan'208";a="4812986"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 14:46:30 -0800
+X-CSE-ConnectionGUID: WsNlAZQsTaORkEtVUdJoGA==
+X-CSE-MsgGUID: pMhQXHmeRiG3ERlszGryrw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="13066504"
+   d="scan'208";a="13026419"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 29 Nov 2026 09:01:20 -0800
+  by fmviesa003.fm.intel.com with ESMTP; 29 Nov 2026 14:46:29 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXiH8-0000000016C-1TD7;
-	Sun, 29 Nov 2026 17:01:18 +0000
-Date: Sun, 29 Nov 2026 18:01:02 +0100
+	id 1xXnf8-00000000198-38Lt;
+	Sun, 29 Nov 2026 22:46:26 +0000
+Date: Sun, 29 Nov 2026 23:46:26 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: [linusw-nomadik:b4/ux500-dts-after-powerdomains 18/24]
- arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-bitbang/stw4811@2d: failed
- to match any schema with compatible: ['st,stw4811-usb']
-Message-ID: <20261129175952.37pm3VwY-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: [jarkko-tpmdd:keyring_gc 18/19] security/keys/keyring.c:1096
+ keyring_restrict() error: we previously assumed 'restrict_link' could be null
+ (see line 1082)
+Message-ID: <20261129234100.GJEXuiuA-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,46 +81,133 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-:::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
-:::::: 
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-arm-kernel@lists.infradead.org
-TO: Linus Walleij <linusw@kernel.org>
+TO: Jarkko Sakkinen <jarkko@kernel.org>
 
-Hi Linus,
-
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-nomadik.git b4/ux500-dts-after-powerdomains
-head:   5a05110fbed1b17b1a48949b8b1c3b0cbb354e06
-commit: 6284fce8cb5d927d9635f9bac896809a35d985d9 [18/24] ARM: dts: ux500: Use valid I2C bus node names
-:::::: branch date: 4 days ago
-:::::: commit date: 4 days ago
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261129/20261129175952.37pm3VwY-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129175952.37pm3VwY-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git keyring_gc
+head:   977007b8a422c1f6cb8a43989b90192e98b4de60
+commit: 8ed834d1b69de743e345d84a9310f3ba8cc5ae97 [18/19] KEYS: Pin the backing kernel module for a key type
+:::::: branch date: 8 hours ago
+:::::: commit date: 8 hours ago
+config: m68k-randconfig-2200-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129234100.GJEXuiuA-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261129175952.37pm3VwY-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261129234100.GJEXuiuA-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: usbmclk@48M (st,nomadik-src-clock): clock-id: b'\x00\x00\x00>' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /src@101e0000/rngcclk@48M: failed to match any schema with compatible: ['st,nomadik-src-clock']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: rngcclk@48M (st,nomadik-src-clock): clock-id: b'\x00\x00\x00?' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /flash@40000000: failed to match any schema with compatible: ['stericsson,fsmc-nand']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-0/stw4811@2d: failed to match any schema with compatible: ['st,stw4811']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-0/stw4811@2d/vmmc: failed to match any schema with compatible: ['st,stw481x-vmmc']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-1/camera@2d: failed to match any schema with compatible: ['st,camera']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-1/stw5095@1a: failed to match any schema with compatible: ['st,stw5095']
->> arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-bitbang/stw4811@2d: failed to match any schema with compatible: ['st,stw4811-usb']
+New smatch warnings:
+security/keys/keyring.c:1096 keyring_restrict() error: we previously assumed 'restrict_link' could be null (see line 1082)
+
+Old smatch warnings:
+security/keys/keyring.c:1274 keyring_detect_cycle() warn: passing zero to 'PTR_ERR'
+
+vim +/restrict_link +1096 security/keys/keyring.c
+
+6563c91fd64555 Mat Martineau   2017-03-01  1036  
+6563c91fd64555 Mat Martineau   2017-03-01  1037  /**
+6563c91fd64555 Mat Martineau   2017-03-01  1038   * keyring_restrict - Look up and apply a restriction to a keyring
+9fd165379eff95 David Howells   2019-05-22  1039   * @keyring_ref: The keyring to be restricted
+9fd165379eff95 David Howells   2019-05-22  1040   * @type: The key type that will provide the restriction checker.
+6563c91fd64555 Mat Martineau   2017-03-01  1041   * @restriction: The restriction options to apply to the keyring
+9fd165379eff95 David Howells   2019-05-22  1042   *
+9fd165379eff95 David Howells   2019-05-22  1043   * Look up a keyring and apply a restriction to it.  The restriction is managed
+9fd165379eff95 David Howells   2019-05-22  1044   * by the specific key type, but can be configured by the options specified in
+9fd165379eff95 David Howells   2019-05-22  1045   * the restriction string.
+6563c91fd64555 Mat Martineau   2017-03-01  1046   */
+6563c91fd64555 Mat Martineau   2017-03-01  1047  int keyring_restrict(key_ref_t keyring_ref, const char *type,
+6563c91fd64555 Mat Martineau   2017-03-01  1048  		     const char *restriction)
+6563c91fd64555 Mat Martineau   2017-03-01  1049  {
+6563c91fd64555 Mat Martineau   2017-03-01  1050  	struct key *keyring;
+6563c91fd64555 Mat Martineau   2017-03-01  1051  	struct key_type *restrict_type = NULL;
+6563c91fd64555 Mat Martineau   2017-03-01  1052  	struct key_restriction *restrict_link;
+6563c91fd64555 Mat Martineau   2017-03-01  1053  	int ret = 0;
+6563c91fd64555 Mat Martineau   2017-03-01  1054  
+6563c91fd64555 Mat Martineau   2017-03-01  1055  	keyring = key_ref_to_ptr(keyring_ref);
+6563c91fd64555 Mat Martineau   2017-03-01  1056  	key_check(keyring);
+6563c91fd64555 Mat Martineau   2017-03-01  1057  
+6563c91fd64555 Mat Martineau   2017-03-01  1058  	if (keyring->type != &key_type_keyring)
+6563c91fd64555 Mat Martineau   2017-03-01  1059  		return -ENOTDIR;
+6563c91fd64555 Mat Martineau   2017-03-01  1060  
+6563c91fd64555 Mat Martineau   2017-03-01  1061  	if (!type) {
+6563c91fd64555 Mat Martineau   2017-03-01  1062  		restrict_link = keyring_restriction_alloc(restrict_link_reject);
+6563c91fd64555 Mat Martineau   2017-03-01  1063  	} else {
+6563c91fd64555 Mat Martineau   2017-03-01  1064  		restrict_type = key_type_lookup(type);
+6563c91fd64555 Mat Martineau   2017-03-01  1065  
+6563c91fd64555 Mat Martineau   2017-03-01  1066  		if (IS_ERR(restrict_type))
+6563c91fd64555 Mat Martineau   2017-03-01  1067  			return PTR_ERR(restrict_type);
+6563c91fd64555 Mat Martineau   2017-03-01  1068  
+6563c91fd64555 Mat Martineau   2017-03-01  1069  		if (!restrict_type->lookup_restriction) {
+6563c91fd64555 Mat Martineau   2017-03-01  1070  			ret = -ENOENT;
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1071  			goto out;
+6563c91fd64555 Mat Martineau   2017-03-01  1072  		}
+6563c91fd64555 Mat Martineau   2017-03-01  1073  
+6563c91fd64555 Mat Martineau   2017-03-01  1074  		restrict_link = restrict_type->lookup_restriction(restriction);
+6563c91fd64555 Mat Martineau   2017-03-01  1075  	}
+6563c91fd64555 Mat Martineau   2017-03-01  1076  
+6563c91fd64555 Mat Martineau   2017-03-01  1077  	if (IS_ERR(restrict_link)) {
+6563c91fd64555 Mat Martineau   2017-03-01  1078  		ret = PTR_ERR(restrict_link);
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1079  		goto out;
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1080  	}
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1081  
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03 @1082  	if (restrict_link && restrict_link->keytype &&
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1083  	    !try_module_get(restrict_link->keytype->owner)) {
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1084  		ret = -ENOENT;
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1085  		goto out_free_restriction;
+6563c91fd64555 Mat Martineau   2017-03-01  1086  	}
+6563c91fd64555 Mat Martineau   2017-03-01  1087  
+6563c91fd64555 Mat Martineau   2017-03-01  1088  	down_write(&keyring->sem);
+6563c91fd64555 Mat Martineau   2017-03-01  1089  	down_write(&keyring_serialise_restrict_sem);
+6563c91fd64555 Mat Martineau   2017-03-01  1090  
+f7e47677e39a03 David Howells   2020-01-14  1091  	if (keyring->restrict_link) {
+6563c91fd64555 Mat Martineau   2017-03-01  1092  		ret = -EEXIST;
+f7e47677e39a03 David Howells   2020-01-14  1093  	} else if (keyring_detect_restriction_cycle(keyring, restrict_link)) {
+6563c91fd64555 Mat Martineau   2017-03-01  1094  		ret = -EDEADLK;
+f7e47677e39a03 David Howells   2020-01-14  1095  	} else {
+e36bf5d3721f0b Jarkko Sakkinen 2026-11-04 @1096  		if (restrict_link->keytype)
+e36bf5d3721f0b Jarkko Sakkinen 2026-11-04  1097  			atomic_inc(&restrict_link->keytype->nr_keys);
+6563c91fd64555 Mat Martineau   2017-03-01  1098  		keyring->restrict_link = restrict_link;
+f7e47677e39a03 David Howells   2020-01-14  1099  		notify_key(keyring, NOTIFY_KEY_SETATTR, 0);
+f7e47677e39a03 David Howells   2020-01-14  1100  	}
+6563c91fd64555 Mat Martineau   2017-03-01  1101  
+6563c91fd64555 Mat Martineau   2017-03-01  1102  	up_write(&keyring_serialise_restrict_sem);
+6563c91fd64555 Mat Martineau   2017-03-01  1103  	up_write(&keyring->sem);
+6563c91fd64555 Mat Martineau   2017-03-01  1104  
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1105  	if (ret < 0)
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1106  		goto out_put_module;
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1107  
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1108  	goto out;
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1109  
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1110  out_put_module:
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1111  	if (restrict_link && restrict_link->keytype)
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1112  		module_put(restrict_link->keytype->owner);
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1113  
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1114  out_free_restriction:
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1115  	if (restrict_link)
+6563c91fd64555 Mat Martineau   2017-03-01  1116  		key_put(restrict_link->key);
+6563c91fd64555 Mat Martineau   2017-03-01  1117  	kfree(restrict_link);
+6563c91fd64555 Mat Martineau   2017-03-01  1118  
+8ed834d1b69de7 Jarkko Sakkinen 2026-11-03  1119  out:
+6563c91fd64555 Mat Martineau   2017-03-01  1120  	if (restrict_type)
+6563c91fd64555 Mat Martineau   2017-03-01  1121  		key_type_put(restrict_type);
+6563c91fd64555 Mat Martineau   2017-03-01  1122  
+6563c91fd64555 Mat Martineau   2017-03-01  1123  	return ret;
+6563c91fd64555 Mat Martineau   2017-03-01  1124  }
+6563c91fd64555 Mat Martineau   2017-03-01  1125  EXPORT_SYMBOL(keyring_restrict);
+6563c91fd64555 Mat Martineau   2017-03-01  1126  
+
+:::::: The code at line 1096 was first introduced by commit
+:::::: e36bf5d3721f0bb5e53c0d030c705472d7c721a5 KEYS: Add key_gc_flush() for draining RCU callbacks
+
+:::::: TO: Jarkko Sakkinen <jarkko@kernel.org>
+:::::: CC: Jarkko Sakkinen <jarkko@kernel.org>
 
 -- 
 0-DAY CI Kernel Test Service
