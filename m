@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077762;
-	b=2FgRR9gkjkwSIDLibLKnyUJddUCkM1q5Ul3MbFfAK3xBpGTZVpZvMc0v7Fcv89qqD3b4
-	 zWwBT0gcZPrqd4BdfDj5fnQHxLAn9JhN+YesP+oe4l9JnTVnBBg91pXbQQc19rs/ufsfI
-	 HrM43w+otYE0c2EjLdwbtZAejsY721Vbn/VnGOdi+VDU20Y/2NUwcAmTeB4L6Sl/CAM6k
-	 NwOEu8V8xlD167QsFdBe9ynW2hgvto76g7nZLGeQM67BJ3m5SqyBViXBbepsCIJrTQ4f1
-	 XUfJoeYkvCRrj8mfE383gfzD7J70WUuk/KBjfstrgJPrASqKZIYNw2yQdnrIKmCN7JQ==
+	t=1796080238;
+	b=xDA3oa2G5Gz6eSCEnGWx64YgyTvPtegbV/ZJGIWFZisXLAjziZVaDGcaigAsTVP8FFH1
+	 vGIo7kTIYgrQDKnaTvX6ztERbMsKfcUhiNO7mn4wNUb2KLF7cL2R9JrQbqJmI11R3arYE
+	 Thp8rZSkNdr5Uj9OyXJP+/Xmf6pyYfiRZSE7dh0GXuiqg+yHT4HxRAblVPZg/BwQLp3Cv
+	 7LzkUyZp4vxJZvwTy2NbExiNAXTD0CBWS6uHHIs1uT2Ad7Dq/H15G6pNq/MFq1ZggGuSr
+	 k3fSd6hiy9CcO+OkbjzbOJboipDPETFVkfYJlKPKqJ3k+83RE88aQT+fkk3D/h8Q2fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080238;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=BIRzWapMEmWmOZqq23bunJrs+k5NnAGz5aIHHox5yyU=;
-	b=q5UsG+MMZCJiy5yCaGgw1yK8KKQHhxfCaxYgJwKChUjfmxym0e7YrZkBG4uU25mkm1Hq
-	 HJy9NsgRAkqmbrf7UxaIYcOATsMIWgWTQQd93M756kAWbcgi8V/K4zdAKvfu9rN3Fs7uQ
-	 KgdtwAVhbLdaciy6g8ktAQN9L9KWigR3rJGh5ca4uInd4I9sbkmTZRQxUhBE1X947/3r6
-	 jqC9e0TO2CarNUI2aZqSL41ilJt0S7ABIddNo5U/fcPxJxPng7f8MToQc0mxQaeiQlVA5
-	 8rCMk3dfa2CWG5CRKDo4XOgiCW9mu0SLy3EL+nIKqKyYxgsmYQrp4PVtgU6XSSNouYw==
+	bh=GJE5vggYwKg1BTesHZCk/JiKZGugO38cTuOu4Doeilc=;
+	b=i7u00HkWA5OWG21/q5UYUhRuZHYdymj89U0KjYsF+1LmJo12wFvmRFTBe3XC9hmAeqZ2
+	 D8Rggd0DgDX5lvFpKrbhe7KO9uhd3Go0M9PBYUJb8RkLqXgz6MbBACTlsjK5Tj9drC1KS
+	 UZos9T2c31iPP6yid1LgShdmHPxW/ra2Vkh8DHdYcmXrj6QfFYrXJOJ/68vMDYdHdwYZV
+	 4dsALvpL+DWm13fQ0E5KVH/l7vjo8LKIrbhqMqgxa0HEg9HxpdPSwMRTWx1Wvg4WeHFJC
+	 J1SOxvJ3eJC2oygmK3IhDvv4aJH+hGjQRz3ZvD327qvlKHkH7PGq1omy3UUFyiCspUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CprZMM+r;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GkrKHB5Y;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AEE6606A327
-	for <oe-kbuild@lists.linux.dev>; Mon, 30 Nov 2026 22:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AEE6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFD9606A320
+	for <oe-kbuild@lists.linux.dev>; Mon, 30 Nov 2026 23:10:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CFD9606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CprZMM+r
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GkrKHB5Y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796077763; x=1827613763;
+  t=1796080238; x=1827616238;
   h=date:from:to:cc:subject:message-id;
-  bh=BIRzWapMEmWmOZqq23bunJrs+k5NnAGz5aIHHox5yyU=;
-  b=CprZMM+rBusV1KPIIDbn3/vM/CCNpZtnulf+2ROKZo9gHeDY6Gt7Lw/Y
-   j9vIK35In7UaArQzXAKNkWW2Q9r+rHGyXyw3xOYsIqDd0JelHrHxqiV5p
-   S0C7gK5NY7hz/8eR+cdS9bdvJ0Rj8m8sRmvBQdXr8TENhg4YqhndSvNtG
-   XS+FyjjnUnEOncgBTFVjOoyXkj2oFkUGO7DgepCzQLZNgHl336+ERKJOT
-   CGPUM19DN5lBJgm/R5mgcN6KOjLSeiTIzaiLuXG6MP2da+DShKaQcJxnC
-   HGsdLs45Ge9ZvPPAUkmkkhiRo7pBvgug6ph/sgmgQ1fh9oELaWfNkP8kW
+  bh=GJE5vggYwKg1BTesHZCk/JiKZGugO38cTuOu4Doeilc=;
+  b=GkrKHB5YPtE9sPfk+ud+4+kJndM1q1ykbLbABTz42dbTMKhgt6tkD+gE
+   CdGAQOREWO6bakunfviT5grIyqqflYuJJ8C0nd+/kr78qJyA21gooeuLp
+   Z32E5gsGTbnSzWHAxHoMmrIu9rOsz2pSBVHSE4edpbdGQMx3RSv95cHZf
+   EQW8+gB7njMjs7JDXyWwLi85LsLN3GURAkpaIhwFE4tPIHqGEDGU+Bof1
+   58/ZgJyIVa9GdgksCLF/TbgTQX+0LnZKh4Srt9eKX+1oo0DhrQHcKvu/Q
+   MNmTudLxTzqJMv8hKp3qko88CFgJ5f3q/6iV3UnioEw9DZcat4g06Pe7z
    A==;
-X-CSE-ConnectionGUID: 5z11BtyASdGnORCo6Lpe3g==
-X-CSE-MsgGUID: WQr9fLYASbWCSnW3on4r5Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4814798"
+X-CSE-ConnectionGUID: XQZ0LcIFSDqoRsYDWRRh+A==
+X-CSE-MsgGUID: Rf4EG0nWThOid5SFKdTM+g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5031237"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4814798"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:29:22 -0800
-X-CSE-ConnectionGUID: rVuoYL6aR1awbtIibZghSA==
-X-CSE-MsgGUID: 3rcCbCpYTOilzxA+gOlCMg==
+   d="scan'208";a="5031237"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:10:37 -0800
+X-CSE-ConnectionGUID: eoVoci29T0GdR/xBNjxxiQ==
+X-CSE-MsgGUID: LZLpXO6gTwyKQXQ7la+vDw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13464533"
+   d="scan'208";a="14726929"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 30 Nov 2026 14:29:20 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 30 Nov 2026 15:10:36 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xY9s6-000000001SY-1KFR;
-	Mon, 30 Nov 2026 22:29:18 +0000
-Date: Mon, 30 Nov 2026 23:28:35 +0100
+	id 1xYAW1-000000001U2-4Afc;
+	Mon, 30 Nov 2026 23:10:33 +0000
+Date: Tue, 01 Dec 2026 00:10:05 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [android-common:android14-kiwi-6.1 0/535]
- mm/swapfile.c:389:9: sparse: warning: context imbalance in 'swapcache_clear'
- - different lock contexts for basic block
-Message-ID: <20261130232321.VEGZ3gsM-lkp@intel.com>
+Subject: drivers/iio/adc/axiado_saradc.c:258:9: sparse: warning:
+ Initializer entry defined twice
+Message-ID: <20261201000800.5x7HpnA5-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,73 +81,53 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "low confidence static check warning: mm/swapfile.c:389:9: sparse: warning: context imbalance in 'swapcache_clear' - different lock contexts for basic block"
+:::::: Manual check reason: "low confidence static check warning: drivers/iio/adc/axiado_saradc.c:258:9: sparse: warning: Initializer entry defined twice"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: cros-kernel-buildreports@googlegroups.com
+CC: linux-kernel@vger.kernel.org
+TO: Petar Stepanovic <pstepanovic@axiado.com>
+CC: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+CC: Joshua Crofts <joshua.crofts1@gmail.com>
 
-tree:   https://android.googlesource.com/kernel/common android14-kiwi-6.1
-head:   c752a6903b384cdcc345f49858b5fcc1ff9f8f2b
-commit: 2dedda77d4493f3e92e414b272bfa60f1f51ed95 [0/535] mm/swap: fix race when skipping swapcache
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   19cc08c1a6a650f8e54c0461ff198be6448f425d
+commit: 02f4bd272bf7be0edb54dec921d64af866b411b8 iio: adc: add Axiado SARADC driver
+date:   3 months ago
 :::::: branch date: 2 hours ago
-:::::: commit date: 2 years, 9 months ago
-config: x86_64-randconfig-2301-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130232321.VEGZ3gsM-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+:::::: commit date: 3 months ago
+config: sh-randconfig-r2309-20261130 (https://download.01.org/0day-ci/archive/20261201/20261201000800.5x7HpnA5-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130232321.VEGZ3gsM-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201000800.5x7HpnA5-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 02f4bd272bf7 ("iio: adc: add Axiado SARADC driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261130232321.VEGZ3gsM-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261201000800.5x7HpnA5-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
-   mm/swapfile.c:494:17: sparse: warning: context imbalance in 'swap_do_scheduled_discard' - unexpected unlock
-   mm/swapfile.c:668:9: sparse: warning: context imbalance in 'scan_swap_map_try_ssd_cluster' - different lock contexts for basic block
-   mm/swapfile.c:784:13: sparse: warning: context imbalance in 'swap_offset_available_and_locked' - wrong count at exit
-   mm/swapfile.c:975:20: sparse: warning: context imbalance in 'scan_swap_map_slots' - unexpected unlock
-   mm/swapfile.c:1044:23: sparse: warning: context imbalance in 'swap_free_cluster' - different lock contexts for basic block
-   mm/swapfile.c:1177:36: sparse: warning: context imbalance in 'swap_info_get_cont' - unexpected unlock
-   mm/swapfile.c:389:9: sparse: warning: context imbalance in '__swap_entry_free' - different lock contexts for basic block
-   mm/swapfile.c:1315:23: sparse: warning: context imbalance in 'swap_entry_free' - different lock contexts for basic block
-   mm/swapfile.c:1372:34: sparse: warning: context imbalance in 'put_swap_folio' - different lock contexts for basic block
-   mm/swapfile.c:1433:28: sparse: warning: context imbalance in 'swapcache_free_entries' - unexpected unlock
-   mm/swapfile.c:389:9: sparse: warning: context imbalance in 'swap_swapcount' - different lock contexts for basic block
-   mm/swapfile.c:389:9: sparse: warning: context imbalance in 'swp_swapcount' - different lock contexts for basic block
-   mm/swapfile.c:389:9: sparse: warning: context imbalance in 'swap_page_trans_huge_swapped' - different lock contexts for basic block
-   mm/swapfile.c:389:9: sparse: warning: context imbalance in '__swap_duplicate' - different lock contexts for basic block
->> mm/swapfile.c:389:9: sparse: warning: context imbalance in 'swapcache_clear' - different lock contexts for basic block
-   mm/swapfile.c:3525:23: sparse: warning: context imbalance in 'add_swap_count_continuation' - different lock contexts for basic block
+>> drivers/iio/adc/axiado_saradc.c:258:9: sparse: warning: Initializer entry defined twice
+   drivers/iio/adc/axiado_saradc.c:262:9: sparse:   also defined here
 
-vim +/swapcache_clear +389 mm/swapfile.c
+vim +258 drivers/iio/adc/axiado_saradc.c
 
-235b62176712b9 Huang, Ying 2017-02-22  373  
-59d98bf3c2b921 Huang Ying  2018-08-21  374  /*
-59d98bf3c2b921 Huang Ying  2018-08-21  375   * Determine the locking method in use for this device.  Return
-59d98bf3c2b921 Huang Ying  2018-08-21  376   * swap_cluster_info if SSD-style cluster-based locking is in place.
-59d98bf3c2b921 Huang Ying  2018-08-21  377   */
-235b62176712b9 Huang, Ying 2017-02-22  378  static inline struct swap_cluster_info *lock_cluster_or_swap_info(
-59d98bf3c2b921 Huang Ying  2018-08-21  379  		struct swap_info_struct *si, unsigned long offset)
-235b62176712b9 Huang, Ying 2017-02-22  380  {
-235b62176712b9 Huang, Ying 2017-02-22  381  	struct swap_cluster_info *ci;
-235b62176712b9 Huang, Ying 2017-02-22  382  
-59d98bf3c2b921 Huang Ying  2018-08-21  383  	/* Try to use fine-grained SSD-style locking if available: */
-235b62176712b9 Huang, Ying 2017-02-22  384  	ci = lock_cluster(si, offset);
-59d98bf3c2b921 Huang Ying  2018-08-21  385  	/* Otherwise, fall back to traditional, coarse locking: */
-235b62176712b9 Huang, Ying 2017-02-22  386  	if (!ci)
-235b62176712b9 Huang, Ying 2017-02-22  387  		spin_lock(&si->lock);
-235b62176712b9 Huang, Ying 2017-02-22  388  
-235b62176712b9 Huang, Ying 2017-02-22 @389  	return ci;
-235b62176712b9 Huang, Ying 2017-02-22  390  }
-235b62176712b9 Huang, Ying 2017-02-22  391  
-
-:::::: The code at line 389 was first introduced by commit
-:::::: 235b62176712b970c815923e36b9a9cc05d4d901 mm/swap: add cluster lock
-
-:::::: TO: Huang, Ying <ying.huang@intel.com>
-:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+02f4bd272bf7be Petar Stepanovic 2026-08-10  252  
+02f4bd272bf7be Petar Stepanovic 2026-08-10  253  static const struct of_device_id axiado_saradc_match[] = {
+02f4bd272bf7be Petar Stepanovic 2026-08-10  254  	{
+02f4bd272bf7be Petar Stepanovic 2026-08-10  255  		.compatible = "axiado,ax3000-saradc",
+02f4bd272bf7be Petar Stepanovic 2026-08-10  256  		.data = &ax3000_saradc_data,
+02f4bd272bf7be Petar Stepanovic 2026-08-10  257  	},
+02f4bd272bf7be Petar Stepanovic 2026-08-10 @258  	{
+02f4bd272bf7be Petar Stepanovic 2026-08-10  259  		.compatible = "axiado,ax3005-saradc",
+02f4bd272bf7be Petar Stepanovic 2026-08-10  260  		.data = &ax3005_saradc_data,
+02f4bd272bf7be Petar Stepanovic 2026-08-10  261  	},
+02f4bd272bf7be Petar Stepanovic 2026-08-10  262  	{ }
+02f4bd272bf7be Petar Stepanovic 2026-08-10  263  };
+02f4bd272bf7be Petar Stepanovic 2026-08-10  264  MODULE_DEVICE_TABLE(of, axiado_saradc_match);
+02f4bd272bf7be Petar Stepanovic 2026-08-10  265  
 
 -- 
 0-DAY CI Kernel Test Service
