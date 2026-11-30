@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064909;
-	b=vfFuy0wF5Ba9qFvBiHMj8K7ZzLSgg03Zcs7XMOJITA9xJ5dEAIL+xO2RjtR5bJM6LuaC
-	 qccXd9WT5vTOFRKZIlkGsB5yI1VgEAbDFzdVrQAMjKu3bKfjdhfEnpVPEr6ySNDV2NZXV
-	 9sXmLH0cC/5gUZ77/lPj1+QkYU+C6K02fsuIgzs2Y1Qg6khhBZs2rqQWsSRuurzzNFrjn
-	 zHypVZ3tZUaYjaCbhF5EP0sBqB5v11o571cUEOlhIazPeR+KTeVCV9av4P8VbZ6FpEYcE
-	 aISm6ELHI1DBVekoHa0Fx9jZUhlBWxhsHFI/S9nGTVXmM+vQlll8TQskingmtHK4+1w==
+	t=1796071641;
+	b=FgGzblvKIUGrfBoNXRwz45GnPXW9JbBRSyhn0fnp09u37KfrRSzHVdqMSZDtK2PMBkIC
+	 giW1NvXsFG7/lYK9a5imSc87IK1xLbNp5ZnWl1MjLkH5fwXwG6HAwUG/JCoryMI8NVH44
+	 lZ+2X/njxlucthoruPnvwCazwQmaHvLslWftYLFjDciqwSHM4vUaSBVMPvKQ8xF3oraNX
+	 ycw7ii9TvKEaENBQ+/m1mAaONOgwCIJAvt+RvnCYj8KAz2sC3/V5xZZ+AWz1S5tWb1DEb
+	 Y4WojS0sI9Rs1V4m7KiufTVamkIwaoii+ZcEPJhVCr8nZMlHtFrDJOuMdq5u3NWNbcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071641;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=jUBOBORdwM2obNgrIgkCuXHDBY75bNxhA4JmnsaikTM=;
-	b=gZdP72ghcoyc14I0Mmw3AII2Z115w657FR1oL/UnT1rvkTME8i86SXTaitEE7vt2FiG7
-	 WXwN+KUl2Vm4yfabjQUd810JqQ9mMTHH+0/8WELDI+JNPex9w9lRCrQ6m9Ezvc+EHRLmP
-	 r1fglRkZOirvrorQBVmb+ayT5QKxOVr7a27G46ZPL90Ld5+BPTYP28GKmAENVGtKGwH/J
-	 3mKCJyffP5gMx0ozjZdYSt3/iWqPOXs995eR9mVLAcleAiiB3l03jUu/uZimF/kUvlpXO
-	 EQI6kfmSo+dr9wdVuxVBSn7IPlfTywxxWVbkP/cMH7+wMpYNIyiMf6Txr3CxkQyLflw==
+	bh=8/KSYH8pgzV0dP3UlNiRpikiWHycYD0fkXHk+uvVbmM=;
+	b=BCj7W+74bgCZy59uR+itlJJZEE8CPsGq53xkniJtskNHUUDF5d0iLatumVyKYn+bIddM
+	 QylbXJk8RkDSoS/GuxctP9N3vW4ycQqauLLMXWTRPrj/anlUDpDGxO9YeWOSdHEB2gJBA
+	 2TeQzN/mPXuzSBqNHNSWJGtdoTtAevHtGqPQYQOBEDNW7tOUYQ+k6XBEET+Mc8/Hpbv3a
+	 vdoXzwJFadI5Kf1q0GvFQkurXAZyPLXdX9dlezYR22pbJDykiTyuICEZqgF5VdH1PBmpc
+	 P/86B4Xv0tghgpal2mjxPEEpZDZ0b677QUcU+1u4+sGsuy0+WmsMKoPf4Td/bak2Eeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDxQngge;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OeSR3ZXb;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318BF606A31C
-	for <oe-kbuild@lists.linux.dev>; Mon, 30 Nov 2026 18:55:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318BF606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165D4606A31A
+	for <oe-kbuild@lists.linux.dev>; Mon, 30 Nov 2026 20:47:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 165D4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDxQngge
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OeSR3ZXb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796064907; x=1827600907;
+  t=1796071642; x=1827607642;
   h=date:from:to:cc:subject:message-id;
-  bh=jUBOBORdwM2obNgrIgkCuXHDBY75bNxhA4JmnsaikTM=;
-  b=UDxQngge0BvPbMHBRanwvmW2Ebcd9y67713uL+uuIGFlv79h0TNajaO2
-   Q7Wp9zqnXDYIbLe2ioVxoIvPH71zCLf9GH7NBZhR68lBkLfMBUyRmEgV9
-   rsf/GkuZpAw/8kwHzfoHTEwQ+kWh2Aa+W9FQw4vs+IJechqpEPScft9qz
-   BM4VZU+s5qRJ62XIQMFcTci8asSlxFqDUyfZT7tgD6ObVLa/d19lxXTaH
-   Gwiw1T38h+LTw/CMIZRjByxmijgNUwSrLJPFrDW8vP8Y/+rpGdg40np/t
-   7yJhUYRj/8BTYGm4NfCpt5hwdtjC4mUZE/5SBNQUyx1YM/GocABxUtCZv
-   w==;
-X-CSE-ConnectionGUID: p4dgveVOQ9GwQAzZl0aM/g==
-X-CSE-MsgGUID: rd5vCKrcRpGIxzmYPfiIug==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4917011"
+  bh=8/KSYH8pgzV0dP3UlNiRpikiWHycYD0fkXHk+uvVbmM=;
+  b=OeSR3ZXbCA8F1f0S0HrGs2RuyfiFTUfJvnxw50CDhrxgFamsd20SxXqo
+   8acNKAvbaSjXrm43ja21nicuqw/JnHnXyPS3tMiKiUB1BgqN5PEQkTRf4
+   30WmO7NfayCryG01Pp4ocIKAAHsXXsTEW8enCaappn890RMtDpaaCAmMu
+   GO6RPq4sYV5lUOEQQwPD2etTGO2DQ6XF8xQ2M1SC8atPIAg9dhcqzbTAk
+   Ih+QDz6SxhHKeXh/8zcOQAq/my5UPvaMG8aVZ2nCYcsWBdC51MvWsTpTy
+   lBQb6FdRg/u/BMVgf9KmrL+dBXR3y0KvC0qNPlHEMDZH8z2Orm7PjTzHl
+   Q==;
+X-CSE-ConnectionGUID: wgIPM3zSSVq/ByjV+e20Cw==
+X-CSE-MsgGUID: 55z58MHbSDKt+s0UDU8fAQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4827145"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4917011"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 10:54:18 -0800
-X-CSE-ConnectionGUID: u9bmqRkiQYqWWj42raDUWg==
-X-CSE-MsgGUID: 9NuL+xv6Szyj5yqoc+Qvfg==
+   d="scan'208";a="4827145"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 12:47:21 -0800
+X-CSE-ConnectionGUID: bPJQqZ5pQP+7pXQV87e0Fw==
+X-CSE-MsgGUID: xe+mz0hFTe2Wc9OmCk2nhw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12996531"
+   d="scan'208";a="13048173"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 30 Nov 2026 10:54:17 -0800
+  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 12:47:20 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xY6Vz-000000001QM-1Bkb;
-	Mon, 30 Nov 2026 18:54:15 +0000
-Date: Mon, 30 Nov 2026 19:53:32 +0100
+	id 1xY8HN-000000001S6-2GcX;
+	Mon, 30 Nov 2026 20:47:17 +0000
+Date: Mon, 30 Nov 2026 21:46:18 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [linusw-nomadik:b4/ux500-dts-after-powerdomains 18/24]
- arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-bitbang/stw4811@2d: failed
- to match any schema with compatible: ['st,stw4811-usb']
-Message-ID: <20261130194815.G6QKwGKh-lkp@intel.com>
+Subject: drivers/hwmon/yogafan.c:189:9: sparse: warning: Initializer
+ entry defined twice
+Message-ID: <20261130213835.sOJdoJAN-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,45 +81,68 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "low confidence static check warning: drivers/hwmon/yogafan.c:189:9: sparse: warning: Initializer entry defined twice"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-arm-kernel@lists.infradead.org
-TO: Linus Walleij <linusw@kernel.org>
+CC: linux-kernel@vger.kernel.org
+TO: Sergio Melas <sergiomelas@gmail.com>
+CC: Guenter Roeck <linux@roeck-us.net>
 
-Hi Linus,
-
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-nomadik.git b4/ux500-dts-after-powerdomains
-head:   5a05110fbed1b17b1a48949b8b1c3b0cbb354e06
-commit: 6284fce8cb5d927d9635f9bac896809a35d985d9 [18/24] ARM: dts: ux500: Use valid I2C bus node names
-:::::: branch date: 5 days ago
-:::::: commit date: 5 days ago
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261130/20261130194815.G6QKwGKh-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130194815.G6QKwGKh-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+commit: c67c248ca406a86cf8b20bf1b3af5e7f3e36581f hwmon: (yogafan) Add support for Lenovo Yoga/Legion fan monitoring
+date:   8 months ago
+:::::: branch date: 22 hours ago
+:::::: commit date: 8 months ago
+config: x86_64-randconfig-2300-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130213835.sOJdoJAN-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130213835.sOJdoJAN-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: c67c248ca406 ("hwmon: (yogafan) Add support for Lenovo Yoga/Legion fan monitoring")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261130194815.G6QKwGKh-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261130213835.sOJdoJAN-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: usbmclk@48M (st,nomadik-src-clock): clock-id: b'\x00\x00\x00>' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /src@101e0000/rngcclk@48M: failed to match any schema with compatible: ['st,nomadik-src-clock']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: rngcclk@48M (st,nomadik-src-clock): clock-id: b'\x00\x00\x00?' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /flash@40000000: failed to match any schema with compatible: ['stericsson,fsmc-nand']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-0/stw4811@2d: failed to match any schema with compatible: ['st,stw4811']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-0/stw4811@2d/vmmc: failed to match any schema with compatible: ['st,stw481x-vmmc']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-1/camera@2d: failed to match any schema with compatible: ['st,camera']
-   arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-1/stw5095@1a: failed to match any schema with compatible: ['st,stw5095']
->> arch/arm/boot/dts/st/ste-nomadik-s8815.dtb: /i2c-bitbang/stw4811@2d: failed to match any schema with compatible: ['st,stw4811-usb']
+sparse warnings: (new ones prefixed by >>)
+>> drivers/hwmon/yogafan.c:189:9: sparse: warning: Initializer entry defined twice
+   drivers/hwmon/yogafan.c:197:9: sparse:   also defined here
+
+vim +189 drivers/hwmon/yogafan.c
+
+c67c248ca406a86 Sergio Melas 2026-03-27  171  
+c67c248ca406a86 Sergio Melas 2026-03-27  172  static const struct dmi_system_id yogafan_quirks[] = {
+c67c248ca406a86 Sergio Melas 2026-03-27  173  	{
+c67c248ca406a86 Sergio Melas 2026-03-27  174  		.ident = "Lenovo Yoga",
+c67c248ca406a86 Sergio Melas 2026-03-27  175  		.matches = {
+c67c248ca406a86 Sergio Melas 2026-03-27  176  			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+c67c248ca406a86 Sergio Melas 2026-03-27  177  			DMI_MATCH(DMI_PRODUCT_FAMILY, "Yoga"),
+c67c248ca406a86 Sergio Melas 2026-03-27  178  		},
+c67c248ca406a86 Sergio Melas 2026-03-27  179  		.driver_data = (void *)&yoga_8bit_fans_cfg,
+c67c248ca406a86 Sergio Melas 2026-03-27  180  	},
+c67c248ca406a86 Sergio Melas 2026-03-27  181  	{
+c67c248ca406a86 Sergio Melas 2026-03-27  182  		.ident = "Lenovo Legion",
+c67c248ca406a86 Sergio Melas 2026-03-27  183  		.matches = {
+c67c248ca406a86 Sergio Melas 2026-03-27  184  			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+c67c248ca406a86 Sergio Melas 2026-03-27  185  			DMI_MATCH(DMI_PRODUCT_FAMILY, "Legion"),
+c67c248ca406a86 Sergio Melas 2026-03-27  186  		},
+c67c248ca406a86 Sergio Melas 2026-03-27  187  		.driver_data = (void *)&legion_16bit_dual_cfg,
+c67c248ca406a86 Sergio Melas 2026-03-27  188  	},
+c67c248ca406a86 Sergio Melas 2026-03-27 @189  	{
+c67c248ca406a86 Sergio Melas 2026-03-27  190  		.ident = "Lenovo IdeaPad",
+c67c248ca406a86 Sergio Melas 2026-03-27  191  		.matches = {
+c67c248ca406a86 Sergio Melas 2026-03-27  192  			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+c67c248ca406a86 Sergio Melas 2026-03-27  193  			DMI_MATCH(DMI_PRODUCT_FAMILY, "IdeaPad"),
+c67c248ca406a86 Sergio Melas 2026-03-27  194  		},
+c67c248ca406a86 Sergio Melas 2026-03-27  195  		.driver_data = (void *)&ideapad_8bit_fan0_cfg,
+c67c248ca406a86 Sergio Melas 2026-03-27  196  	},
+c67c248ca406a86 Sergio Melas 2026-03-27  197  	{ }
+c67c248ca406a86 Sergio Melas 2026-03-27  198  };
+c67c248ca406a86 Sergio Melas 2026-03-27  199  MODULE_DEVICE_TABLE(dmi, yogafan_quirks);
+c67c248ca406a86 Sergio Melas 2026-03-27  200  
 
 -- 
 0-DAY CI Kernel Test Service
