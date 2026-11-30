@@ -1,77 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796012688;
-	b=tcZJ+2+5VoQRf9r72EgGu88jwTzu0l+EosOnMZ/aDvxDJhvLxwubdt7s9AOGXU9Drhe2
-	 pTxHQ1yq2KUsLrAkHDFYvcgs/a6kbEuvwYWMpun31s0mtwSGw7cI7FYZNQl5faFMJDMUc
-	 CrHbL4Q9tRp2sdAMjq/iWoDCKsJIN/nWarktdMdb+cqDftl9kcLMRQ5PBs3DhHZN4WrKI
-	 7GXYUg3QK2Tobww/QTKkeT8ieOkPysk6iZZAhLQq6Cn8/EEsMsQqb7s/m/DqiMTW3fqhI
-	 SPkfJrJcSEdzoPHiiB82Yxu0EXrY+GU3ZAugi2C26lxmPnJUQOQJcTk4exq0jdta4ZA==
+	t=1796017645;
+	b=f2pB6lbPDV07LeGj5n4buqoyO9Fedj6JnksGAespEwzdAi4EzYKTMxJ5cu6dsCcZaxOt
+	 kyxW1alHLeu062gDqiIrtRtM3jimn8v3uectuh8y4mlXrbEsbqxfi9g8GShafpw5Z50e4
+	 H/fMyxXutcsOtbar9ydk0r8zz+ees5Lmh3ZObRHcU9sK2FXl/6YFJ/hloP2JCv/zJZNQw
+	 o5maVWqUEZnON18n51iPLy3H7tsOxD7AKAqWK/7b3yG+M0Sj2gJJfLf3/bbK0jFUQZuEc
+	 6ZFKsmicxAnp0Z6sfIczIhF6KfonTVJzAOuUJ79xcF6SVRhmPez2AOBhhT1h2HI1QHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796012688;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Bz+quEgFzadvemAUjabk+MJeIy8cx8IFrYMFPGYaTbk=;
-	b=HpKYZd9PyARjYZCkRh30osSZC+Mv6h+HdMyk+s1r0Qz4RcxfY1sVWUhb4/RH1PGsFpD0
-	 8T7BiCDefgKGggy0teRSnjMRZuAiwB0dAZtyaruoMg4LxSwiKtxjCrbJNlKbtvSP1Hh+l
-	 6MeNyie8OMq+uu273jcu1qTsssSTiuPM1uk7ZB84/ZlCTwtn5I7YlHx/J7cyrYkDJ+Hit
-	 j86Y4QYL1xvRLanyF3OcAICzNgOy1g1oRPEAFBuqTE+lEjWocz2rOgBt2atW58soXpmYl
-	 Nc4WIJ7BW36WrYrsbvA8jPEuqlASe16QnVJdBSVUv1Aa1N9uQYWDzHF84VxBrVs7P6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796017645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
+	b=eD5MyrXmiBmEqR8scgeiAOLjAaPS6p43pME/428NLJR5iZDwTae2RkDPITAWODsTuZBN
+	 I7eQ0PU6dKc5OFaq59szaRpGMNWhqM5novjh3kq7XM8VjPY3l5rBmHEVOE0EIwIyGPVHp
+	 MuzZGy2tq4T86qXOGh02eMt2EyWgBskiISbWrfAr78W9mLWaHM1IuZOseB67QoYzT5grh
+	 vYhO0Op+qdfiFDGQj/lHMK4q7apVmYky8bSLJsX77YCLki4wxmCyyyVW/r7jeoMHC0pjH
+	 V76uf4SXsSxFk/fg7WU2twOVcopGNGJEofGlg3+40F5c1xC9N93JyRqeD49i2LoXehA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lU5tYY54;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ayi+H1tj;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B4C606A31C
-	for <oe-kbuild@lists.linux.dev>; Mon, 30 Nov 2026 04:24:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B4C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C80606A325
+	for <oe-kbuild@lists.linux.dev>; Mon, 30 Nov 2026 05:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3C80606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lU5tYY54
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796012687; x=1827548687;
-  h=date:from:to:cc:subject:message-id;
-  bh=Yd58HdHERff1ZH+LqRnpPNb8Q/pVsjppVmhikq3IcjM=;
-  b=lU5tYY54mCIv8MhZtanXVzGObywg3Mlx3SEaoTUvUe0t7ZwvsNHIsOQD
-   fzMK5sTD6G169vrbqpJASv9ezaNqK683M8nah1WmJrTkMnD7FfJDyIe0n
-   CvzcCkAUCt2+W1PQhBC5eWeUo6BXkOJGnuYt3hxQtKLTLRTkiFjzWOQaA
-   13dzUyC/ygHq3NBP/fq3NDQThT81icoV5fGZtQcNLlrMKzmP9lvdHpm7+
-   TZ5OU2VLxzk+joBZ6SysFlwJvgQWiQV1eauaBDsyB2gQVLOn6YfGytRzX
-   v2iAVtAGeTnkE+QWy7MOfRb91aNcsiyGB0l2HO8qoLiWgvojwHwHCS/Sg
-   w==;
-X-CSE-ConnectionGUID: G1mM3IWQQUyI6UG3QU8rHQ==
-X-CSE-MsgGUID: 62b2tqtHRz+uZMsvhw+RpQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4721773"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4721773"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 20:24:47 -0800
-X-CSE-ConnectionGUID: N+zkC7WzTaukFR1idN2cGQ==
-X-CSE-MsgGUID: 0ZOLuAu3TCG1aznk0CHqPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12835876"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 29 Nov 2026 20:24:45 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXswV-000000001Go-0FvJ;
-	Mon, 30 Nov 2026 04:24:43 +0000
-Date: Mon, 30 Nov 2026 05:23:43 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: [asahilinux:bits/240-isp 11/104]
- drivers/media/platform/apple/avd/avd-inst.h:141:41: error: implicit
- declaration of function 'FIELD_PREP'
-Message-ID: <20261130051715.szfRhLt8-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ayi+H1tj
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso523556f8f.3
+        for <oe-kbuild@lists.linux.dev>; Sun, 29 Nov 2026 21:47:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796017643; x=1796622443; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
+        b=ayi+H1tjxlvHpro8KFbXxVZ4Fng7MIJ9zkYIFzEqP9GVIwiWrgjB+qax3qvO4gOmqV
+         h+7nURNRNyzWp9fAeJXD59H6ScjRc05VNQfWOGCHitYWz72oPtN0m4phssEQTlLsNzY+
+         J75hAVIUyezicWl+5Invz3sbLvUH3ZfZBLLLZ76ZqLzTvkjKGBOFtzXn/rU/C0zcCglB
+         yIhfKG6Yhrx7+VXlQuI4BQpSj5Na3xxUyYmGyOy+O/CL56M8gWJVTKx4Vq5L4cqo6Dmp
+         Ce28k3tZGa93NVkZehu7DS+AriPkfzhZBFm/f7mB0XSf19xwORUddANwYo9Kx1MCGBEf
+         o1AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796017643; x=1796622443;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
+        b=Eq1rHzE2duEvp3WgFnRDrz3Ox4TwlJHe2fk4Gk0x/Qra5HIVZc3N/WgwmGCGU/m4J2
+         62q/SbTUjCMctYBVSFTWIj/ZbgfGwTQF8Tr3jmvhCCOB9Nbqx3NO/ER86Gtu7CynxP/r
+         0jM/wgXeth9Elqv1hb6ogxLUDALNtW+Qtyir9CfK49Pn2iuAKdpfCSeB8z74xRZDjITZ
+         R1wcpHlA7J1ovQZPmdosHipv3PsxX9je/+0qlgzkAg3kjfo+FLsvVUelcb7fW9xHKolr
+         lPYS7ReBHkR0a19sW6vrycCY1VF0dtlUCu00esMbcoweO1t72ahz4FZPUz9ZhG7qm7KQ
+         7eLw==
+X-Gm-Message-State: APuU4Z8gWF7bkmYvnyMhQWhp3PgC7gjtECwxw+9E6lDrJpn/OFkQ/IV+
+	NlDShJgFZzxd+o20nvQARVbqRP0Seq+3t32ftRBzQAPfjiZ8JLyOozmIta3/AlCCzphDzYVF
+X-Gm-Gg: AZFdTZdsNLRwPkgqfRaOwEpQ1f2uCQazsTn9o9n2s68jNA4oS40LdWwOqvVcTNIj1iW
+	ir7JV3nBxhesECxdm1Vcvv8WR7AF7qtj6StKB1cJUd7aUBd++3/4kBO28LtQ3/y562/Z3pfcsRJ
+	O+vPfu0yCEP5gP+YogT8PcMo89qA0II4IDXDqVYfmIujL5dj3hb8+vEMnuE7tN4Y+kybIaiqext
+	BBb/dychBgdxD1MwGstY15G40yEzBY0O75Kw1Asxhy/dvT2KUUJ+7BNpzo0AA3e1JPJM5Embkf5
+	+pYUQF5UmjJmuzSn/tI//pd34LLRwxjXtFmJuQxuEDyqRUFkrRKW/pNFMY5vJt6sSc+YaQ5Zb/d
+	xAlXd9bEOP2e8Yr3lGpiJT4nkGlTcqhERPtXtrkCNmh1quDhEVa/nUI4OJiu/YA1iNRpIj6Rdwv
+	7EAo6Oc/vYCkgQX9nrmx2+nxFcU4KIE70roEIqh1Cdr+9Qz9DI4pElJw+tAKGpAE2tB45L4BIvH
+	Srl54ka7EMT0MvQxkej6mZY9gGMWKa3eTUZ/w81C6/L3qDc3GbIQA7B0P/qI95Vt56noFxIN47s
+	tPqflmPO5g3j9bVdBgBuDvDaJIBDErd+BMw0SzmUo/PtXK+b99OtTGaYqVZX9+/VyAMnpKUXsdA
+	uXU1RgPscaWaE3arV4bTtH9iS0Cnk3wjscP0OgTNBsExbH8BZCsvlqw3IGw/CCyMFDLs=
+X-Received: by 2002:a05:6000:299c:20b0:4a7:9630:7b4c with SMTP id ffacd0b85a97d-4abb9459073mr45637905f8f.47.1796017642876;
+        Sun, 29 Nov 2026 21:47:22 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm71376677f8f.14.2026.11.29.21.47.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 21:47:21 -0800 (PST)
+Date: Mon, 30 Nov 2026 08:47:17 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: oe-kbuild@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>
+Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific
+ HPD detection scheme
+Message-ID: <20261127191930.YPrJQfCE-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -80,72 +119,87 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125112141.1434903-13-damon.ding@rock-chips.com>
+Message-ID: <20261130054717.pLjnmpdfOdis7euLDbgqXlcYPTinwA-N1ca3XqpeoAM@z>
 
-:::::: 
-:::::: Manual check reason: "too many reports for this commit"
-:::::: 
+Hi Damon,
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-TO: sofus <sofus.c@icloud.com>
-CC: Janne Grunau <j@jannau.net>
+kernel test robot noticed the following build warnings:
 
-Hi sofus,
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-FYI, the error/warning still remains.
-
-tree:   https://github.com/AsahiLinux/linux bits/240-isp
-head:   a8d695c590dce32e51a585ee96711819849e01be
-commit: d0352139c245fdd54bce14b5de508b45ccdf5b8a [11/104] media: apple: avd: define static values and bitmasks
-:::::: branch date: 13 hours ago
-:::::: commit date: 4 weeks ago
-config: s390-randconfig-2004-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130051715.szfRhLt8-lkp@intel.com/config)
-compiler: s390-linux-gcc (GCC) 13.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130051715.szfRhLt8-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/drm-bridge-Select-VIDEOMODE_HELPERS-for-DRM_OF_DISPLAY_MODE_BRIDGE/20261125-192122
+base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+patch link:    https://lore.kernel.org/r/20261125112141.1434903-13-damon.ding%40rock-chips.com
+patch subject: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
+config: riscv-randconfig-2200-20261127 (https://download.01.org/0day-ci/archive/20261127/20261127191930.YPrJQfCE-lkp@intel.com/config)
+compiler: riscv32-linux-gcc (GCC) 13.5.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261130051715.szfRhLt8-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261127191930.YPrJQfCE-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+smatch warnings:
+drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c:163 analogix_dp_reset() error: we previously assumed 'dp->plat_data' could be null (see line 136)
 
-   In file included from drivers/media/platform/apple/avd/avd-h264.c:24:
-   drivers/media/platform/apple/avd/avd-h264.c: In function 'stream_refs':
->> drivers/media/platform/apple/avd/avd-inst.h:141:41: error: implicit declaration of function 'FIELD_PREP' [-Werror=implicit-function-declaration]
-     141 | #define AVD_REF_NUM(v)                  FIELD_PREP(GENMASK(31, 28), v)
-         |                                         ^~~~~~~~~~
-   drivers/media/platform/apple/avd/avd-inst.h:195:41: note: in definition of macro 'push'
-     195 | #define push(inst, name) push(avd, ctx, inst)
-         |                                         ^~~~
-   drivers/media/platform/apple/avd/avd-h264.c:127:22: note: in expansion of macro 'AVD_REF_NUM'
-     127 |                 push(AVD_REF_NUM(run->num_valid - 1)
-         |                      ^~~~~~~~~~~
-   cc1: some warnings being treated as errors
---
-   In file included from drivers/media/platform/apple/avd/avd-hevc.c:25:
-   drivers/media/platform/apple/avd/avd-hevc.c: In function 'stream_refs':
->> drivers/media/platform/apple/avd/avd-inst.h:141:41: error: implicit declaration of function 'FIELD_PREP' [-Werror=implicit-function-declaration]
-     141 | #define AVD_REF_NUM(v)                  FIELD_PREP(GENMASK(31, 28), v)
-         |                                         ^~~~~~~~~~
-   drivers/media/platform/apple/avd/avd-inst.h:195:41: note: in definition of macro 'push'
-     195 | #define push(inst, name) push(avd, ctx, inst)
-         |                                         ^~~~
-   drivers/media/platform/apple/avd/avd-hevc.c:125:22: note: in expansion of macro 'AVD_REF_NUM'
-     125 |                 push(AVD_REF_NUM(decode->num_active_dpb_entries - 1)
-         |                      ^~~~~~~~~~~
-   cc1: some warnings being treated as errors
+vim +163 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
 
+3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  129  void analogix_dp_reset(struct analogix_dp_device *dp)
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  130  {
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  131  	u32 reg;
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  132  
+3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  133  	analogix_dp_stop_video(dp);
+3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  134  	analogix_dp_enable_video_mute(dp, 0);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  135  
+709445fb6fc57aa drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-06-01 @136  	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
+                                                                                                            ^^^^^^^^^^^^^
+Can this really be NULL?
 
-vim +/FIELD_PREP +141 drivers/media/platform/apple/avd/avd-inst.h
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  137  		reg = RK_VID_CAP_FUNC_EN_N | RK_VID_FIFO_FUNC_EN_N |
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  138  			SW_FUNC_EN_N;
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  139  	else
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  140  		reg = MASTER_VID_FUNC_EN_N | SLAVE_VID_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  141  			AUD_FIFO_FUNC_EN_N | AUD_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  142  			HDCP_FUNC_EN_N | SW_FUNC_EN_N;
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  143  
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  144  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_1);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  145  
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  146  	reg = SSC_FUNC_EN_N | AUX_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  147  		SERDES_FIFO_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  148  		LS_CLK_DOMAIN_FUNC_EN_N;
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  149  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_2);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  150  
+a2c81bc12c81189 drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-07-18  151  	usleep_range(20, 30);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  152  
+bf63a72ea005d5e drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-08-28  153  	analogix_dp_lane_mapping(dp);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  154  
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  155  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_1);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  156  	writel(0x40, dp->reg_base + ANALOGIX_DP_SYS_CTL_2);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  157  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  158  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_4);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  159  
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  160  	writel(0x0, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  161  	writel(0x0, dp->reg_base + ANALOGIX_DP_HDCP_CTL);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  162  
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25 @163  	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
+                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+Because if so we are screwed.
 
-d0352139c245fdd sofus 2026-08-02  140  
-d0352139c245fdd sofus 2026-08-02 @141  #define AVD_REF_NUM(v)			FIELD_PREP(GENMASK(31, 28), v)
-d0352139c245fdd sofus 2026-08-02  142  #define AVD_REF_FLAG_CONST		FIELD_PREP(BIT(24), 1)
-d0352139c245fdd sofus 2026-08-02  143  #define AVD_REF_FLAG_LONG(v)		FIELD_PREP(BIT(17), !!(v))
-d0352139c245fdd sofus 2026-08-02  144  #define AVD_REF_DELTA_POC(v)		FIELD_PREP(GENMASK(16, 0), v)
-d0352139c245fdd sofus 2026-08-02  145  
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  164  		writel(0x80, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  165  		writel(0xbb, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  166  	} else {
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  167  		writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  168  		writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  169  	}
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  170  
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+
