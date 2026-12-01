@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159701;
-	b=x3Nj71wlF9r88bNfrsI3HH6ahDYCtBOiTpzJRx1003HHARCbQMOfdgnv3dlJwNiupcYv
-	 JSMyJxmFzHMkh4bdMDSpMWRszKok+uLAE0MYBh92Q6JM4T2nkxdLbYvSJSgEdaKLoWbM0
-	 KozqDZ6nvnNPAKd4HqA5Mi4sdcYrgklmpnIiY6H2pIJ7H8LLqB1M2q7MoClJDzsNEHQ68
-	 5iSgfZYxTAEDp27fXt8OFlTRhvVpshD5+sDDP++d9IId0mMR979XAe36vFM0/d0fpL7bM
-	 EK1FYLgLCpA/bp2YzaLGlKoc7KBjHgmCM+T5vRYrjwVnh+6/JKU/Es5NQlw2PVOQqQw==
+	t=1796162161;
+	b=wjcjKKaxz4kSzh/SHAy31dpCH5XGoVvw8gfB0okzW61zUnErJgztMkF60BcTpLdPfpx0
+	 629UMWtg3P6hmA3QT5TdFvmPMa4Osw+CdhzvhGS4wpm6NEUvCZHnQUaLYo3M7st1NGZZx
+	 7LCH26atTTEkMJyE8sXVcAYDxSTamqoZGoDqjn/JbQrHo25eOP/J7vcj+oH2TfsHBCW+Y
+	 XMdvBcGG8QVuL1F9Br0BIZQu1v8yoSUBnQKL0KUQe47KoquE34t0Dy1ZiHWBFoqs/AeEZ
+	 Lc1Rjbs44EDFmcnSl1NvoaTyCjW34rorOzCkto5e/nXddXLpIQlk7lS07Cwsmrijmqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162161;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=EYrRiNReoV2Q77jf1doanP7+Y+PvQET6qpNyiwGl0L0=;
-	b=XIj3I2CHaaNUMF8YQAgojuHTTA0fZ2IkkWUwV4VX0UUaVUZKbic1/eZHZfjFiWxu7fub
-	 xr6sk94VH9CBweoH2nRRjuW7dXpLGHJTf9wMFof8pAtrMYe8ygYiVUckaS1LJlKV3eYLY
-	 QBBrp1/jbFXoEnlrDL4LldbFOMTQ7X9avr+K+hjILGzglk8dy6h4JZSHBe3IQmMWTKIR2
-	 iiqZWe2j/8oxoEpO6wZBKU0H1gjchMUfQIsqnstCfoYbd2K7Je8Zcqv68t5SUl7/LLlnd
-	 31UyBu05RfSO87E8j/R92JLQtb6L1h1XWRVe9wU0CQLBJMMsxTFsDhEcew9MTnxMCfQ==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=3XeHvW4HKyLw+BvgWAKFsjOJFniSCoSdjG5Qo/KAb5s=;
+	b=n7GeoTSbNV39znjeEM+yXkBlHN/5JlULGAmZjn+Xwv+5mO82+iq1GX1rII0SP69VAbgE
+	 d5URVn1Pixjlnp2uU8FtRVKSL9hR2R8L7VvF4lZSoJk6+y8K8Dfbm6qtnvfrW6ynHEopK
+	 f6GBlSoHguiwoFMMx1TFRoSUrYk5gU81NKR3WGZGLRD87dNV5MCw2jaLdRnxEO8rKOIzN
+	 a2W4rV8aHzLNE/YZXQQ7EXrSIlwIvleeF7syiixSu8vNtrr990gZCZ9H4FIqy5er8WJhW
+	 BJ0SKX0GfOorfduopczmLqfzmkVSb/f+9ayCfu2oFfPe6YmiO1MGyMp19uP+mNKy5nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YqW6s6UR;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ReJbrzO4;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D682C606A32C
-	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 21:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D682C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB7E606A323
+	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 21:56:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EB7E606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YqW6s6UR
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ReJbrzO4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796159701; x=1827695701;
-  h=date:from:to:cc:subject:message-id;
-  bh=EYrRiNReoV2Q77jf1doanP7+Y+PvQET6qpNyiwGl0L0=;
-  b=YqW6s6URIK85fgKi+AqQ+GXaLcLZdTzkXOJ5R84iBrB4FXwxYZ+p6DH6
-   oHpYPNWhmFuh9qbdIzHPpLEpq6p3FDtVBGlRCzgEvEZrY3Ib0z/5MwN+P
-   DavWVdb7JRIIC2X+VCMF+pCO9lAN7CfWSLxp3KIIVYEQuAKD1iFPZ6uZT
-   bwffPs72q4owIRRcGbUGnL1U7AU1lRtZv3BLma0pwUmeYl4oBZYqIT4Ek
-   g6B3vB1K0/Uk/9V+sPSP56GSJaLAOHxxSHYVHfVGaA/MfIrKIl05PKp8R
-   XPe9JfVhAdQ1uRdsiL1K1arxDrU3ZWa9dYTdu3cJsPHgUpb/TZsI8MOmb
+  t=1796162160; x=1827698160;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=3XeHvW4HKyLw+BvgWAKFsjOJFniSCoSdjG5Qo/KAb5s=;
+  b=ReJbrzO4KrypZWr9hiyccWIs3Uo4OQkxLamjHlGwVWCBEwh69i43lSrY
+   S0qKH3rUccgFkM4/I9TiCKoVkSSe950jngq9MahKpPinlI5AkSNbdyAg9
+   OpVlWEWKr6buHTzDpd4Qnx/yrqaopOQ60eP/3F/7NYEoTFkcYPRznaJYc
+   mkIeQTylL0romfXD70EmMDmL5g/FexnmfTgUQj+FIuL3cRCsHff8Ymii/
+   zRPQ6E/YfaUfLY0kSo0mI/q1wq9qdCFYs+s1yMtQKQsg9Q2H1j8/8eE7N
+   jVSrOkZ/Vmz4UOjEB2WU887cQofWuCVREfiMlTDQyHDpSAE8rroYK3dXF
    g==;
-X-CSE-ConnectionGUID: 4/0WxjeATHyNvh+61YFmOw==
-X-CSE-MsgGUID: eTAvKfzzSeqHO0vE4uhKlQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4974689"
+X-CSE-ConnectionGUID: Bj+ppHfnQ6eqmurPi28Icg==
+X-CSE-MsgGUID: UHUlMl8iQ1CNp2yRnh0tnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5065726"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4974689"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 13:15:00 -0800
-X-CSE-ConnectionGUID: 6i2jDaHIQhOt9r0ldPasPQ==
-X-CSE-MsgGUID: CgvlvdvxQOG7LsdrJ7IC5w==
+   d="scan'208";a="5065726"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 13:55:59 -0800
+X-CSE-ConnectionGUID: by7IEI+dSgyHffPxMhva+g==
+X-CSE-MsgGUID: AQdiAS7gRG+9DFpMbrTFuA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4783828"
+   d="scan'208";a="13721948"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 01 Dec 2026 13:14:58 -0800
+  by fmviesa009.fm.intel.com with ESMTP; 01 Dec 2026 13:55:59 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYVBf-000000002Po-1pMg;
-	Tue, 01 Dec 2026 21:14:55 +0000
-Date: Tue, 01 Dec 2026 22:13:57 +0100
+	id 1xYVpM-000000002RK-333H;
+	Tue, 01 Dec 2026 21:55:56 +0000
+Date: Tue, 1 Dec 2026 22:55:01 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/thermal/qcom/qcom-spmi-mbg-tm.c:241:9: sparse:
- warning: Initializer entry defined twice
-Message-ID: <20261201220834.Pzo39Q09-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH v2 03/10] platform: dell: Move out of x86 directory
+Message-ID: <20261201224652.xhjS78WD-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,57 +79,109 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
 :::::: 
-:::::: Manual check reason: "low confidence static check warning: drivers/thermal/qcom/qcom-spmi-mbg-tm.c:241:9: sparse: warning: Initializer entry defined twice"
+:::::: Manual check reason: "low confidence static check warning: drivers/platform/dell/dell-smbios-base.c:411:25: sparse: warning: Initializer entry defined twice"
+:::::: Manual check reason: "linux-review patch is more than 7 days old, verify it wasn't already superseded"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
+In-Reply-To: <20261123230905.13899-4-bmak@nvidia.com>
+References: <20261123230905.13899-4-bmak@nvidia.com>
+TO: Brian Mak <bmak@nvidia.com>
+TO: Hans de Goede <hansg@kernel.org>
+TO: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
+CC: David Cemin <dcemin@nvidia.com>
+CC: Lucas De Marchi <ldemarchi@nvidia.com>
+CC: Kurt Borja <kuurtb@gmail.com>
+CC: Stuart Hayes <stuart.w.hayes@gmail.com>
+CC: Matthew Garrett <mjg59@srcf.ucam.org>
+CC: "Pali Rohár" <pali@kernel.org>
+CC: Lyndon Sanche <lsanche@lyndeno.ca>
+CC: Armin Wolf <W_Armin@gmx.de>
+CC: Prasanth Ksr <prasanth.ksr@dell.com>
+CC: Jonathan Corbet <corbet@lwn.net>
+CC: Shuah Khan <skhan@linuxfoundation.org>
+CC: Randy Dunlap <rdunlap@infradead.org>
+CC: platform-driver-x86@vger.kernel.org
+CC: Dell.Client.Kernel@dell.com
+CC: linux-doc@vger.kernel.org
 CC: linux-kernel@vger.kernel.org
-TO: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-CC: Dmitry Baryshkov <lumag@kernel.org>
+CC: Brian Mak <bmak@nvidia.com>
 
-Hi Daniel,
+Hi Brian,
 
-First bad commit (maybe != root cause):
+kernel test robot noticed the following build warnings:
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   693c2e04e3f1d4c59af236e1211b7b8cb165a790
-commit: c5f7c0d35c552cbaf1f0630a9731a04f7fe03948 thermal/drivers/qcom/spm mbg tm: Fix missing bitfield header
-date:   4 months ago
-:::::: branch date: 4 hours ago
-:::::: commit date: 4 months ago
-config: arc-randconfig-r2306-20261130 (https://download.01.org/0day-ci/archive/20261201/20261201220834.Pzo39Q09-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 9.5.0
+[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Brian-Mak/platform-x86-dell-Make-uart-backlight-x86-only/20261123-150852
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261123230905.13899-4-bmak%40nvidia.com
+patch subject: [PATCH v2 03/10] platform: dell: Move out of x86 directory
+:::::: branch date: 8 days ago
+:::::: commit date: 8 days ago
+config: i386-randconfig-2300-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201224652.xhjS78WD-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201220834.Pzo39Q09-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201224652.xhjS78WD-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: c5f7c0d35c55 ("thermal/drivers/qcom/spm mbg tm: Fix missing bitfield header")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261201220834.Pzo39Q09-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261201224652.xhjS78WD-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/thermal/qcom/qcom-spmi-mbg-tm.c:241:9: sparse: warning: Initializer entry defined twice
-   drivers/thermal/qcom/qcom-spmi-mbg-tm.c:242:9: sparse:   also defined here
+>> drivers/platform/dell/dell-smbios-base.c:411:25: sparse: warning: Initializer entry defined twice
+   drivers/platform/dell/dell-smbios-base.c:411:25: sparse:   also defined here
+   drivers/platform/dell/dell-smbios-base.c:498:25: sparse: warning: Initializer entry defined twice
+   drivers/platform/dell/dell-smbios-base.c:498:25: sparse:   also defined here
+   drivers/platform/dell/dell-smbios-base.c:503:23: sparse: warning: Initializer entry defined twice
+   drivers/platform/dell/dell-smbios-base.c:503:23: sparse:   also defined here
+--
+>> drivers/platform/dell/dell-lis3lv02d.c:59:9: sparse: warning: Initializer entry defined twice
+   drivers/platform/dell/dell-lis3lv02d.c:60:9: sparse:   also defined here
 
-vim +241 drivers/thermal/qcom/qcom-spmi-mbg-tm.c
+vim +411 drivers/platform/dell/dell-smbios-base.c
 
-c3dce117333c0e Satya Priya Kakitapalli 2026-07-22  239  
-c3dce117333c0e Satya Priya Kakitapalli 2026-07-22  240  static const struct of_device_id mbg_tm_match_table[] = {
-c3dce117333c0e Satya Priya Kakitapalli 2026-07-22 @241  	{ .compatible = "qcom,pm8775-mbg-tm" },
-c3dce117333c0e Satya Priya Kakitapalli 2026-07-22  242  	{ }
-c3dce117333c0e Satya Priya Kakitapalli 2026-07-22  243  };
-c3dce117333c0e Satya Priya Kakitapalli 2026-07-22  244  MODULE_DEVICE_TABLE(of, mbg_tm_match_table);
-c3dce117333c0e Satya Priya Kakitapalli 2026-07-22  245  
-
-:::::: The code at line 241 was first introduced by commit
-:::::: c3dce117333c0e2fbdb35228d4960442d2b1ef54 thermal/drivers/qcom: Add support for Qualcomm MBG thermal monitoring
-
-:::::: TO: Satya Priya Kakitapalli <quic_skakitap@quicinc.com>
-:::::: CC: Daniel Lezcano <daniel.lezcano@kernel.org>
+586d7e4b240ab3 drivers/platform/x86/dell/dell-smbios-base.c Lyndon Sanche     2024-05-29  392  
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  393  static void __init parse_da_table(const struct dmi_header *dm)
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  394  {
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  395  	/* Final token is a terminator, so we don't want to copy it */
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  396  	int tokens = (dm->length-11)/sizeof(struct calling_interface_token)-1;
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  397  	struct calling_interface_token *new_da_tokens;
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  398  	struct calling_interface_structure *table =
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  399  		container_of(dm, struct calling_interface_structure, header);
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  400  
+98c76a3904261a drivers/platform/x86/dell-smbios.c           Mario Limonciello 2018-02-27  401  	/*
+98c76a3904261a drivers/platform/x86/dell-smbios.c           Mario Limonciello 2018-02-27  402  	 * 4 bytes of table header, plus 7 bytes of Dell header
+98c76a3904261a drivers/platform/x86/dell-smbios.c           Mario Limonciello 2018-02-27  403  	 * plus at least 6 bytes of entry
+98c76a3904261a drivers/platform/x86/dell-smbios.c           Mario Limonciello 2018-02-27  404  	 */
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  405  
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  406  	if (dm->length < 17)
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  407  		return;
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  408  
+1f8543a5d602b8 drivers/platform/x86/dell-smbios.c           Mario Limonciello 2017-11-01  409  	da_supported_commands = table->supportedCmds;
+1f8543a5d602b8 drivers/platform/x86/dell-smbios.c           Mario Limonciello 2017-11-01  410  
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22 @411  	new_da_tokens = krealloc(da_tokens, (da_num_tokens + tokens) *
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  412  				 sizeof(struct calling_interface_token),
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  413  				 GFP_KERNEL);
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  414  
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  415  	if (!new_da_tokens)
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  416  		return;
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  417  	da_tokens = new_da_tokens;
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  418  
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  419  	memcpy(da_tokens+da_num_tokens, table->tokens,
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  420  	       sizeof(struct calling_interface_token) * tokens);
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  421  
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  422  	da_num_tokens += tokens;
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  423  }
+2f9f26bd861474 drivers/platform/x86/dell-smbios.c           Michał Kępień     2016-01-22  424  
 
 -- 
 0-DAY CI Kernel Test Service
