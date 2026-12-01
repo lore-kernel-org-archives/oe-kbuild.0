@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080238;
-	b=xDA3oa2G5Gz6eSCEnGWx64YgyTvPtegbV/ZJGIWFZisXLAjziZVaDGcaigAsTVP8FFH1
-	 vGIo7kTIYgrQDKnaTvX6ztERbMsKfcUhiNO7mn4wNUb2KLF7cL2R9JrQbqJmI11R3arYE
-	 Thp8rZSkNdr5Uj9OyXJP+/Xmf6pyYfiRZSE7dh0GXuiqg+yHT4HxRAblVPZg/BwQLp3Cv
-	 7LzkUyZp4vxJZvwTy2NbExiNAXTD0CBWS6uHHIs1uT2Ad7Dq/H15G6pNq/MFq1ZggGuSr
-	 k3fSd6hiy9CcO+OkbjzbOJboipDPETFVkfYJlKPKqJ3k+83RE88aQT+fkk3D/h8Q2fA==
+	t=1796085707;
+	b=MF+gyo1seQL/yLPkeuDRMhJ4nAtRz2aYWzxDth2USp/d4I/6vNzP2rPrh6dMuqlITZgL
+	 XptDeBQbX2GjwRMDa65IULu0rzjT1Qlf0uQ2e0TGR2yx8GXZNn9JiV41Sd4agyXhj1W/I
+	 BWHWIH9gppIp6ymQd6UdWa0XMXAe595fymoApoFYwIaM1bvKfo3euMw4FwbG8YkOyjaum
+	 GYcyi0XtaAI2/I0XdyJbh4SxNdo9BqsbtWGdPiKyjZEcfH1mdSMxc2VkJjxCTXwvv1YIj
+	 Ja9eihTne1dXdb5qdA9/vUHJVIQec7KDzC2W0sa/233IxEd5bvwNgvoYzOY5uYeOY/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085707;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=GJE5vggYwKg1BTesHZCk/JiKZGugO38cTuOu4Doeilc=;
-	b=i7u00HkWA5OWG21/q5UYUhRuZHYdymj89U0KjYsF+1LmJo12wFvmRFTBe3XC9hmAeqZ2
-	 D8Rggd0DgDX5lvFpKrbhe7KO9uhd3Go0M9PBYUJb8RkLqXgz6MbBACTlsjK5Tj9drC1KS
-	 UZos9T2c31iPP6yid1LgShdmHPxW/ra2Vkh8DHdYcmXrj6QfFYrXJOJ/68vMDYdHdwYZV
-	 4dsALvpL+DWm13fQ0E5KVH/l7vjo8LKIrbhqMqgxa0HEg9HxpdPSwMRTWx1Wvg4WeHFJC
-	 J1SOxvJ3eJC2oygmK3IhDvv4aJH+hGjQRz3ZvD327qvlKHkH7PGq1omy3UUFyiCspUg==
+	bh=il1KsRYXj1itVG3lcINT7fao2vNDaiRFJR8s3+soua8=;
+	b=vay9UQKSRuET5QOhGMH+Y+jegh+AmCHDeTPL5FHYV8hJhKY6HRBq3z8VYKZ5hNZFR8z7
+	 XUXn/80vtm4jyUrydYD4PNMCJ6jsTa4WEBr0WhwixoNuUAwoOb2ucCAqkVPW6KgiEhmV3
+	 4+1OjmRpGstzeTQOf6hM+Wfaj/sr58+2nE2zCHeZBVgxsguumYdQLvBwePqXXefKEBa3Z
+	 aGPGmDyY5z8KtDtUEOLIUfjMBkBagx0ZL2xasnI9/+ZCSj49mGk/ITyjulFtBPuyQM/Rf
+	 fBwur4TFIJqHbgDE/qe0GLCjgFE85DEfr6NjD/ZFHFv2k9ao5Ts2sPl0msXSwTTP0IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GkrKHB5Y;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hLZIu7OD;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFD9606A320
-	for <oe-kbuild@lists.linux.dev>; Mon, 30 Nov 2026 23:10:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CFD9606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FBD606A31A
+	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 00:41:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8FBD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GkrKHB5Y
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hLZIu7OD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796080238; x=1827616238;
+  t=1796085707; x=1827621707;
   h=date:from:to:cc:subject:message-id;
-  bh=GJE5vggYwKg1BTesHZCk/JiKZGugO38cTuOu4Doeilc=;
-  b=GkrKHB5YPtE9sPfk+ud+4+kJndM1q1ykbLbABTz42dbTMKhgt6tkD+gE
-   CdGAQOREWO6bakunfviT5grIyqqflYuJJ8C0nd+/kr78qJyA21gooeuLp
-   Z32E5gsGTbnSzWHAxHoMmrIu9rOsz2pSBVHSE4edpbdGQMx3RSv95cHZf
-   EQW8+gB7njMjs7JDXyWwLi85LsLN3GURAkpaIhwFE4tPIHqGEDGU+Bof1
-   58/ZgJyIVa9GdgksCLF/TbgTQX+0LnZKh4Srt9eKX+1oo0DhrQHcKvu/Q
-   MNmTudLxTzqJMv8hKp3qko88CFgJ5f3q/6iV3UnioEw9DZcat4g06Pe7z
-   A==;
-X-CSE-ConnectionGUID: XQZ0LcIFSDqoRsYDWRRh+A==
-X-CSE-MsgGUID: Rf4EG0nWThOid5SFKdTM+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5031237"
+  bh=il1KsRYXj1itVG3lcINT7fao2vNDaiRFJR8s3+soua8=;
+  b=hLZIu7ODOBOFTvegXRNgGZHfRs4p/AtHMhGjLP58kEYUZjHKdISFiE1S
+   qk8lmykCm2iTXHlFKCVv3VoDYPIAVwsw296lLq+Zxl8X/LOtArY727Y80
+   ss4d58kwE+Exs6EcKOpiGxfA0niMlxlA139ZnBAxOAqYkkG1lYNZz5Cd1
+   oRNYZCi7w5YTotd03S/fN5dLxMU2WhlHpvfIZg9e+BdR9E7TnV3bPgJmc
+   UIGQdLjN+w8FN8fKPymalJzRXR5ISxlnWKC9Jb1Psp4i3pfNf/PdP3Kh9
+   yGdsiXkXT4GJTT8vMPa0RA2XjYLPTR+diFSrox3ToIzDzicD831pmC+T7
+   g==;
+X-CSE-ConnectionGUID: QpM3nk6zQ0i5HNxPxgbHjA==
+X-CSE-MsgGUID: uBtwq81iS5CEEM+UwKx50g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4944113"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="5031237"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:10:37 -0800
-X-CSE-ConnectionGUID: eoVoci29T0GdR/xBNjxxiQ==
-X-CSE-MsgGUID: LZLpXO6gTwyKQXQ7la+vDw==
+   d="scan'208";a="4944113"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:41:47 -0800
+X-CSE-ConnectionGUID: lx6Vsn3rSSy8tStbtFbstQ==
+X-CSE-MsgGUID: yDJCCh6nSEuUfHn3we53ag==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="14726929"
+   d="scan'208";a="13483829"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 30 Nov 2026 15:10:36 -0800
+  by fmviesa009.fm.intel.com with ESMTP; 30 Nov 2026 16:41:46 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYAW1-000000001U2-4Afc;
-	Mon, 30 Nov 2026 23:10:33 +0000
-Date: Tue, 01 Dec 2026 00:10:05 +0100
+	id 1xYBwF-000000001X8-2p5K;
+	Tue, 01 Dec 2026 00:41:43 +0000
+Date: Tue, 01 Dec 2026 01:41:28 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/iio/adc/axiado_saradc.c:258:9: sparse: warning:
- Initializer entry defined twice
-Message-ID: <20261201000800.5x7HpnA5-lkp@intel.com>
+Subject: [frank-li:imx/dt64 142/152]
+ arch/arm64/boot/dts/freescale/imx8mp-var-dart-sonata-m7.dtb: imx8mp-cm7
+ (fsl,imx8mp-cm7): 'memory-region-names' does not match any of the regexes:
+ '^pinctrl-[0-9]+$'
+Message-ID: <20261201013207.3D6t7Wzb-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,53 +83,38 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "low confidence static check warning: drivers/iio/adc/axiado_saradc.c:258:9: sparse: warning: Initializer entry defined twice"
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Petar Stepanovic <pstepanovic@axiado.com>
-CC: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-CC: Joshua Crofts <joshua.crofts1@gmail.com>
+TO: Stefano Radaelli <stefano.r@variscite.com>
+CC: Frank Li <Frank.Li@nxp.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   19cc08c1a6a650f8e54c0461ff198be6448f425d
-commit: 02f4bd272bf7be0edb54dec921d64af866b411b8 iio: adc: add Axiado SARADC driver
-date:   3 months ago
-:::::: branch date: 2 hours ago
-:::::: commit date: 3 months ago
-config: sh-randconfig-r2309-20261130 (https://download.01.org/0day-ci/archive/20261201/20261201000800.5x7HpnA5-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201000800.5x7HpnA5-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/frank.li/linux.git imx/dt64
+head:   4fd36177c1281252290436f27a034d4473aa2744
+commit: 155719b8c629e560c940e601db9af057fca7282f [142/152] arm64: dts: freescale: imx8mp-var: Add Cortex-M7 support
+:::::: branch date: 5 hours ago
+:::::: commit date: 5 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261201/20261201013207.3D6t7Wzb-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201013207.3D6t7Wzb-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 02f4bd272bf7 ("iio: adc: add Axiado SARADC driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261201000800.5x7HpnA5-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261201013207.3D6t7Wzb-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/iio/adc/axiado_saradc.c:258:9: sparse: warning: Initializer entry defined twice
-   drivers/iio/adc/axiado_saradc.c:262:9: sparse:   also defined here
-
-vim +258 drivers/iio/adc/axiado_saradc.c
-
-02f4bd272bf7be Petar Stepanovic 2026-08-10  252  
-02f4bd272bf7be Petar Stepanovic 2026-08-10  253  static const struct of_device_id axiado_saradc_match[] = {
-02f4bd272bf7be Petar Stepanovic 2026-08-10  254  	{
-02f4bd272bf7be Petar Stepanovic 2026-08-10  255  		.compatible = "axiado,ax3000-saradc",
-02f4bd272bf7be Petar Stepanovic 2026-08-10  256  		.data = &ax3000_saradc_data,
-02f4bd272bf7be Petar Stepanovic 2026-08-10  257  	},
-02f4bd272bf7be Petar Stepanovic 2026-08-10 @258  	{
-02f4bd272bf7be Petar Stepanovic 2026-08-10  259  		.compatible = "axiado,ax3005-saradc",
-02f4bd272bf7be Petar Stepanovic 2026-08-10  260  		.data = &ax3005_saradc_data,
-02f4bd272bf7be Petar Stepanovic 2026-08-10  261  	},
-02f4bd272bf7be Petar Stepanovic 2026-08-10  262  	{ }
-02f4bd272bf7be Petar Stepanovic 2026-08-10  263  };
-02f4bd272bf7be Petar Stepanovic 2026-08-10  264  MODULE_DEVICE_TABLE(of, axiado_saradc_match);
-02f4bd272bf7be Petar Stepanovic 2026-08-10  265  
+dtcheck warnings: (new ones prefixed by >>)
+>> arch/arm64/boot/dts/freescale/imx8mp-var-dart-sonata-m7.dtb: imx8mp-cm7 (fsl,imx8mp-cm7): 'memory-region-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/remoteproc/fsl,imx-rproc.yaml
+--
+>> arch/arm64/boot/dts/freescale/imx8mp-var-smarc-echo-m7.dtb: imx8mp-cm7 (fsl,imx8mp-cm7): 'memory-region-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/remoteproc/fsl,imx-rproc.yaml
+--
+>> arch/arm64/boot/dts/freescale/imx8mp-var-som-symphony-m7.dtb: imx8mp-cm7 (fsl,imx8mp-cm7): 'memory-region-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/remoteproc/fsl,imx-rproc.yaml
 
 -- 
 0-DAY CI Kernel Test Service
