@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167087;
-	b=quaMcf3TRORiv0jZ+5kteWLXdI/TxyOjwO/+TfS/FS169kTA9BYLodHchIgYKDa7J0CA
-	 xfeqsGLcTSSLSuD8kc/ceVtifArwig5gLLSgeiC3PxB6youOgX2qnC+JJd8ccjW8CBeF8
-	 sIFSjgLO7rVqrVWo3c4I0+5pURMkzW8NdAQv0OlULr70r5J8U96pZrVS11yFUKyNvimU5
-	 uPBfh1gbJM/MtrCSpMto4p7vfdzd5Lov/VX7SI0Ml6vkmayUTynUfUo8ShYqf0ml6Zghm
-	 1jEGiC+WN+L5HNZmNLHumy7BuOqqgtJa+Z0L3/XNTXmi7dlmvSUkPao5l4BqQeevNMQ==
+	t=1796169540;
+	b=JE9g0MXXQfKJ7YHz93r7jf1fk54Tm+YtJalNCJUbEixKhK4g4kTJvpmTwP2QXEWozMX2
+	 9KwUyaZGsP7mEhxYBHj9t4fYdEPP91XaB6x7UjwnRYsVS5duBO9bL7rgE2MqtAbs6iTxT
+	 pswO9HNzzT7wjdpgIu9YjbglK5xZbjSx514ILHR77hnvK6kHPbo1cvIPQoUraORbTwxWj
+	 pc8zUxUhjrNMKifXskgySz4+6a+hl4ZnW1H+ZEXp7O6e8auH8Sf75UNj3whx+jZKfw8bD
+	 oajnrUuHpjEwsnnpJfpXuGTyu2G2PQba7JholLCSzZL8j4N9xs37JorkGL7B4P+kvMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169540;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=OiaFOMV90ODAka4KcvBDEIyBYe3Bs3c+mi0iwrlL/dk=;
-	b=REbRpGEFQVp84Od+F8YYIpoHGd2k2GsHojZjrupLZvJ5ax0+YZ7lVdmvDhKqvsn0MhlL
-	 I3C22pWLvHPZVkGM8UPC3EzCiHhFhiSVDKI08aBRcVvycWQ+KBdeIsLA9rmOYrqyC1Rt5
-	 rXNMRot7Z97mEYehzd08E+Wrh2kuPvg503IvBODjjEIvO2A80pD+Xb2nQ8UnYxhilYj4z
-	 py8c8LCv3mZmrjgo5xuERvfoKPvJnzEiNKcYzAnugv2ygfuKDQlRuqyGumNrnmiXcZqxj
-	 UFLBKl6VcoKtUuJ0gJwOvA8333QYabvfFI6/cI3NgaJTKAWbnivMElRl8UfL+vWRZ6Q==
+	bh=4eLsmVsNmlCn8Y2+IVEfXFFq40a5G1+eL2mAYaPQHME=;
+	b=u5xUfghayngH8j3r6Z+sb4DbJtnVAUEWbXsGQuwYlvyNCMUy51llbpIcyGaFLeusWSnF
+	 eS82bhnaJkDxfEXjrS4Mb1AEFIvEQSmjlsvW/YZCw6JeZklFpcp7q8MtUDk9OBmvIm4mB
+	 XhVcVvb6d85mKpowI2EcXjIkhBAckWULmvsqDIC8IAtjc8qCnXtXe/C7yAFq4NffrXuWl
+	 lETcfPUWdwQzTq+Ju/cOjJYdlSkWVU2/vG862C/3Aid5dQLSfBvmpfa7xqWP7Izu8aLf2
+	 r4kyyuk1h+osyf+DrOmaMD+aRwgnnACnIiBQaY4hR9vWCQhib/BofMdiGwAHI2FYQfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K7jxOhNw;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NIX3FpG2;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9648606A31A
-	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 23:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9648606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E863A606A31A
+	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 23:58:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E863A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K7jxOhNw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NIX3FpG2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796167087; x=1827703087;
+  t=1796169540; x=1827705540;
   h=date:from:to:cc:subject:message-id;
-  bh=OiaFOMV90ODAka4KcvBDEIyBYe3Bs3c+mi0iwrlL/dk=;
-  b=K7jxOhNwp06F1YSgTOOpa9WRjNMbGGI2PrzEhQicUfJ7lvCyyFVxK/Sv
-   TWfi4ixnN7qe4emQOIMXi/QQcUa2//kJJmYBBgjgAm7p0brVG2aSTHikW
-   eX/N5c2iCRiIx8wcb+beaDsBfmWO2TeJ/YTzUz/WQxqsCPjudNXCfcxnB
-   iAXR3BUxmazqixzmjq1Ujsv1UhSfWk7d03FktYGiUBwbVttzM63CjY9Ru
-   YCqZsnp0EurHYL6ypR/m3uawhLi9YTTMEHY8Fn9p+GGjEi2EC5r/RcIXq
-   CC/mtxN7QQ7yvtJoW+7F2jt69S2af4ea2YVd4s/uKRzFt5EfVlD7W+80X
-   A==;
-X-CSE-ConnectionGUID: KrY6M8/CQMiJDLVpF9Qg6Q==
-X-CSE-MsgGUID: 2eWaet5cTPug3zqr9EkGsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4974038"
+  bh=4eLsmVsNmlCn8Y2+IVEfXFFq40a5G1+eL2mAYaPQHME=;
+  b=NIX3FpG2FjLuqK2bkdk2m1cp7eD0V4vUACu+7GRf3pkBAgOC0XwSTf1u
+   MyC3LgeaauUGw+qDwOoksFJXyftt7jCTyWhEpAKCO4c6QP/9SSLmVBEhG
+   pL2f95uZZ/oCVXi2QWWw+GMEcuTgpOzhzi4BkPQDT569oLqEut7ODqO+4
+   TUjLPmVMWNz3S8GtDSTdbIUaKDrOBb/Kcpmn46tDdmf+Khzg3Q8OHs7OZ
+   cKjgXLxMl6jh3Nj0BFupfexVMdbIYcjRCXOsPQXOimVwbSfLOiHj+AB1m
+   vdB1rrUj9o5TDxgDkkFU7FjVl/KtfEXKejGHVVkYJKbzn06cDmxHevmIX
+   w==;
+X-CSE-ConnectionGUID: GHV4+ubsQO6v/wfZ+bK3Jg==
+X-CSE-MsgGUID: BNNEU/K7T2uLnKbUMKawfg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4986582"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4974038"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:18:06 -0800
-X-CSE-ConnectionGUID: LJSfQLuiR7eCphyt4Cu9oA==
-X-CSE-MsgGUID: F0V7+0hNSp+sJVSLCp26KA==
+   d="scan'208";a="4986582"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:58:25 -0800
+X-CSE-ConnectionGUID: iHe8C4eRSiOr00n+NCy9Gg==
+X-CSE-MsgGUID: Mx22DwvjQ3e2sXVI4et3oQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13466827"
+   d="scan'208";a="13619394"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 01 Dec 2026 15:18:05 -0800
+  by fmviesa002.fm.intel.com with ESMTP; 01 Dec 2026 15:58:24 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYX6p-000000002WC-2EJQ;
-	Tue, 01 Dec 2026 23:18:03 +0000
-Date: Wed, 02 Dec 2026 00:17:07 +0100
+	id 1xYXjp-000000002YE-3W3n;
+	Tue, 01 Dec 2026 23:58:21 +0000
+Date: Wed, 02 Dec 2026 00:57:54 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/gpu/drm/renesas/rcar-du/rcar_dsc.c:135:9: sparse:
- warning: Initializer entry defined twice
-Message-ID: <20261202001548.TkovZgDS-lkp@intel.com>
+Subject: sound/soc/codecs/uda1380.c:812:9: sparse: warning:
+ Initializer entry defined twice
+Message-ID: <20261202005539.gxFSnRAr-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,45 +81,51 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "low confidence static check warning: drivers/gpu/drm/renesas/rcar-du/rcar_dsc.c:135:9: sparse: warning: Initializer entry defined twice"
+:::::: Manual check reason: "low confidence static check warning: sound/soc/codecs/uda1380.c:812:9: sparse: warning: Initializer entry defined twice"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Marek Vasut <marek.vasut+renesas@mailbox.org>
-CC: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-CC: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+TO: Linus Walleij <linusw@kernel.org>
+CC: Mark Brown <broonie@kernel.org>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   693c2e04e3f1d4c59af236e1211b7b8cb165a790
-commit: c217ce005b2328996ab29d25483a7490beb8c249 drm/rcar-du: dsc: Add rudimentary Renesas R-Car V4H DSC driver
-date:   3 months ago
-:::::: branch date: 6 hours ago
-:::::: commit date: 3 months ago
-config: arc-randconfig-r2306-20261130 (https://download.01.org/0day-ci/archive/20261202/20261202001548.TkovZgDS-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 9.5.0
+commit: 0cb7aa965ad02e90ba7d6bf847f3de07e8d0c05e ASoC: uda1380: Modernize the driver
+date:   8 months ago
+:::::: branch date: 7 hours ago
+:::::: commit date: 8 months ago
+config: i386-randconfig-2300-20261130 (https://download.01.org/0day-ci/archive/20261202/20261202005539.gxFSnRAr-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202001548.TkovZgDS-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202005539.gxFSnRAr-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: c217ce005b23 ("drm/rcar-du: dsc: Add rudimentary Renesas R-Car V4H DSC driver")
+| Fixes: 0cb7aa965ad0 ("ASoC: uda1380: Modernize the driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261202001548.TkovZgDS-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261202005539.gxFSnRAr-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/renesas/rcar-du/rcar_dsc.c:135:9: sparse: warning: Initializer entry defined twice
-   drivers/gpu/drm/renesas/rcar-du/rcar_dsc.c:136:9: sparse:   also defined here
+>> sound/soc/codecs/uda1380.c:812:9: sparse: warning: Initializer entry defined twice
+   sound/soc/codecs/uda1380.c:813:9: sparse:   also defined here
 
-vim +135 drivers/gpu/drm/renesas/rcar-du/rcar_dsc.c
+vim +812 sound/soc/codecs/uda1380.c
 
-c217ce005b2328 Marek Vasut 2026-09-07  133  
-c217ce005b2328 Marek Vasut 2026-09-07  134  static const struct of_device_id rcar_dsc_of_table[] = {
-c217ce005b2328 Marek Vasut 2026-09-07 @135  	{ .compatible = "renesas,r8a779g0-dsc" },
-c217ce005b2328 Marek Vasut 2026-09-07  136  	{}
-c217ce005b2328 Marek Vasut 2026-09-07  137  };
-c217ce005b2328 Marek Vasut 2026-09-07  138  
+1abd91849990ed6 Philipp Zabel            2009-06-15  810  
+ea22a26e676ebc3 Javier Martinez Canillas 2017-04-04  811  static const struct of_device_id uda1380_of_match[] = {
+ea22a26e676ebc3 Javier Martinez Canillas 2017-04-04 @812  	{ .compatible = "nxp,uda1380", },
+ea22a26e676ebc3 Javier Martinez Canillas 2017-04-04  813  	{ }
+ea22a26e676ebc3 Javier Martinez Canillas 2017-04-04  814  };
+ea22a26e676ebc3 Javier Martinez Canillas 2017-04-04  815  MODULE_DEVICE_TABLE(of, uda1380_of_match);
+ea22a26e676ebc3 Javier Martinez Canillas 2017-04-04  816  
+
+:::::: The code at line 812 was first introduced by commit
+:::::: ea22a26e676ebc39a2ba7836e814864bf85324e7 ASoC: uda1380: Add OF device ID table
+
+:::::: TO: Javier Martinez Canillas <javier@osg.samsung.com>
+:::::: CC: Mark Brown <broonie@kernel.org>
 
 -- 
 0-DAY CI Kernel Test Service
