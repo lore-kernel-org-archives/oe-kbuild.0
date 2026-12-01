@@ -1,75 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109299;
-	b=dKOv3R0jyzuG29/ZnZgP7vKOTddyqDo7wQ8h8HLXY+VifLVUtCjX3WBxg0Y60VOXwdnU
-	 SdXTs1cpt9vv9zFqRUeXWRBgG2xgNgDR+d0QcIJQ6UpkOnE8wslSSIUh8zxZD4oo42WM/
-	 PcEHbzhX8yzosa2/zLIpNe+0vxgH9hZWltwoJyuovqJBRfX+HXzgM0PFAXoT/l2cmkIEN
-	 PZkuHYOBz6I+CFsthafbpFfvH7B6xkco1u7Syu05dKvAtdjH6WQwIc+1fYRzc1iPdQQ6Z
-	 CHSuwXLa9/W1rPnTO1fXllOx8Zh9Mnm9tCK2A1222A6eFWGsqgpgvXsSfELOtalOzKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109299;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=5TiUPO0AYraPoJTjQSrOLYcrJIGuPAdjYjH0eS1AIDo=;
-	b=BJvS8hPJH79wZc754MwR9WjOR2CIkKGCRnspicZxo212emCaLxGvmPoO3EIDP9W5MDpi
-	 T+cBuTFTbLV3oLp4xatZTaTiKOIsfYbRU4RgEOMv0EihRA3IZuWppI4cy/FjMxu9MBAkD
-	 djNsMZj9nh1xmmzRXxId9DtGSaEcos1NZ1+6YuIcOyR6uK5Z23YtUzAy2N2CrttymetGg
-	 7Me8NkKK3c6qNIC7LkBC+NerGZ22O0N3OvpMQlX2lAmgTT3WN4J8EXUtSYmWKT+vcZafJ
-	 I/yHqc6/oViFvloLU21DSXAyuDjTeXZg5PIzlSe+aK08ZIr0E7W+HebeH0i0VmoTK5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FF+I5fDs;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796113376;
+	b=JnQF/cSu6WnKGJmzFjYktjTU14JASTBF4nEMQBmh1x0VcLKW3FyJCGR9ib2iPad+mXHk
+	 71hCcrRP76P+xxtc/9440aW5m36tna3dds43Kv9BaEryfkOGJhJtGRgOOCdVOvR9sf+xO
+	 TMFlfSfVqsV30MIKmFS9Rro3ByFr/nv8nso3gmcT4fdScgXOEszdt7KC7D5omjS2wzHCJ
+	 I1rPzmfQ8/iP28TRZVqh+gS2rVc8YqBGKB7nAeVecxUq1E0ShAG/dtv9WhFISuzp5YCCP
+	 fbshf2jMAWQk83vFWH1VlVjpmeK6fVUk/wvJGeGsI3SbMna+cZbnOjiUcKMJ9a/Drig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113376;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=PLq7SvscPX2cbfl18Cp6MMrqOHeGn2BaNP7n7kGLsfg=;
+	b=b2+jZOF8XWXem2gRh5FrWXvg8KRh3G+duPjLEjWps7LtDex8Pr+eoPvf1b+6LPXz83ZN
+	 JvtX7nXA542U/DmtUxFWh0W2YbihHeO98wN1stR92fOREMO0uTtCfVxb9iXaFkcRRSKSF
+	 siWyjPYoD6wOUIjqw7B2of2OiPu0dHIFy99u+WQ7oNSxsruGMVZl6ANiFHIlYLjOVFxsJ
+	 T24Mp3ZYGxOqx/Sfdw2GsGsIMM04aGW4g0To1uGT40zyaOQOySJJYhHAsVhGbnWmr67yh
+	 3ntgr7MT3PbLWylirS6rRt8USBUQWJgMZJeVTZkIJkv+fQBeeE4LMO4bpbpr8lR4ivg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TpEpf9L1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEE4606A6AA
-	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 07:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EEE4606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2E5606A685;
+	Tue,  1 Dec 2026 08:22:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB2E5606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FF+I5fDs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796109295; x=1827645295;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=5TiUPO0AYraPoJTjQSrOLYcrJIGuPAdjYjH0eS1AIDo=;
-  b=FF+I5fDsJ3PgukzI/mWj4rqkaGKlsJ1MQR0oM83v+/p/b91HPsJTvB/w
-   hF6XtvxuFCo2eonWJzTUU6dKUb886wna+D9jUt96N8pAiQecJCb3hRLr/
-   moo26aoiCDHCE33yl2rsbD9U9nakevkxDK9acm5k2d55lDTAPtRFNNKZK
-   ZtFutCcGK8HoEoZ2puUxvcf5ludAw3OllmuSqNy4dgMFauNEOzYb0qp9E
-   Teo0f7iS3hX2jDqkb39kn19Gw3nDYUmkC6Y1qVd/KLNCK92QK0yLtvYiT
-   NSwd/Dw3SqP8CNLBygMoiODYdIGrHwObOr5S4YM0GnaNJAzu78TneYBoo
-   g==;
-X-CSE-ConnectionGUID: gf8dh5iNT1+/nl72Fs/P0A==
-X-CSE-MsgGUID: 7rIFdGPUR7aQzTojmXIGwA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4879025"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4879025"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 23:14:54 -0800
-X-CSE-ConnectionGUID: ce7Jx+wtR/ekxV3cRAVr6Q==
-X-CSE-MsgGUID: vvxqzD3rRYe1qVoRB0HyEA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13386847"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 30 Nov 2026 23:14:53 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYI4h-000000001as-2KiD;
-	Tue, 01 Dec 2026 07:14:51 +0000
-Date: Tue, 1 Dec 2026 08:14:00 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: Re: [PATCH v5 2/3] mtd: rawnand: Add Cortina CS7542 controller
- support
-Message-ID: <20261201080340.G4oDRTAt-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TpEpf9L1
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CD790201BD1;
+	Tue, 01 Dec 2026 09:22:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796113372;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PLq7SvscPX2cbfl18Cp6MMrqOHeGn2BaNP7n7kGLsfg=;
+	b=TpEpf9L1KH77C+aw9OyWiFhOVvHi+w+EtIULojNGTNPuqfz+zOa5fWbn5Ht2gpcgAwRxjv
+	JUJ1IrSFvfDqkJfv+slksap+yGKh1MRrhnkV+3fiCXEwJlhoFa9xHFa52o+MSDMHHFV8lb
+	UQWyowZuX10K0bDPo4lC87jspgnSlWH995SBeLzrn7XbDvvdM3WqAiF7AYmSWemwcAEHLM
+	b62SzLCm7njOxPyI+jpGZGnRjp7veSXWwaeahMJSSEZ6FBCn4A8+PlArx2qz84q7ABuKvb
+	QFMRRP8o3XJfUNG6VUvBLuD3Gkp9XRS0z5UJceY0zKXGIQiVIPVehAtC9NYd6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796113372;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PLq7SvscPX2cbfl18Cp6MMrqOHeGn2BaNP7n7kGLsfg=;
+	b=Dg1ZQ7U1UNjA035GZPAV2zckH367MxsdgT1u4nSGGrOngSrCdUNYGlYG3Za3T7qRjK1QWG
+	BB75Zk7pfQF9G2YNz6dW6Fyi+pM6RQVHP5SteIVa9pmJyrBE1mknw5U0yCKQQpyi/9TMkk
+	9XYf2FSz1rzw8tTYNJGWOSVUAlikH9ffFnF0x2iuHCaPufLaw+StknKLmce1ySKrNLq0P1
+	n/7WkjFCAzH/u6KFe3LokjNpiqE+P4Siu0szASIjEMjiw1UV4VIXM6zt45EGtifJ6J7P9T
+	01OYq6xKpiYUMkHKl/bvGEFR/212vXbC29eSIzWukYWUT+CYadi1MidXdrMW4Q==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796113372; a=rsa-sha256;
+	cv=none;
+	b=OvqeBdBAa+KCF8/VljEMZm7RzRhV4JLctpxBEMN4UcOxQbyrinPoECy5feEp2Htax+iQgS
+	R8H2N/f7t7M/q2P8Di1dzYJu6Ra6D0NaVE8NHeDn0ZD5IxVEqy9QkuMEhC9Z/u62fJwtly
+	KBL7cQL5Fpke7du9zne4qHbRScoxYe/5ZxatNExKxgS1QfdyMSab542m0Rf9canIUzrMZq
+	1R3UUR9d+xk+/ePHJuUH3/oQTOyQ+cYpkQlyg92rnVq8FlxlTeVPmiQ3PHmR9AayP4ZlEV
+	TuT/DUyL/iZ0weGvdk1zso+MJs/dBrLATEc80nKXwE22ltKd+AGIxzBv/BJEhw==
+Date: Tue, 1 Dec 2026 09:22:52 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Dan Carpenter <error27@gmail.com>
+Cc: oe-kbuild@lists.linux.dev, lkp@intel.com, 
+	oe-kbuild-all@lists.linux.dev, linux-can@vger.kernel.org
+Subject: Re: [mkl-can-next:testing 1/10] drivers/net/can/usb/gs_usb.c:1584
+ gs_usb_probe() warn: passing zero to 'PTR_ERR'
+Message-ID: <20261201-cunning-jumping-cheetah-ed2a11-mkl@pengutronix.de>
+References: <20261130164854.GxDvgW5x-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,152 +87,94 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3rsrdspyjq3t3xja"
 Content-Disposition: inline
+In-Reply-To: <20261130164854.GxDvgW5x-lkp@intel.com>
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261127-b4-cs7542-nand-v5-2-45b1a92bd13d@gmail.com>
-References: <20261127-b4-cs7542-nand-v5-2-45b1a92bd13d@gmail.com>
-TO: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-TO: Miquel Raynal <miquel.raynal@bootlin.com>
-TO: Richard Weinberger <richard@nod.at>
-TO: Vignesh Raghavendra <vigneshr@ti.com>
-TO: Rob Herring <robh@kernel.org>
-TO: Krzysztof Kozlowski <krzk@kernel.org>
-TO: Conor Dooley <conor+dt@kernel.org>
-TO: Philipp Zabel <p.zabel@pengutronix.de>
-CC: linux-mtd@lists.infradead.org
-CC: devicetree@vger.kernel.org
-CC: linux-kernel@vger.kernel.org
+--3rsrdspyjq3t3xja
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [mkl-can-next:testing 1/10] drivers/net/can/usb/gs_usb.c:1584
+ gs_usb_probe() warn: passing zero to 'PTR_ERR'
+MIME-Version: 1.0
 
-Hi Fil,
+On 01.12.2026 08:18:53, Dan Carpenter wrote:
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-nex=
+t.git testing
+> head:   5725ebed55a274653e504746eb817c357cce8f75
+> commit: 1b0effd16b311489c2177d0b159de1f09a926419 [1/10] can: gs_usb: gs_u=
+sb_probe(): init netdev completely before register_candev()
+> config: csky-randconfig-2200-20261130 (https://download.01.org/0day-ci/ar=
+chive/20261130/20261130164854.GxDvgW5x-lkp@intel.com/config)
+> compiler: csky-linux-gcc (GCC) 16.2.0
+> smatch: v0.5.0-9187-g5189e3fb
+>
+> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
+ion of
+> the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Reported-by: Dan Carpenter <error27@gmail.com>
+> | Closes: https://lore.kernel.org/r/20261130164854.GxDvgW5x-lkp@intel.com/
+>
+> smatch warnings:
+> drivers/net/can/usb/gs_usb.c:1584 gs_usb_probe() warn: passing zero to 'P=
+TR_ERR'
 
-kernel test robot noticed the following build warnings:
+[...]
 
-[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+> vim +/PTR_ERR +1584 drivers/net/can/usb/gs_usb.c
+>
+> d08e973a77d128 Maximilian Schneider 2013-12-24  1577  	for (i =3D 0; i < =
+icount; i++) {
+> 45dfa45f52e66f John Whittington     2022-08-22  1578  		unsigned int hf_s=
+ize_rx =3D 0;
+> 1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1579  		struct gs_can *de=
+v;
+> 45dfa45f52e66f John Whittington     2022-08-22  1580
+> 1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1581  		dev =3D gs_make_c=
+andev(i, intf, &dconf);
+> 1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1582  		if (IS_ERR_OR_NUL=
+L(dev)) {
+>
+> This should just be IS_ERR().  gs_make_candev() can't return NULL.
+> https://staticthinking.wordpress.com/2022/08/01/mixing-error-pointers-and=
+-null/
+>
+> e9a2d81b176109 Maximilain Schneider 2016-02-23  1583  			/* save error co=
+de to return later */
+> 1b0effd16b3114 Marc Kleine-Budde    2026-10-06 @1584  			rc =3D PTR_ERR(d=
+ev);
+> e9a2d81b176109 Maximilain Schneider 2016-02-23  1585
+> 1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1586  			goto out_gs_dest=
+roy_candev;
+> d08e973a77d128 Maximilian Schneider 2013-12-24  1587  		}
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Fil-Dunsky-via-B4-Relay/dt-bindings-mtd-Add-Cortina-CS7542-NAND-controller/20261127-185404
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261127-b4-cs7542-nand-v5-2-45b1a92bd13d%40gmail.com
-patch subject: [PATCH v5 2/3] mtd: rawnand: Add Cortina CS7542 controller support
-:::::: branch date: 4 days ago
-:::::: commit date: 4 days ago
-config: arm64-randconfig-2200-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201080340.G4oDRTAt-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 8.5.0
-smatch: v0.5.0-9187-g5189e3fb
+Thanks, Here's the patch:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261201080340.G4oDRTAt-lkp@intel.com/
+| https://patch.msgid.link/20261201-b4-gs-usb_fix-return-value-check-v1-1-6=
+93511dd12b0@pengutronix.de
 
-smatch warnings:
-drivers/mtd/nand/raw/cs752x_nand.c:477 cs752x_nand_exec_op() error: we previously assumed 'p.data' could be null (see line 466)
+regards,
+Marc
 
-vim +477 drivers/mtd/nand/raw/cs752x_nand.c
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-fef89bafa0003f3 Fil Dunsky 2026-11-27  453  
-fef89bafa0003f3 Fil Dunsky 2026-11-27  454  static int cs752x_nand_exec_op(struct nand_chip *chip,
-fef89bafa0003f3 Fil Dunsky 2026-11-27  455  			       const struct nand_operation *op, bool check_only)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  456  {
-fef89bafa0003f3 Fil Dunsky 2026-11-27  457  	struct cs752x_nand_host *h = to_host(chip);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  458  	struct mtd_info *mtd = nand_to_mtd(chip);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  459  	struct cs752x_nand_op p;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  460  	unsigned int len, requested, col;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  461  	int ret;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  462  
-fef89bafa0003f3 Fil Dunsky 2026-11-27  463  	ret = cs752x_nand_supports_op(op, &p);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  464  	if (ret || check_only)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  465  		return ret;
-fef89bafa0003f3 Fil Dunsky 2026-11-27 @466  	requested = p.data ? p.data->ctx.data.len : 0;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  467  	if (!p.ncmds && p.wait_ready) {
-fef89bafa0003f3 Fil Dunsky 2026-11-27  468  		ret = cs752x_nand_wait_ready(h, p.timeout_ms);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  469  		if (p.delay_ns)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  470  			ndelay(p.delay_ns);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  471  		return ret;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  472  	}
-fef89bafa0003f3 Fil Dunsky 2026-11-27  473  	if (h->use_hwecc && p.data && p.ncmds == 2 &&
-fef89bafa0003f3 Fil Dunsky 2026-11-27  474  	    p.naddrs >= 4 && !(p.address & 0xffff) &&
-fef89bafa0003f3 Fil Dunsky 2026-11-27  475  	    requested == mtd->writesize)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  476  		return cs752x_nand_hwecc_op(h, &p);
-fef89bafa0003f3 Fil Dunsky 2026-11-27 @477  	if (!p.ncmds && p.data->type == NAND_OP_DATA_OUT_INSTR) {
-fef89bafa0003f3 Fil Dunsky 2026-11-27  478  		h->buf_data_len = 0;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  479  		h->buf_offs = 0;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  480  		return cs752x_nand_pio(h, &p, (u8 *)p.data->ctx.data.buf.out,
-fef89bafa0003f3 Fil Dunsky 2026-11-27  481  				      requested, true);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  482  	}
-fef89bafa0003f3 Fil Dunsky 2026-11-27  483  	if (!p.ncmds) {
-fef89bafa0003f3 Fil Dunsky 2026-11-27  484  		if (h->read_mode != NAND_CMD_STATUS)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  485  			goto cached;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  486  		if (requested != 1)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  487  			return -EOPNOTSUPP;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  488  		p.command = NAND_CMD_STATUS;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  489  		p.ncmds = 1;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  490  	}
-fef89bafa0003f3 Fil Dunsky 2026-11-27  491  	if (p.command == (NAND_CMD_RNDOUT | (NAND_CMD_RNDOUTSTART << 8))) {
-fef89bafa0003f3 Fil Dunsky 2026-11-27  492  		col = p.address;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  493  		if (h->read_mode != NAND_CMD_PARAM && h->read_mode != NAND_CMD_READ0)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  494  			return -EINVAL;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  495  		if (col < h->cache_column || col - h->cache_column > h->buf_data_len)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  496  			return -EINVAL;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  497  		h->buf_offs = col - h->cache_column;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  498  		goto cached;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  499  	}
-fef89bafa0003f3 Fil Dunsky 2026-11-27  500  	h->buf_offs = 0;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  501  	h->buf_data_len = 0;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  502  	h->read_mode = p.command & 0xff;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  503  	h->cache_column = 0;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  504  	len = p.data && p.data->type == NAND_OP_DATA_IN_INSTR ? requested : 0;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  505  	switch (p.command) {
-fef89bafa0003f3 Fil Dunsky 2026-11-27  506  	case NAND_CMD_READID:
-fef89bafa0003f3 Fil Dunsky 2026-11-27  507  		len = max(requested, 8U);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  508  		break;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  509  	case NAND_CMD_PARAM:
-fef89bafa0003f3 Fil Dunsky 2026-11-27  510  		/* Keep all standard ONFI copies plus room for extended parameters. */
-fef89bafa0003f3 Fil Dunsky 2026-11-27  511  		len = sizeof(h->own_buf);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  512  		break;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  513  	case NAND_CMD_STATUS:
-fef89bafa0003f3 Fil Dunsky 2026-11-27  514  		len = 1;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  515  		break;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  516  	case NAND_CMD_READ0 | (NAND_CMD_READSTART << 8):
-fef89bafa0003f3 Fil Dunsky 2026-11-27  517  		col = p.address & 0xffff;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  518  		if (col >= mtd->writesize + mtd->oobsize)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  519  			return -EINVAL;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  520  		h->cache_column = col;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  521  		len = mtd->writesize + mtd->oobsize - col;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  522  		break;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  523  	default:
-fef89bafa0003f3 Fil Dunsky 2026-11-27  524  		break;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  525  	}
-fef89bafa0003f3 Fil Dunsky 2026-11-27  526  	if (len > sizeof(h->own_buf) || (requested > len &&
-fef89bafa0003f3 Fil Dunsky 2026-11-27  527  					 (!p.data || p.data->type == NAND_OP_DATA_IN_INSTR)))
-fef89bafa0003f3 Fil Dunsky 2026-11-27  528  		return -EOPNOTSUPP;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  529  	if (p.data && p.data->type == NAND_OP_DATA_OUT_INSTR)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  530  		return cs752x_nand_pio(h, &p, (u8 *)p.data->ctx.data.buf.out,
-fef89bafa0003f3 Fil Dunsky 2026-11-27  531  				      requested, true);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  532  
-fef89bafa0003f3 Fil Dunsky 2026-11-27  533  	ret = cs752x_nand_pio(h, &p, h->own_buf, len,
-fef89bafa0003f3 Fil Dunsky 2026-11-27  534  			      p.command == NAND_CMD_RESET);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  535  	if (ret)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  536  		return ret;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  537  	h->buf_data_len = len;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  538  cached:
-fef89bafa0003f3 Fil Dunsky 2026-11-27  539  	if (!requested)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  540  		return 0;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  541  	if (h->buf_offs > h->buf_data_len ||
-fef89bafa0003f3 Fil Dunsky 2026-11-27  542  	    requested > h->buf_data_len - h->buf_offs)
-fef89bafa0003f3 Fil Dunsky 2026-11-27  543  		return -EOPNOTSUPP;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  544  	memcpy(p.data->ctx.data.buf.in, h->own_buf + h->buf_offs, requested);
-fef89bafa0003f3 Fil Dunsky 2026-11-27  545  	h->buf_offs += requested;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  546  	return 0;
-fef89bafa0003f3 Fil Dunsky 2026-11-27  547  }
-fef89bafa0003f3 Fil Dunsky 2026-11-27  548  
+--3rsrdspyjq3t3xja
+Content-Type: application/pgp-signature; name="signature.asc"
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw6D2QAKCRDMOmT6rpmt
+0kBjAP9W8zygojhTIlobECd/mmYgGkdPvXuk42pesd6+WSIMJQD7BJR0HRHEoqlQ
+9UpwTefpHCsYadYapJsm0Bo3q5i6MAE=
+=4gJG
+-----END PGP SIGNATURE-----
+
+--3rsrdspyjq3t3xja--
