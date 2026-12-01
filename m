@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119138;
-	b=rwCcXj3tCSMpVIhb1GMX78SP33p4sv7mW08yd+yIEsaRzbsKAIVVYkxQweKY7H7qlAhm
-	 pZSuBripNObgdOtiKdVKqJOM2Y9kZbqOZZl/BSfTvYULvk1uVgRXwCRNuJUGOMsAJrzJP
-	 W+C3MsX0d2zSH6cy25sqMfr9xpbMozd7LxfA0bQDZpP2yJQtTyoaAIzxNrqZG/O5BH41W
-	 jcWrfvzPuckjhrj1ph4UuiwuUo6wmH9yQ7STDZbP7olknFS5gFf2l9LKJmgmdmsrIIt4i
-	 B0x7MQwxxCpTA/u5QpP6TDqk2TCI88rt4/fOMB8Zt3Hoemu53IPeTzp+MVLOg3I9khQ==
+	t=1796120998;
+	b=2uiiZ4yNr2sY3fkx2Omc8ifRj6tXMOheHjwjoOTb0Qjl2UlMMw/rXCiv5wCrqNR6JaiE
+	 8c0iBBmaFuOHVA5pAPY4KnqAb8fCqjdsCN+PSBqDKl1yAJv1Deh7HpDViOwCIh2Sjwgbw
+	 ZUF2Hg9aJtRY2T8mRlsnaFrJNKt21DasmLGymRK6Y/woLMjGa9l48OTxWEI/Q+phohDuB
+	 nPPeGq/BbKkK0NMQrur70EXMGnV6K6Uo5fBJeja/lUjOp7S1QxnQChUIPNTtA+piXRB5f
+	 xSh80v5qZtP2hzznVqn5Fz4jwBUpg7DgxO2x8i6eZyC/XAyenG1nPaVB2AEPzNpUl+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120998;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=uwDd8Tzfumhjiygr8hkZCkNgU0ARjDWG4gMfDol3uWg=;
-	b=lE6x7Hl4nUuB3wk93g+Ks0aZX45ZJYp1fp7NIYuXj3cbngGukbyzC6E6AOl2qer2oosu
-	 rDNfzucdJ+MMy7snNMX7nSShcMlQrK6XrmdBAG0Wrcjgl1nGdXe4PXxZkDp7TSFJXHh67
-	 kLpLMpzqqqglJZ5DrGH8CLXFIgK1MjnzJI8S4bVMptUOvoegQii/EEbcCTgcEG+zQO3Y9
-	 +RCm6pAC0XBJBJ8ZjHC3O+WYa/MoN6rWQCfK5aREMLeOKamPf+FTCnYjaC20iggQi9Sk6
-	 Dp6keAbCeZ5clYiSl8M5Q9MVhJCEUfERB96FBS5j3uGoQNbbH9SXSUlP9A8tY5hshmw==
+	bh=M7CBVn3rHCudX4tysJ0wiVQ4e6glsKd27gQ4qMQyCqU=;
+	b=xElEEBY7jGNAQI7xWNdEWTlRr/K7VVw46llCJNlDhRgxrR+WhTai1JTXWwYZu8F0OmN+
+	 Gqn5H95IjohAAx+gLs/ZiG0QMXFXIFM8QW1N/kh1ewFW/zW+Y6vv0k/sUXwVpcgBT5Pbx
+	 umLuGnpXRxM+ZzMyTaHKSeTsqh/dCcA6ZGSak05b2scJo0T1rDyDYiHwXTFc2SpRbrmqD
+	 czeMMCTNEiTqraT4mXgdruae0EJyd/ucrEAEyeLw7zJffPmozDCFCL6A8aFVCkZTEEDgP
+	 8dr0N7vH7JTvZfwbnFNmlOsaMakjapKPCzihD8oYIjK9GXnqjSGWJusxN6jyZzcXTIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cFQ6C829;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O6qgSP+H;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FCB1606A327
-	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 09:58:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FCB1606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A90C8606A31A
+	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 10:29:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A90C8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cFQ6C829
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O6qgSP+H
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796119137; x=1827655137;
+  t=1796120998; x=1827656998;
   h=date:from:to:cc:subject:message-id;
-  bh=uwDd8Tzfumhjiygr8hkZCkNgU0ARjDWG4gMfDol3uWg=;
-  b=cFQ6C829VjNS4hljByAto7sY1fIS/urOjnMhvXYLv+m7rRMTtUKSJsAv
-   p1bidIHK96lcqrxGYtghHeSVl8gSOnzSD4UFS7yNNf9wAOMjNNLQF44m6
-   LnPGs/5ZXLH8NIw9yMUtYQOSa0nMmfA6rV/ufDWKXyl07ZwS+OebTWcmc
-   VqZt/n3UZXmQ4rwKHPaiThMdTMxnEKba7EbjrNNyZv+MhKNRKCej/AAGc
-   DWrwvhBbazY7TU/IqFvNsV6oQSrYe2dduqBvbej7lfAGPLNkJMV6AR5XC
-   FIkIm3or7X/sXxmPV06EnkN9qfbJrb2QAQk42QVXypt0doclqrXQoQ1Qm
-   g==;
-X-CSE-ConnectionGUID: AsyZBPyqQBWzQQJcbcSVxQ==
-X-CSE-MsgGUID: SgMEytIDTI2SDE4L0HG5bw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4834646"
+  bh=M7CBVn3rHCudX4tysJ0wiVQ4e6glsKd27gQ4qMQyCqU=;
+  b=O6qgSP+HKnPstVky0TCt7OKb+NZuIQ7CajsQ7KenB5rQj6H1g4kp04li
+   4pnzJ3J1+hwtsXKvFhjBoAXKWOdc99u5FvdyJsF8m0yzn8O20hYNyNnVk
+   bj83Ak7MoKcQS91UeyrWSeRWJNiwP//rbmp2Z/EtVetYeBtbUKi14Rxvc
+   u/SdjX2+9ytchrGqJE7bRw1Odaeh+RFKFopZl8VGsNhJqXOpt0zXbcOu7
+   Af7l4K3AyW7VwZjDUbzkeSF0IyCpV3WmrqBDAOdMbuyKDaSn7KowPSwpA
+   dFzIZYLp/S37LvPLsTXQQRFi/rz+y4EAEPhKBYBmfjBOmRw3Ks7DEvPLN
+   A==;
+X-CSE-ConnectionGUID: v1W4KOrUSfOIoX9tuibT3w==
+X-CSE-MsgGUID: P7cyHo7VTQSdyBVaceKb8w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4883334"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4834646"
+   d="scan'208";a="4883334"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 01:58:56 -0800
-X-CSE-ConnectionGUID: EmRGYJCrSEm7jm3mY4b0gg==
-X-CSE-MsgGUID: 4KG9XK09Q7a9QFzv3y+x6w==
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:29:57 -0800
+X-CSE-ConnectionGUID: o9FsKsDfRK2aDEI4x3d21Q==
+X-CSE-MsgGUID: 81tm8DcrQASFBdQXO48Z8A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13170698"
+   d="scan'208";a="13178056"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 01 Dec 2026 01:58:55 -0800
+  by orviesa007.jf.intel.com with ESMTP; 01 Dec 2026 02:29:57 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYKdR-000000001cM-1kLX;
-	Tue, 01 Dec 2026 09:58:53 +0000
-Date: Tue, 01 Dec 2026 10:58:36 +0100
+	id 1xYL7R-000000001cg-3iHD;
+	Tue, 01 Dec 2026 10:29:53 +0000
+Date: Tue, 01 Dec 2026 11:29:19 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: 
- drivers/gpu/drm/amd/amdgpu/../pm/swsmu/smu15/smu_v15_0_0_ppt.h:28:6: sparse:
- warning: no newline at end of file
-Message-ID: <20261201105147.gSJPfgg3-lkp@intel.com>
+Subject: [agd5f:drm-next 242/243]
+ drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3042:25: sparse: sparse: incorrect
+ type in argument 2 (different address spaces)
+Message-ID: <20261201111945.6U3Jxmk9-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,49 +82,142 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "low confidence static check first_new_problem: drivers/gpu/drm/amd/amdgpu/../pm/swsmu/smu15/smu_v15_0_0_ppt.h:28:6: sparse: warning: no newline at end of file"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Pratik Vishwakarma <Pratik.Vishwakarma@amd.com>
+TO: Frank Min <Frank.Min@amd.com>
 CC: Alex Deucher <alexander.deucher@amd.com>
+CC: Likun Gao <Likun.Gao@amd.com>
+CC: Hawking Zhang <Hawking.Zhang@amd.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   19cc08c1a6a650f8e54c0461ff198be6448f425d
-commit: c7fc0f372374cf463be2ba4b5b21c20c3c051bb6 drm/amd: Enable SMU 15_0_0 support
-date:   11 months ago
-:::::: branch date: 13 hours ago
-:::::: commit date: 11 months ago
-config: i386-randconfig-2300-20261130 (https://download.01.org/0day-ci/archive/20261201/20261201105147.gSJPfgg3-lkp@intel.com/config)
+tree:   https://gitlab.freedesktop.org/agd5f/linux.git drm-next
+head:   a69db917063c539fa09325ea22f3ff7b0626b478
+commit: bffef1cc5b3d97e503c87f51759a31249d4a3d1e [242/243] drm/amdgpu: Add gfx v13 ip block
+:::::: branch date: 6 days ago
+:::::: commit date: 6 days ago
+config: arm-randconfig-r2303-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201111945.6U3Jxmk9-lkp@intel.com/config)
 compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201105147.gSJPfgg3-lkp@intel.com/reproduce)
+sparse: v0.6.5-rc1-21-g84ec0658
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201111945.6U3Jxmk9-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: c7fc0f372374 ("drm/amd: Enable SMU 15_0_0 support")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261201105147.gSJPfgg3-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261201111945.6U3Jxmk9-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/amd/amdgpu/../pm/swsmu/amdgpu_smu.c: note: in included file:
-   drivers/gpu/drm/amd/amdgpu/../pm/swsmu/smu14/smu_v14_0_0_ppt.h:28:6: sparse: warning: no newline at end of file
-   drivers/gpu/drm/amd/amdgpu/../pm/swsmu/amdgpu_smu.c: note: in included file:
->> drivers/gpu/drm/amd/amdgpu/../pm/swsmu/smu15/smu_v15_0_0_ppt.h:28:6: sparse: warning: no newline at end of file
-   drivers/gpu/drm/amd/amdgpu/../pm/swsmu/amdgpu_smu.c: note: in included file (through drivers/gpu/drm/amd/amdgpu/../amdgpu/amdgpu_virt.h, drivers/gpu/drm/amd/amdgpu/../amdgpu/amdgpu.h):
-   drivers/gpu/drm/amd/amdgpu/../amdgpu/amdgv_sriovmsg.h:500:49: sparse: error: static assertion failed: "amd_sriov_msg_vf2pf_info must be 1 KB"
---
-   drivers/gpu/drm/amd/amdgpu/../pm/swsmu/smu15/smu_v15_0_0_ppt.c: note: in included file:
->> drivers/gpu/drm/amd/amdgpu/../pm/swsmu/smu15/smu_v15_0_0_ppt.h:28:6: sparse: warning: no newline at end of file
-   drivers/gpu/drm/amd/amdgpu/../pm/swsmu/smu15/smu_v15_0_0_ppt.c: note: in included file (through drivers/gpu/drm/amd/amdgpu/../amdgpu/amdgpu_virt.h, drivers/gpu/drm/amd/amdgpu/../amdgpu/amdgpu.h):
-   drivers/gpu/drm/amd/amdgpu/../amdgpu/amdgv_sriovmsg.h:500:49: sparse: error: static assertion failed: "amd_sriov_msg_vf2pf_info must be 1 KB"
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c: note: in included file:
+   drivers/gpu/drm/amd/amdgpu/clearstate_gfx13.h:113:7: sparse: sparse: Using plain integer as NULL pointer
+   drivers/gpu/drm/amd/amdgpu/clearstate_gfx13.h:118:7: sparse: sparse: Using plain integer as NULL pointer
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:506:28: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:506:28: sparse:     expected unsigned int [usertype]
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:506:28: sparse:     got restricted __le32 [usertype]
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:540:13: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:573:36: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:574:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:575:36: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:577:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:621:33: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:622:33: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:708:57: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:708:57: sparse:     expected unsigned int [usertype]
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:708:57: sparse:     got restricted __le32 [usertype]
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1172:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1173:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1178:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1179:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1189:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1190:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1195:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1196:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1206:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1207:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1212:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1213:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1227:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1228:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1232:25: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1233:25: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1239:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1240:35: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1245:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1246:35: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1254:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1255:35: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1260:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1261:35: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1278:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1279:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1306:33: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1307:27: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1312:33: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1313:27: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2014:28: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2015:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2036:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2037:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2050:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2051:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2080:25: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2423:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2424:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2427:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2428:24: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2564:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2565:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2568:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2569:24: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2795:33: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2796:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2799:33: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2800:24: sparse: sparse: cast to restricted __le32
+>> drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3042:25: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void const volatile [noderef] __iomem *from @@     got struct v13_gfx_mqd *mqd @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3042:25: sparse:     expected void const volatile [noderef] __iomem *from
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3042:25: sparse:     got struct v13_gfx_mqd *mqd
+>> drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3046:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *to @@     got struct v13_gfx_mqd *mqd @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3046:25: sparse:     expected void volatile [noderef] __iomem *to
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3046:25: sparse:     got struct v13_gfx_mqd *mqd
+>> drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3380:25: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void const volatile [noderef] __iomem *from @@     got struct v13_compute_mqd *mqd @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3380:25: sparse:     expected void const volatile [noderef] __iomem *from
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3380:25: sparse:     got struct v13_compute_mqd *mqd
+>> drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3384:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *to @@     got struct v13_compute_mqd *mqd @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3384:25: sparse:     expected void volatile [noderef] __iomem *to
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3384:25: sparse:     got struct v13_compute_mqd *mqd
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:4628:21: sparse: sparse: cast to restricted __le32
 
-vim +28 drivers/gpu/drm/amd/amdgpu/../pm/swsmu/smu15/smu_v15_0_0_ppt.h
+vim +3042 drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
 
-c7fc0f372374cf4 Pratik Vishwakarma 2025-12-05  27  
-c7fc0f372374cf4 Pratik Vishwakarma 2025-12-05 @28  #endif
+bffef1cc5b3d97 Frank Min 2026-04-13  3027  
+bffef1cc5b3d97 Frank Min 2026-04-13  3028  static int gfx_v13_0_kgq_init_queue(struct amdgpu_ring *ring, bool reset)
+bffef1cc5b3d97 Frank Min 2026-04-13  3029  {
+bffef1cc5b3d97 Frank Min 2026-04-13  3030  	struct amdgpu_device *adev = ring->adev;
+bffef1cc5b3d97 Frank Min 2026-04-13  3031  	struct v13_gfx_mqd *mqd = ring->mqd_ptr;
+bffef1cc5b3d97 Frank Min 2026-04-13  3032  	int mqd_idx = ring - &adev->gfx.gfx_ring[0];
+bffef1cc5b3d97 Frank Min 2026-04-13  3033  
+bffef1cc5b3d97 Frank Min 2026-04-13  3034  	if (!reset && !amdgpu_in_reset(adev) && !adev->in_suspend) {
+bffef1cc5b3d97 Frank Min 2026-04-13  3035  		memset((void *)mqd, 0, sizeof(*mqd));
+bffef1cc5b3d97 Frank Min 2026-04-13  3036  		mutex_lock(&adev->srbm_mutex);
+bffef1cc5b3d97 Frank Min 2026-04-13  3037  		soc_v2_0_grbm_select(adev, ring->me, ring->pipe, ring->queue, 0);
+bffef1cc5b3d97 Frank Min 2026-04-13  3038  		amdgpu_ring_init_mqd(ring);
+bffef1cc5b3d97 Frank Min 2026-04-13  3039  		soc_v2_0_grbm_select(adev, 0, 0, 0, 0);
+bffef1cc5b3d97 Frank Min 2026-04-13  3040  		mutex_unlock(&adev->srbm_mutex);
+bffef1cc5b3d97 Frank Min 2026-04-13  3041  		if (adev->gfx.me.mqd_backup[mqd_idx])
+bffef1cc5b3d97 Frank Min 2026-04-13 @3042  			memcpy_fromio(adev->gfx.me.mqd_backup[mqd_idx], mqd, sizeof(*mqd));
+bffef1cc5b3d97 Frank Min 2026-04-13  3043  	} else {
+bffef1cc5b3d97 Frank Min 2026-04-13  3044  		/* restore mqd with the backup copy */
+bffef1cc5b3d97 Frank Min 2026-04-13  3045  		if (adev->gfx.me.mqd_backup[mqd_idx])
+bffef1cc5b3d97 Frank Min 2026-04-13 @3046  			memcpy_toio(mqd, adev->gfx.me.mqd_backup[mqd_idx], sizeof(*mqd));
+bffef1cc5b3d97 Frank Min 2026-04-13  3047  		/* reset the ring */
+bffef1cc5b3d97 Frank Min 2026-04-13  3048  		ring->wptr = 0;
+bffef1cc5b3d97 Frank Min 2026-04-13  3049  		*(u64 *)ring->wptr_cpu_addr = 0;
+bffef1cc5b3d97 Frank Min 2026-04-13  3050  		amdgpu_ring_clear_ring(ring);
+bffef1cc5b3d97 Frank Min 2026-04-13  3051  	}
+bffef1cc5b3d97 Frank Min 2026-04-13  3052  
+bffef1cc5b3d97 Frank Min 2026-04-13  3053  	return 0;
+bffef1cc5b3d97 Frank Min 2026-04-13  3054  }
+bffef1cc5b3d97 Frank Min 2026-04-13  3055  
 
 -- 
 0-DAY CI Kernel Test Service
