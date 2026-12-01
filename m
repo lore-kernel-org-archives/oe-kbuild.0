@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115416;
-	b=ai3A7/oB8I65UZIs8w2hiBuhUMJFHOT3mIl7pGj0fxL40SdntU4oL/HOUR2fOta+k7Dd
-	 Gwv7sn+s6Jfr44ofTwbQuDMaLrLfy7SFnYVnm7nrneYoeXWYwRlh16FZXV3XYBfUL7mhA
-	 V7SGDdfilASAPBjGppqNIwVfOM9ED6f5ZyEh0a0lX2zuVOrRUMPOUBKz/3A7F2R7+DvjG
-	 x93DNeU0xxnuFkC1p7iMFtyfSHNmy3du9wLWyArhodU0ECT2OPgwL6X4Xh5qGCyslUCM1
-	 6wLrt/CvI/kxsHA3+/c4yHvS1GcwNjiHFAbDIi+pxEaf3mbB3AEJ4OhQqOMID1uiGTQ==
+	t=1796118537;
+	b=rL+WD2DWLBsmdD++RSxXFaS6YMfR2kHCKxqtLJPHLM6hEA2K6q/PkzA3WRVl8WmGK7Gg
+	 lpux2vJx8yQZqYXVm60NiHTh3DXbvi7MMiHWTdWzWrYbTfSfY+ZLE31/7sKIYAOJ5SeKX
+	 3ATFSNO2nTPK04L5PeVPDDW8W97AqHWYNqm/H+Fy8X+P2Jm5a2AeqvdtSvnEz8uhh2Ui2
+	 5Bez5RRCaCCfXaYirx9hAPYOgmxPOWVfN8Xr9ZuXOTRuYMPeAeOYOGMODXi4jRTrNkmTV
+	 bXB20FlEx2pkykpLyNCVrgkJ37K/xodyKGG9R2rCi35ICrkRBeoO1IxmEyKCTLy3yVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118537;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=5L9bDuvd2LQqYPsB8eHkmIXLj2oekZhyqHt+Nh+72aE=;
-	b=Z56w2uwmAGU3b5eeyqZMMn/hj/REVXO0tItMXscMiLnPepObqa/cxyNPBU6PEl3JkjrC
-	 Ai9NWOct1URiWHOOcauXG5zuvmQguaDXzfmnrecoD5jnnqVPIT8D1dSDTko5j2PYDVsLn
-	 YGa9ssFlNFD6LBPpnxKBP0wDlpA1uAnv5C5EBqwBXdUXkimRXQxwBLgn3WzkFXPYq67z0
-	 m3Y+JF+JnI3J1007iwfdrgAS+idJdqR1em/Nizi25ES4kOztegVVZJfzSE6DxZDu4rpy5
-	 rGfqM9YLqsbJU7vUcd90Ue+4mY/jZ0ItKNuHLVkpNI3F1YCtvyT+FuK29F9Sf5iCrLQ==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=JL9Ak9EPsHkfX6RqwInS3OH3/4ooCkyVXwWceMNJUQc=;
+	b=XBR8Fo5aZ2rGckMSlpfKKcmC3TMQMDb0jt31TUsVumjXxFBS/vd8vQHgzO9vT64Fx8la
+	 JnNzZk8ysRp0arTlksocaCN56OsN4Ub5H5vssrM7/9NVT3JKScxyolttbwi9IoDuAOnyr
+	 DwlH180P4iCzw3BkSY9pBsTO5SA5XwsPwMF6jan9voxv5wa1lT5/ZvsOtWOrIKoacD9hs
+	 zbCcgvmO6T2Sw64NAgjdyhykLy6nnuq0Y0zt7LgLkas5CaPNL+eWvp/PRq/QTRRDSVbKs
+	 wRz1IgT8fxxegRg4vBdsUEJtccLdRK/EndeLltFjM7RfjPtvc37EueI1nDxCG9x5WOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VwhloN1J;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTWwu0DP;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32421606A689
-	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 08:56:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32421606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C90606A338
+	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 09:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8C90606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VwhloN1J
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTWwu0DP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796115417; x=1827651417;
-  h=date:from:to:cc:subject:message-id;
-  bh=5L9bDuvd2LQqYPsB8eHkmIXLj2oekZhyqHt+Nh+72aE=;
-  b=VwhloN1Jt50/EmJPZ/6uvJFfxfODDY19rX2xH5cqIwv006qrPxJv/pvt
-   VRdREEJEoFOkHG7eUNFR+GVmOK+D21RM4PU96sg2QQ8BxUKPMcX5+1GPb
-   3gfeeD3jbFkBc8C1nrRf2PPQhbF3IqLZeBFhjmxPFmmsaRMsuAPOGlgD5
-   jWsnxrUoNWVScuXGWui08VgrPZ77igXBA/bm89tARVtCqt7qQmNxeCku8
-   +6+NldBMGoYWkxxkYzmEp7RdUkObU+tQeCi8uWtmIk3+NbxScCUX75aWV
-   weNXofIy55xwb/wbv6EiDrYJn8CWLwg2ZXvc7TzhMgcvsw3tZSg9d50Y8
-   A==;
-X-CSE-ConnectionGUID: vMLXYAruT3mYUiQVow9PNA==
-X-CSE-MsgGUID: ubpgpzQiQEiyWZn3H1/rGw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4945144"
+  t=1796118537; x=1827654537;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=JL9Ak9EPsHkfX6RqwInS3OH3/4ooCkyVXwWceMNJUQc=;
+  b=dTWwu0DPB5Wsi47SYgNupaduTni4FLxbqAAnF4QpF8EjAhHi+Vc1R+X4
+   Q/g5uOh8UcmLwxxgrWRwWYOyw6Kv6PgxXmLpNqtMEPG2ZfHN49geZ1wT9
+   o/PXKGAfXhilVkmCb1MEYkR/Q6Y+1XXfHXN20Ntb1fkTAMiPqgJgpfJQM
+   kiBx8bKngC3A7nw2ItNHa7k0wOkN2dVbRCfJtMIz9F8fmpveGWoSO2h7m
+   9h+YmMv+SdjAJuaLWCu9OVcajD+fIC+P+66c12zBlzecag0kvGz6uC+vh
+   8lbx0KjFxA36zr+Roe/G4AOEEbPj2catOXVCNjzs1nk+ub327JqUIiBQ/
+   w==;
+X-CSE-ConnectionGUID: NAxjA7UgRgyZ36Pt5GZXQg==
+X-CSE-MsgGUID: FISmmEShQuu9t0SMARPsEw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4892927"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4945144"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:56:56 -0800
-X-CSE-ConnectionGUID: 6psLzPlWSgCGI4z19eNSqQ==
-X-CSE-MsgGUID: JkclHTA6TNSS1T58ZbyoxQ==
+   d="scan'208";a="4892927"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 01:48:56 -0800
+X-CSE-ConnectionGUID: 63Jo0/tlQXy8JRB/pbGApg==
+X-CSE-MsgGUID: Ds53767bT8a8N1T2vgucuA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13029303"
+   d="scan'208";a="13422114"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 01 Dec 2026 00:56:55 -0800
+  by fmviesa003.fm.intel.com with ESMTP; 01 Dec 2026 01:48:55 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYJfQ-000000001by-3bKf;
-	Tue, 01 Dec 2026 08:56:52 +0000
-Date: Tue, 01 Dec 2026 09:56:51 +0100
+	id 1xYKTl-000000001cE-1Bw2;
+	Tue, 01 Dec 2026 09:48:53 +0000
+Date: Tue, 1 Dec 2026 10:48:02 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [android-common:android15-6.6-2026-07 1/1]
- vmscan.c:(.text+0x2ba2): dangerous relocation: unsupported relocation
-Message-ID: <20261201094700.F9Dj4kfO-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+Message-ID: <20261201104616.6fEEutPZ-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,6 +78,9 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 :::::: 
 :::::: Manual check reason: "too many reports for this commit"
@@ -86,28 +88,52 @@ Precedence: list
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: cros-kernel-buildreports@googlegroups.com
+In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
+References: <20261126130004.127155-6-gmonaco@redhat.com>
+TO: Gabriele Monaco <gmonaco@redhat.com>
+TO: linux-kernel@vger.kernel.org
+TO: linux-trace-kernel@vger.kernel.org
+TO: bpf@vger.kernel.org
+TO: Steven Rostedt <rostedt@goodmis.org>
+TO: Gabriele Monaco <gmonaco@redhat.com>
+TO: Masami Hiramatsu <mhiramat@kernel.org>
+CC: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+CC: Nam Cao <namcao@linutronix.de>
+CC: Wen Yang <wen.yang@linux.dev>
+CC: Tobias Schaffner <tobias.schaffner@siemens.com>
+CC: Viktor Malik <vmalik@redhat.com>
+CC: Peter Zijlstra <peterz@infradead.org>
+CC: John Ogness <john.ogness@linutronix.de>
 
-tree:   https://android.googlesource.com/kernel/common android15-6.6-2026-07
-head:   952ecc06319a381175bc5f513865288edb726e08
-commit: 093bce68a3d77381073cf569c91da0c78a0fa8c6 [1/1] BACKPORT: mm: vmscan: put rotation-missed folios at the LRU tail
-:::::: branch date: 26 hours ago
-:::::: commit date: 3 weeks ago
-config: arm-randconfig-2002-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201094700.F9Dj4kfO-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201094700.F9Dj4kfO-lkp@intel.com/reproduce)
+Hi Gabriele,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
+patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
+:::::: branch date: 5 days ago
+:::::: commit date: 5 days ago
+config: sparc-randconfig-r2109-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201104616.6fEEutPZ-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201104616.6fEEutPZ-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261201094700.F9Dj4kfO-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261201104616.6fEEutPZ-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   arm-linux-gnueabi-ld: mm/vmscan.o: in function `move_folios_to_lru':
-   vmscan.c:(.text+0x2ba2): undefined reference to `folio_total_mapcount'
-   arm-linux-gnueabi-ld: (folio_total_mapcount): Unknown destination type (ARM/Thumb) in mm/vmscan.o
->> vmscan.c:(.text+0x2ba2): dangerous relocation: unsupported relocation
+   sparc64-linux-ld: kernel/trace/rv/rv_bpf.o: in function `bpf_rv_event_monitor':
+>> rv_bpf.c:(.text+0x80): undefined reference to `__traceiter_event_monitor'
+   sparc64-linux-ld: kernel/trace/rv/rv_bpf.o: in function `bpf_rv_error_monitor':
+>> rv_bpf.c:(.text+0x180): undefined reference to `__traceiter_error_monitor'
+   sparc64-linux-ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
+   sparc64-linux-ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x14): undefined reference to `__tracepoint_error_monitor'
 
 -- 
 0-DAY CI Kernel Test Service
