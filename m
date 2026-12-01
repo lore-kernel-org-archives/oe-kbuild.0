@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104207;
-	b=3CHm+mc9/zBOt4WSNLgcgY6hbK5kr+ORoewb7zgP2I4cCFIKqrnUyGg4vjBifaGM8fRD
-	 G3xYGJkwGwpZktC0j/rX+MGkJJnbmoT9VCTw4jiguwF9+q1gdajzj2FSMCRmz0p6Pr1Ue
-	 bP3t9z/+p1FbH4GtSEHynY4ROwYxY5UysQHPkKN5/2/aWmyUG9xHVM43FeAvdXyJ79rwB
-	 hzV1BzSpqoyUWZ1/PoHf+jkbQMCc/DWdW6wVDTw9tDWmnW+ae0ioWV8CoKw3PT70fHXFq
-	 EfwYeuBtA/3rKUTCmMpTzykc2bNGM6ERbgDnGLObwU/3YsqdEiT4uH3WZlp2GCkHfxw==
+	t=1796109299;
+	b=dKOv3R0jyzuG29/ZnZgP7vKOTddyqDo7wQ8h8HLXY+VifLVUtCjX3WBxg0Y60VOXwdnU
+	 SdXTs1cpt9vv9zFqRUeXWRBgG2xgNgDR+d0QcIJQ6UpkOnE8wslSSIUh8zxZD4oo42WM/
+	 PcEHbzhX8yzosa2/zLIpNe+0vxgH9hZWltwoJyuovqJBRfX+HXzgM0PFAXoT/l2cmkIEN
+	 PZkuHYOBz6I+CFsthafbpFfvH7B6xkco1u7Syu05dKvAtdjH6WQwIc+1fYRzc1iPdQQ6Z
+	 CHSuwXLa9/W1rPnTO1fXllOx8Zh9Mnm9tCK2A1222A6eFWGsqgpgvXsSfELOtalOzKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109299;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=jvgR3YwQa5q/8Uv2dBSI01zB5Hl2LFJQboHuJOnRCpU=;
-	b=IMZ2DOOVtu0+8+EAzpGQkgAnH4lYQSdp604ebnVNAqIGGLR+1R8+pi+UUUWphbhi0nuu
-	 7u6M7KIEj9WIt0eF82QV+oNBK+5ICzpvmH6TtYgXduDl+XGoAkr8lheAHTdcRYFm+zTzb
-	 OgqmyQXJ3AQz0fNLI9/2fWEl/+roV4UnZZvLvMO+Q4ODfmmjyTi4YfmnOuYYhR1e+Gjbb
-	 zgzykMmmQQOSGi+1TMiml1FXgZQvq//CwoFjttiJV+eNEWjFa5h+Q5UfRVILDV/M2PzbJ
-	 mE4/I9lI35DXR340Y7i5ytgCmHhiBs5QDHBFwPiwTeh8WziGaasqRRF63h4Mu8cMarA==
+	bh=5TiUPO0AYraPoJTjQSrOLYcrJIGuPAdjYjH0eS1AIDo=;
+	b=BJvS8hPJH79wZc754MwR9WjOR2CIkKGCRnspicZxo212emCaLxGvmPoO3EIDP9W5MDpi
+	 T+cBuTFTbLV3oLp4xatZTaTiKOIsfYbRU4RgEOMv0EihRA3IZuWppI4cy/FjMxu9MBAkD
+	 djNsMZj9nh1xmmzRXxId9DtGSaEcos1NZ1+6YuIcOyR6uK5Z23YtUzAy2N2CrttymetGg
+	 7Me8NkKK3c6qNIC7LkBC+NerGZ22O0N3OvpMQlX2lAmgTT3WN4J8EXUtSYmWKT+vcZafJ
+	 I/yHqc6/oViFvloLU21DSXAyuDjTeXZg5PIzlSe+aK08ZIr0E7W+HebeH0i0VmoTK5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M5QqJGNZ;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FF+I5fDs;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA60A606A31A
-	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 05:50:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA60A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEE4606A6AA
+	for <oe-kbuild@lists.linux.dev>; Tue,  1 Dec 2026 07:14:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EEE4606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M5QqJGNZ
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FF+I5fDs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796104207; x=1827640207;
+  t=1796109295; x=1827645295;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=jvgR3YwQa5q/8Uv2dBSI01zB5Hl2LFJQboHuJOnRCpU=;
-  b=M5QqJGNZ3kvpK8PYawXSYEo0wTNwsdqI9cQxarpBU/Z8n4sK6dIKyXak
-   oVjkgz5DlASP5VZ922XkWsgn/uHOBRcIamAcNqr3gQ+R7dzLxrIrDnMJD
-   Cc4bYgV8KEWi8F7oQqY/FDPDzE9fclLziw2YwU9aFvy6yo25bAYKBwiQD
-   OhjWj0dLEEBDx8Qs08s4gCFqwaeLSaB8IA3mE4l0kMtasw8KSQHgk6Iv+
-   maNQH4SN/aevTNh3N+YEQZ0oiNffbXPILvn4Vh2VeJzPKqHexxjieqhPK
-   1yPLuaLYKJS6iokpcxBVNpFO765lS7WZkAHrTt0I6qZ2pzsZ4tCjoAkEG
-   w==;
-X-CSE-ConnectionGUID: JTesJWi7RxaeJgWODVgmqA==
-X-CSE-MsgGUID: gQI9jHBpSk+ywkbTeHFPJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4926171"
+  bh=5TiUPO0AYraPoJTjQSrOLYcrJIGuPAdjYjH0eS1AIDo=;
+  b=FF+I5fDsJ3PgukzI/mWj4rqkaGKlsJ1MQR0oM83v+/p/b91HPsJTvB/w
+   hF6XtvxuFCo2eonWJzTUU6dKUb886wna+D9jUt96N8pAiQecJCb3hRLr/
+   moo26aoiCDHCE33yl2rsbD9U9nakevkxDK9acm5k2d55lDTAPtRFNNKZK
+   ZtFutCcGK8HoEoZ2puUxvcf5ludAw3OllmuSqNy4dgMFauNEOzYb0qp9E
+   Teo0f7iS3hX2jDqkb39kn19Gw3nDYUmkC6Y1qVd/KLNCK92QK0yLtvYiT
+   NSwd/Dw3SqP8CNLBygMoiODYdIGrHwObOr5S4YM0GnaNJAzu78TneYBoo
+   g==;
+X-CSE-ConnectionGUID: gf8dh5iNT1+/nl72Fs/P0A==
+X-CSE-MsgGUID: 7rIFdGPUR7aQzTojmXIGwA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4879025"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4926171"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 21:50:07 -0800
-X-CSE-ConnectionGUID: XihechePQTaT+QLawqJJIQ==
-X-CSE-MsgGUID: w/4rWyOKRruwcCjkjBMQRw==
+   d="scan'208";a="4879025"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 23:14:54 -0800
+X-CSE-ConnectionGUID: ce7Jx+wtR/ekxV3cRAVr6Q==
+X-CSE-MsgGUID: vvxqzD3rRYe1qVoRB0HyEA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13274097"
+   d="scan'208";a="13386847"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 30 Nov 2026 21:48:52 -0800
+  by fmviesa003.fm.intel.com with ESMTP; 30 Nov 2026 23:14:53 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYGjR-000000001Zu-1HKq;
-	Tue, 01 Dec 2026 05:48:49 +0000
-Date: Tue, 1 Dec 2026 06:48:18 +0100
+	id 1xYI4h-000000001as-2KiD;
+	Tue, 01 Dec 2026 07:14:51 +0000
+Date: Tue, 1 Dec 2026 08:14:00 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: Re: [PATCH v6 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
-Message-ID: <20261201064715.5xA7B1j0-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: Re: [PATCH v5 2/3] mtd: rawnand: Add Cortina CS7542 controller
+ support
+Message-ID: <20261201080340.G4oDRTAt-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -81,93 +82,148 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-:::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
-:::::: 
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-3@gmail.com>
-References: <20261126-a733-cubie-a7s-dt-v6-3@gmail.com>
-TO: Enzo Adriano <enzo.adriano.code@gmail.com>
-TO: andre.przywara@arm.com
-TO: robh@kernel.org
-TO: krzk+dt@kernel.org
-TO: conor+dt@kernel.org
-TO: wens@kernel.org
-TO: jernej.skrabec@gmail.com
-TO: samuel@sholland.org
-CC: Maxime Ripard <mripard@kernel.org>
+In-Reply-To: <20261127-b4-cs7542-nand-v5-2-45b1a92bd13d@gmail.com>
+References: <20261127-b4-cs7542-nand-v5-2-45b1a92bd13d@gmail.com>
+TO: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+TO: Miquel Raynal <miquel.raynal@bootlin.com>
+TO: Richard Weinberger <richard@nod.at>
+TO: Vignesh Raghavendra <vigneshr@ti.com>
+TO: Rob Herring <robh@kernel.org>
+TO: Krzysztof Kozlowski <krzk@kernel.org>
+TO: Conor Dooley <conor+dt@kernel.org>
+TO: Philipp Zabel <p.zabel@pengutronix.de>
+CC: linux-mtd@lists.infradead.org
 CC: devicetree@vger.kernel.org
-CC: linux-arm-kernel@lists.infradead.org
-CC: linux-sunxi@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-CC: Junhui Liu <junhui.liu@pigmoral.tech>
-CC: Jerome Brunet <jbrunet@baylibre.com>
-CC: Pablo Mazzini <pmazzini@gmail.com>
-CC: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-CC: Alexander Sverdlin <alex@sverdlin.org>
-CC: Jun Yan <jerrysteve1101@gmail.com>
-CC: Lukas Schmid <lukas.schmid@netcube.li>
-CC: Cristian Filipescu <filipescu.cristian@gmail.com>
-CC: Norman Herms <dockseed@proton.me>
 
-Hi Enzo,
+Hi Fil,
 
 kernel test robot noticed the following build warnings:
 
-[auto build test WARNING on abcb290978fbfddb56fc77171918dd8b8ef3e81b]
+[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Enzo-Adriano/dt-bindings-arm-sunxi-document-Radxa-Cubie-A7A-A7S-and-A7Z/20261126-153533
-base:   abcb290978fbfddb56fc77171918dd8b8ef3e81b
-patch link:    https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-3%40gmail.com
-patch subject: [PATCH v6 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
+url:    https://github.com/intel-lab-lkp/linux/commits/Fil-Dunsky-via-B4-Relay/dt-bindings-mtd-Add-Cortina-CS7542-NAND-controller/20261127-185404
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261127-b4-cs7542-nand-v5-2-45b1a92bd13d%40gmail.com
+patch subject: [PATCH v5 2/3] mtd: rawnand: Add Cortina CS7542 controller support
 :::::: branch date: 4 days ago
 :::::: commit date: 4 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261201/20261201064715.5xA7B1j0-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201064715.5xA7B1j0-lkp@intel.com/reproduce)
+config: arm64-randconfig-2200-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201080340.G4oDRTAt-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261201064715.5xA7B1j0-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261201080340.G4oDRTAt-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
->> arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: pinctrl@2000000 (allwinner,sun60i-a733-pinctrl): interrupts: [[0, 69, 4, 0], [0, 71, 4, 0], [0, 73, 4, 0], [0, 75, 4, 0], [0, 77, 4, 0], [0, 79, 4, 0], [0, 81, 4, 0], [0, 83, 4, 0], [0, 85, 4, 0], [0, 87, 4, 0]] is too short
-   	from schema $id: http://devicetree.org/schemas/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
->> arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: serial@2500000 (allwinner,sun60i-a733-uart): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too short
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too long
-   	'renesas,r9a06g032-uart' was expected
-   	'allwinner,sun60i-a733-uart' is not one of ['anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
-   	'snps,dw-apb-uart' was expected
-   	'renesas,rzn1-uart' was expected
-   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
->> arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/serial@2500000: failed to match any schema with compatible: ['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart']
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: serial@2501000 (allwinner,sun60i-a733-uart): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too short
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too long
-   	'renesas,r9a06g032-uart' was expected
-   	'allwinner,sun60i-a733-uart' is not one of ['anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
-   	'snps,dw-apb-uart' was expected
-   	'renesas,rzn1-uart' was expected
-   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/serial@2501000: failed to match any schema with compatible: ['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart']
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: serial@2502000 (allwinner,sun60i-a733-uart): compatible: 'oneOf' conditional failed, one must be fixed:
---
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/serial@7080000: failed to match any schema with compatible: ['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart']
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: serial@7081000 (allwinner,sun60i-a733-uart): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too short
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too long
-   	'renesas,r9a06g032-uart' was expected
-   	'allwinner,sun60i-a733-uart' is not one of ['anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
-   	'snps,dw-apb-uart' was expected
-   	'renesas,rzn1-uart' was expected
-   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/serial@7081000: failed to match any schema with compatible: ['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart']
->> arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/i2c@7083000/pmic@36: failed to match any schema with compatible: ['x-powers,axp318w']
+smatch warnings:
+drivers/mtd/nand/raw/cs752x_nand.c:477 cs752x_nand_exec_op() error: we previously assumed 'p.data' could be null (see line 466)
+
+vim +477 drivers/mtd/nand/raw/cs752x_nand.c
+
+fef89bafa0003f3 Fil Dunsky 2026-11-27  453  
+fef89bafa0003f3 Fil Dunsky 2026-11-27  454  static int cs752x_nand_exec_op(struct nand_chip *chip,
+fef89bafa0003f3 Fil Dunsky 2026-11-27  455  			       const struct nand_operation *op, bool check_only)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  456  {
+fef89bafa0003f3 Fil Dunsky 2026-11-27  457  	struct cs752x_nand_host *h = to_host(chip);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  458  	struct mtd_info *mtd = nand_to_mtd(chip);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  459  	struct cs752x_nand_op p;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  460  	unsigned int len, requested, col;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  461  	int ret;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  462  
+fef89bafa0003f3 Fil Dunsky 2026-11-27  463  	ret = cs752x_nand_supports_op(op, &p);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  464  	if (ret || check_only)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  465  		return ret;
+fef89bafa0003f3 Fil Dunsky 2026-11-27 @466  	requested = p.data ? p.data->ctx.data.len : 0;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  467  	if (!p.ncmds && p.wait_ready) {
+fef89bafa0003f3 Fil Dunsky 2026-11-27  468  		ret = cs752x_nand_wait_ready(h, p.timeout_ms);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  469  		if (p.delay_ns)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  470  			ndelay(p.delay_ns);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  471  		return ret;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  472  	}
+fef89bafa0003f3 Fil Dunsky 2026-11-27  473  	if (h->use_hwecc && p.data && p.ncmds == 2 &&
+fef89bafa0003f3 Fil Dunsky 2026-11-27  474  	    p.naddrs >= 4 && !(p.address & 0xffff) &&
+fef89bafa0003f3 Fil Dunsky 2026-11-27  475  	    requested == mtd->writesize)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  476  		return cs752x_nand_hwecc_op(h, &p);
+fef89bafa0003f3 Fil Dunsky 2026-11-27 @477  	if (!p.ncmds && p.data->type == NAND_OP_DATA_OUT_INSTR) {
+fef89bafa0003f3 Fil Dunsky 2026-11-27  478  		h->buf_data_len = 0;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  479  		h->buf_offs = 0;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  480  		return cs752x_nand_pio(h, &p, (u8 *)p.data->ctx.data.buf.out,
+fef89bafa0003f3 Fil Dunsky 2026-11-27  481  				      requested, true);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  482  	}
+fef89bafa0003f3 Fil Dunsky 2026-11-27  483  	if (!p.ncmds) {
+fef89bafa0003f3 Fil Dunsky 2026-11-27  484  		if (h->read_mode != NAND_CMD_STATUS)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  485  			goto cached;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  486  		if (requested != 1)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  487  			return -EOPNOTSUPP;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  488  		p.command = NAND_CMD_STATUS;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  489  		p.ncmds = 1;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  490  	}
+fef89bafa0003f3 Fil Dunsky 2026-11-27  491  	if (p.command == (NAND_CMD_RNDOUT | (NAND_CMD_RNDOUTSTART << 8))) {
+fef89bafa0003f3 Fil Dunsky 2026-11-27  492  		col = p.address;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  493  		if (h->read_mode != NAND_CMD_PARAM && h->read_mode != NAND_CMD_READ0)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  494  			return -EINVAL;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  495  		if (col < h->cache_column || col - h->cache_column > h->buf_data_len)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  496  			return -EINVAL;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  497  		h->buf_offs = col - h->cache_column;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  498  		goto cached;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  499  	}
+fef89bafa0003f3 Fil Dunsky 2026-11-27  500  	h->buf_offs = 0;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  501  	h->buf_data_len = 0;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  502  	h->read_mode = p.command & 0xff;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  503  	h->cache_column = 0;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  504  	len = p.data && p.data->type == NAND_OP_DATA_IN_INSTR ? requested : 0;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  505  	switch (p.command) {
+fef89bafa0003f3 Fil Dunsky 2026-11-27  506  	case NAND_CMD_READID:
+fef89bafa0003f3 Fil Dunsky 2026-11-27  507  		len = max(requested, 8U);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  508  		break;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  509  	case NAND_CMD_PARAM:
+fef89bafa0003f3 Fil Dunsky 2026-11-27  510  		/* Keep all standard ONFI copies plus room for extended parameters. */
+fef89bafa0003f3 Fil Dunsky 2026-11-27  511  		len = sizeof(h->own_buf);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  512  		break;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  513  	case NAND_CMD_STATUS:
+fef89bafa0003f3 Fil Dunsky 2026-11-27  514  		len = 1;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  515  		break;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  516  	case NAND_CMD_READ0 | (NAND_CMD_READSTART << 8):
+fef89bafa0003f3 Fil Dunsky 2026-11-27  517  		col = p.address & 0xffff;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  518  		if (col >= mtd->writesize + mtd->oobsize)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  519  			return -EINVAL;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  520  		h->cache_column = col;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  521  		len = mtd->writesize + mtd->oobsize - col;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  522  		break;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  523  	default:
+fef89bafa0003f3 Fil Dunsky 2026-11-27  524  		break;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  525  	}
+fef89bafa0003f3 Fil Dunsky 2026-11-27  526  	if (len > sizeof(h->own_buf) || (requested > len &&
+fef89bafa0003f3 Fil Dunsky 2026-11-27  527  					 (!p.data || p.data->type == NAND_OP_DATA_IN_INSTR)))
+fef89bafa0003f3 Fil Dunsky 2026-11-27  528  		return -EOPNOTSUPP;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  529  	if (p.data && p.data->type == NAND_OP_DATA_OUT_INSTR)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  530  		return cs752x_nand_pio(h, &p, (u8 *)p.data->ctx.data.buf.out,
+fef89bafa0003f3 Fil Dunsky 2026-11-27  531  				      requested, true);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  532  
+fef89bafa0003f3 Fil Dunsky 2026-11-27  533  	ret = cs752x_nand_pio(h, &p, h->own_buf, len,
+fef89bafa0003f3 Fil Dunsky 2026-11-27  534  			      p.command == NAND_CMD_RESET);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  535  	if (ret)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  536  		return ret;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  537  	h->buf_data_len = len;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  538  cached:
+fef89bafa0003f3 Fil Dunsky 2026-11-27  539  	if (!requested)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  540  		return 0;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  541  	if (h->buf_offs > h->buf_data_len ||
+fef89bafa0003f3 Fil Dunsky 2026-11-27  542  	    requested > h->buf_data_len - h->buf_offs)
+fef89bafa0003f3 Fil Dunsky 2026-11-27  543  		return -EOPNOTSUPP;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  544  	memcpy(p.data->ctx.data.buf.in, h->own_buf + h->buf_offs, requested);
+fef89bafa0003f3 Fil Dunsky 2026-11-27  545  	h->buf_offs += requested;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  546  	return 0;
+fef89bafa0003f3 Fil Dunsky 2026-11-27  547  }
+fef89bafa0003f3 Fil Dunsky 2026-11-27  548  
 
 -- 
 0-DAY CI Kernel Test Service
