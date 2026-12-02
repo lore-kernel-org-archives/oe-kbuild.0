@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173772;
-	b=ZP2YL2kA8QVcny9j7v9/7hljDZnXESTWUk/w+Fc5lImSPK55PzdHecGtuYSiRkrvndBT
-	 NKMxP1af+5HMT+W6oWQfvVVNS4NGyuVFNbmjONb/74LzyzitvsKEKZYzQ+TNrko7IGaoD
-	 VMNGRXuyxwEpfF6PZrMyn7+KPgHFrIVITAfMW5EEAQ1g0j2d03EgyAN/QK9mIZUK7wGix
-	 T+DjAh4aqMQNq4fthE7E/1zjJWkB9dcLsxqrQ1lbfrQiVQYapabi9mGmskmjHaTIaivVy
-	 87lNjyXcEvkUd3n+WTp7vdIBZTjmG+6Zaqxk3/wmRpVUB84ny6rtIaa3qb28HwP5Jvw==
+	t=1796176833;
+	b=tDi8KIxAZN6Iaj5uPrpHyNLJ7HJROTq2BgNeu6u7ldCUFnv92dCbucAPXv4R0UHkV3/d
+	 QFp/Xd2BtrflzBjx8DB71Sad5PomTPOtOcEbzUKVETy1EMXu30yKLIK2YzfffyXsURXS/
+	 t4zC+G18wJpSfmEUxTM0sv1XNpFm/iaKGh2E/+NI+GLup+gudeqtCqAfv41cCcRnSbJZv
+	 IQNuq+EFB5c7/zab4loCUSt73La18OGkcDKJTnFAnEQqZfq7YCAs/kvl/oxHAzOxttlnp
+	 qWohn/yBfqajbFUobkjV4SP98lwggUZae1/eQOGC7bQxASi75zF7VaTWy40GK1LE4+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176833;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=zqZ+BkkdTJurp1Q6CbkacDvs0JFD2jpGWKAKP5UJia8=;
-	b=MwwOwpqflwTkdzoM1/8akgDRXPEemnzGkVlVWLrAeaS2kjhYJzgPjsjcpOBOlwfsaBve
-	 BC9MFncEhZtmmrPvdOCKeRnoVCTuYr0Ihj/PGpokR/l/5Be+V/tpflw6iGLAFflf+Y8lZ
-	 kFC/imsdEU1TZHvaPlZ60FDq2k/85GkxJzHzAsDnqhikSS3YL2RmOPoQNDrM/9/2oWQgm
-	 4dMP7IWp90dt+9D3Dn3ICWztEIVYYP07RYujf+UFTNBko655qgkTveBI1dtarlJwG0nT4
-	 tvaFSJ8nlsTP4whmT/N4B3aV7bwK5jrVEERnp3C2KL1MbnqSZV/yOChLSAtwzd7qvFA==
+	bh=njW9uiv2WPWOtzFhIHMqJoHnQdwnbH99riBQqkEXVss=;
+	b=LJJCTaanpg7Vb4Gn2sXRCG/ZbaA4sVaL3zjnD9lM6bv/hD3KWLkTsTcUmq0KIdDwx4LL
+	 EH/MfeQtWYI9wW2FHNK2tvwxVrGw1oE8sGMaDnCNyBlg8Nx2Bsxm50Std0zXy3MTrMOrA
+	 CcyLwfJnffxJAmNIEG2nV6LINguCfofC1K6/lSCFWmp4zw5/GWl55vOYzquFp7ah1GqBC
+	 nRJ+k5b2cpX68pnorIKodhU3g9yhyEf5KBmjHYiznul9rvfeq+TnImVThf2eb8B6R1lp/
+	 hX2jQlFAWGymW+4uOI8WQDZ8UZp7RvXrq+qocl0hz4G9ivNc5NG7g78H3zIEumTNUGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RpHWI1ty;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HXJvfM8f;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736C1606A31A
-	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 01:09:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 736C1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FAF1606A31A
+	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 02:00:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FAF1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RpHWI1ty
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HXJvfM8f
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796173771; x=1827709771;
+  t=1796176832; x=1827712832;
   h=date:from:to:cc:subject:message-id;
-  bh=zqZ+BkkdTJurp1Q6CbkacDvs0JFD2jpGWKAKP5UJia8=;
-  b=RpHWI1tyarGU45vevth088v4yIf44kkE0fW/Di/ZtFQcxDZXOoFBAXt4
-   dwLKOlFY9yFPnB3V1vNvS/DI3llbH1Plu8OSoyCUAljVD2mJHxG+hPzF7
-   HO6yGUWE7urAh/4EuvaO+hZFadCP1NGkDb99Zr8C9sInKY5fXAKBasF7Y
-   /7wNyGCzTAtO8nEQLlkaI+aHFlKhYDF5dfwbCO8p2l42yMNfLJjT31r7G
-   C8hppQaj3WNwiuSCSTxF7rE7V+4Zu6P8VdVzRGfHND94q/ph72cTkh0rP
-   IbUIefGlC5jHJxj9q/1NX18+NfeXlq5lrTN1K5BZsXQiH43GunqOkMufg
-   w==;
-X-CSE-ConnectionGUID: v8n2i9N7RVSbbTPxDcgZzQ==
-X-CSE-MsgGUID: B9qWjMz/QHmqQ3sVTiO0cg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5046383"
+  bh=njW9uiv2WPWOtzFhIHMqJoHnQdwnbH99riBQqkEXVss=;
+  b=HXJvfM8fE6u9fqmLNx5gVFIhHGNOIB1xCZu7xy8vjxde11aeff/ZTSoO
+   54eC3LRc+CxaV956UwhjLgsq1tEvUlSGSg9utdl4yfjoBXqb1bzBoyOnK
+   XcxsEEAeNR6jsENeHTDyYqiSgS81y+19KCw/+YKwN5QKwhou1eiQaQ6JG
+   Wb7X/Hj1TKkDidX/W8qHk5Ntu209t3YuRPzqJwtLGrDlmaBDua+w5d/ns
+   E/bORy5riEtsbT7vn83pNXzdTo547y0ThBYic1/F7By/KG7oLpOejLWrE
+   +e2TmommWwwgC0q2qKLDT3vCGD+4PRyT+XRzNBFL6fxMaHTdZGJwhqaJl
+   A==;
+X-CSE-ConnectionGUID: 1DrTJvC1RISLUloiPesZIQ==
+X-CSE-MsgGUID: aU9fJg92TO+vLrORjpkGNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5087713"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5046383"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 17:09:30 -0800
-X-CSE-ConnectionGUID: XXQ1viD9QZWHKMyGfeM+pA==
-X-CSE-MsgGUID: 1KZvNfcMQnan0ocy0WOpBg==
+   d="scan'208";a="5087713"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:00:31 -0800
+X-CSE-ConnectionGUID: xpaVbhn0SzWg+Fe+XdpLKg==
+X-CSE-MsgGUID: OB33yP0gSSeI+CYK9z+4zQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13933955"
+   d="scan'208";a="13386712"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 01 Dec 2026 17:09:30 -0800
+  by orviesa002.jf.intel.com with ESMTP; 01 Dec 2026 18:00:31 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYYqd-000000002cg-1gb1;
-	Wed, 02 Dec 2026 01:09:27 +0000
-Date: Wed, 02 Dec 2026 02:09:26 +0100
+	id 1xYZe0-000000002de-1hfR;
+	Wed, 02 Dec 2026 02:00:28 +0000
+Date: Wed, 02 Dec 2026 03:00:18 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/pinctrl/qcom/pinctrl-hawi-lpass-lpi.c:220:9: sparse:
- warning: Initializer entry defined twice
-Message-ID: <20261202020700.ysy2BkUb-lkp@intel.com>
+Subject: drivers/hid/hid-steelseries.c:559:9: sparse: warning:
+ Initializer entry defined twice
+Message-ID: <20261202025119.0F8KSPVb-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,49 +81,50 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "low confidence static check warning: drivers/pinctrl/qcom/pinctrl-hawi-lpass-lpi.c:220:9: sparse: warning: Initializer entry defined twice"
+:::::: Manual check reason: "low confidence static check warning: drivers/hid/hid-steelseries.c:559:9: sparse: warning: Initializer entry defined twice"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-CC: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+TO: David Glushkov <david.glushkov@sntiq.com>
+CC: Jiri Kosina <jikos@kernel.org>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   693c2e04e3f1d4c59af236e1211b7b8cb165a790
-commit: 6f168dea0db7bf35089a7fe942f1df6214464fcc pinctrl: qcom: hawi-lpass-lpi: add Hawi LPASS LPI TLMM
-date:   3 months ago
-:::::: branch date: 8 hours ago
-:::::: commit date: 3 months ago
-config: arc-randconfig-r2306-20261130 (https://download.01.org/0day-ci/archive/20261202/20261202020700.ysy2BkUb-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 9.5.0
+commit: 2346d6997b70dae1f8302fd029aa422e28112eaa HID: steelseries: Add MSI Raider A18 HX A9WJG RGB support
+date:   5 months ago
+:::::: branch date: 9 hours ago
+:::::: commit date: 5 months ago
+config: x86_64-randconfig-2300-20261130 (https://download.01.org/0day-ci/archive/20261202/20261202025119.0F8KSPVb-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202020700.ysy2BkUb-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202025119.0F8KSPVb-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 6f168dea0db7 ("pinctrl: qcom: hawi-lpass-lpi: add Hawi LPASS LPI TLMM")
+| Fixes: 2346d6997b70 ("HID: steelseries: Add MSI Raider A18 HX A9WJG RGB support")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261202020700.ysy2BkUb-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261202025119.0F8KSPVb-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/pinctrl/qcom/pinctrl-hawi-lpass-lpi.c:220:9: sparse: warning: Initializer entry defined twice
-   drivers/pinctrl/qcom/pinctrl-hawi-lpass-lpi.c:224:9: sparse:   also defined here
+>> drivers/hid/hid-steelseries.c:559:9: sparse: warning: Initializer entry defined twice
+   drivers/hid/hid-steelseries.c:566:9: sparse:   also defined here
 
-vim +220 drivers/pinctrl/qcom/pinctrl-hawi-lpass-lpi.c
+vim +559 drivers/hid/hid-steelseries.c
 
-6f168dea0db7bf Prasad Kumpatla 2026-08-21  218  
-6f168dea0db7bf Prasad Kumpatla 2026-08-21  219  static const struct of_device_id lpi_pinctrl_of_match[] = {
-6f168dea0db7bf Prasad Kumpatla 2026-08-21 @220  	{
-6f168dea0db7bf Prasad Kumpatla 2026-08-21  221  		.compatible = "qcom,hawi-lpass-lpi-pinctrl",
-6f168dea0db7bf Prasad Kumpatla 2026-08-21  222  		.data = &hawi_lpi_data,
-6f168dea0db7bf Prasad Kumpatla 2026-08-21  223  	},
-6f168dea0db7bf Prasad Kumpatla 2026-08-21  224  	{ }
-6f168dea0db7bf Prasad Kumpatla 2026-08-21  225  };
-6f168dea0db7bf Prasad Kumpatla 2026-08-21  226  MODULE_DEVICE_TABLE(of, lpi_pinctrl_of_match);
-6f168dea0db7bf Prasad Kumpatla 2026-08-21  227  
+6596be621703192 Christian Mayer 2025-01-12  557  
+2346d6997b70dae David Glushkov  2026-06-05  558  static const struct dmi_system_id steelseries_msi_rgb_dmi_table[] = {
+2346d6997b70dae David Glushkov  2026-06-05 @559  	{
+2346d6997b70dae David Glushkov  2026-06-05  560  		.matches = {
+2346d6997b70dae David Glushkov  2026-06-05  561  			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
+2346d6997b70dae David Glushkov  2026-06-05  562  			DMI_MATCH(DMI_PRODUCT_NAME, "Raider A18 HX A9WJG"),
+2346d6997b70dae David Glushkov  2026-06-05  563  			DMI_MATCH(DMI_BOARD_NAME, "MS-182L"),
+2346d6997b70dae David Glushkov  2026-06-05  564  		},
+2346d6997b70dae David Glushkov  2026-06-05  565  	},
+2346d6997b70dae David Glushkov  2026-06-05  566  	{ }
+2346d6997b70dae David Glushkov  2026-06-05  567  };
+2346d6997b70dae David Glushkov  2026-06-05  568  
 
 -- 
 0-DAY CI Kernel Test Service
