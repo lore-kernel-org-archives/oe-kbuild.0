@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235022;
-	b=S/s95v3jro0qK2kYLfhD5n/ASIIjylkOMK87X+8fc8U7bk5+RsbXFYcO0fa+q5bZh30O
-	 4248kkgLv6qm1s2t6bOLHQetO9cpWPGu/oppBToaDAu7zcgpaX6Mk34BR6bAKo0iY4Iis
-	 nhnkpVjwyxCyy711sdiWLQ/cPXKKYadzPNBbX7tib9+tjpJdfcFetOpqe+A4wY9aqsl2i
-	 tjpofjYPJDxcfIjbJA7k7LvuvxRU17baMzKimtLJc5la+ULeXOSO7GiTpl6BENACLxbt8
-	 MMYPvm3/MDYXENYHQFXfKk0Vest+vNNsVfhckPidQv363gY0Jcv0kMn8+SXrnxEYxCw==
+	t=1796237547;
+	b=ivcK4NsF4w6z2NIkZ3CAyKs70WHaViFpgDe/FOj0w9KoJEtlODhiORiQ0NYu3RakvOVy
+	 vbKb6MSd0HyR9RvrdUsXO6WM9wOcx1LFmT9IPhpcxvP+7poosFQtJSHZFt7+GzNrOec6J
+	 Bs5t/O3ELIwVLfslXdM4xms+bew5nUn3XPCz9CtwfkNqEhzfTXaRuroKtClQokfI9ASMK
+	 NU90zgIcyL0ejHsDDSa0REcHqe75x0DCs+Of9av4ZTfdmue8GDcdxxta9iJeyBqVWC8ex
+	 2vbem46bkqrKJPnB17ALEjbp2pp8Qnchl68FxtoXuQQ9xmkd48yAq1ia7DHTrDiu4mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237547;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=3bIiWlpVQVfO5J3cJM7o8QpNY6F2sMJrk4LH2awhn0Y=;
-	b=bxKDg4PHWY+LuRZ1p5gpt1uUYW/DU09G8KIz9WJE5TMBfOBp9zzOHy0v9Wd44OfHztcn
-	 sMYnTW+P10hPnpuH9ZUZ9SeSMsmJGYBzk4wfL9YFCqkYeM+HvPs+HsX+Tbs+yyh3kDLkl
-	 OC8KcoN38lx6XcRCPeVoQBXCKKjWnHMtZ73sfaFOYAtgvMOz+eLX/XRCnvZphOdiW9zKb
-	 JurJRpsN7HoG2Nh6j0GyqPNU0Te9BbnARSsUwxWgHhyBNvEy/bqsgbwx4wk/9iItzsipq
-	 KNV9UNwVrfEBJEb6btnKK/z0cLC3DWAlpRiWvz0V074AG5JJ1ackCot4Btp9kcs2bSA==
+	bh=RuFCOQOoyKIGP4+HAxkU5afrIGspSLmiq/7/pJSMgh0=;
+	b=FdVFCpLrZp2h7h7cUUeSjShNBAyHnnT8SlywCVYjHlaguvlv8vYpSnXNSl56QYdNvghK
+	 KjXTVFCHAy6X47mysBwQ7ACY84hhmbxS6Mc4MB12r2NeVmRP7eHC2XAVET3meGAlOkQuv
+	 xoLwxOOzn/xUm+cqdSkmU3bqd8n08mSncpY7vIGb1gy1ko2zMo7R+CPvr1LRVV8HkyMMJ
+	 Q+um0LZ6QYUMjT5Y3IVqB2SKI6+QDHyh/Hm0vsAqUbmL7dIN1yX6eKyymUmINR49KicHa
+	 VzURFgqJ5l/qgKZNOt4HvoF22mj7NXnMrnjS79PMHH8EM0z5Cs9o5+X7Lod7Ti2bo8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=in2U+Mj5;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eg3Tm4gG;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E0F606A682
-	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 18:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2E0F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B176606A681
+	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 18:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B176606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=in2U+Mj5
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eg3Tm4gG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796235021; x=1827771021;
+  t=1796237543; x=1827773543;
   h=date:from:to:cc:subject:message-id;
-  bh=3bIiWlpVQVfO5J3cJM7o8QpNY6F2sMJrk4LH2awhn0Y=;
-  b=in2U+Mj5qimzePMRbkIJ5ML4QFH1JStN3u3b1mUsrdLeu0fvhHxz6jK8
-   Ivj4IdGhtPPG9MZODjHMfLVVoD8zjv6MjKX0UK+MZpH5bwmT7R0MGiZPo
-   UPP0XtDS1+T70+GQyxkrHEBWpN7Ngx47OIF0MDSRVl32Agf9U1lSYqSjL
-   UlaxiOdHNlxh+jw+VWV9EvqB7PxCalSKq0W6xbUeklYATOTpZMgku4oae
-   XXN0aMQCBz4Fl7WTH1jUzBz5OQLw4BpxPpVd30agjo7hWcjD7/qc41Y8H
-   IyfDjmA78sxYsBX7eOIjJLQyOJ7dy/dkf4KGBxnLOlXCxr2g6ZCJGLFiN
-   w==;
-X-CSE-ConnectionGUID: uXUanqGGTyOzkVr+iqyA4A==
-X-CSE-MsgGUID: 2TnTPAe+SXSR7v3yaw69Pw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5136491"
+  bh=RuFCOQOoyKIGP4+HAxkU5afrIGspSLmiq/7/pJSMgh0=;
+  b=eg3Tm4gG3aRlestVgazVI12spFr6EATlnZdcloqtRhCHW6wNj0uzLEPI
+   LPRvUqf4lDsjHS0wYgkVgmG1hG9afNOBf/Uqm2k3ahIoCtli1kPuv2veu
+   YbLK/jsxDZR+Zf1SlQ/KZVUr1vwouN2wqFe55LwKVraWpGGT+E6XsSbdR
+   fr0xgZA8MXRcJLvoAGvgtIj7p9haYMjXwSZpsA8Ph2ZIeVIQA+oEzFb0T
+   41Fqicvn6WJIKURBMweBe4mEX7NuJkbHukLFjq9zJwZ+CgFzUeeAkTR0s
+   YRtviSKb554tBRXfEqJh98gWbBgtI1EHT+O0J2p9vhlAaeCJFyEN48OvW
+   g==;
+X-CSE-ConnectionGUID: En1kUcGBQQ+uYr9mQzk+mQ==
+X-CSE-MsgGUID: XXgIabz/QeKUtavcqZ2kag==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5086870"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5136491"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:10:20 -0800
-X-CSE-ConnectionGUID: e8bSIKm/SBimKEk5NiFM9g==
-X-CSE-MsgGUID: 1J0paYOkQWidcvXSarmZtA==
+   d="scan'208";a="5086870"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:52:22 -0800
+X-CSE-ConnectionGUID: JJEwsSlRTsmDYUf5wYbzMw==
+X-CSE-MsgGUID: aCce7p19SqS9zUl/qTxOYA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13454082"
+   d="scan'208";a="13572158"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 02 Dec 2026 10:10:18 -0800
+  by orviesa002.jf.intel.com with ESMTP; 02 Dec 2026 10:52:22 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYomW-0000000037a-37Vu;
-	Wed, 02 Dec 2026 18:10:16 +0000
-Date: Wed, 02 Dec 2026 19:10:08 +0100
+	id 1xYpRD-00000000390-1BuS;
+	Wed, 02 Dec 2026 18:52:19 +0000
+Date: Wed, 02 Dec 2026 19:51:31 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [android-common:android14-6.1 7/7]
- mm/process_vm_access.c:236 process_vm_rw_core() warn: possible memory leak of
- 'process_pages'
-Message-ID: <20261202190608.lZosVsuA-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: drivers/media/platform/amd/isp4/isp4_interface.c:130:20:
+ sparse: warning: Initializer entry defined twice
+Message-ID: <20261202194720.d0GzqiLI-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,142 +80,80 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "low confidence static check warning: drivers/media/platform/amd/isp4/isp4_interface.c:130:20: sparse: warning: Initializer entry defined twice"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: cros-kernel-buildreports@googlegroups.com
+CC: linux-kernel@vger.kernel.org
+TO: Bin Du <Bin.Du@amd.com>
+CC: Sakari Ailus <sakari.ailus@linux.intel.com>
+CC: Sultan Alsawaf <sultan@kerneltoast.com>
+CC: Svetoslav Stoilov <Svetoslav.Stoilov@amd.com>
 
-tree:   https://android.googlesource.com/kernel/common android14-6.1
-head:   fc6cc9bb3255e34c5d0fc8a0da0f010f85be2ba6
-commit: aaca318a3a2010b5b727b1383fa45f379f3eb1dc [7/7] minmax: allow min()/max()/clamp() if the arguments have the same signedness.
-:::::: branch date: 16 hours ago
-:::::: commit date: 2 years, 4 months ago
-config: i386-randconfig-2200-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202190608.lZosVsuA-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-smatch: v0.5.0-9187-g5189e3fb
+Hi Bin,
+
+First bad commit (maybe != root cause):
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   3f963696da4447986959d4a25c2ed69433ca3665
+commit: ec4bec227b9d3796cb78af0d3d9bcdd26f0769c5 media: platform: amd: isp4 debug fs logging and more descriptive errors
+date:   7 months ago
+:::::: branch date: 17 hours ago
+:::::: commit date: 7 months ago
+config: i386-randconfig-r2307-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202194720.d0GzqiLI-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202194720.d0GzqiLI-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: ec4bec227b9d ("media: platform: amd: isp4 debug fs logging and more descriptive errors")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261202190608.lZosVsuA-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261202194720.d0GzqiLI-lkp@intel.com/
 
-smatch warnings:
-mm/process_vm_access.c:236 process_vm_rw_core() warn: possible memory leak of 'process_pages'
+sparse warnings: (new ones prefixed by >>)
+>> drivers/media/platform/amd/isp4/isp4_interface.c:130:20: sparse: warning: Initializer entry defined twice
+   drivers/media/platform/amd/isp4/isp4_interface.c:130:20: sparse:   also defined here
+   drivers/media/platform/amd/isp4/isp4_interface.c:373:23: sparse: warning: Initializer entry defined twice
+   drivers/media/platform/amd/isp4/isp4_interface.c:373:23: sparse:   also defined here
+   drivers/media/platform/amd/isp4/isp4_interface.c:749:16: sparse: warning: Initializer entry defined twice
+   drivers/media/platform/amd/isp4/isp4_interface.c:749:16: sparse:   also defined here
 
-vim +/process_pages +236 mm/process_vm_access.c
+vim +130 drivers/media/platform/amd/isp4/isp4_interface.c
 
-fcf634098c00dd Christopher Yeoh 2011-10-31  136  
-fcf634098c00dd Christopher Yeoh 2011-10-31  137  /**
-fcf634098c00dd Christopher Yeoh 2011-10-31  138   * process_vm_rw_core - core of reading/writing pages from task specified
-fcf634098c00dd Christopher Yeoh 2011-10-31  139   * @pid: PID of process to read/write from/to
-4bafbec7bf60ed Al Viro          2014-02-05  140   * @iter: where to copy to/from locally
-fcf634098c00dd Christopher Yeoh 2011-10-31  141   * @rvec: iovec array specifying where to copy to/from in the other process
-fcf634098c00dd Christopher Yeoh 2011-10-31  142   * @riovcnt: size of rvec array
-fcf634098c00dd Christopher Yeoh 2011-10-31  143   * @flags: currently unused
-fcf634098c00dd Christopher Yeoh 2011-10-31  144   * @vm_write: 0 if reading from other process, 1 if writing to other process
-a5d09bed7ff7e4 Mike Rapoport    2018-02-06  145   *
-fcf634098c00dd Christopher Yeoh 2011-10-31  146   * Returns the number of bytes read/written or error code. May
-fcf634098c00dd Christopher Yeoh 2011-10-31  147   *  return less bytes than expected if an error occurs during the copying
-fcf634098c00dd Christopher Yeoh 2011-10-31  148   *  process.
-fcf634098c00dd Christopher Yeoh 2011-10-31  149   */
-9f78bdfabf0de0 Al Viro          2014-02-05  150  static ssize_t process_vm_rw_core(pid_t pid, struct iov_iter *iter,
-fcf634098c00dd Christopher Yeoh 2011-10-31  151  				  const struct iovec *rvec,
-fcf634098c00dd Christopher Yeoh 2011-10-31  152  				  unsigned long riovcnt,
-fcf634098c00dd Christopher Yeoh 2011-10-31  153  				  unsigned long flags, int vm_write)
-fcf634098c00dd Christopher Yeoh 2011-10-31  154  {
-fcf634098c00dd Christopher Yeoh 2011-10-31  155  	struct task_struct *task;
-fcf634098c00dd Christopher Yeoh 2011-10-31  156  	struct page *pp_stack[PVM_MAX_PP_ARRAY_COUNT];
-fcf634098c00dd Christopher Yeoh 2011-10-31  157  	struct page **process_pages = pp_stack;
-fcf634098c00dd Christopher Yeoh 2011-10-31  158  	struct mm_struct *mm;
-fcf634098c00dd Christopher Yeoh 2011-10-31  159  	unsigned long i;
-fcf634098c00dd Christopher Yeoh 2011-10-31  160  	ssize_t rc = 0;
-fcf634098c00dd Christopher Yeoh 2011-10-31  161  	unsigned long nr_pages = 0;
-fcf634098c00dd Christopher Yeoh 2011-10-31  162  	unsigned long nr_pages_iov;
-fcf634098c00dd Christopher Yeoh 2011-10-31  163  	ssize_t iov_len;
-9acc1a0f9af244 Al Viro          2014-02-05  164  	size_t total_len = iov_iter_count(iter);
-fcf634098c00dd Christopher Yeoh 2011-10-31  165  
-fcf634098c00dd Christopher Yeoh 2011-10-31  166  	/*
-fcf634098c00dd Christopher Yeoh 2011-10-31  167  	 * Work out how many pages of struct pages we're going to need
-fcf634098c00dd Christopher Yeoh 2011-10-31  168  	 * when eventually calling get_user_pages
-fcf634098c00dd Christopher Yeoh 2011-10-31  169  	 */
-fcf634098c00dd Christopher Yeoh 2011-10-31  170  	for (i = 0; i < riovcnt; i++) {
-fcf634098c00dd Christopher Yeoh 2011-10-31  171  		iov_len = rvec[i].iov_len;
-fcf634098c00dd Christopher Yeoh 2011-10-31  172  		if (iov_len > 0) {
-fcf634098c00dd Christopher Yeoh 2011-10-31  173  			nr_pages_iov = ((unsigned long)rvec[i].iov_base
-fcf634098c00dd Christopher Yeoh 2011-10-31  174  					+ iov_len)
-fcf634098c00dd Christopher Yeoh 2011-10-31  175  				/ PAGE_SIZE - (unsigned long)rvec[i].iov_base
-fcf634098c00dd Christopher Yeoh 2011-10-31  176  				/ PAGE_SIZE + 1;
-fcf634098c00dd Christopher Yeoh 2011-10-31  177  			nr_pages = max(nr_pages, nr_pages_iov);
-fcf634098c00dd Christopher Yeoh 2011-10-31  178  		}
-fcf634098c00dd Christopher Yeoh 2011-10-31  179  	}
-fcf634098c00dd Christopher Yeoh 2011-10-31  180  
-fcf634098c00dd Christopher Yeoh 2011-10-31  181  	if (nr_pages == 0)
-fcf634098c00dd Christopher Yeoh 2011-10-31  182  		return 0;
-fcf634098c00dd Christopher Yeoh 2011-10-31  183  
-fcf634098c00dd Christopher Yeoh 2011-10-31  184  	if (nr_pages > PVM_MAX_PP_ARRAY_COUNT) {
-fcf634098c00dd Christopher Yeoh 2011-10-31  185  		/* For reliability don't try to kmalloc more than
-fcf634098c00dd Christopher Yeoh 2011-10-31  186  		   2 pages worth */
-fcf634098c00dd Christopher Yeoh 2011-10-31  187  		process_pages = kmalloc(min_t(size_t, PVM_MAX_KMALLOC_PAGES,
-fcf634098c00dd Christopher Yeoh 2011-10-31  188  					      sizeof(struct pages *)*nr_pages),
-fcf634098c00dd Christopher Yeoh 2011-10-31  189  					GFP_KERNEL);
-fcf634098c00dd Christopher Yeoh 2011-10-31  190  
-fcf634098c00dd Christopher Yeoh 2011-10-31  191  		if (!process_pages)
-fcf634098c00dd Christopher Yeoh 2011-10-31  192  			return -ENOMEM;
-fcf634098c00dd Christopher Yeoh 2011-10-31  193  	}
-fcf634098c00dd Christopher Yeoh 2011-10-31  194  
-fcf634098c00dd Christopher Yeoh 2011-10-31  195  	/* Get process information */
-2ee0826085d1c0 Mike Rapoport    2018-02-06  196  	task = find_get_task_by_vpid(pid);
-fcf634098c00dd Christopher Yeoh 2011-10-31  197  	if (!task) {
-fcf634098c00dd Christopher Yeoh 2011-10-31  198  		rc = -ESRCH;
-fcf634098c00dd Christopher Yeoh 2011-10-31  199  		goto free_proc_pages;
-fcf634098c00dd Christopher Yeoh 2011-10-31  200  	}
-fcf634098c00dd Christopher Yeoh 2011-10-31  201  
-caaee6234d05a5 Jann Horn        2016-01-20  202  	mm = mm_access(task, PTRACE_MODE_ATTACH_REALCREDS);
-8cdb878dcb359f Christopher Yeoh 2012-02-02  203  	if (!mm || IS_ERR(mm)) {
-8cdb878dcb359f Christopher Yeoh 2012-02-02  204  		rc = IS_ERR(mm) ? PTR_ERR(mm) : -ESRCH;
-8cdb878dcb359f Christopher Yeoh 2012-02-02  205  		/*
-8d09db80ef404d Bernd Edlinger   2020-03-20  206  		 * Explicitly map EACCES to EPERM as EPERM is a more
-8cdb878dcb359f Christopher Yeoh 2012-02-02  207  		 * appropriate error code for process_vw_readv/writev
-8cdb878dcb359f Christopher Yeoh 2012-02-02  208  		 */
-8cdb878dcb359f Christopher Yeoh 2012-02-02  209  		if (rc == -EACCES)
-fcf634098c00dd Christopher Yeoh 2011-10-31  210  			rc = -EPERM;
-fcf634098c00dd Christopher Yeoh 2011-10-31  211  		goto put_task_struct;
-fcf634098c00dd Christopher Yeoh 2011-10-31  212  	}
-fcf634098c00dd Christopher Yeoh 2011-10-31  213  
-9acc1a0f9af244 Al Viro          2014-02-05  214  	for (i = 0; i < riovcnt && iov_iter_count(iter) && !rc; i++)
-fcf634098c00dd Christopher Yeoh 2011-10-31  215  		rc = process_vm_rw_single_vec(
-fcf634098c00dd Christopher Yeoh 2011-10-31  216  			(unsigned long)rvec[i].iov_base, rvec[i].iov_len,
-9acc1a0f9af244 Al Viro          2014-02-05  217  			iter, process_pages, mm, task, vm_write);
-9acc1a0f9af244 Al Viro          2014-02-05  218  
-9acc1a0f9af244 Al Viro          2014-02-05  219  	/* copied = space before - space after */
-9acc1a0f9af244 Al Viro          2014-02-05  220  	total_len -= iov_iter_count(iter);
-9acc1a0f9af244 Al Viro          2014-02-05  221  
-fcf634098c00dd Christopher Yeoh 2011-10-31  222  	/* If we have managed to copy any data at all then
-fcf634098c00dd Christopher Yeoh 2011-10-31  223  	   we return the number of bytes copied. Otherwise
-fcf634098c00dd Christopher Yeoh 2011-10-31  224  	   we return the error code */
-9acc1a0f9af244 Al Viro          2014-02-05  225  	if (total_len)
-9acc1a0f9af244 Al Viro          2014-02-05  226  		rc = total_len;
-fcf634098c00dd Christopher Yeoh 2011-10-31  227  
-fcf634098c00dd Christopher Yeoh 2011-10-31  228  	mmput(mm);
-fcf634098c00dd Christopher Yeoh 2011-10-31  229  
-fcf634098c00dd Christopher Yeoh 2011-10-31  230  put_task_struct:
-fcf634098c00dd Christopher Yeoh 2011-10-31  231  	put_task_struct(task);
-fcf634098c00dd Christopher Yeoh 2011-10-31  232  
-fcf634098c00dd Christopher Yeoh 2011-10-31  233  free_proc_pages:
-fcf634098c00dd Christopher Yeoh 2011-10-31  234  	if (process_pages != pp_stack)
-fcf634098c00dd Christopher Yeoh 2011-10-31  235  		kfree(process_pages);
-fcf634098c00dd Christopher Yeoh 2011-10-31 @236  	return rc;
-fcf634098c00dd Christopher Yeoh 2011-10-31  237  }
-fcf634098c00dd Christopher Yeoh 2011-10-31  238  
+4c5feef6a62c22 Bin Du 2026-05-06  122  
+4c5feef6a62c22 Bin Du 2026-05-06  123  static struct isp4if_gpu_mem_info *
+4c5feef6a62c22 Bin Du 2026-05-06  124  isp4if_gpu_mem_alloc(struct isp4_interface *ispif, u32 mem_size)
+4c5feef6a62c22 Bin Du 2026-05-06  125  {
+4c5feef6a62c22 Bin Du 2026-05-06  126  	struct isp4if_gpu_mem_info *mem_info;
+4c5feef6a62c22 Bin Du 2026-05-06  127  	struct device *dev = ispif->dev;
+4c5feef6a62c22 Bin Du 2026-05-06  128  	int ret;
+4c5feef6a62c22 Bin Du 2026-05-06  129  
+4c5feef6a62c22 Bin Du 2026-05-06 @130  	mem_info = kmalloc_obj(*mem_info, GFP_KERNEL);
+4c5feef6a62c22 Bin Du 2026-05-06  131  	if (!mem_info)
+4c5feef6a62c22 Bin Du 2026-05-06  132  		return NULL;
+4c5feef6a62c22 Bin Du 2026-05-06  133  
+4c5feef6a62c22 Bin Du 2026-05-06  134  	mem_info->mem_size = mem_size;
+4c5feef6a62c22 Bin Du 2026-05-06  135  	ret = isp_kernel_buffer_alloc(dev, mem_info->mem_size,
+4c5feef6a62c22 Bin Du 2026-05-06  136  				      &mem_info->mem_handle,
+4c5feef6a62c22 Bin Du 2026-05-06  137  				      &mem_info->gpu_mc_addr,
+4c5feef6a62c22 Bin Du 2026-05-06  138  				      &mem_info->sys_addr);
+4c5feef6a62c22 Bin Du 2026-05-06  139  	if (ret) {
+4c5feef6a62c22 Bin Du 2026-05-06  140  		kfree(mem_info);
+4c5feef6a62c22 Bin Du 2026-05-06  141  		return NULL;
+4c5feef6a62c22 Bin Du 2026-05-06  142  	}
+4c5feef6a62c22 Bin Du 2026-05-06  143  
+4c5feef6a62c22 Bin Du 2026-05-06  144  	return mem_info;
+4c5feef6a62c22 Bin Du 2026-05-06  145  }
+4c5feef6a62c22 Bin Du 2026-05-06  146  
 
-:::::: The code at line 236 was first introduced by commit
-:::::: fcf634098c00dd9cd247447368495f0b79be12d1 Cross Memory Attach
+:::::: The code at line 130 was first introduced by commit
+:::::: 4c5feef6a62c22b578344891232872056415a3dd media: platform: amd: Add isp4 fw and hw interface
 
-:::::: TO: Christopher Yeoh <cyeoh@au1.ibm.com>
-:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+:::::: TO: Bin Du <Bin.Du@amd.com>
+:::::: CC: Sakari Ailus <sakari.ailus@linux.intel.com>
 
 -- 
 0-DAY CI Kernel Test Service
