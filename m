@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248170;
-	b=N5Boo7SZXnff9bQY4j5cv7JKy9XOvRVF/9XFxne5kOgpJZEBUOVbSqpQQ/gWvPDqoSzq
-	 wzdbVeRw2vaKxlCV33RlqA8PQ/QJidDnCnmS4xAb46xUdsshYYWsftwyhioLm+muyax7S
-	 e9o23be+ZXFlkGEpMw+k3ooIvedBkeZy6ZT1I4KB3NSYdbAphirpN4mOMLwLdzdZ7R5BN
-	 vZtzN/wRJDBi5gkZ/ABX3HSbrxY8R//oTK19PA6sDPtYraJsqC+eI7K4AOa4zxRsXF60s
-	 HzCHjRtVYqxU6nImjgPQy1LSsoaeDpFmMNzOYTukVDMXE6kd46NlRe+1I9LviM0JyUQ==
+	t=1796248875;
+	b=1yjWr+pa7LZlaaEnr1nFTVyTKTf6181T2d5b/M3miVjbvomNCkdD8iF/EHQf6YpxzfTs
+	 ht2R7gDm6aGnv9pv4LeIMW394KQ4/jSbjlfTzJ0pQlYKZojT20X8LcAxRyrthB0es0p8V
+	 vla3INoS0pS4eQJpPTXrSzdxw9OijJHEmF11kQ42wRUUwR3XRxgtpc5oNeDNsDZyMJ8q8
+	 B+61GBIesa2N5sQHWJbnP/Ch8zfL3KT6phmoVWqPrAk2McD3Fr/w8Ozx+epjgF2J2J8Hq
+	 vusfjFnjCpFxCH0AQNePiJKy8Ih4l0xb61xS+XNonyigJVUc62Zs7Qv/ta4dg8/5LLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248875;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=rNqCEeLnZBgQcOG4/EXHo+jKT/T6Dya4qX8uJHjk0ns=;
-	b=kmLayZBs1JxJQf7v74XyKzP5M7hwQzXI2U8j88rVkQ93nLtdKr4OhuXfAU0ve/YqKp8Y
-	 SNmSLkEMYTn2ybyDybjgfXTKfr6Sp2LjRhmyOEZ/UWsHnjOD0yk/LTdwKsnsM4SCazc4q
-	 /N4J6oi6XFKlA5DCbFtiOT5NIsDoK9G0sx7Lhj1vhf/8P4pyv+gPz9EMw+MgN2I/E944Y
-	 mIVpNymRKYYkVtV01TbdWLNo/yZug8jq6CxCCNomXUA8II4CAWo1Oti+G4z58AflMnmqM
-	 Qo8Z9QJ8zwvu5Nfd3H+DWiI3phiZeKy5mrSkYxGfWkwoDwPWO982uj2onjO5OPr6PLQ==
+	bh=4inErCwm0HLZaM6331dojTFleIuZkmpaTeQ/Sf0fiw4=;
+	b=Xm9cwVIT8xue1daqctPhvVRaVE7oyEa2/mL9K2AG9hNHLp2+eBFC7K1ROCZyc9b/IMEd
+	 bDe1IX2/vah5pHjv6o5X8ImP2uPELlYqaZxx3GSIZOtQYHtUUG/JhgmBtws/EX1Aa5JBm
+	 6ezkhb1JhSmQbk+dy21nyNFC/wm+dtxq5PjtkyHNbugJJOLnTb9Zh3LqxteL0v+QKsNTT
+	 /pS1xO/AY3OEjyaii1W46cmw3+nOwjydpsrj2YR3wfMcnQfR3fNfFsNZEXrxRsyNDanXt
+	 +3n8Ki7Rk0tpsXx2KOYUqr6iB0fZMNmqx+s4xUrebqZzeUlkCyrbReHHWWrZ+67UcZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gaqpYOcS;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="eAna/sLi";
 	arc=none smtp.remote-ip=192.198.163.7
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07ED606A32F
-	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 21:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07ED606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D6E606A322
+	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 22:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2D6E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gaqpYOcS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eAna/sLi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796248169; x=1827784169;
+  t=1796248875; x=1827784875;
   h=date:from:to:cc:subject:message-id;
-  bh=rNqCEeLnZBgQcOG4/EXHo+jKT/T6Dya4qX8uJHjk0ns=;
-  b=gaqpYOcS1RFYMIixZIsO+4Wsw6R8/Gji3kV7xiuy/M+rgOul97NlXYwr
-   JTqIRPB21HeNubq6FlSgMdiS0jWHKCG4nxXYmfmwx+6b27vqSChcnKpql
-   Qk4OpXYNpGiD9HEMmdWoHNvaFegxGO9cDQPtOe5kAyjl/qMP+eiZiC21a
-   NaHXSuFoZfAOWYEDEUcV0rUC4UI/t1XK3wx475KSasuT/GMHZMHsl0A+V
-   ZOCZ5c+KIU6sg9qxOvxDgpcRiRMCqs9YgMF4VSzXLFBWnAwHCuP7hDluv
-   v75F4JwjH0I7p8vIZ5FpJpuBzKIAAtvtxNyKzA24hrcfPJXuEFvNlr+uC
-   g==;
-X-CSE-ConnectionGUID: IAmYmR8IS8muK1DyiE7UXQ==
-X-CSE-MsgGUID: tTdxtE6EQyWq10fJj5vwkg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5035006"
+  bh=4inErCwm0HLZaM6331dojTFleIuZkmpaTeQ/Sf0fiw4=;
+  b=eAna/sLiizRcWxyzja8q8T3Gs6ZpNFPbuGk8VC72J6LAIyPT7lIWfMWY
+   hzPlHWBt3TQQqQkC49FoxY6CBA6Z0skuTDgPieINxwvtEgFz2PstvfSzp
+   iKa8WBEjJobYBWGQFJQ4QGA0klQhBYTWv1d+5necZ5QxIxuzGfOccmIpe
+   V4KQLU53cmfHf9ZTKO6sPqMg+OP+1BjqOPLdDTu2KHq6gW0s5uOSpDckp
+   E13LITDrnLVjGRRyiuM6GbXw6qZzPvZ/xK2PLq61g+5eZS9WkTzScEprn
+   m+HMILKqEqDMot2I3ZLd0DLinAzodjDszEDiGGU+h1MvcqEr7lFf3gAt3
+   Q==;
+X-CSE-ConnectionGUID: +t7p8nDfQ329wBPRrqnNBQ==
+X-CSE-MsgGUID: ERNI71ijQHOd9FtpML84+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5036511"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5035006"
+   d="scan'208";a="5036511"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 13:49:28 -0800
-X-CSE-ConnectionGUID: KLw1X5pyRuyYcKQc32K0dA==
-X-CSE-MsgGUID: zFOEFw+tSamLr+fH4aAW5Q==
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:00:30 -0800
+X-CSE-ConnectionGUID: BkU/4/9ORBS8s8J0j5Rq8A==
+X-CSE-MsgGUID: isdalNQGRtaDvx6273XQmA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5111360"
+   d="scan'208";a="5112862"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 02 Dec 2026 13:49:27 -0800
+  by orviesa010.jf.intel.com with ESMTP; 02 Dec 2026 14:00:29 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYsCb-000000003EI-0Hoe;
-	Wed, 02 Dec 2026 21:49:25 +0000
-Date: Wed, 02 Dec 2026 22:49:00 +0100
+	id 1xYsNF-000000003F4-2bBL;
+	Wed, 02 Dec 2026 22:00:25 +0000
+Date: Wed, 02 Dec 2026 22:59:33 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [bpf-next:master 44/118] drivers/hid/hid-steam.c:557
- steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__657'
-Message-ID: <20261202224739.hf4Kdrat-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: drivers/hwmon/honor-fmi.c:26:9: sparse: warning: Initializer
+ entry defined twice
+Message-ID: <20261202225816.HPxMU3bP-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -80,100 +80,51 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "low confidence static check warning: drivers/hwmon/honor-fmi.c:26:9: sparse: warning: Initializer entry defined twice"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Mike Bazov <mikeba@sentinelone.com>
-CC: Alexei Starovoitov <ast@kernel.org>
+CC: linux-kernel@vger.kernel.org
+TO: Nikita Dubrovskih <testname142@gmail.com>
+CC: Guenter Roeck <linux@roeck-us.net>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
-head:   f7d8db28387ba2732c541caae20b5362b7dd5b7c
-commit: 2f381c8fd2ff50f379f8bd038787c25e1308d39a [44/118] bpf: Check program recursion per task via bpf_ctx
-:::::: branch date: 2 hours ago
-:::::: commit date: 25 hours ago
-config: arm64-randconfig-2200-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202224739.hf4Kdrat-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   0df89587a56e0f0392a9d5380334fb87ec4f2690
+commit: 9d5443e2cdaaff3df7c4c383b8656bc7fc9f4144 hwmon: Add fan monitoring support for HONOR FMI-XX
+date:   6 weeks ago
+:::::: branch date: 4 hours ago
+:::::: commit date: 6 weeks ago
+config: x86_64-randconfig-2300-20261130 (https://download.01.org/0day-ci/archive/20261202/20261202225816.HPxMU3bP-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202225816.HPxMU3bP-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 9d5443e2cdaa ("hwmon: Add fan monitoring support for HONOR FMI-XX")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261202224739.hf4Kdrat-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261202225816.HPxMU3bP-lkp@intel.com/
 
-smatch warnings:
-drivers/hid/hid-steam.c:557 steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__657'
+sparse warnings: (new ones prefixed by >>)
+>> drivers/hwmon/honor-fmi.c:26:9: sparse: warning: Initializer entry defined twice
+   drivers/hwmon/honor-fmi.c:32:9: sparse:   also defined here
 
-vim +/__UNIQUE_ID_x__657 +557 drivers/hid/hid-steam.c
+vim +26 drivers/hwmon/honor-fmi.c
 
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  516  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  517  static int steam_send_report_id(struct steam_device *steam,
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  518  		u8 *cmd, int size, u8 report_id)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  519  {
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  520  	struct hid_report *r;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  521  	u8 *buf;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  522  	unsigned int retries = 50;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  523  	int ret;
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  524  	u32 len;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  525  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  526  	r = steam->hdev->report_enum[HID_FEATURE_REPORT].report_id_hash[report_id];
-cd11d1a6114bd4 Lee Jones           2022-07-08  527  	if (!r) {
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  528  		hid_err(steam->hdev, "No HID_FEATURE_REPORT present for ID %u\n", report_id);
-cd11d1a6114bd4 Lee Jones           2022-07-08  529  		return -EINVAL;
-cd11d1a6114bd4 Lee Jones           2022-07-08  530  	}
-cd11d1a6114bd4 Lee Jones           2022-07-08  531  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  532  	len = hid_report_len(r);
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  533  	if (len < 64)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  534  		return -EINVAL;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  535  
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  536  	buf = hid_alloc_report_buf(r, GFP_KERNEL);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  537  	if (!buf)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  538  		return -ENOMEM;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  539  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  540  	/* The report ID is always consistent */
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  541  	buf[0] = report_id;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  542  	memcpy(buf + 1, cmd, size);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  543  
-de435b770cd949 Vicki Pfau          2026-07-29  544  	hid_dbg(steam->hdev, "Sending report %*ph\n", size, cmd);
-de435b770cd949 Vicki Pfau          2026-07-29  545  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  546  	if (!(steam->quirks & STEAM_QUIRK_IBEX))
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  547  		len += 1;
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  548  
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  549  	/*
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  550  	 * Sometimes the wireless controller fails with EPIPE
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  551  	 * when sending a feature report.
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  552  	 * Doing a HID_REQ_SET_REPORT and waiting for a while
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  553  	 * seems to fix that.
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  554  	 */
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  555  	do {
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  556  		ret = hid_hw_raw_request(steam->hdev, report_id,
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11 @557  				buf, max(size + 1, len),
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  558  				HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  559  		if (ret != -EPIPE)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  560  			break;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  561  		msleep(20);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  562  	} while (--retries);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  563  
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  564  	kfree(buf);
-cfa66cba6d02ff Vicki Pfau          2026-08-11  565  	/*
-cfa66cba6d02ff Vicki Pfau          2026-08-11  566  	 * Don't log if the failure is -ENODEV, as this
-cfa66cba6d02ff Vicki Pfau          2026-08-11  567  	 * can happen normally on disconnect.
-cfa66cba6d02ff Vicki Pfau          2026-08-11  568  	 */
-cfa66cba6d02ff Vicki Pfau          2026-08-11  569  	if (ret < 0 && ret != -ENODEV)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  570  		hid_err(steam->hdev, "%s: error %d (%*ph)\n", __func__,
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  571  				ret, size, cmd);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  572  	return ret;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  573  }
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  574  
-
-:::::: The code at line 557 was first introduced by commit
-:::::: 0a80b4e8ec6a6e40937c7abdf8fb2ebe6cc7c1e5 HID: steam: Initial 2026 Steam Controller support
-
-:::::: TO: Vicki Pfau <vi@endrift.com>
-:::::: CC: Jiri Kosina <jkosina@suse.com>
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  24  
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  25  static const struct dmi_system_id honor_fmi_dmi_table[] = {
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16 @26  	{
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  27  		.matches = {
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  28  			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  29  			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  30  		},
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  31  	},
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  32  	{}
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  33  };
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  34  MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
+9d5443e2cdaaff Nikita Dubrovskih 2026-08-16  35  
 
 -- 
 0-DAY CI Kernel Test Service
