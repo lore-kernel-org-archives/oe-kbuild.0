@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228783;
-	b=BDiHUC4Kf3wUdT6m1OhwyX/ZkK50tgVNcg0NgJOJiY+D0olvWFCOUrn+ns0vAHlDDhqf
-	 kmVeR2Eh+kTosmGxDST75X013jsAID3lJ3X6KY7jXyDFLaC5ew0O1HEREWZGnNkMYALdF
-	 YRkILO5QxLOLdxSiNUZ+wIQXe0gN0s3dGRKaZIFvtT+BnzRwMJwvJWUOdgk0aXDW89F+m
-	 UAzd5TvhU3QCixLZd0LE/dDcFUwjI62SPCuLC7M3Xf0Fsx3Az+u5D+N6h4odTIWzPpAgl
-	 juO8QCaAa8zwIfgQRnOd5lAi6dqaancLgvalO09m65GiaX5ROsQ82KVs/lUkBtHcq4w==
+	t=1796230039;
+	b=QzWGfnVZc1hgH96izOb7VI20lOGSEylPMytMIvRR4jJRnHxKVZhpeD04EBpskgIdVTyD
+	 YlMsjQC74QjVd4jMDgp6xzLEKx95mfgA3g4kCb+7C+wKDVHrkzv57JjsJXstoSbkdwRXZ
+	 hgJSe8gye13lWQURZSAlpJXbBeEXnmQDwVD6L1uIkfWQ5S1Pbzpe7qY/HIoXDQeFCllnS
+	 BEmpCxnGmTjNElLmI7+T4Cp48RwUr//v0ySb7nngrBso3grEzA1rWWsG4xkGRVqgg7Dwu
+	 UHWJvWP1NEXQCBWjGV7LcB8IoXShvv3KtRA8ouxKKp2tt908J5KU2UJBy5f5LsuP9Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230039;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=z02rEQyT9dHfGFKF6DqaMViMNPYshnctOrz3PLd4iAU=;
-	b=ryrMjoT9lb9LuWObtDnB153BABNZcX01IBDyynqLPkGglNx/R8Q9DovZJK4CpRJypmy0
-	 MQYos8RkbVjO/2tjJTUzcGYVR3zSdVx1Dga6BkvsrW271Bp3yALY2E64KvXNJiesAuewH
-	 hdkPYxejtK2S1ag4x9VjyavebnA7zshfu5XY2xx32Z9Us2+5RXSANirR2EvEnNoHSqvFS
-	 wpLyPU7uY1OudYiTqg5mfN2Wk4BJBnMXelkuiRJleNCWIZit4loAuMh1/e0BaB3CRYK/j
-	 phJHVtW+oH7iafWZZ0gRBrWY5il55do6EhqE0xnSBsulCply33OErdLA/D2tViWIysg==
+	bh=Dp5tWjLdFvEga7UNnqoa1jVQ6xDG1qJSDT/LUTkXMjA=;
+	b=NDnkiMOPU+q6CofcymdSa8yK6rIPOo3W3lP8Zq2mSYtiX5lCyMC/GQMaXCXgrqM3IWVq
+	 41xA0PaVPzjQjvJumBQveoVsNrckdzse8j/xc+GL3HBGAZF7IsTYl+lcfTESFbxzzhs6o
+	 NPwGwlNMA/by/SvlpOGuAXwRGOPKN6ByWDba+0HB9Br2AnEkbzX+jSKYPcOHDz1RruBYl
+	 0buta3qxyAVdgR4TwxsYEeAsnyktl20TZaouVEk+5BtZSxYvXJyhpkdCEyamYKGdWyVzV
+	 rX4eDeiuagGsQI7Ei0WVQKyYhjKXW7HuXlQujxGzCYltxa3WOYeXrCkrMDtmE3vlAwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RkOf+E+F;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yw5vu9wT;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46FD5606A31A
-	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 16:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46FD5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63A4606A31A
+	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 16:47:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63A4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RkOf+E+F
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yw5vu9wT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796228783; x=1827764783;
+  t=1796230038; x=1827766038;
   h=date:from:to:cc:subject:message-id;
-  bh=z02rEQyT9dHfGFKF6DqaMViMNPYshnctOrz3PLd4iAU=;
-  b=RkOf+E+F8ANV/Ee/gUFR1wo1gKzDlLG8FD5Z9NHn2asDfQ8AXx/qq4QI
-   WcO4+JL7i/dvgoCgdEP6K4Hbr70ztTPGrNeh4a02bR6SnA4OXIoYvG88j
-   nd9NJ/DIT5pI1eLK/ySuHUG6I2an00iJgrkNrfLT+xJ2i8I4OKpdfEzKL
-   FTEftzIk6B53C6nIzowunfrnjiJbpuBvLfIbukSEj9uTEwfnPyZsOz2LB
-   LKlZqM5PpHxicHQ9iFpxiXJgEEvdmaJs+3B0TXTmIjEbEFO1nSG7mbwhA
-   qF7wjD2hIy7PM6lLpyhX/C8K9kwuIwIBsYAkUild1f7LrfFoFYN6/QRaQ
-   Q==;
-X-CSE-ConnectionGUID: xRg+TBFaReyc0N0Buji0rA==
-X-CSE-MsgGUID: qr79pz+URNCGwl+RbujWyw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5204518"
+  bh=Dp5tWjLdFvEga7UNnqoa1jVQ6xDG1qJSDT/LUTkXMjA=;
+  b=Yw5vu9wTpfIaMhukdpg8zyfKSeUbRKvddB5N0zOTSy0m4Nr2TpWSxPaA
+   NVVIMIK2AVjARJCJsTpJovO3npuTjjd666qsZyJwXx4S0Wu51PVCIiNYg
+   G6v5Uzed3SGAETdGayFnMeLxJCRp2qyeCHGnlj/AcZi15qJyimI535aWt
+   7KUpn4XlTRAZXPcIv3Vsn4yUKm8aFQifTI/uUuNj7I6dinjijPRNqfFiK
+   ZAQbzByt1lt8Cs5wHuvfV9KTTmT7h24rhU//sUVfTZai4Wo7AJMI4NiLS
+   xozExJX07rzFZWblA65O0BGKUqpmFI5o/klWYoOQFc+dcoqP8l/VnLTU9
+   g==;
+X-CSE-ConnectionGUID: SZgN494eRzqe7zQ1nc9FHg==
+X-CSE-MsgGUID: mJvXVcMVSPOGaOe4ejaIQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5071961"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5204518"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:26:22 -0800
-X-CSE-ConnectionGUID: kPv5OavESfyUSzbdeptWqQ==
-X-CSE-MsgGUID: roMHn6NnQxu/2hKj/wl+2g==
+   d="scan'208";a="5071961"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:47:18 -0800
+X-CSE-ConnectionGUID: n3ZGSObWRaWJe0Pc5/AJjA==
+X-CSE-MsgGUID: YNOELjWSQuWzKYvs3C0V2Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5039020"
+   d="scan'208";a="13786614"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 02 Dec 2026 08:26:20 -0800
+  by fmviesa003.fm.intel.com with ESMTP; 02 Dec 2026 08:47:17 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYn9n-0000000034o-06WT;
-	Wed, 02 Dec 2026 16:26:11 +0000
-Date: Wed, 02 Dec 2026 17:25:58 +0100
+	id 1xYnUA-0000000035i-21um;
+	Wed, 02 Dec 2026 16:47:14 +0000
+Date: Wed, 02 Dec 2026 17:47:01 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [linux-next:master 13374/13776]
- drivers/gpu/drm/imx/dcif/dcif-drv.c:231:9: sparse: warning: Initializer entry
- defined twice
-Message-ID: <20261202172134.IYXttQlY-lkp@intel.com>
+Subject: [android-common:android17-6.18-2026-06 2/2]
+ kernel/irq/irq_test.c:154:9: sparse: warning: context imbalance in
+ 'irq_shutdown_depth_test' - wrong count at exit
+Message-ID: <20261202174537.fzkaCb9e-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,43 +82,49 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "low confidence static check warning: drivers/gpu/drm/imx/dcif/dcif-drv.c:231:9: sparse: warning: Initializer entry defined twice"
+:::::: Manual check reason: "low confidence static check warning: kernel/irq/irq_test.c:154:9: sparse: warning: context imbalance in 'irq_shutdown_depth_test' - wrong count at exit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Sandor Yu <sandor.yu@nxp.com>
-CC: Luca Ceresoli <luca.ceresoli@bootlin.com>
-CC: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+TO: cros-kernel-buildreports@googlegroups.com
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   799dd936553182df5770dde7f38d94c8337df75a
-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056 [13374/13776] drm/imx: Add support for i.MX94 DCIF
-:::::: branch date: 78 minutes ago
-:::::: commit date: 30 hours ago
-config: csky-randconfig-r2302-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202172134.IYXttQlY-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 14.4.0
+tree:   https://android.googlesource.com/kernel/common android17-6.18-2026-06
+head:   20722089a295c92da5cb2a54c07bfc667f5b5427
+commit: 5b65258229117995eb6c4bd74995e15fb5f2cfe3 [2/2] genirq/test: Resolve irq lock inversion warnings
+:::::: branch date: 14 hours ago
+:::::: commit date: 1 year, 4 months ago
+config: i386-randconfig-r2309-20261201 (https://download.01.org/0day-ci/archive/20261202/20261202174537.fzkaCb9e-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202172134.IYXttQlY-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202174537.fzkaCb9e-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 5b6525822911 ("genirq/test: Resolve irq lock inversion warnings")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261202172134.IYXttQlY-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261202174537.fzkaCb9e-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/imx/dcif/dcif-drv.c:231:9: sparse: warning: Initializer entry defined twice
-   drivers/gpu/drm/imx/dcif/dcif-drv.c:232:9: sparse:   also defined here
+>> kernel/irq/irq_test.c:154:9: sparse: warning: context imbalance in 'irq_shutdown_depth_test' - wrong count at exit
 
-vim +231 drivers/gpu/drm/imx/dcif/dcif-drv.c
+vim +/irq_shutdown_depth_test +154 kernel/irq/irq_test.c
 
-28f286b0dfa9610 Sandor Yu 2026-11-20  229  
-28f286b0dfa9610 Sandor Yu 2026-11-20  230  static const struct of_device_id dcif_dt_ids[] = {
-28f286b0dfa9610 Sandor Yu 2026-11-20 @231  	{ .compatible = "nxp,imx94-dcif" },
-28f286b0dfa9610 Sandor Yu 2026-11-20  232  	{ /* sentinel */ }
-28f286b0dfa9610 Sandor Yu 2026-11-20  233  };
-28f286b0dfa9610 Sandor Yu 2026-11-20  234  MODULE_DEVICE_TABLE(of, dcif_dt_ids);
-28f286b0dfa9610 Sandor Yu 2026-11-20  235  
+66067c3c8a1ee09 Brian Norris 2025-05-22  148  
+66067c3c8a1ee09 Brian Norris 2025-05-22  149  	KUNIT_EXPECT_EQ(test, desc->depth, 1);
+66067c3c8a1ee09 Brian Norris 2025-05-22  150  
+66067c3c8a1ee09 Brian Norris 2025-05-22  151  	enable_irq(virq);
+66067c3c8a1ee09 Brian Norris 2025-05-22  152  	KUNIT_EXPECT_EQ(test, desc->depth, 0);
+66067c3c8a1ee09 Brian Norris 2025-05-22  153  
+66067c3c8a1ee09 Brian Norris 2025-05-22 @154  	free_irq(virq, NULL);
+66067c3c8a1ee09 Brian Norris 2025-05-22  155  }
+66067c3c8a1ee09 Brian Norris 2025-05-22  156  
+
+:::::: The code at line 154 was first introduced by commit
+:::::: 66067c3c8a1ee097e9c30e8bbd643b12ba54a6b0 genirq: Add kunit tests for depth counts
+
+:::::: TO: Brian Norris <briannorris@chromium.org>
+:::::: CC: Thomas Gleixner <tglx@linutronix.de>
 
 -- 
 0-DAY CI Kernel Test Service
