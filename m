@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177492;
-	b=g4jd7QyWVhesOyprMS+xwzLhXP2YpwTCmH7tp1uqj0Xs5eN+aUdlGG3EOPIyF3MV0y2U
-	 VXxhSC7y+j8g32bJGGsncm9S8Le/hzgnb0GQMdpMcrE9dmLnb54I+dvy8n+kgpMk013/1
-	 prmYZc8hNeNpC7BAxbooXG6czmzSv0nT91/zSl4Dn4omkspvlU/wCLugc9lIfZk1hhkd6
-	 843aVyy4QtmXKLcCnoNp1pIQtxkE8v35kjHCLHruxXkdSxqMvwiDt9aqvNHJj9sZZUEWU
-	 ydwCJNUzpSFZ8fg0UGcmzND7VHeglWLi44tl9ZIGRF4Anj9uf1RNwg366LXma8tKkPQ==
+	t=1796179960;
+	b=OYP128HcqftMlbvcUxyxh1PLg+pya0YbtP6asrIZwnYDqyNVCQpaO8cYNDiIB53DTRU+
+	 LnBF0DOVq7ge8WXprMaZtmzJmKveke2VBSbsTVDSwrw2o/fn6rPOeIWGWZ3GslBbop2DD
+	 3hkiOewZhJCWJaQWaCunt8LWjIZnj+1UyETe1LTbfbMcpfyQpX9d+I5jBD8NERGTxbxNf
+	 YOTAC+he3bF7YWCbtgzSkFgO5uAu9UR2NGd50/+Jxv7HUpjWJgngHd4YrMeqKVJrQxT0j
+	 TYSf8XI4zaEVWVe7J8NEeZf5AJkFcVwlvDu6zNz7FJUHpI0DpXqkkTzzdD2buneTncw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179960;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=ozxzrgZZwpNQzfy7ux5v82Btez7eUBO58mPVpEh1N80=;
-	b=E1lWx6TGgIJsOIInw0oZHY0JgIT6w/TVDyKRjrj+hpgnat3Z7pQszRARprvTLWhFPcdg
-	 SF/0gISRG5U0Yky4n2ydQv3NR7hmzgEB1hLBCr3MqUjvykb//8nar69VbOi5/MtRc13ya
-	 Ag9Oj+4jmET8kbgL+2qAhVTJKSOMavVfjHEKqNGuKhQl3X8F5/tk343aJ4kRnZj+boV0w
-	 6vnJ9QTAK4NEj8yhEc95QJa8zkwZo0GwacYKzq3KrD7JP46MEWp6iTwZpwOu9pxOsfOmK
-	 5x4jOEJCPF6uGRENHQljbopuSlyrqCd2em2069Py1Hwo0qbjpO2OuVimu+fk7gieHPA==
+	bh=V0Ja2l53doDxZUvFt991r+P//wWITLQax4IQftrK9Vg=;
+	b=CbjjhL5PyuKeWk0wTaEfqJhyqTF80eEc+KPsWYC+pJbLFAX86fkmm/eMzofGQkn3FmjO
+	 f1t8KFq3WB4Am/CFxOtPzveg61B/HiyrUCGUlgK2lHZ0h+Dw68k8ARzEzJToAiizrCXqh
+	 OikXyspSiVw1InrATMgGE83NkZw9SQcj9Dz+TGKi4FDZUXN7n4PUxByTxpxN3/MrN/MR2
+	 gyygvirzGLEaTl2axo/jncGRnkMtq2muHObUABt5gHwrEt/doSgmOUc6Te0nuCFXgMMjg
+	 sgke7zGwH496gR6+QoOXAP9WwIMjDopWR5mMBGvXYsIqmAQMr4FfQi3uDdarO+W/RfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T2+bih8h;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VX81lFJ+;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFCF606A31A
-	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 02:11:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAFCF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4389D606A31A
+	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 02:52:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4389D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T2+bih8h
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VX81lFJ+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796177492; x=1827713492;
+  t=1796179959; x=1827715959;
   h=date:from:to:cc:subject:message-id;
-  bh=ozxzrgZZwpNQzfy7ux5v82Btez7eUBO58mPVpEh1N80=;
-  b=T2+bih8hmF/R4NZVcROvqSJBY3EZLHCMJ5B/JbfMcWjT7f2ForrdbwuB
-   D060BeDHeb2t1+aZgdxhOjdqkdl80RGkHZqJCAoyrG2g8Obk28vpStpSb
-   ZEnWWhLqdsYXnstsvwrrb9Mdq1zWc8Nt1xqPhbjhRIcpV6wMe12lPo3qj
-   Essr0HvcBmFFDJ905XqGm3mIpfZeU9q6d9ncrUXkqft6LJ8tUQYWq9rD2
-   Cx6+7efd9sHDP3RVB17AUxcWojpdnN+NIAHsmiZG4JjN4z37nhdTLIVKe
-   ba0Rcc/EHJMR15M/0khj7e7ULXiDkgko6Ue8upxqeR5Q39LPTq4+wD0Ip
-   g==;
-X-CSE-ConnectionGUID: XaF0eY5DSe+D8M+FlVoUuw==
-X-CSE-MsgGUID: qkRqBJeJTquAcUCmfOZDfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5079960"
+  bh=V0Ja2l53doDxZUvFt991r+P//wWITLQax4IQftrK9Vg=;
+  b=VX81lFJ+l1dlwmhqXjhe232Rh135wQxEWzcfO9sNtu13kwTv6AWs0ZoM
+   CoHVABqjM3udjN63Sj3w4eA+vTyFxzSHQnt1yDJjGkSRlPvwkyZooaJPn
+   Q62dGyWg1lOzrSSaSAckO6CfyKnr3XJT18zKwNzv+0KFxE9ohd4oIF2V8
+   zFzu/2bJmdOVL+OBNQ5Ldw+ciT+/EdVMDb68+xZsEhhzhZLpQxLo9yqQd
+   TcSVzNL7yG3hdt9BhtUff+CsXnU7I0+r53k4cxTADFaOleJhA+io/ovPm
+   Q2CGqde4L91NdtxPhhEIR8KhbPO/vmo/QFgCrZO6pe4tWETzGtgzQjvJt
+   A==;
+X-CSE-ConnectionGUID: fI4kZp6YQT+oK5MxmeSu/w==
+X-CSE-MsgGUID: ASsuQXCSSi2Bb7M4ePmusA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4937999"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5079960"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:11:32 -0800
-X-CSE-ConnectionGUID: +fjPF8OMTkmoBeUaAiNpuA==
-X-CSE-MsgGUID: ixX+RjRlRqa4BOECMKWUBQ==
+   d="scan'208";a="4937999"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:52:38 -0800
+X-CSE-ConnectionGUID: 8x2vciE7SsiDHhQZRLhN5A==
+X-CSE-MsgGUID: xLtwWG3ZSx6+FIp8GpqSsw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13687802"
+   d="scan'208";a="13901397"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 01 Dec 2026 18:11:31 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 01 Dec 2026 18:52:38 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYZoe-000000002dq-2KjZ;
-	Wed, 02 Dec 2026 02:11:28 +0000
-Date: Wed, 02 Dec 2026 03:10:53 +0100
+	id 1xYaSS-000000002g6-0IVM;
+	Wed, 02 Dec 2026 02:52:36 +0000
+Date: Wed, 02 Dec 2026 03:52:10 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/phy/apple/atc.c:2278:9: sparse: warning: Initializer
- entry defined twice
-Message-ID: <20261202030716.JadGrqH6-lkp@intel.com>
+Subject: [linux-next:master 7567/13776]
+ drivers/ufs/host/ufs-starfive.c:264:9: sparse: warning: Initializer entry
+ defined twice
+Message-ID: <20261202035047.I8K6PQXA-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,50 +82,42 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "low confidence static check warning: drivers/phy/apple/atc.c:2278:9: sparse: warning: Initializer entry defined twice"
+:::::: Manual check reason: "low confidence static check warning: drivers/ufs/host/ufs-starfive.c:264:9: sparse: warning: Initializer entry defined twice"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Sven Peter <sven@kernel.org>
-CC: Vinod Koul <vkoul@kernel.org>
-CC: Janne Grunau <j@jannau.net>
-CC: Hector Martin <marcan@marcan.st>
-CC: Philipp Zabel <p.zabel@pengutronix.de>
-CC: Neal Gompa <neal@gompa.dev>
+TO: Minda Chen <minda.chen@starfivetech.com>
+CC: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   693c2e04e3f1d4c59af236e1211b7b8cb165a790
-commit: 8e98ca1e74db2ae051c9b545d42b879efa5a2f6c phy: apple: Add Apple Type-C PHY
-date:   11 months ago
-:::::: branch date: 9 hours ago
-:::::: commit date: 11 months ago
-config: arm64-randconfig-r2311-20261201 (https://download.01.org/0day-ci/archive/20261202/20261202030716.JadGrqH6-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+head:   d138596e9f822033490b2e577ec2ea64f2aa246c
+commit: 715aa02a2de96435dbcffc5481c5bc191c547539 [7567/13776] scsi: ufs: starfive: Add UFS support for StarFive JHB100 SoC
+:::::: branch date: 11 hours ago
+:::::: commit date: 12 days ago
+config: arc-randconfig-r2306-20261130 (https://download.01.org/0day-ci/archive/20261202/20261202035047.I8K6PQXA-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 9.5.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202030716.JadGrqH6-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202035047.I8K6PQXA-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 8e98ca1e74db ("phy: apple: Add Apple Type-C PHY")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261202030716.JadGrqH6-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261202035047.I8K6PQXA-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
-   drivers/phy/apple/atc.c:2026:32: sparse: warning: symbol 'atcphy_dwc3_reset_ops' was not declared. Should it be static?
->> drivers/phy/apple/atc.c:2278:9: sparse: warning: Initializer entry defined twice
-   drivers/phy/apple/atc.c:2279:9: sparse:   also defined here
+>> drivers/ufs/host/ufs-starfive.c:264:9: sparse: warning: Initializer entry defined twice
+   drivers/ufs/host/ufs-starfive.c:265:9: sparse:   also defined here
 
-vim +2278 drivers/phy/apple/atc.c
+vim +264 drivers/ufs/host/ufs-starfive.c
 
-8e98ca1e74db2a Sven Peter 2025-12-14  2276  
-8e98ca1e74db2a Sven Peter 2025-12-14  2277  static const struct of_device_id atcphy_match[] = {
-8e98ca1e74db2a Sven Peter 2025-12-14 @2278  	{ .compatible = "apple,t8103-atcphy" },
-8e98ca1e74db2a Sven Peter 2025-12-14  2279  	{},
-8e98ca1e74db2a Sven Peter 2025-12-14  2280  };
-8e98ca1e74db2a Sven Peter 2025-12-14  2281  MODULE_DEVICE_TABLE(of, atcphy_match);
-8e98ca1e74db2a Sven Peter 2025-12-14  2282  
+715aa02a2de964 Minda Chen 2026-11-12  262  
+715aa02a2de964 Minda Chen 2026-11-12  263  static const struct of_device_id ufs_starfive_pltfm_match[] = {
+715aa02a2de964 Minda Chen 2026-11-12 @264  	{ .compatible = "starfive,jhb100-ufs", },
+715aa02a2de964 Minda Chen 2026-11-12  265  	{ /* sentinel */ }
+715aa02a2de964 Minda Chen 2026-11-12  266  };
+715aa02a2de964 Minda Chen 2026-11-12  267  MODULE_DEVICE_TABLE(of, ufs_starfive_pltfm_match);
+715aa02a2de964 Minda Chen 2026-11-12  268  
 
 -- 
 0-DAY CI Kernel Test Service
