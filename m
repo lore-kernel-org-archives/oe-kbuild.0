@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237547;
-	b=ivcK4NsF4w6z2NIkZ3CAyKs70WHaViFpgDe/FOj0w9KoJEtlODhiORiQ0NYu3RakvOVy
-	 vbKb6MSd0HyR9RvrdUsXO6WM9wOcx1LFmT9IPhpcxvP+7poosFQtJSHZFt7+GzNrOec6J
-	 Bs5t/O3ELIwVLfslXdM4xms+bew5nUn3XPCz9CtwfkNqEhzfTXaRuroKtClQokfI9ASMK
-	 NU90zgIcyL0ejHsDDSa0REcHqe75x0DCs+Of9av4ZTfdmue8GDcdxxta9iJeyBqVWC8ex
-	 2vbem46bkqrKJPnB17ALEjbp2pp8Qnchl68FxtoXuQQ9xmkd48yAq1ia7DHTrDiu4mQ==
+	t=1796237736;
+	b=33e6wuJGx7N5H/Sat0dpn4/gNA5KeyLmY5VUBvfaPCaK+I9eGkQ3HqtdDb4iBvYv4H7Y
+	 EKHGx0dPy7T8A+q6mc2CJkNRMmuhOP2rdc0eJB+pDzZThnUPufeTITQJjCO/rbILJ4/0I
+	 5TXGkFiBrlPazqoL01StF5cMW752VShGwuLUkFl0hvP6q9rIzWQYk7KvEQCkuxt5X+CkV
+	 xwU46FqfcDbT8G90+33eyt4+mAY5wa+aMh5W7dk33kxfXCNbDv4SsHnRfoMnderMNxb9L
+	 MAjjKsY3/vnF3eTMc3tr9LewE0n7amJ9pYsN5VFEbCKked0/ndK01J0xk+qsMyXbPIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237736;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=RuFCOQOoyKIGP4+HAxkU5afrIGspSLmiq/7/pJSMgh0=;
-	b=FdVFCpLrZp2h7h7cUUeSjShNBAyHnnT8SlywCVYjHlaguvlv8vYpSnXNSl56QYdNvghK
-	 KjXTVFCHAy6X47mysBwQ7ACY84hhmbxS6Mc4MB12r2NeVmRP7eHC2XAVET3meGAlOkQuv
-	 xoLwxOOzn/xUm+cqdSkmU3bqd8n08mSncpY7vIGb1gy1ko2zMo7R+CPvr1LRVV8HkyMMJ
-	 Q+um0LZ6QYUMjT5Y3IVqB2SKI6+QDHyh/Hm0vsAqUbmL7dIN1yX6eKyymUmINR49KicHa
-	 VzURFgqJ5l/qgKZNOt4HvoF22mj7NXnMrnjS79PMHH8EM0z5Cs9o5+X7Lod7Ti2bo8A==
+	bh=K2dkHZWWumCURowsKekG+Hx4dsp6yt9n3Ee6w23Pmtk=;
+	b=LQQ+eCT0CzsRbT80LjfQJghZWGOEfZknESWyao27B5apLHjAKoBxGL//nYmxjTCCNdZ5
+	 atvExGkhyRDIadyYEtX3/6rzty52dolzANXFF0Hwai6igc1rlModLxo4+tqYj6bz4BWDx
+	 juwUviBDEeZUNSZ8Nxk9uig2FpukyS9MsgDv5WzHrFUD2D5UPXjDbeN9PLzk7iQUgWqNo
+	 qEyEM8R7b3zAMGcvijJmaoF5vTr79JjqxirAbycU3O1VANV9svYQTjZLXAJDKYnLPu/mU
+	 KYFNmZQ/Wfg3lvg25EAeKEFQLblL06RkWLT76kIdPESmvkDlU9g6cPSr+YsLB4ST4aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eg3Tm4gG;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WZA5V1eE;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B176606A681
-	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 18:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B176606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D925D606A32C
+	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 18:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D925D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eg3Tm4gG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WZA5V1eE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796237543; x=1827773543;
+  t=1796237735; x=1827773735;
   h=date:from:to:cc:subject:message-id;
-  bh=RuFCOQOoyKIGP4+HAxkU5afrIGspSLmiq/7/pJSMgh0=;
-  b=eg3Tm4gG3aRlestVgazVI12spFr6EATlnZdcloqtRhCHW6wNj0uzLEPI
-   LPRvUqf4lDsjHS0wYgkVgmG1hG9afNOBf/Uqm2k3ahIoCtli1kPuv2veu
-   YbLK/jsxDZR+Zf1SlQ/KZVUr1vwouN2wqFe55LwKVraWpGGT+E6XsSbdR
-   fr0xgZA8MXRcJLvoAGvgtIj7p9haYMjXwSZpsA8Ph2ZIeVIQA+oEzFb0T
-   41Fqicvn6WJIKURBMweBe4mEX7NuJkbHukLFjq9zJwZ+CgFzUeeAkTR0s
-   YRtviSKb554tBRXfEqJh98gWbBgtI1EHT+O0J2p9vhlAaeCJFyEN48OvW
-   g==;
-X-CSE-ConnectionGUID: En1kUcGBQQ+uYr9mQzk+mQ==
-X-CSE-MsgGUID: XXgIabz/QeKUtavcqZ2kag==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5086870"
+  bh=K2dkHZWWumCURowsKekG+Hx4dsp6yt9n3Ee6w23Pmtk=;
+  b=WZA5V1eE3QnaU5t0gihxzQWL04vmxmDS08faMMuQn5Nwzx3rAn2WDTg7
+   Nhkj+3ySsL9NE+rIa8bGJn0B2xSfmhSx2ZwKPKL3tes2e6qUR+mcwcFYn
+   WZsg1Z8EfKCDYIPEm+utQMBl6TqTKBLQofyshGxKrEjodxrv3owhA6FG7
+   xFkfKQz3vnetmhJ3iOH3RepUU6OFaH5IKV08dwPTf5t2Mp0XoRphDF15S
+   9f8XXqCwPB85kBygyuDd0WPj/6Mjh+zZXpr2aqyDYr1EvR3EhMVrKEo79
+   jNDVK0HvgO+FCJqcdXIY2QBEKTm8oK2qs/k7W0jrSDH6iWZhqHUJDRNb0
+   A==;
+X-CSE-ConnectionGUID: B7RAUBfjQxmnREoaxLCCGA==
+X-CSE-MsgGUID: I3oQTL80RfesVziWhF2TVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5177763"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5086870"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:52:22 -0800
-X-CSE-ConnectionGUID: JJEwsSlRTsmDYUf5wYbzMw==
-X-CSE-MsgGUID: aCce7p19SqS9zUl/qTxOYA==
+   d="scan'208";a="5177763"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:41:22 -0800
+X-CSE-ConnectionGUID: BEEIjwqXSxKOhXs3xuxMDg==
+X-CSE-MsgGUID: q9YxkYAwRZyybq2kcXOtAQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13572158"
+   d="scan'208";a="13538236"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 02 Dec 2026 10:52:22 -0800
+  by orviesa006.jf.intel.com with ESMTP; 02 Dec 2026 10:41:21 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYpRD-00000000390-1BuS;
-	Wed, 02 Dec 2026 18:52:19 +0000
-Date: Wed, 02 Dec 2026 19:51:31 +0100
+	id 1xYpGY-0000000038Y-3ybV;
+	Wed, 02 Dec 2026 18:41:18 +0000
+Date: Wed, 02 Dec 2026 19:41:00 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/media/platform/amd/isp4/isp4_interface.c:130:20:
- sparse: warning: Initializer entry defined twice
-Message-ID: <20261202194720.d0GzqiLI-lkp@intel.com>
+Subject: drivers/vfio/pci/virtio/main.c:225:10: sparse: warning:
+ Initializer entry defined twice
+Message-ID: <20261202193208.qf5AmB2g-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,79 +81,51 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "low confidence static check warning: drivers/media/platform/amd/isp4/isp4_interface.c:130:20: sparse: warning: Initializer entry defined twice"
+:::::: Manual check reason: "low confidence static check warning: drivers/vfio/pci/virtio/main.c:225:10: sparse: warning: Initializer entry defined twice"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Bin Du <Bin.Du@amd.com>
-CC: Sakari Ailus <sakari.ailus@linux.intel.com>
-CC: Sultan Alsawaf <sultan@kerneltoast.com>
-CC: Svetoslav Stoilov <Svetoslav.Stoilov@amd.com>
-
-Hi Bin,
-
-First bad commit (maybe != root cause):
+TO: Simon Song <xinmengs@nvidia.com>
+CC: Alex Williamson <alex@shazbot.org>
+CC: Jason Gunthorpe <jgg@nvidia.com>
+CC: Danilo Krummrich <dakr@kernel.org>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   3f963696da4447986959d4a25c2ed69433ca3665
-commit: ec4bec227b9d3796cb78af0d3d9bcdd26f0769c5 media: platform: amd: isp4 debug fs logging and more descriptive errors
-date:   7 months ago
+commit: 6a5f427bee12c82beaf13efbd133416da1541c39 vfio/pci: Remove the core dependency on driver data
+date:   8 weeks ago
 :::::: branch date: 17 hours ago
-:::::: commit date: 7 months ago
-config: i386-randconfig-r2307-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202194720.d0GzqiLI-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+:::::: commit date: 8 weeks ago
+config: x86_64-randconfig-2300-20261130 (https://download.01.org/0day-ci/archive/20261202/20261202193208.qf5AmB2g-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202194720.d0GzqiLI-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202193208.qf5AmB2g-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: ec4bec227b9d ("media: platform: amd: isp4 debug fs logging and more descriptive errors")
+| Fixes: 6a5f427bee12 ("vfio/pci: Remove the core dependency on driver data")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261202194720.d0GzqiLI-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261202193208.qf5AmB2g-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/media/platform/amd/isp4/isp4_interface.c:130:20: sparse: warning: Initializer entry defined twice
-   drivers/media/platform/amd/isp4/isp4_interface.c:130:20: sparse:   also defined here
-   drivers/media/platform/amd/isp4/isp4_interface.c:373:23: sparse: warning: Initializer entry defined twice
-   drivers/media/platform/amd/isp4/isp4_interface.c:373:23: sparse:   also defined here
-   drivers/media/platform/amd/isp4/isp4_interface.c:749:16: sparse: warning: Initializer entry defined twice
-   drivers/media/platform/amd/isp4/isp4_interface.c:749:16: sparse:   also defined here
+>> drivers/vfio/pci/virtio/main.c:225:10: sparse: warning: Initializer entry defined twice
+   drivers/vfio/pci/virtio/main.c:227:10: sparse:   also defined here
 
-vim +130 drivers/media/platform/amd/isp4/isp4_interface.c
+vim +225 drivers/vfio/pci/virtio/main.c
 
-4c5feef6a62c22 Bin Du 2026-05-06  122  
-4c5feef6a62c22 Bin Du 2026-05-06  123  static struct isp4if_gpu_mem_info *
-4c5feef6a62c22 Bin Du 2026-05-06  124  isp4if_gpu_mem_alloc(struct isp4_interface *ispif, u32 mem_size)
-4c5feef6a62c22 Bin Du 2026-05-06  125  {
-4c5feef6a62c22 Bin Du 2026-05-06  126  	struct isp4if_gpu_mem_info *mem_info;
-4c5feef6a62c22 Bin Du 2026-05-06  127  	struct device *dev = ispif->dev;
-4c5feef6a62c22 Bin Du 2026-05-06  128  	int ret;
-4c5feef6a62c22 Bin Du 2026-05-06  129  
-4c5feef6a62c22 Bin Du 2026-05-06 @130  	mem_info = kmalloc_obj(*mem_info, GFP_KERNEL);
-4c5feef6a62c22 Bin Du 2026-05-06  131  	if (!mem_info)
-4c5feef6a62c22 Bin Du 2026-05-06  132  		return NULL;
-4c5feef6a62c22 Bin Du 2026-05-06  133  
-4c5feef6a62c22 Bin Du 2026-05-06  134  	mem_info->mem_size = mem_size;
-4c5feef6a62c22 Bin Du 2026-05-06  135  	ret = isp_kernel_buffer_alloc(dev, mem_info->mem_size,
-4c5feef6a62c22 Bin Du 2026-05-06  136  				      &mem_info->mem_handle,
-4c5feef6a62c22 Bin Du 2026-05-06  137  				      &mem_info->gpu_mc_addr,
-4c5feef6a62c22 Bin Du 2026-05-06  138  				      &mem_info->sys_addr);
-4c5feef6a62c22 Bin Du 2026-05-06  139  	if (ret) {
-4c5feef6a62c22 Bin Du 2026-05-06  140  		kfree(mem_info);
-4c5feef6a62c22 Bin Du 2026-05-06  141  		return NULL;
-4c5feef6a62c22 Bin Du 2026-05-06  142  	}
-4c5feef6a62c22 Bin Du 2026-05-06  143  
-4c5feef6a62c22 Bin Du 2026-05-06  144  	return mem_info;
-4c5feef6a62c22 Bin Du 2026-05-06  145  }
-4c5feef6a62c22 Bin Du 2026-05-06  146  
-
-:::::: The code at line 130 was first introduced by commit
-:::::: 4c5feef6a62c22b578344891232872056415a3dd media: platform: amd: Add isp4 fw and hw interface
-
-:::::: TO: Bin Du <Bin.Du@amd.com>
-:::::: CC: Sakari Ailus <sakari.ailus@linux.intel.com>
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  219  
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  220  static struct pci_driver virtiovf_pci_driver = {
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  221  	.name = KBUILD_MODNAME,
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  222  	.id_table = virtiovf_pci_table,
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  223  	.probe = virtiovf_pci_probe,
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  224  	.remove = virtiovf_pci_remove,
+6a5f427bee12c82 Simon Song   2026-10-05 @225  	.driver = { .pm = pm_ptr(&virtiovf_pm_ops) },
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  226  	.err_handler = &virtiovf_err_handlers,
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  227  	.driver_managed_dma = true,
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  228  };
+eb61eca0e8c3efb Yishai Hadas 2023-12-19  229  
 
 -- 
 0-DAY CI Kernel Test Service
