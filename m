@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796189810;
-	b=o8KWMkkkUVXJCPdxT+hpOWjCxucKQ6Bcsd8gzIuCIZiD2nD6+dFW1nM+0QR5StB0bHu6
-	 X54cpTgXGySOG4xkFsvED+C0AZg6zELO+uaigaiWYtArYg6D+5+UcbCz+NP6GDmz2qdKI
-	 Y4SQzvODi3nYJrKlpf9cjON5AUjMyS9TAr3Thc/N/xlrQ8mxqdrMaQCftl7uEflt32JY5
-	 jQUvbsYwNehffE1CYAmvZ8XIDiBa8ETXQ4C9uhIL8svoHO6g3b/3Fqam9VF8nD1xOaKxH
-	 qKaxQutlvwyTNjNvb8CYkSVk+zYMLge2D+oJhCN+IhWATjNu4WfUEoO6O7j0Gi2W+dQ==
+	t=1796191130;
+	b=gzRVUbwakMpx6wNoMXshYIai5rqTbu+SeLSIVPyysKrsya5ywY2tzJXPY1QQIwvAas3j
+	 +SFil0XVlyboyVsaKAOTEgX53+VfL4CvAfiawoRNGYNScNT8xyGs+1gd5K51exeRxTvk5
+	 k5rZvU1KmeNDTnBgk/tHJ31OXnoNLdHnn5KFhtT0HhSjEAuf8PoB5UCEDUL3WXL9sMooN
+	 eZ2P5FZDrTQiCrQ3AApYMyZJfzOZN2qAr4rgkH15Q54gBc7huFNUliOEyMB7MGwPXkByI
+	 +iWfgrZB+7ZJdsRTVFtgNTQK0BRhfzu/u5IrfYlejAfbnuUsokS40sdj9+uwNft0EGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796189810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191130;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=Gf/607+vzTe0a2YgfziEuu8QWwsWCE0deJML6W6FHvY=;
-	b=uRJNcX6083OTYZs9tnuY4w03w0i/2pE23toP9g2fScC7KNU5yScq5LruodiV0qVJI7sq
-	 P+keUogdcRRGpSXdDvmeZy93qc9gqezovzo8Kq+HK30dqnctG3RiQwIW1fMdt+ON+qP8D
-	 BTDYKEXf8MlJ75GDvOqlwu1EdVCNzA4N5wq+Nd5YQpl6+WTP6L1NXx5Thut2YtU0ojPV7
-	 SNBsH7isObIQ6xqmsVuNKDb2/mw/2bZw8Wop4gPBZuA68kBfZBpWiOZHbcVdYKysHxzTx
-	 8t5wJ9M559jlZWfqjp/Jo5Wz955qan7JYQ+6ptKyOz7mB9iHTE9Veu+qDvaOvR+kP1w==
+	bh=RcoaRpGgHmf0jeCtAVtjnHXZOCl4FgYBns427J1CjX4=;
+	b=fia57lDk4R24xVNFkrFghgtZ3ZCY2vj2TxRIpXrcPZs0LE+Vj313Pj1/lSnILpPOwmiu
+	 zno4RTNSG7axBMNyEpvZVKjH0w5VcCesXHrm4R/q687Gw2nSxdSWyjCI8tJ5ViHQ4BCgp
+	 co7JYrgvPoi6a61sexJd1jrqfjnGFelivdXyfbB2wentZydbvjuaSTfL54PVegkP8nuxl
+	 Fy7wk2rhZuwehoyt7cAoy3jFbr/UP2st1jbbPCRvKNfVzdJB0ZESvulVcDW+HqqalxUQ/
+	 1qGC+sY1c+xNCkYsu+xYtWqtRinRa10xzvoxMhDaxDDD5yNc7SfMd7qNBuFukwR0Qfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d4RKk241;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hwOO3Q8y;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E91606A31A
-	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 05:36:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E91606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12788606A31A
+	for <oe-kbuild@lists.linux.dev>; Wed,  2 Dec 2026 05:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12788606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d4RKk241
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hwOO3Q8y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796189807; x=1827725807;
+  t=1796191130; x=1827727130;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=Gf/607+vzTe0a2YgfziEuu8QWwsWCE0deJML6W6FHvY=;
-  b=d4RKk241NCIQIWamBkoc5STCI7bldjN0ecCP+0vlR6LuAvEEpkCXdfcB
-   UKT3oHoZ6IlP/9Mi6xa3ucWFbg74j0KJSdqhDSMild1T6cGinYD1vKamY
-   o3Tqk0Sb9/wxT740tAWiblAjfuY+kdXiwZi5gUJ/poq16mY3sqFJN5REr
-   13l3q1IyZdHzNi8PDtL/56r/g+yV/N2f3iiLLAGnEF1PA1FSbFABl9WDH
-   btBRvbQgSWG76MS6kVcXg/uO2EG6DnAV3C323Wte7m/FkgKvRc56AHcqH
-   Y674s42TnAIwVxAWI4rmx8gEDOu7FcouMchZYlBtpkMUoTmxZLGm2EL5e
-   Q==;
-X-CSE-ConnectionGUID: VLoUBCVHRKu9GcPRPY9Few==
-X-CSE-MsgGUID: qj88PMACSzWmgHnghc9l3g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5109504"
+  bh=RcoaRpGgHmf0jeCtAVtjnHXZOCl4FgYBns427J1CjX4=;
+  b=hwOO3Q8ySIwx5w2yzEMBvVKQNe5v6AofeTiUjTm2jPTqVXHo/nwueRrn
+   x0PwgDSQT0RDAK58h+AG6l2Z7P/PLm+P5r3XvvvBmHdG0q/o68T49nKCC
+   bSOfSzZOmrDtAcSCnUuiXw9xci1mu2Wgh1qm0IEJStLmVrrldVaIMFDSp
+   +qXueoTJaiqtPGNKNSeiLRjbQLk7VzLxLwtHJEdmxp/nh6LttdrJG0BBp
+   LfdS8QrdB9VPy/JTniwoW9rbNVMj4jLUA7URW9tndHgkkAsLa4Eu9OSOL
+   wD3roKekqTYdXsCPORRPlc0b4a9adFoUjzt99PrOIc/30GU3G/eWRW6Zw
+   A==;
+X-CSE-ConnectionGUID: 7P26xcUaRYuCVk4iWLkV0A==
+X-CSE-MsgGUID: vXTCok4AQT2moltydd5dFA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5008832"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5109504"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 21:36:47 -0800
-X-CSE-ConnectionGUID: N45spc7RRhe4EzW3fA/2Xg==
-X-CSE-MsgGUID: kmGpHbc5Rh+x+UXsHz7QOA==
+   d="scan'208";a="5008832"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 21:58:49 -0800
+X-CSE-ConnectionGUID: /Lg4SRJEQVO7cPPs53cHPQ==
+X-CSE-MsgGUID: PgN4dIe8TK27ARWUO1AWmA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13220636"
+   d="scan'208";a="13599641"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 01 Dec 2026 21:36:46 -0800
+  by orviesa001.jf.intel.com with ESMTP; 01 Dec 2026 21:58:47 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYd1H-000000002n4-3huL;
-	Wed, 02 Dec 2026 05:36:43 +0000
-Date: Wed, 2 Dec 2026 06:36:42 +0100
+	id 1xYdMb-000000002pC-1kPR;
+	Wed, 02 Dec 2026 05:58:45 +0000
+Date: Wed, 2 Dec 2026 06:57:53 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
 Subject: Re: [PATCH v7 05/14] nvme-keyring: link addtional keyring into .nvme
  keyring
-Message-ID: <20261202063410.ZST29aaT-lkp@intel.com>
+Message-ID: <20261202065309.Fox0PFPW-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -123,55 +123,81 @@ patch link:    https://lore.kernel.org/r/20261126-dhchap-keyring-v4-v7-5-ee438ff
 patch subject: [PATCH v7 05/14] nvme-keyring: link addtional keyring into .nvme keyring
 :::::: branch date: 6 days ago
 :::::: commit date: 6 days ago
-config: openrisc-randconfig-2200-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202063410.ZST29aaT-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 15.3.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202063410.ZST29aaT-lkp@intel.com/reproduce)
+config: i386-randconfig-2003-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202065309.Fox0PFPW-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202065309.Fox0PFPW-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261202063410.ZST29aaT-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261202065309.Fox0PFPW-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   or1k-linux-ld: drivers/nvme/host/fabrics.o: in function `nvme_keyring_unlink':
->> include/linux/nvme-keyring.h:50: multiple definition of `nvme_keyring_unlink'; drivers/nvme/host/sysfs.o:include/linux/nvme-keyring.h:50: first defined here
-   or1k-linux-ld: drivers/nvme/target/configfs.o: in function `nvme_keyring_unlink':
->> include/linux/nvme-keyring.h:50: multiple definition of `nvme_keyring_unlink'; drivers/nvme/host/sysfs.o:include/linux/nvme-keyring.h:50: first defined here
+   In file included from drivers/nvme/host/tcp.c:15:
+   include/linux/nvme-keyring.h:47:5: warning: no previous prototype for 'nvme_keyring_unlink' [-Wmissing-prototypes]
+      47 | int nvme_keyring_unlink(struct key *keyring)
+         |     ^~~~~~~~~~~~~~~~~~~
+   drivers/nvme/host/tcp.c: In function 'nvme_tcp_alloc_admin_queue':
+>> drivers/nvme/host/tcp.c:2419:70: error: passing argument 1 of 'nvme_tls_psk_default' from incompatible pointer type [-Wincompatible-pointer-types]
+    2419 |                         pskid = nvme_tls_psk_default(ctrl->opts->host->nqn,
+         |                                                      ~~~~~~~~~~~~~~~~^~~~~
+         |                                                                      |
+         |                                                                      char *
+   include/linux/nvme-keyring.h:30:61: note: expected 'struct key *' but argument is of type 'char *'
+      30 | static inline key_serial_t nvme_tls_psk_default(struct key *keyring,
+         |                                                 ~~~~~~~~~~~~^~~~~~~
+>> drivers/nvme/host/tcp.c:2419:33: error: too few arguments to function 'nvme_tls_psk_default'
+    2419 |                         pskid = nvme_tls_psk_default(ctrl->opts->host->nqn,
+         |                                 ^~~~~~~~~~~~~~~~~~~~
+   include/linux/nvme-keyring.h:30:28: note: declared here
+      30 | static inline key_serial_t nvme_tls_psk_default(struct key *keyring,
+         |                            ^~~~~~~~~~~~~~~~~~~~
+   include/linux/nvme-keyring.h: At top level:
+   include/linux/nvme-keyring.h:43:12: warning: 'nvme_keyring_link' defined but not used [-Wunused-function]
+      43 | static int nvme_keyring_link(struct key *keyring)
+         |            ^~~~~~~~~~~~~~~~~
+   include/linux/nvme-keyring.h:39:20: warning: 'nvme_keyring_name' defined but not used [-Wunused-function]
+      39 | static const char *nvme_keyring_name(void)
+         |                    ^~~~~~~~~~~~~~~~~
 
 
-vim +50 include/linux/nvme-keyring.h
+vim +/nvme_tls_psk_default +2419 drivers/nvme/host/tcp.c
 
-83137991c123807 Hannes Reinecke 2026-11-26  22  
-9d77eb52778499a Hannes Reinecke 2023-08-24  23  #else
-62eb89323cb08f1 Hannes Reinecke 2025-02-24  24  static inline struct key *nvme_tls_psk_refresh(struct key *keyring,
-83137991c123807 Hannes Reinecke 2026-11-26  25  		const char *hostnqn, const char *subnqn, u8 hmac_id,
-62eb89323cb08f1 Hannes Reinecke 2025-02-24  26  		u8 *data, size_t data_len, const char *digest)
-62eb89323cb08f1 Hannes Reinecke 2025-02-24  27  {
-83137991c123807 Hannes Reinecke 2026-11-26  28  	return ERR_PTR(-EOPNOTSUPP);
-62eb89323cb08f1 Hannes Reinecke 2025-02-24  29  }
-501cc6f4aca8dc0 Hannes Reinecke 2023-08-24  30  static inline key_serial_t nvme_tls_psk_default(struct key *keyring,
-501cc6f4aca8dc0 Hannes Reinecke 2023-08-24  31  		const char *hostnqn, const char *subnqn)
-501cc6f4aca8dc0 Hannes Reinecke 2023-08-24  32  {
-501cc6f4aca8dc0 Hannes Reinecke 2023-08-24  33  	return 0;
-501cc6f4aca8dc0 Hannes Reinecke 2023-08-24  34  }
-9d77eb52778499a Hannes Reinecke 2023-08-24  35  static inline key_serial_t nvme_keyring_id(void)
-9d77eb52778499a Hannes Reinecke 2023-08-24  36  {
-9d77eb52778499a Hannes Reinecke 2023-08-24  37  	return 0;
-9d77eb52778499a Hannes Reinecke 2023-08-24  38  }
-83137991c123807 Hannes Reinecke 2026-11-26  39  static const char *nvme_keyring_name(void)
-83137991c123807 Hannes Reinecke 2026-11-26  40  {
-83137991c123807 Hannes Reinecke 2026-11-26  41  	return NULL;
-83137991c123807 Hannes Reinecke 2026-11-26  42  }
-83137991c123807 Hannes Reinecke 2026-11-26  43  static int nvme_keyring_link(struct key *keyring)
-83137991c123807 Hannes Reinecke 2026-11-26  44  {
-83137991c123807 Hannes Reinecke 2026-11-26  45  	return 0;
-83137991c123807 Hannes Reinecke 2026-11-26  46  }
-83137991c123807 Hannes Reinecke 2026-11-26  47  int nvme_keyring_unlink(struct key *keyring)
-83137991c123807 Hannes Reinecke 2026-11-26  48  {
-83137991c123807 Hannes Reinecke 2026-11-26  49  	return 0;
-83137991c123807 Hannes Reinecke 2026-11-26 @50  }
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2409  
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2410  static int nvme_tcp_alloc_admin_queue(struct nvme_ctrl *ctrl)
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2411  {
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2412  	int ret;
+be8e82caa68599 Hannes Reinecke 2023-08-24  2413  	key_serial_t pskid = 0;
+be8e82caa68599 Hannes Reinecke 2023-08-24  2414  
+363895767fbfa0 Hannes Reinecke 2024-07-22  2415  	if (nvme_tcp_tls_configured(ctrl)) {
+adf22c520b5ec4 Hannes Reinecke 2023-08-24  2416  		if (ctrl->opts->tls_key)
+adf22c520b5ec4 Hannes Reinecke 2023-08-24  2417  			pskid = key_serial(ctrl->opts->tls_key);
+e88a7595b57f2a Hannes Reinecke 2025-02-24  2418  		else if (ctrl->opts->tls) {
+83137991c12380 Hannes Reinecke 2026-11-26 @2419  			pskid = nvme_tls_psk_default(ctrl->opts->host->nqn,
+be8e82caa68599 Hannes Reinecke 2023-08-24  2420  						      ctrl->opts->subsysnqn);
+be8e82caa68599 Hannes Reinecke 2023-08-24  2421  			if (!pskid) {
+be8e82caa68599 Hannes Reinecke 2023-08-24  2422  				dev_err(ctrl->device, "no valid PSK found\n");
+ef184b8844bf98 Guixin Liu      2023-12-31  2423  				return -ENOKEY;
+be8e82caa68599 Hannes Reinecke 2023-08-24  2424  			}
+be8e82caa68599 Hannes Reinecke 2023-08-24  2425  		}
+363895767fbfa0 Hannes Reinecke 2024-07-22  2426  	}
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2427  
+be8e82caa68599 Hannes Reinecke 2023-08-24  2428  	ret = nvme_tcp_alloc_queue(ctrl, 0, pskid);
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2429  	if (ret)
+ef184b8844bf98 Guixin Liu      2023-12-31  2430  		return ret;
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2431  
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2432  	ret = nvme_tcp_alloc_async_req(to_tcp_ctrl(ctrl));
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2433  	if (ret)
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2434  		goto out_free_queue;
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2435  
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2436  	return 0;
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2437  
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2438  out_free_queue:
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2439  	nvme_tcp_free_queue(ctrl, 0);
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2440  	return ret;
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2441  }
+3f2304f8c6d6ed Sagi Grimberg   2018-12-03  2442  
 
 -- 
 0-DAY CI Kernel Test Service
