@@ -1,74 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293490;
-	b=EKcOGC3/r25nIj8rDgJLQvRci0LP8Hqlxx5qVOAJQyeOEWe9h8A/K6GTf1LNCPuNsB7w
-	 yYdFymdiishdHa9Wyio9ozEUwVQhOPYFO28OK2GLNJm3lQ42hgM9K0MVxXsT+ebcbw4R3
-	 AcazePAvxMKsZoLSEReEwm7EaX/fx5GbwDDod5O4uTYYK4wwtEvRbLlOcVeC4khvOUqez
-	 wZwM1Fizgc7UF2+4KLFIDhGI5LVLiXZmEQGhceDzorAR726oJnW5/pvCT5E3QX2JZmL7d
-	 Y/0Fz+MKHBjnkvODNOSlbZDuq/pGkSPp/6gQvLpuMJcxK8UhYY1/7sprLdPRcGiMDeA==
+	t=1796297101;
+	b=aqtlsvqlEoAABHDuROBvwp06zz+nQ2P8OzYJRXCL4sBj1Lz6HkOLYAGiDgngAyrQgdkB
+	 tHhqZsQ5p8hVddwN92dKRsSrTKgSb2+L3kJQX2MYVeh5YsRO6SZHNhzNRD+yJmgzJMhQE
+	 r0S7wumipeUvW55TrGulfzdO7QY185KpcrFeDWIQQ6GilKpJTnRm8p4jugEbHKxQOVtUp
+	 Ldj7BojEt/D5ORB9/ICFnXRSK+lmVAdCVHHCh+6pHT82xp7weX+dhFAwYAcJATVzsLyUH
+	 QleMq4qFFTNIBTkyOOiswo+UDMtwT7r8O1bGSHir0yQQatxBjTOHFPz2YT0rvXWy1yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297101;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=Cf5EyG9/Np+WgA3XB3oXR+5Z4gGU3oyQZalu+lxmJyA=;
-	b=bWTyOstAbjg8Su8JO8auNdkCUku2M0y2G9ghQN9QCHP/8RkBhFlzftXQrNz1lXkWABGp
-	 S04FPRYeCJFmcQsbZp4cHgTM2vr6Ot4I58qElF9dg+pE8Qe8CYt9xQQhnIT/UwyIqYW8C
-	 4LWsy++Maf4j5xZO4tUfW6P8y2jUh+bb+6Boofaa23CPyNxAn1SEXLsdLH3aLcDfiC0vz
-	 +wUVi8VOqgp1mGH3XyYNSSjlADWW8rmUqCJQAfQlzFypzEId/aGCwWZO2tV/+M5KKsM2U
-	 D2bJfanmhC2lh0s57OGWVKi6EC2BDjG5KEtQ1yldTZbapWZ9ejCYRCFnh1KPLfsyNHw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=x0cJbhq2UeTdfKcgbIZQWFafgwUQwCdl59WdAkYE+CY=;
+	b=S1SD1xwiz2QBDHW99VpqRx2cG29zzRVlbnauS+6qHkUYzkjyNRLYCeRaFGBCUiw0fiH0
+	 mTKPSgElCipnHJ1eEvmr6tgiWoVWyRqQb1w+jix6JHpp4Lf3OxtFyHBPKdWt7ByMrLhm0
+	 IvoKwgU4t6CD8mleMh4Eb5R5SLPiVJTsTaourHiG/I6OBSU6lzteH7AndaZz2Hn9swlxn
+	 L6mvC/x2DT7AzD2CuicEobotjlFjqU90jLytaL/hW2NMIiA8wd5/gwkKtjY8XL9V/ze52
+	 8deJILkC6O5bCpSICs1ADdA/JZ+aD9weJvVzazP2jd9dC883k6XuaAeldCCYW9MIkuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DRkqd66o;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FzJKLKbW;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE09606A339
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 10:24:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE09606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A4A606A322
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 11:25:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A4A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DRkqd66o
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FzJKLKbW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796293490; x=1827829490;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=Cf5EyG9/Np+WgA3XB3oXR+5Z4gGU3oyQZalu+lxmJyA=;
-  b=DRkqd66oRHZgjINYTUJbKBScmDnj3IpjVKuZsEv8YdKQ7GHi/tX5t+z0
-   M+vZNTb2H46gwLFscVENW7TJypRn6ZkJ+fhwWwm2G2DkL4RF8vHJWde3G
-   o5QnwupojIv6cgZR+EyxlSe8IDwh9dhQu3DO43fWsHsHtAGggxQiqwyja
-   yayct0o5P1LOl+3d04FZWCyWDoANHU/3AdRky4Y6knFmEjjjuy/3tSVH2
-   gHUurOjdZQeA4GqoUpo9xAzx+O2zwz5jfFwhIj3WNUV/t+ZOndLcg+CjM
-   BrxttftO9OuBk9rlIQefzaQVEYVplix0b7oMwwNexSHwtDtUbnXwLxgNx
+  t=1796297101; x=1827833101;
+  h=date:from:to:cc:subject:message-id;
+  bh=x0cJbhq2UeTdfKcgbIZQWFafgwUQwCdl59WdAkYE+CY=;
+  b=FzJKLKbWH2r9QsawKxZueJ7Jmhwz892XIv0pRP81/+ebv+C0U/ogzhJv
+   luCkbcxN7piV3G7hs8ZB+WzwsoAw2mQDGQbcMMV9LKd+RsPqckGxO92Rc
+   ZNpP6yvgW4yrfGg51nHPQ0XMK2+k97+/7VhygKCUZjao3kfwS3Mzd5aP2
+   IQHWBFB3wKV7v805KL/ozCVmcpeeGRoHRGZhRfwhFzmQvFxcmQnEQgJEA
+   17L6lObsuiSSz8VhYrzjZ+pmz6wVqz3tK2qmRh41k2KHknLO9FwwO2WbY
+   4XSuYEijEMzgBG3waaGcW5B663hQ/I/SXZujU2QgPUXuOdHlAyiZebwAE
    Q==;
-X-CSE-ConnectionGUID: ir6aaOsDTkC70coeVBN4Vg==
-X-CSE-MsgGUID: GPtcQvlTRZWzGeZmNFm8MA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5353235"
+X-CSE-ConnectionGUID: 6xICrJo6TcCF9SDpG8AmtQ==
+X-CSE-MsgGUID: CMmseIKbQpKzERQ7oVQ2qQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5167526"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5353235"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:24:50 -0800
-X-CSE-ConnectionGUID: Tat8m64vRrmeVjfiTAOByg==
-X-CSE-MsgGUID: pJbOqSBsR967a1azyL2enA==
+   d="scan'208";a="5167526"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:25:00 -0800
+X-CSE-ConnectionGUID: b5IAMrPVRouq0BeSqRNWhQ==
+X-CSE-MsgGUID: rlnMWutmQW2hY6Mcw72wig==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14333272"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 02:24:48 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="13990751"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa003.fm.intel.com with ESMTP; 03 Dec 2026 03:25:00 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ3zZ-00000001hOj-3LVs;
-	Thu, 03 Dec 2026 10:24:45 +0000
-Date: Thu, 3 Dec 2026 18:24:03 +0800
+	id 1xZ4vp-000000003hi-2tqv;
+	Thu, 03 Dec 2026 11:24:57 +0000
+Date: Thu, 03 Dec 2026 12:24:24 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: Re: [PATCH v1 2/2] wifi: mt76: add boundary check to array accesses
-Message-ID: <20261203181603.SqccV1qy-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: [drm-xe:drm-xe-next 2/3] drivers/gpu/drm/xe/xe_debugfs.c:124
+ inject_mempage_offline_trigger() warn: curly braces intended?
+Message-ID: <20261203121636.kCEpxQcM-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -77,168 +79,65 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-:::::: 
-:::::: Manual check reason: "too many reports for this commit"
-:::::: 
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
-CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261202081806.1297416-2-anthony.liu@mediatek.com>
-References: <20261202081806.1297416-2-anthony.liu@mediatek.com>
-TO: Anthony Liu <anthony.liu@mediatek.com>
-TO: anthony.liu@mediatek.com
-CC: Emery.Hsin@mediatek.com
-CC: Jb.Tsai@mediatek.com
-CC: Leon.Yen@mediatek.com
-CC: Litien.Chang@mediatek.com
-CC: Quan.Zhou@mediatek.com
-CC: Ryder.Lee@mediatek.com
-CC: Sean.Wang@mediatek.com
-CC: kun.wu@mediatek.com
-CC: linux-wireless@vger.kernel.org
-CC: lorenzo@kernel.org
-CC: nbd@nbd.name
+CC: intel-xe@lists.freedesktop.org
+TO: Tejas Upadhyay <tejas.upadhyay@intel.com>
+CC: Arvind Yadav <arvind.yadav@intel.com>
 
-Hi Anthony,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on wireless-next/main]
-[also build test ERROR on wireless/main linus/master v7.4-rc5 next-20261202]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Anthony-Liu/wifi-mt76-add-boundary-check-to-array-accesses/20261202-161806
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next.git main
-patch link:    https://lore.kernel.org/r/20261202081806.1297416-2-anthony.liu%40mediatek.com
-patch subject: [PATCH v1 2/2] wifi: mt76: add boundary check to array accesses
-:::::: branch date: 18 hours ago
-:::::: commit date: 18 hours ago
-config: x86_64-rhel-9.4-rust (https://download.01.org/0day-ci/archive/20261203/20261203181603.SqccV1qy-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203181603.SqccV1qy-lkp@intel.com/reproduce)
+tree:   https://gitlab.freedesktop.org/drm/xe/kernel.git drm-xe-next
+head:   9aebc8e322508d912451d9904b124bad09fa8dae
+commit: b2d368d1b266e6a4d0e0b400106847e8b4100c1f [2/3] drm/xe/vram: don't let firmware-confirmed permanent bad pages decay back in
+:::::: branch date: 3 hours ago
+:::::: commit date: 5 hours ago
+config: csky-randconfig-2200-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203121636.kCEpxQcM-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 10.5.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203181603.SqccV1qy-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261203121636.kCEpxQcM-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+smatch warnings:
+drivers/gpu/drm/xe/xe_debugfs.c:124 inject_mempage_offline_trigger() warn: curly braces intended?
 
-   In file included from drivers/net/wireless/mediatek/mt76/mmio.c:6:
->> drivers/net/wireless/mediatek/mt76/mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
-   3 errors generated.
---
-   In file included from drivers/net/wireless/mediatek/mt76/mt76x0/usb.c:10:
-   In file included from drivers/net/wireless/mediatek/mt76/mt76x0/mt76x0.h:20:
-   In file included from drivers/net/wireless/mediatek/mt76/mt76x0/../mt76x02.h:12:
->> drivers/net/wireless/mediatek/mt76/mt76x0/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt76x0/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt76x0/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
-   3 errors generated.
---
-   In file included from drivers/net/wireless/mediatek/mt76/mt76x2/eeprom.c:9:
-   In file included from drivers/net/wireless/mediatek/mt76/mt76x2/mt76x2.h:23:
-   In file included from drivers/net/wireless/mediatek/mt76/mt76x2/../mt76x02.h:12:
->> drivers/net/wireless/mediatek/mt76/mt76x2/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt76x2/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt76x2/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
-   3 errors generated.
---
-   In file included from drivers/net/wireless/mediatek/mt76/mt7921/mac.c:7:
-   In file included from drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h:7:
-   In file included from drivers/net/wireless/mediatek/mt76/mt7921/../mt792x.h:10:
-   In file included from drivers/net/wireless/mediatek/mt76/mt7921/../mt76_connac_mcu.h:7:
-   In file included from drivers/net/wireless/mediatek/mt76/mt7921/../mt76_connac.h:7:
->> drivers/net/wireless/mediatek/mt76/mt7921/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt7921/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt7921/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
-   3 errors generated.
---
-   In file included from drivers/net/wireless/mediatek/mt76/mt7925/mac.c:7:
-   In file included from drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h:7:
-   In file included from drivers/net/wireless/mediatek/mt76/mt7925/../mt792x.h:10:
-   In file included from drivers/net/wireless/mediatek/mt76/mt7925/../mt76_connac_mcu.h:7:
-   In file included from drivers/net/wireless/mediatek/mt76/mt7925/../mt76_connac.h:7:
->> drivers/net/wireless/mediatek/mt76/mt7925/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt7925/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
->> drivers/net/wireless/mediatek/mt76/mt7925/../mt76.h:1364:35: error: use of undeclared identifier 'dev'
-    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-         |                                          ^~~
-   3 errors generated.
+vim +124 drivers/gpu/drm/xe/xe_debugfs.c
 
-
-vim +/dev +1364 drivers/net/wireless/mediatek/mt76/mt76.h
-
-f6e1f59885dae5a Lorenzo Bianconi  2021-08-08  1344  
-0b82a8e8024b34c Lorenzo Bianconi  2019-09-13  1345  int mt76_queues_read(struct seq_file *s, void *data);
-8f410a8bfde5591 Lorenzo Bianconi  2018-09-20  1346  void mt76_seq_puts_array(struct seq_file *file, const char *str,
-8f410a8bfde5591 Lorenzo Bianconi  2018-09-20  1347  			 s8 *val, int len);
-17f1de56df05122 Felix Fietkau     2017-11-21  1348  
-17f1de56df05122 Felix Fietkau     2017-11-21  1349  int mt76_eeprom_init(struct mt76_dev *dev, int len);
-c7c682100cec97b Rosen Penev       2025-09-11  1350  int mt76_eeprom_override(struct mt76_phy *phy);
-a6342c31ab3b2cf Christian Marangi 2023-10-18  1351  int mt76_get_of_data_from_mtd(struct mt76_dev *dev, void *eep, int offset, int len);
-a1f57685fe85167 Christian Marangi 2023-10-18  1352  int mt76_get_of_data_from_nvmem(struct mt76_dev *dev, void *eep,
-a1f57685fe85167 Christian Marangi 2023-10-18  1353  				const char *cell_name, int len);
-17f1de56df05122 Felix Fietkau     2017-11-21  1354  
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1355  struct mt76_queue *
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1356  mt76_init_queue(struct mt76_dev *dev, int qid, int idx, int n_desc,
-2e420b88ca86e33 Lorenzo Bianconi  2023-10-20  1357  		int ring_base, void *wed, u32 flags);
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1358  static inline int mt76_init_tx_queue(struct mt76_phy *phy, int qid, int idx,
-2e420b88ca86e33 Lorenzo Bianconi  2023-10-20  1359  				     int n_desc, int ring_base, void *wed,
-2e420b88ca86e33 Lorenzo Bianconi  2023-10-20  1360  				     u32 flags)
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1361  {
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1362  	struct mt76_queue *q;
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1363  
-7be6fd96d4367b4 Anthony Liu       2026-12-02 @1364  	if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-7be6fd96d4367b4 Anthony Liu       2026-12-02  1365  		return -EINVAL;
-7be6fd96d4367b4 Anthony Liu       2026-12-02  1366  
-2e420b88ca86e33 Lorenzo Bianconi  2023-10-20  1367  	q = mt76_init_queue(phy->dev, qid, idx, n_desc, ring_base, wed, flags);
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1368  	if (IS_ERR(q))
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1369  		return PTR_ERR(q);
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1370  
-91990519298e231 Lorenzo Bianconi  2020-11-11  1371  	phy->q_tx[qid] = q;
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1372  
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1373  	return 0;
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1374  }
-b1cb42add6d6056 Lorenzo Bianconi  2020-11-11  1375  
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03   98  
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03   99  static ssize_t inject_mempage_offline_trigger(struct file *f,
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  100  					      const char __user *ubuf,
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  101  					      size_t size, loff_t *pos)
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  102  {
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  103  	struct xe_device *xe = file_inode(f)->i_private;
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  104  	struct xe_tile *tile = xe_device_get_root_tile(xe);
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  105  	struct xe_vram_region *vr = tile->mem.vram;
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  106  	u64 pfn;
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  107  	int ret;
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  108  
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  109  	if (!vr)
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  110  		return -ENODEV;
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  111  
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  112  	ret = kstrtou64_from_user(ubuf, size, 0, &pfn);
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  113  	if (ret)
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  114  		return ret;
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  115  
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  116  	if (!xe_fault_mempage_offline())
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  117  		return size;
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  118  
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  119  	xe_warn(xe, "Page offlining test interface accessed. Notice: Offlined or reserved memory pages cannot be reclaimed dynamically. A driver rebind (unbind and bind loop) is required post-test to clean up.\n");
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  120  	if (pfn == 0)
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  121  		return xe_ttm_vram_inject_fault(xe) ?: size;
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  122  
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  123  	/* User provided PFN - convert to DPA and inject */
+b2d368d1b266e6a Tejas Upadhyay 2026-12-02 @124  		return xe_ttm_vram_handle_addr_fault(xe, pfn << PAGE_SHIFT, false) ?: size;
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  125  }
+6ef3eb10aea4260 Tejas Upadhyay 2026-09-03  126  
 
 -- 
 0-DAY CI Kernel Test Service
