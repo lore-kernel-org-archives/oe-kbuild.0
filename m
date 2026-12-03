@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302745;
-	b=lRQljJyy6+LE3FNu/Ypsi9kf53n+Z5EBWVz11Qw2J5yFe3PN4kGo/buSI2WZeGqr4T7w
-	 b8+fKpROUqs8SzOkwBuLZ2zBCOFb6XcOGcYwjRf3L+MPEeH5juB82AVk4oNFCtenhTLEv
-	 H6tXBVnvgCopHWKL9F+m+qkTebIVAIr1c6OeAYrWER4leQQxUbC+49RCkwHWJBhQn5fcL
-	 TdBh0oItM83ZS1nS0fUJouX9ivt7uREk6Zp7VAjSK5f9a+El4eXeYc7YJStD+PyzfsN5g
-	 xr4O7fY3c/UDRjtBXECVY8V+VzsLZl3fZxJSqVvxA03eFXs4DX9xHIWaTfUg6SVmAng==
+	t=1796304605;
+	b=xHV1PxBfb5BKAAwgoGFkf48CHukvWw2/T7eiqrr4qke6V/SSIZcaSZIipBYbaUBaVnRZ
+	 ssSvLmhhDQfEBgZOXviunRu+RTO92mrVAEkyeRgtKqykm9Y0XBMxK+u3bbB0x1mPT+rFu
+	 tRTjSGg2P3c57iRvlZLMmG94ilkqBX6PIoHu7IWIdJMpq2i1KIHIvjlWyqpR10Pdr6NTy
+	 rjR2W/R6S7vtTAjdlAAlFKjuHtpiTbMm8UEgzuo1AdjbvQRHHOaCoFvqlh4EhuXYlJbRK
+	 NYWSaJxgeHTEQ3sCvN8cxek9vE/J/Jry1svhOXHbjWp9AxPNpVk40HsBo7jufPdt0IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304605;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=ALIgIW9sZoE1Te/iBoDhFXlZ7pYwNi8iinjKJU7wLfM=;
-	b=wIj92EX0wcL6ED8DYXSN9Yw6DX+7huLqmu6M3LoXFEarkWYwIyw0uvebus8spSA/LT+7
-	 1oDQf76k02yCbuk55QiDzX/DsaHd1eU3incdnD10Xw7eJ/A7P7FhrEprrfotGgkBSUP31
-	 gG707NPmSZAh52VehMSnDHh2Z0g3LFmfWd9aGr8Xt3AVl4656q/K8cXDDCGQZR9W7JBD6
-	 ImEFACTlB8dnwRZnWCasyguoG+ywcYBjcMO/wVSxpIkhc6Xz1UXOpEIcpj9JqXQ4Z/wiy
-	 T6zHbbTuQAPwDToIrxOxwKw0rms0h7liIpbJx7y1h/fz+oASeqZwxNtsc+16gcrk1uQ==
+	bh=6/z36Te7QapTEyatwXM+8Aw8biUvUnet4W5CMG7E6VE=;
+	b=ltRXoa6cPl4la3P8R1FssAil6KoB5OMGhEM9K0L9WsTZ5LpkeNlp/LPtYJlrvEgWN6an
+	 RtvnzweFf4+rqpOjNtdcqugg6vCmX/K4XQp8C2GUYJYPxDRwxKbbUJaRafnYH7O6V0H4f
+	 DYlARKJ6Laej3foPAva0ZTxtF3Js/RmW8xIpQIqcWBArEmtIW/DHNtYvWUVHReTjpDCb9
+	 ZH1YCkLCE8sryJ6OzfOiGoPUxtc+1Bxp+pWR97pqIH4tIxKyt8JbVdUef/eAokyIB9wWh
+	 R1/VK0jEIb7O71L7hd4x821JGfCvNvk8dofe+oS7fT/B/HBppVniExJlepk68QbGy7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OHt1wpj9;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bjl0X7Re;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3307606A322
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 12:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3307606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC99B606A32D
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 13:30:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC99B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OHt1wpj9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bjl0X7Re
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796302744; x=1827838744;
+  t=1796304606; x=1827840606;
   h=date:from:to:cc:subject:message-id;
-  bh=ALIgIW9sZoE1Te/iBoDhFXlZ7pYwNi8iinjKJU7wLfM=;
-  b=OHt1wpj9vdNkbXIwgBO7T+5YLvLEVHzTJmeHBKltWj6k4ZJ9c1TL/T3x
-   fxynuYeW/hNeocZv8zcO1U45WfanC7S3LkNqLbcFe2X0uAuYeSmAgvG3N
-   cSGZQZJqfvBXlPf214DPbsDTFyhYEfem97tIiulQZWgfHo97PX/ticvkX
-   2a4DtDcGucXVxoPqUBjxP9PUZzAL71gZ38Ni16hCNTyRw9e+aqzeVuVIh
-   a2wLnUNk8ojFlniDaI018h/hyAvBDkp83o7bZqFdDZrgSZCoUhnrVnePe
-   BeUzAtJGoVyxI7N8Y21sqQ0pK+HRg2SOtNuOjDEu84B3sITYTjLs+XkD2
-   A==;
-X-CSE-ConnectionGUID: T0eppCrbRlGjpn+qn3F0TQ==
-X-CSE-MsgGUID: 2JTeOCBGS3Gefl+6/6hnkA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5159942"
+  bh=6/z36Te7QapTEyatwXM+8Aw8biUvUnet4W5CMG7E6VE=;
+  b=bjl0X7ReKjnMB6OmyK0V0g0XkTOhaPaCKSCCqv1PZU0hPLmPuaf2ptVT
+   HmKHPwnYLbNMVAa508F5yI5dD9nRoHLjd8foCWTINoN6leN7mKwXDfSFd
+   dqz5Mvf25nKBsP2pP07CqIF54HLu7aB+OgRPF50rposAla+8chAwn/DmZ
+   JZyUP9UQCuJMLQCTO//g6cYvDE2bEDfM9ToV3e53pTLuWyfmYFZnwJ0bE
+   lvllcHF3+ne/SAAyecXqhLwHdchIQKSsu2+y6J7Ee9UmwRS1cGS9I1nwX
+   imGgd2H16+mqviIGqFKaYYcxPVULO6KfQL+wqbOVNxBLR/3yn9MdGQJF8
+   Q==;
+X-CSE-ConnectionGUID: FA4zUpNJRT+YmqGmoOfpSA==
+X-CSE-MsgGUID: cSC7CY8uTHqo5qMGMaaDEQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5170542"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5159942"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:59:04 -0800
-X-CSE-ConnectionGUID: bT+BfOOXT+SjkOYRTh/irw==
-X-CSE-MsgGUID: G1m+EV7zT7S+avSefAM8Qg==
+   d="scan'208";a="5170542"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 05:30:05 -0800
+X-CSE-ConnectionGUID: DHl1KFfuQouSz8m01Fgg5Q==
+X-CSE-MsgGUID: hAuh9yiIQEK7ycZseRdibw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="15780866"
+   d="scan'208";a="14078800"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 03 Dec 2026 04:59:02 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 03 Dec 2026 05:30:04 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ6Oq-000000003kh-2Q9X;
-	Thu, 03 Dec 2026 12:59:00 +0000
-Date: Thu, 03 Dec 2026 13:58:58 +0100
+	id 1xZ6sr-000000003lQ-1gsh;
+	Thu, 03 Dec 2026 13:30:01 +0000
+Date: Thu, 03 Dec 2026 14:29:59 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/nvdimm/ramdax.c:208:9: sparse: sparse: Initializer
- entry defined twice
-Message-ID: <20261203135738.xliwiQe8-lkp@intel.com>
+Subject: fs/btrfs/tests/zoned-tests.c:61:21: sparse: sparse:
+ Initializer entry defined twice
+Message-ID: <20261203143006.xYFN6mGi-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -87,40 +87,100 @@ Precedence: list
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-CC: Ira Weiny <ira.weiny@intel.com>
+TO: Naohiro Aota <naohiro.aota@wdc.com>
+CC: David Sterba <dsterba@suse.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 43bc0aa19a2174d8eec711d9f3bf941a7b81373c nvdimm: allow exposing RAM carveouts as NVDIMM DIMM devices
-date:   1 year, 1 month ago
+commit: 1ba19a6ea9f27ea383560d3ead6d8f5b773aff33 btrfs: tests: zoned: add tests cases for zoned code
+date:   8 months ago
 :::::: branch date: 12 hours ago
-:::::: commit date: 1 year, 1 month ago
-config: x86_64-randconfig-r2311-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203135738.xliwiQe8-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+:::::: commit date: 8 months ago
+config: hexagon-randconfig-r2307-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203143006.xYFN6mGi-lkp@intel.com/config)
+compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203135738.xliwiQe8-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203143006.xYFN6mGi-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 43bc0aa19a21 ("nvdimm: allow exposing RAM carveouts as NVDIMM DIMM devices")
+| Fixes: 1ba19a6ea9f2 ("btrfs: tests: zoned: add tests cases for zoned code")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203135738.xliwiQe8-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203143006.xYFN6mGi-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/nvdimm/ramdax.c:208:9: sparse: sparse: Initializer entry defined twice
-   drivers/nvdimm/ramdax.c:209:9: sparse:   also defined here
+>> fs/btrfs/tests/zoned-tests.c:61:21: sparse: sparse: Initializer entry defined twice
+   fs/btrfs/tests/zoned-tests.c:61:21: sparse:   also defined here
 
-vim +208 drivers/nvdimm/ramdax.c
+vim +61 fs/btrfs/tests/zoned-tests.c
 
-43bc0aa19a2174d Mike Rapoport (Microsoft  2025-10-26  205) 
-43bc0aa19a2174d Mike Rapoport (Microsoft  2025-10-26  206) #ifdef CONFIG_OF
-43bc0aa19a2174d Mike Rapoport (Microsoft  2025-10-26  207) static const struct of_device_id ramdax_of_matches[] = {
-43bc0aa19a2174d Mike Rapoport (Microsoft  2025-10-26 @208) 	{ .compatible = "pmem-region", },
-43bc0aa19a2174d Mike Rapoport (Microsoft  2025-10-26  209) 	{ },
-43bc0aa19a2174d Mike Rapoport (Microsoft  2025-10-26  210) };
-43bc0aa19a2174d Mike Rapoport (Microsoft  2025-10-26  211) #endif
-43bc0aa19a2174d Mike Rapoport (Microsoft  2025-10-26  212) 
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   39  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   40  static int test_load_zone_info(struct btrfs_fs_info *fs_info,
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   41  			       const struct load_zone_info_test_vector *test)
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   42  {
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   43  	struct btrfs_block_group *bg __free(btrfs_free_dummy_block_group) = NULL;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   44  	struct btrfs_chunk_map *map __free(btrfs_free_chunk_map) = NULL;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   45  	struct zone_info AUTO_KFREE(zone_info);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   46  	unsigned long AUTO_KFREE(active);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   47  	int ret;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   48  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   49  	bg = btrfs_alloc_dummy_block_group(fs_info, test->bg_length);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   50  	if (!bg) {
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   51  		test_std_err(TEST_ALLOC_BLOCK_GROUP);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   52  		return -ENOMEM;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   53  	}
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   54  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   55  	map = btrfs_alloc_chunk_map(test->num_stripes, GFP_KERNEL);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   56  	if (!map) {
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   57  		test_std_err(TEST_ALLOC_EXTENT_MAP);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   58  		return -ENOMEM;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   59  	}
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   60  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04  @61  	zone_info = kcalloc(test->num_stripes, sizeof(*zone_info), GFP_KERNEL);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   62  	if (!zone_info) {
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   63  		test_err("cannot allocate zone info");
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   64  		return -ENOMEM;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   65  	}
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   66  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   67  	active = bitmap_zalloc(test->num_stripes, GFP_KERNEL);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   68  	if (!zone_info) {
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   69  		test_err("cannot allocate active bitmap");
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   70  		return -ENOMEM;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   71  	}
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   72  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   73  	map->type = test->raid_type;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   74  	map->num_stripes = test->num_stripes;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   75  	if (test->raid_type == BTRFS_BLOCK_GROUP_RAID10)
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   76  		map->sub_stripes = 2;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   77  	for (int i = 0; i < test->num_stripes; i++) {
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   78  		zone_info[i].physical = 0;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   79  		zone_info[i].alloc_offset = test->alloc_offsets[i];
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   80  		zone_info[i].capacity = ZONE_SIZE;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   81  		if (zone_info[i].alloc_offset && zone_info[i].alloc_offset < ZONE_SIZE)
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   82  			__set_bit(i, active);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   83  	}
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   84  	if (test->degraded)
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   85  		btrfs_set_opt(fs_info->mount_opt, DEGRADED);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   86  	else
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   87  		btrfs_clear_opt(fs_info->mount_opt, DEGRADED);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   88  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   89  	ret = btrfs_load_block_group_by_raid_type(bg, map, zone_info, active,
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   90  						  test->last_alloc);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   91  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   92  	if (ret != test->expected_result) {
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   93  		test_err("unexpected return value: ret %d expected %d", ret,
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   94  			 test->expected_result);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   95  		return -EINVAL;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   96  	}
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   97  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   98  	if (!ret && bg->alloc_offset != test->expected_alloc_offset) {
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04   99  		test_err("unexpected alloc_offset: alloc_offset %llu expected %llu",
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04  100  			 bg->alloc_offset, test->expected_alloc_offset);
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04  101  		return -EINVAL;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04  102  	}
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04  103  
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04  104  	return 0;
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04  105  }
+1ba19a6ea9f27ea Naohiro Aota 2026-02-04  106  
 
 -- 
 0-DAY CI Kernel Test Service
