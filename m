@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796337690;
-	b=CA5pWrGkdOGUGTYylSCeDRo6gQopdxYrTYsrYVPnYU9djx1aJZ7Fk4VwxDMZPUW8AUQH
-	 KHBowxy5MU7bPKZ9LX0FWzLsWjH1f1HWr74Pv8iprwW214EqPshwopRedxEd7AmL2cwtT
-	 apN5lwGFHmhh+/bQ7OFp4Mxej+vwxV1t998XoAla8j0eoJLrFR/o7EiOCRh/liku1Lt1v
-	 ywUCx5+Pp4VVXwtaE6fOKlYIj3gD1rVfen9YP+0HsT2plbt0zB2SfniApvcrjImkTzItk
-	 pAKqZm4OCkIA4KIt8qEfSEJ55R1HpcXvfokHxb8VFZlavy96GaWLpY75amPMk0z/ugg==
+	t=1796338349;
+	b=htWm8/Vf+UrRB3z7EHhgQfEqIllFcfjCUIZ9HDHmWGDhJqivy5xnFhuLXKxtzZvIGJ2j
+	 ArF3+BOEOd+EAz1/QQAd2ZI1LmppMCdV2kC//3pyW9vauRfYwa3heNX+CtEHD+mveYUCX
+	 fZFmAE5feP3WeZ+fDAT376xg0+Gxhz3ITE+4UT/fwjLXBe54QnPhSYjZV6vhD7wIzwBxl
+	 GKL1YKP8IIFup/w4V+nIxC6REd4BNFB5f1y0z5icJlbB6jRVQ5L4DiJNC80mKnrP8j1Nb
+	 hmSwpo236ljQg+gC8mbgld+iVZxC6bxR36lNOzsArFwHDGRtmbRWaD87dyscT4ttO2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796337690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338349;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=u86rzlF5ceMsWktku4byCS6WfHm7UqZzBx/rPjcdmZw=;
-	b=Oj36v7RzHeDEHAEjoh744/19BSLequdR0xbo3O5TEJ0RFfaaFD59V9WsU1gUeh0GyKT0
-	 c3cY9NJ4XAm2obaa95SvCe77P8JmhENKfgrKb/68DLsSOOTPJqrV/pCQ7yfUm34lFx6ZV
-	 qcOXHXg15SsnyeAwHHziiGcQabiINaus6rHP8JtbLdSu+/7W4QUWMJUXdVOtdc8t6W77C
-	 c1A7MMYvzKJG0ZlEv5Ekaxu3MxrB6FveeXUFa3vC+6frn8lU9uG61gSef2RwwwVzxv+c+
-	 V/EbeBdz8LaIL8giomKJHywRVBMVTVVsu67Uu1gSPSBdxAkuqjo+w4y95TKNJD/sFlA==
+	bh=9/uDkVHWAaKwvgMZijvpDK15FvEQuNThmCTTfp3pbA0=;
+	b=4AE10aMCwQzO1+dedx4X/7CTpxTRNwM1z0VLA/U14VXN9JLO4dvvzykdRs2Nu68z10m7
+	 5ysWDNoX1B9oicxHi5sGze20tVlC3Uoj7m7/JVnFrGX9RYaBm+Qz8yy5GoduK9RQijWWx
+	 luZxJbcBdbp8EtfFmhL3AgiJZihHog2yEBHRmtiKl+ixTlN5CJBmufsg+Ay8TtJ/jQ5w7
+	 XNZwxRfdMMYGzEhk9Ei89pzg04Wif+qSTSAPOyawaCUsrfufIyiWdpbwYv3Au7B1MRz+y
+	 DJ6Acg5KVR13p2Ubeym9/F/wuGbWKtMYX/kmUpR47Uu0TC+sJLe0RTbBoX1LVHASOQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=icRLDsJp;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AgIGklDy;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A447C606A33D
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 22:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A447C606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D32606A32F
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 22:52:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D32606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=icRLDsJp
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AgIGklDy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796337690; x=1827873690;
+  t=1796338350; x=1827874350;
   h=date:from:to:cc:subject:message-id;
-  bh=u86rzlF5ceMsWktku4byCS6WfHm7UqZzBx/rPjcdmZw=;
-  b=icRLDsJpDIMHhLwZa8XAb6smFpm6XEAMJRKmxcDkEglwXLJuVHUUHa0Z
-   +Ph7WdzYh5K4tay6Gzxy29uDbBsTA3z1bY0QZTa8zsY9gzJuJOU48lF09
-   /5DeUVNcVFrbZZv5jnkd9xp3jIQef57lkzSC9ZJ5doR9Ubre/61LAl49D
-   edqEXPTBSw4h3inr1G+rxVxN1sAQpDvEATxYmqKHT0kiSf4Fk6ohjkotb
-   nYSPVk8avBpzmA81/J3pq+fcnL1y5So9PymC4h4foT2vb5bLzvScHduum
-   7yzCqjHLBteHk+iXTbXzPAvX+aJ3DLnt5/1P/CA20+WSUVowQ3tdLrfOI
-   w==;
-X-CSE-ConnectionGUID: KUofYF9eQ0eBUNygJjfYvQ==
-X-CSE-MsgGUID: E+eOgHdoT/KEh56bGBRH1g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5250017"
+  bh=9/uDkVHWAaKwvgMZijvpDK15FvEQuNThmCTTfp3pbA0=;
+  b=AgIGklDyKqVEId9Vl55RHCbesxMvcQ/t9rTWRsPx7NnKzMgcJlIY2DxY
+   QqxBMbbrcQ1BbNRynMgJ0OAsJsd68ThcQxOkXolhN1vFtKpGtdr7WYaAU
+   FYSOQZWTrN5AnnLV5TnnFJNSzM8zauA2CsUhbbZDoa6Gm0ANqBbIT1Iu0
+   L03SPqJgYoLzH1vUKBoZfRccy0u43oiRbP4ZyEAalvijLO+yKGB1ZAoUu
+   y0RncdKxkR9SvO23WUEWIGX5P0QhuPskx7HlLM3lVC1Z/RU7BzW+rJzZ5
+   vERWA+8pUb9719SoD5A8L6HAr5U43cybSCEE1YNfyCmwgXf0NWVTtlTII
+   g==;
+X-CSE-ConnectionGUID: ojyX86F/S1e0VWsXpc/pHA==
+X-CSE-MsgGUID: PDQmOpxoSQyIKIk9nl1sPg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5225508"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5250017"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:41:29 -0800
-X-CSE-ConnectionGUID: F2Sy1eMiTS+UeQS6MstsxQ==
-X-CSE-MsgGUID: sSqZ69JNTm+2mVQ9dtPzCA==
+   d="scan'208";a="5225508"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:52:29 -0800
+X-CSE-ConnectionGUID: 55lkLYT/ROaoDeMgpxEd+g==
+X-CSE-MsgGUID: WgdR3iy+Rji+IEUHQS1csg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14231687"
+   d="scan'208";a="14212616"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 03 Dec 2026 14:41:28 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 03 Dec 2026 14:52:28 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZFUT-00000000400-3VlV;
-	Thu, 03 Dec 2026 22:41:25 +0000
-Date: Thu, 03 Dec 2026 23:40:40 +0100
+	id 1xZFf8-0000000040C-03b2;
+	Thu, 03 Dec 2026 22:52:26 +0000
+Date: Thu, 03 Dec 2026 23:52:02 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [linux-next:master 6219/15362]
- drivers/clk/mediatek/clk-mt8189-scp.c:60:9: sparse: sparse: Initializer entry
- defined twice
-Message-ID: <20261203233117.TKX84rRj-lkp@intel.com>
+Subject: [linux-next:master 11930/15362]
+ drivers/pinctrl/qcom/pinctrl-molokai.c:1701:9: sparse: sparse: Initializer
+ entry defined twice
+Message-ID: <20261203234531.Rz9mksPX-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -87,39 +87,38 @@ Precedence: list
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: "Louis-Alexis Eyraud" <louisalexis.eyraud@collabora.com>
-CC: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-CC: "Irving-CH Lin" <irving-ch.lin@mediatek.com>
+TO: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+CC: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
 head:   0b5bb03d26a268f2606e3f574b277a1105136328
-commit: e87051328cf23217e04236ceb6ee2ae72f6ddc45 [6219/15362] clk: mediatek: Add MT8189 scp clock support
+commit: 9a8c5283696715329c3397cfc7902b109fa2cc26 [11930/15362] pinctrl: qcom: Add Molokai TLMM driver
 :::::: branch date: 3 hours ago
-:::::: commit date: 2 weeks ago
-config: m68k-randconfig-r2308-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203233117.TKX84rRj-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 10.5.0
+:::::: commit date: 4 days ago
+config: riscv-randconfig-r2304-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203234531.Rz9mksPX-lkp@intel.com/config)
+compiler: riscv64-linux-gcc (GCC) 9.5.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203233117.TKX84rRj-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203234531.Rz9mksPX-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203233117.TKX84rRj-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203234531.Rz9mksPX-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/clk/mediatek/clk-mt8189-scp.c:60:9: sparse: sparse: Initializer entry defined twice
-   drivers/clk/mediatek/clk-mt8189-scp.c:61:9: sparse:   also defined here
+>> drivers/pinctrl/qcom/pinctrl-molokai.c:1701:9: sparse: sparse: Initializer entry defined twice
+   drivers/pinctrl/qcom/pinctrl-molokai.c:1702:9: sparse:   also defined here
 
-vim +60 drivers/clk/mediatek/clk-mt8189-scp.c
+vim +1701 drivers/pinctrl/qcom/pinctrl-molokai.c
 
-e87051328cf23217 Louis-Alexis Eyraud 2026-09-04  57  
-e87051328cf23217 Louis-Alexis Eyraud 2026-09-04  58  static const struct of_device_id of_match_clk_mt8189_scp[] = {
-e87051328cf23217 Louis-Alexis Eyraud 2026-09-04  59  	{ .compatible = "mediatek,mt8189-scp-clk", .data = &scp_mcd },
-e87051328cf23217 Louis-Alexis Eyraud 2026-09-04 @60  	{ .compatible = "mediatek,mt8189-scp-i2c-clk", .data = &scp_iic_mcd },
-e87051328cf23217 Louis-Alexis Eyraud 2026-09-04  61  	{ /* sentinel */ }
-e87051328cf23217 Louis-Alexis Eyraud 2026-09-04  62  };
-e87051328cf23217 Louis-Alexis Eyraud 2026-09-04  63  MODULE_DEVICE_TABLE(of, of_match_clk_mt8189_scp);
-e87051328cf23217 Louis-Alexis Eyraud 2026-09-04  64  
+9a8c5283696715 Venkat Yadlapati 2026-11-26  1699  
+9a8c5283696715 Venkat Yadlapati 2026-11-26  1700  static const struct of_device_id molokai_tlmm_of_match[] = {
+9a8c5283696715 Venkat Yadlapati 2026-11-26 @1701  	{ .compatible = "qcom,molokai-tlmm",},
+9a8c5283696715 Venkat Yadlapati 2026-11-26  1702  	{},
+9a8c5283696715 Venkat Yadlapati 2026-11-26  1703  };
+9a8c5283696715 Venkat Yadlapati 2026-11-26  1704  MODULE_DEVICE_TABLE(of, molokai_tlmm_of_match);
+9a8c5283696715 Venkat Yadlapati 2026-11-26  1705  
 
 -- 
 0-DAY CI Kernel Test Service
