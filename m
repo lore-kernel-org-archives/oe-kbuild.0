@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796332587;
-	b=IvlPDPtwBMHNQ3bLD6t0coz1KieA54xQPW/MpU+Ka1ZByKtOe7aX5xJ6XQ9jFqnQwf0a
-	 wYjZjhWoaihmv3CgXXrx1Gi0XN6/nVAfXku75TqupQ2XccaYR243/EtClL48u3ZDE3dT9
-	 JLcS0uVoR8DaJePPgyZDF5zZXbL8dm3PdQNi8qoDFwRl3sR9NV2DfUkack2jdM1Ou3Alk
-	 9jNn6rtLpCjNAyLOUj95NqnLa9X5LJkbsKJv+OSHC4DdYzgH2JFX/Dy3hXP3JqjNSwWhX
-	 ZqaEGgmIOc+OiCUkU22+fWtp4glXUET1vPoeOWCxwlJmjK5WhHNp43emtYS9xCFmL+Q==
+	b=OyXPsT/jAhcutM0/wMVNA8TCleGBLZfkE2f85wtg9Gg7vJk1/3N3gTerWvc/MKHu5nJM
+	 geKNQsz1QZRKYgntYBi2Fk2GQ9GEKjUjmsFKaKQ8AAHduOyk5/zYuT7tenm66vtkJptlJ
+	 aNr38Bi5RyqjrVBWJ9E2/nuunq5C4rne7KFBCw6Pcgg1UKlEKuUmll81HiI0WyrrQLwpY
+	 OrS3nkJNkEkaPR+yruHhprYPFAznaPPtdZxe/3C6gMA2n5RZ3axtygfcCtoKcVupzW1nG
+	 cJDVHJG0QSmZXOxMHrhUPzDpAKfeXnl3TUWhcDmpgCcVKOtJq3EGajb7qbY9P7uiKIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796332587;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=Bt5leteXgqdQUmmU5gQuqP7N5LeyHZ8XkdLrr3f1E7Q=;
-	b=WEhqXL9c2eqEbiYsYwlZFXhaZffM4DiUGuOhsi0ut5FcFdJeZAm++nRsTpqJcz86ZEH3
-	 dYTqweFxr7k+Crxk9ysunyvnVQkh2j1kEu3GTAtAZinb6mwVh706oXCDAu1rE0/HnH2yF
-	 PM/l/Jq4IlApJy3MFHhMq6/Pyrd85wjkdp9UPgFBIA8thSp6mdg8t7kSffqLJdJ/uuqjc
-	 FYyhNxkuNzpT1XX8T1e3QRue7YCYn219T5NGBYb04aeIrucION80fPWSP9MhZjEyHyJWb
-	 suFtXSo9Br0byAsoPYfQzmAWJgye89oACgKKKyV3mJid2lHRlAZlINSml+12MdJ7X6Q==
+	bh=QUFXpirafYE25vl4fvwe1SOtsH3VAGx52ud6QkMPhL0=;
+	b=UMaEDpH9Q5QdlWxvd60MfjhxW2kDU7bX+dKHUHKKOOlrAT0OYKoQjFY4g+Szd1lt24Hs
+	 jC/ITzn25ipg3HUrZOMXp0Xa5kaOy98N+JW+R5kn78iylpkLrAlkvNfBg0w3keNo1RA1+
+	 nQ9zuqfvXAeaj7XdhfcwrBUg4836SgEAjti/u0RuATYoXuoICWCbFbSzs1sFLbo45EavW
+	 u40fe4ntR0Sf+vTADhGizAiTDYZLua9R31GtmRSoFcgNh40CWqbcm6V6iKjWLofSa223x
+	 WVB2iK+GbwBPqojbhTHpDnJy/JmVqt5GQjNjlHYx0jIhvq6J5AD76SntQjaW7qCSrHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q7xswXoU;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ApsNfbUm;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EA1606A32C
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 21:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28EA1606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBFD606A322
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 21:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FBFD606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q7xswXoU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ApsNfbUm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796332587; x=1827868587;
   h=date:from:to:cc:subject:message-id;
-  bh=Bt5leteXgqdQUmmU5gQuqP7N5LeyHZ8XkdLrr3f1E7Q=;
-  b=Q7xswXoUZXcMnqJUIHAMdBeFHx8zBieUX0xyVxqn7MYv8S2sbTv8if39
-   t8zWMnC1LjtxiKXBuONVPEiqg1ErD9qpRMp9CB8Bcw1rtbiaY/myMKRJW
-   D9n35UfsCv7R2c2YuiwaFiWsrzLqfj4bt5UYPnRAVZzvmrtMoV/3nc/cd
-   tYbZgTj157mu+L8ZB1/hO6kMyF9nLqIEloxS5+9NpB6i/63ll5oZ//7Sn
-   vQwhfKW0B2+Nwz5FarhrpYdVKZ2gYtXO8kE19XxVUSV8KthqP8tnzNcNI
-   exNLOakimLhePmGdf32A5JMT7wA/Zz+JKyzPqnDR1gfiDLJETBNQpo7mk
-   Q==;
-X-CSE-ConnectionGUID: jk4SJ2MUTOuyekud4+nJew==
-X-CSE-MsgGUID: lDHf+cG7R5CgW/G8NsVBEA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5324928"
+  bh=QUFXpirafYE25vl4fvwe1SOtsH3VAGx52ud6QkMPhL0=;
+  b=ApsNfbUm0zFZr06UpuES2oegXCjtY7y3ed/v5r62F633d5jGRBuLctfo
+   lc3x7kzbwvEmLPTuRoqJJv3BVzmLnSvUpJJ8tgukarALnx6Wo8yPdWbto
+   VAVOozYvZbZWEX1Rdpgi3Iw+qmUpIptxC6SDbY8lwzZn1NEJAweUzZy5O
+   1eOe7fQHrMItK95Ioiq5AUQYGZ+Vqi4Ma5EgdU+48kWeDnBcHLMGBRzFd
+   Y6QHR5JuAgW0euphXovOBp9wpgCIhf6/vLYhMI3lonKcL3E2Ug/bAFCZI
+   2i2MeoFpiQyJ/F7xCHQfc3ytUFaPYSHOccKO+MvsMNStSYaBLJ0dL0D3V
+   w==;
+X-CSE-ConnectionGUID: 0CngEYMAStmA/U9bz4RZQg==
+X-CSE-MsgGUID: Z/+JMyDBSl662YrYUS4J8w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5304348"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5324928"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:16:26 -0800
-X-CSE-ConnectionGUID: HRcuCg32QcGHoFWNzrYjjw==
-X-CSE-MsgGUID: nOTn2BSXQvS/+IxVLSCeQw==
+   d="scan'208";a="5304348"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:16:26 -0800
+X-CSE-ConnectionGUID: UqQ5BBg/RI2hI4qEHh/o5g==
+X-CSE-MsgGUID: qsv2epziRuGRF70FEuKtHw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13948466"
+   d="scan'208";a="13733471"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 03 Dec 2026 13:16:24 -0800
+  by orviesa005.jf.intel.com with ESMTP; 03 Dec 2026 13:16:25 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZEAA-000000003xw-3eiT;
+	id 1xZEAA-000000003xy-3paW;
 	Thu, 03 Dec 2026 21:16:22 +0000
-Date: Thu, 03 Dec 2026 22:16:22 +0100
+Date: Thu, 03 Dec 2026 22:16:19 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/iio/accel/bma220_spi.c:32:9: sparse: sparse:
+Subject: drivers/pmdomain/qcom/cpr.c:1710:9: sparse: sparse:
  Initializer entry defined twice
-Message-ID: <20261203221504.5thSCCxz-lkp@intel.com>
+Message-ID: <20261203220821.DiGj0P8h-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -87,39 +87,49 @@ Precedence: list
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Petre Rodan <petre.rodan@subdimension.ro>
-CC: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+TO: Rosen Penev <rosenp@gmail.com>
+CC: Ulf Hansson <ulf.hansson@linaro.org>
+
+Hi Rosen,
+
+First bad commit (maybe != root cause):
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   007722b8211f7b34fdf21b1e6a9c32497633ea29
-commit: 4a719f182674d30f060dde7414ba7d265fb0388c iio: accel: bma220: add open firmware table
-date:   1 year, 1 month ago
+commit: a6112de8f4a05bb10f62868990f47fb7169acd60 pmdomain: qcom: cpr: add COMPILE_TEST support
+date:   8 months ago
 :::::: branch date: 4 hours ago
-:::::: commit date: 1 year, 1 month ago
-config: m68k-randconfig-r2302-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203221504.5thSCCxz-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 10.5.0
+:::::: commit date: 8 months ago
+config: powerpc64-randconfig-r2303-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203220821.DiGj0P8h-lkp@intel.com/config)
+compiler: powerpc64-linux-gcc (GCC) 10.5.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203221504.5thSCCxz-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203220821.DiGj0P8h-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 4a719f182674 ("iio: accel: bma220: add open firmware table")
+| Fixes: a6112de8f4a0 ("pmdomain: qcom: cpr: add COMPILE_TEST support")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203221504.5thSCCxz-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203220821.DiGj0P8h-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/iio/accel/bma220_spi.c:32:9: sparse: sparse: Initializer entry defined twice
-   drivers/iio/accel/bma220_spi.c:33:9: sparse:   also defined here
+>> drivers/pmdomain/qcom/cpr.c:1710:9: sparse: sparse: Initializer entry defined twice
+   drivers/pmdomain/qcom/cpr.c:1711:9: sparse:   also defined here
 
-vim +32 drivers/iio/accel/bma220_spi.c
+vim +1710 drivers/pmdomain/qcom/cpr.c
 
-bf2a5600a3ebc9 Tiberiu Breana 2016-05-05  30  
-4a719f182674d3 Petre Rodan    2025-10-05  31  static const struct of_device_id bma220_of_spi_match[] = {
-4a719f182674d3 Petre Rodan    2025-10-05 @32  	{ .compatible = "bosch,bma220" },
-4a719f182674d3 Petre Rodan    2025-10-05  33  	{ }
-4a719f182674d3 Petre Rodan    2025-10-05  34  };
-4a719f182674d3 Petre Rodan    2025-10-05  35  MODULE_DEVICE_TABLE(of, bma220_of_spi_match);
-4a719f182674d3 Petre Rodan    2025-10-05  36  
+bf6910abf54871b drivers/power/avs/qcom-cpr.c Niklas Cassel 2019-11-29  1708  
+bf6910abf54871b drivers/power/avs/qcom-cpr.c Niklas Cassel 2019-11-29  1709  static const struct of_device_id cpr_match_table[] = {
+bf6910abf54871b drivers/power/avs/qcom-cpr.c Niklas Cassel 2019-11-29 @1710  	{ .compatible = "qcom,qcs404-cpr", .data = &qcs404_cpr_acc_desc },
+bf6910abf54871b drivers/power/avs/qcom-cpr.c Niklas Cassel 2019-11-29  1711  	{ }
+bf6910abf54871b drivers/power/avs/qcom-cpr.c Niklas Cassel 2019-11-29  1712  };
+bf6910abf54871b drivers/power/avs/qcom-cpr.c Niklas Cassel 2019-11-29  1713  MODULE_DEVICE_TABLE(of, cpr_match_table);
+bf6910abf54871b drivers/power/avs/qcom-cpr.c Niklas Cassel 2019-11-29  1714  
+
+:::::: The code at line 1710 was first introduced by commit
+:::::: bf6910abf54871b0e976e52f56fb3b3dd1b90e48 power: avs: Add support for CPR (Core Power Reduction)
+
+:::::: TO: Niklas Cassel <niklas.cassel@linaro.org>
+:::::: CC: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
 -- 
 0-DAY CI Kernel Test Service
