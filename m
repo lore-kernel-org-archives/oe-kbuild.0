@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796338350;
-	b=IMIRwAJnUog23/JYQIeOfmk8FNeLPX323pbIyw60TyEeWXtOzqLEBYWUIaOQTt1dicZY
-	 4vwI7O6FqQLbpOtIjQ7pnilv88UgQXb4ItfW8d/yX3Tu1G5N++F5I7OwkiZSnHeiZMFLf
-	 B+8mCkU5rDyMCOmKWNuqFMksyl2YyU9kMwUFT06RY1BjszB/wJTSE/ftoa7ahVWhaP2IQ
-	 fc0CcdWvB1UynJKzQQT0zYzdW0jJDaW1S/zBYf4X+s5fxZVSZ+SyvfRr0tzQQ+4xIvgUT
-	 2m/FWlWAmqzajGS6ctE7TT0wHIxixNCEH+BInx4xRHY3XIO5uWmpAgaccm6dynbqo7g==
+	b=xsldAZG0ulsB2Nv3lumuvvt8lO3vlVzMdqegrzMIQBqGRtSCsSgao+P9ge+FNlmPCVUQ
+	 8x77RrrEru1tx9T9BSk2ewGIPORV6iO0jHgESrQdc8m0ri2Pt3jEqqXvV9WnThqDOemqB
+	 2eG9R+YJjf/LaxUz5Cg8b7Xe0La6pP+jX7TdvfYz1lqW3DBPaDTzRF7ojQrnVEBK9ZwQw
+	 st5BHf/3cgzIOGrX/o1OT7h9rbk36DHecPM8FNQZ+ka7etL+OgB7xcHU+su2T4fnPQ+5g
+	 loV+cjnIbXUKSG2pRbLTu1+kLnwGxzmxJAZGLc9bGKMR4TExGDY17pfhVDSaREUCZKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796338350;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=7kVkGBPAzVKaf6nBkcyq7kLmBKIhZjxaPC8PB7FdAHA=;
-	b=TB83M2NgVl8/tar5UypJ7dRc3b9xNcUaE2bCJ/2eYQBKg2mMFEWQNGVn8Oe35ReWg8YT
-	 xCyFQcj94NtwtqWbyfDRhUS2VDyK6tKQLDxWo3nJkFkPY5yinIyp7LMpoi9iitbm50Ndy
-	 S5gZEFLrn+l5XV4qG0dC7vOzl2x/oLYwNu8xUds+vw+E0pxQH74MnQV3cw7qyx/4YcC9Z
-	 f42Z0fx+XOM9G2978C9M2grvKEsYkRRDSj3ZJnp6zugIbRjwYtqHEh2H2Ktftfps+cH3/
-	 EC2s16IuppBdgQHtvg/bRSdgtD6e7dnSeH8qH1SNl2/QxcLkiI0aC474h0hWw5SiHcw==
+	bh=cb8vu7Oalq6hH4zZVB33Wk6AIyBZP5pSR56Bh793vDU=;
+	b=xCN1i58ONJN0kBXdH/jwvDP7tqQodMIrxZvMbnItLUHQG2FZxWmQtNLTHSjPuvoVsrf7
+	 H9WMKyWvkkWV1Tp+yuX6ewkb1PY8xPMqYaXjLJoP5Lif+54/XSKODaiQz2cPV2hx08T4/
+	 hu1zFXjgZ+BvbhOOjRQKc99+wcs016cHCYdfU7fsaN8Gn3hsd9h0uwPHdfpXNzBHIR1/O
+	 hysEGJGTAfFotoQG2HbFSo3Fo2KmM3WJ/rg0T7GgwKAnvhw2ahbqKCSaEMQjVt7Svx7Hz
+	 b7W0mKEmCG9Id2+gcnoFb/kRb8wsHCnV+gOZ/Hit3GX++KqBr+JFGfaraIi/m+tbL+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YEVzHfsn;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kUBMR+hM;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B87606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9EE606A32F
 	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 22:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06B87606A336
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F9EE606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YEVzHfsn
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kUBMR+hM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796338350; x=1827874350;
   h=date:from:to:cc:subject:message-id;
-  bh=7kVkGBPAzVKaf6nBkcyq7kLmBKIhZjxaPC8PB7FdAHA=;
-  b=YEVzHfsnnRDF1Kmu1d5uzYtn4DFMnLuxQtuJLVhmw4RTHf9bvjx3mc+C
-   7NIfET7Broi0iEk6SmKQcVTsWtpRo4njX5LKs0VA2IJlk+bcvsME17i7f
-   Cs2n0mKselEHD4ayPSknaCkCKaItuuV2G5glgBxjdRxzMej6L6BM/ioMS
-   frPFD5tJapWuiG15dicI07wB6GLEsg6yHAGAYyq+JNijIrNzdkO/g2eBv
-   Lhe6e2iBA//dKd0RWzlc/Wwe858RzyZKbK9J+LyxGGQsfJwW52ve4LVMh
-   +4RbZNxUZCcVGmbwPj4IpFjeDtbQwDhC5vFi55/eRMoDrsHE0cuOTDJHl
-   A==;
-X-CSE-ConnectionGUID: sVJ6GIhMTXqSedByZ+jQsQ==
-X-CSE-MsgGUID: SDm8xwzKS+aGONbnxn6DDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5225509"
+  bh=cb8vu7Oalq6hH4zZVB33Wk6AIyBZP5pSR56Bh793vDU=;
+  b=kUBMR+hMdTHfwlIBgGrpzLXbOjKGn39dBfx9vC1/Yy6OmmvEtWWQl2Ka
+   Z+GeLoFAoPcdRB1u5MD0EU1WelKsBYMNS427/LwRzgP9a1okzi7EISx3G
+   8Nk33IaH5K96ApZrebo8TYPjOj75fF3A3LdXp3uWW9DOcgL6VxIYiSxEN
+   mcTLb4bqUFLSESOv8e3LTVnY1IfIpoUdMq6L/vVz4LwUL4g0pIPFFPYtW
+   viwg5+Lv9G2Rytgdw7uPIpf4XVmafQMx5RwgfFDFxDWhMbqs2veb4QJCD
+   kCGSk4HZVAfniUJD/xsztxqwmbDZB3bQlpgUmnEWNvIMhXRtS3fVEmr77
+   Q==;
+X-CSE-ConnectionGUID: m8LEg/vUSPSerJmYAqfnKQ==
+X-CSE-MsgGUID: kL5gtHVeT8yd37p4BevDBg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5332384"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5225509"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:52:29 -0800
-X-CSE-ConnectionGUID: lOG0MMSNR7Gx0mQ+7bRWaQ==
-X-CSE-MsgGUID: Jf6qpvCvSpGQVRiE0ByBhQ==
+   d="scan'208";a="5332384"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:52:29 -0800
+X-CSE-ConnectionGUID: JdORQ8lqSCSl9lJ0Ckx5yg==
+X-CSE-MsgGUID: GIE4TAqdQSG5+kisl6GHPA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14212618"
+   d="scan'208";a="15577785"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 03 Dec 2026 14:52:28 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 03 Dec 2026 14:52:28 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZFf8-0000000040H-0OWr;
+	id 1xZFf8-0000000040L-0VFp;
 	Thu, 03 Dec 2026 22:52:26 +0000
-Date: Thu, 03 Dec 2026 23:52:01 +0100
+Date: Thu, 03 Dec 2026 23:52:00 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/media/platform/verisilicon/imx8m_vpu_hw.c:348:9:
- sparse: sparse: Initializer entry defined twice
-Message-ID: <20261203234433.C5AhzAVb-lkp@intel.com>
+Subject: drivers/net/wireless/morsemicro/mm81x/rc.c:161:14: sparse:
+ sparse: Initializer entry defined twice
+Message-ID: <20261203234215.SwdhAzfx-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -87,41 +87,138 @@ Precedence: list
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Ming Qian <ming.qian@oss.nxp.com>
-CC: Hans Verkuil <hverkuil@kernel.org>
-CC: Frank Li <Frank.Li@nxp.com>
-CC: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+TO: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+CC: Andrew Pope <andrew.pope@morsemicro.com>
+CC: Arien Judge <arien.judge@morsemicro.com>
+CC: Ayman Grais <ayman.grais@morsemicro.com>
+CC: Bassem Dawood <bassem@morsemicro.com>
+CC: Chetan Mistry <chetan.mistry@morsemicro.com>
+CC: Dan Callaghan <dan.callaghan@morsemicro.com>
+CC: James Herbert <james.herbert@morsemicro.com>
+CC: Sahand Maleki <sahand.maleki@morsemicro.com>
+CC: Simon Wadsworth <simon@morsemicro.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   007722b8211f7b34fdf21b1e6a9c32497633ea29
-commit: e0203ddf9af7c8e170e1e99ce83b4dc07f0cd765 media: verisilicon: Avoid G2 bus error while decoding H.264 and HEVC
-date:   11 months ago
+commit: b1906cea00b021acea22460225401d5b27bc7c36 wifi: mm81x: add mm81x Wi-Fi HaLow driver
+date:   5 months ago
 :::::: branch date: 6 hours ago
-:::::: commit date: 11 months ago
-config: arm64-randconfig-r2302-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203234433.C5AhzAVb-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 8.5.0
+:::::: commit date: 5 months ago
+config: loongarch-randconfig-r2308-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203234215.SwdhAzfx-lkp@intel.com/config)
+compiler: loongarch64-linux-gcc (GCC) 16.2.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203234433.C5AhzAVb-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203234215.SwdhAzfx-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: e0203ddf9af7 ("media: verisilicon: Avoid G2 bus error while decoding H.264 and HEVC")
+| Fixes: b1906cea00b0 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203234433.C5AhzAVb-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203234215.SwdhAzfx-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/media/platform/verisilicon/imx8m_vpu_hw.c:348:9: sparse: sparse: Initializer entry defined twice
-   drivers/media/platform/verisilicon/imx8m_vpu_hw.c:349:9: sparse:   also defined here
+>> drivers/net/wireless/morsemicro/mm81x/rc.c:161:14: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/rc.c:161:14: sparse:   also defined here
+--
+>> drivers/net/wireless/morsemicro/mm81x/core.c:80:25: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/core.c:80:25: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/core.c:84:24: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/core.c:84:24: sparse:   also defined here
+--
+>> drivers/net/wireless/morsemicro/mm81x/yaps.c:25:33: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/yaps.c:25:33: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/yaps.c:31:35: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/yaps.c:31:35: sparse:   also defined here
+--
+>> drivers/net/wireless/morsemicro/mm81x/command.c:336:15: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/command.c:336:15: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/command.c:466:15: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/command.c:466:15: sparse:   also defined here
+--
+>> drivers/net/wireless/morsemicro/mm81x/fw.c:484:20: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/fw.c:484:20: sparse:   also defined here
+--
+>> drivers/net/wireless/morsemicro/mm81x/yaps_hw.c:655:26: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/yaps_hw.c:655:26: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/yaps_hw.c:662:17: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/yaps_hw.c:662:17: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/yaps_hw.c:669:17: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/yaps_hw.c:669:17: sparse:   also defined here
+--
+>> drivers/net/wireless/morsemicro/mm81x/mac.c:272:16: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/mac.c:272:16: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/mac.c:709:28: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/mac.c:709:28: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/mac.c:731:31: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/mac.c:731:31: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/mac.c:825:26: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/mac.c:825:26: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/mac.c:1572:18: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/mac.c:1572:18: sparse:   also defined here
+--
+>> drivers/net/wireless/morsemicro/mm81x/usb.c:670:17: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/usb.c:670:17: sparse:   also defined here
+   drivers/net/wireless/morsemicro/mm81x/usb.c:677:17: sparse: sparse: Initializer entry defined twice
+   drivers/net/wireless/morsemicro/mm81x/usb.c:677:17: sparse:   also defined here
 
-vim +348 drivers/media/platform/verisilicon/imx8m_vpu_hw.c
+vim +161 drivers/net/wireless/morsemicro/mm81x/rc.c
 
-45040f675041956 drivers/staging/media/hantro/imx8m_vpu_hw.c       Benjamin Gaignard 2021-06-03  345  
-e0203ddf9af7c8e drivers/media/platform/verisilicon/imx8m_vpu_hw.c Ming Qian         2025-12-05  346  static const struct of_device_id imx8mq_vpu_shared_resources[] __initconst = {
-e0203ddf9af7c8e drivers/media/platform/verisilicon/imx8m_vpu_hw.c Ming Qian         2025-12-05  347  	{ .compatible = "nxp,imx8mq-vpu-g1", },
-e0203ddf9af7c8e drivers/media/platform/verisilicon/imx8m_vpu_hw.c Ming Qian         2025-12-05 @348  	{ .compatible = "nxp,imx8mq-vpu-g2", },
-e0203ddf9af7c8e drivers/media/platform/verisilicon/imx8m_vpu_hw.c Ming Qian         2025-12-05  349  	{ /* sentinel */ }
-e0203ddf9af7c8e drivers/media/platform/verisilicon/imx8m_vpu_hw.c Ming Qian         2025-12-05  350  };
-e0203ddf9af7c8e drivers/media/platform/verisilicon/imx8m_vpu_hw.c Ming Qian         2025-12-05  351  
+b1906cea00b021a Lachlan Hodges 2026-07-07  121  
+b1906cea00b021a Lachlan Hodges 2026-07-07  122  int mm81x_rc_sta_add(struct mm81x *mors, struct ieee80211_vif *vif,
+b1906cea00b021a Lachlan Hodges 2026-07-07  123  		     struct ieee80211_sta *sta)
+b1906cea00b021a Lachlan Hodges 2026-07-07  124  {
+b1906cea00b021a Lachlan Hodges 2026-07-07  125  	struct ieee80211_sta_s1g_cap *s1g_cap = &sta->deflink.s1g_cap;
+b1906cea00b021a Lachlan Hodges 2026-07-07  126  	struct mm81x_sta *msta = (struct mm81x_sta *)sta->drv_priv;
+b1906cea00b021a Lachlan Hodges 2026-07-07  127  	struct mmrc_sta_capabilities caps;
+b1906cea00b021a Lachlan Hodges 2026-07-07  128  	int oper_bw_mhz = cfg80211_chandef_get_width(&mors->chandef);
+b1906cea00b021a Lachlan Hodges 2026-07-07  129  	size_t table_mem_size;
+b1906cea00b021a Lachlan Hodges 2026-07-07  130  	struct mmrc_table *tb;
+b1906cea00b021a Lachlan Hodges 2026-07-07  131  
+b1906cea00b021a Lachlan Hodges 2026-07-07  132  	memset(&caps, 0, sizeof(caps));
+b1906cea00b021a Lachlan Hodges 2026-07-07  133  
+b1906cea00b021a Lachlan Hodges 2026-07-07  134  	mm81x_rc_sta_add_s1g_sta_caps(mors, &caps, s1g_cap);
+b1906cea00b021a Lachlan Hodges 2026-07-07  135  
+b1906cea00b021a Lachlan Hodges 2026-07-07  136  	/* Configure STA for support up to 8MHZ */
+b1906cea00b021a Lachlan Hodges 2026-07-07  137  	while (oper_bw_mhz > 0) {
+b1906cea00b021a Lachlan Hodges 2026-07-07  138  		caps.bandwidth |= BIT(MM81X_RC_BW_TO_MMRC_BW(oper_bw_mhz));
+b1906cea00b021a Lachlan Hodges 2026-07-07  139  		oper_bw_mhz >>= 1;
+b1906cea00b021a Lachlan Hodges 2026-07-07  140  	}
+b1906cea00b021a Lachlan Hodges 2026-07-07  141  
+b1906cea00b021a Lachlan Hodges 2026-07-07  142  	/* Configure STA for short and long guard */
+b1906cea00b021a Lachlan Hodges 2026-07-07  143  	mm81x_rc_sta_config_guard_per_bw(sta, &caps);
+b1906cea00b021a Lachlan Hodges 2026-07-07  144  
+b1906cea00b021a Lachlan Hodges 2026-07-07  145  	/* Set max rates */
+b1906cea00b021a Lachlan Hodges 2026-07-07  146  	if (mors->hw->max_rates > 0 &&
+b1906cea00b021a Lachlan Hodges 2026-07-07  147  	    mors->hw->max_rates < IEEE80211_TX_MAX_RATES)
+b1906cea00b021a Lachlan Hodges 2026-07-07  148  		caps.max_rates = mors->hw->max_rates;
+b1906cea00b021a Lachlan Hodges 2026-07-07  149  	else
+b1906cea00b021a Lachlan Hodges 2026-07-07  150  		caps.max_rates = IEEE80211_TX_MAX_RATES;
+b1906cea00b021a Lachlan Hodges 2026-07-07  151  
+b1906cea00b021a Lachlan Hodges 2026-07-07  152  	/* Set max reties */
+b1906cea00b021a Lachlan Hodges 2026-07-07  153  	if (mors->hw->max_rate_tries >= MMRC_MIN_CHAIN_ATTEMPTS &&
+b1906cea00b021a Lachlan Hodges 2026-07-07  154  	    mors->hw->max_rate_tries < MMRC_MAX_CHAIN_ATTEMPTS)
+b1906cea00b021a Lachlan Hodges 2026-07-07  155  		caps.max_retries = mors->hw->max_rate_tries;
+b1906cea00b021a Lachlan Hodges 2026-07-07  156  	else
+b1906cea00b021a Lachlan Hodges 2026-07-07  157  		caps.max_retries = MMRC_MAX_CHAIN_ATTEMPTS;
+b1906cea00b021a Lachlan Hodges 2026-07-07  158  
+b1906cea00b021a Lachlan Hodges 2026-07-07  159  	WARN_ON(msta->rc.tb);
+b1906cea00b021a Lachlan Hodges 2026-07-07  160  	table_mem_size = mmrc_memory_required_for_caps(&caps);
+b1906cea00b021a Lachlan Hodges 2026-07-07 @161  	tb = kzalloc(table_mem_size, GFP_KERNEL);
+b1906cea00b021a Lachlan Hodges 2026-07-07  162  	if (!tb)
+b1906cea00b021a Lachlan Hodges 2026-07-07  163  		return -ENOMEM;
+b1906cea00b021a Lachlan Hodges 2026-07-07  164  
+b1906cea00b021a Lachlan Hodges 2026-07-07  165  	/* Initialise the STA rate control table */
+b1906cea00b021a Lachlan Hodges 2026-07-07  166  	mmrc_sta_init(tb, &caps, msta->avg_rssi);
+b1906cea00b021a Lachlan Hodges 2026-07-07  167  
+b1906cea00b021a Lachlan Hodges 2026-07-07  168  	spin_lock_bh(&mors->mrc.lock);
+b1906cea00b021a Lachlan Hodges 2026-07-07  169  	kfree(msta->rc.tb);
+b1906cea00b021a Lachlan Hodges 2026-07-07  170  	msta->rc.tb = tb;
+b1906cea00b021a Lachlan Hodges 2026-07-07  171  	list_add(&msta->rc.list, &mors->mrc.stas);
+b1906cea00b021a Lachlan Hodges 2026-07-07  172  	msta->rc.last_update = jiffies;
+b1906cea00b021a Lachlan Hodges 2026-07-07  173  	spin_unlock_bh(&mors->mrc.lock);
+b1906cea00b021a Lachlan Hodges 2026-07-07  174  
+b1906cea00b021a Lachlan Hodges 2026-07-07  175  	return 0;
+b1906cea00b021a Lachlan Hodges 2026-07-07  176  }
+b1906cea00b021a Lachlan Hodges 2026-07-07  177  
 
 -- 
 0-DAY CI Kernel Test Service
