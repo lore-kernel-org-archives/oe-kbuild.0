@@ -1,78 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335769;
-	b=jRx30x5YzDdoHiZE/oElvgdmEM2KGg/D/TqiUzQfHI37flZg6GkMO4vzHYlT0r9/t/81
-	 UiPe351w3g5nAP6J+9Mm2MSCUcFlUnCtXlZvrMFV8+ss+gHgzq7oP4/mKmIKvKaKxbupk
-	 NPakrO0cx7U2F0N4owbQyjKxAuY4q1JI2HORL5rCYUx3V/2F+1NbhWmUlDPOhDc7dHyvg
-	 OkMJwQNBsjuAY4dJ4IXGpv3oxRCLHkuPQrUeGhnku2UlVwoh46Wys/u22Xmq9BhCwrNG5
-	 Ad2ayxvRrQH4UFv/B+NNhcJz1NoM06jKMe2wM8qBKDBiP04PIP4jN2J2E7oJk0fsz1w==
+	t=1796336368;
+	b=wgUcRgQKZ4HoT0bjrJ6tmcoTDo+S6/ncnwShvZ+Y7IQ3FIgDkklNbiTyzR5NApLMWO8r
+	 DSPhUGPR/V3KD43ro0VBZLhaYivFfl33T1jV5BjzwNxLRAyJYodv0N3+4hvOOuVQXGM/4
+	 bkRHtVmTdQ7UJzdLmCK8qvyQnzIuRdVaxbkVh8cc3iaWuaY4AmHw3SWNfa8Fd31zO7Oeg
+	 N/6tXJk/ohqKkRz2TYO6XUNuQa/Y/apSOsZ521SxPondGRTD/zl2whSbn+gh2lwWcr2Jl
+	 pu7Ze/HErp1fxPniQFSyYiWUiBxcgESYGowJ1jxXw7O4MssIB6ujt6EySRZ5bPFjwPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336368;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ACd+7XzNzJfg6zzY5iHgzKuxbBqHp4s/rFeU6ALR6yU=;
-	b=v7tSFngQ58xyQwm+EGuro6w8NCC/ZdDVB0cnQs5jVQVbUPbK4CKn5up0JTfTxGXLiOjB
-	 5eNjX6Q9frO3HCZnQtQ9VbzGh+22id/4MQG1d/RNKR112AGz0pnS+hZ+u3S7m2nkNpVzO
-	 Go86RXnv+MEWKoC62KfwJP3e1qLkzN80wwPNq8O55wYc9G9kBE+SG+bvEI1Cne0OImRRz
-	 zOBL3MOsF1KTNQXhxQ9hLpY7kSilDiKobOgzPkhfkCpMjCgbvFxUvhSR2eK6XMlb9RtbL
-	 1Xe1xioCQta76N8PYCpawjwVDvCnlOh5FUTDXa6W1fUqyCyrEkxPopr1KUSE2c2seNw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=sgRunDH4RSoTvEMpanEpYFJXTtTcPBhwKKE3UHmIIvo=;
+	b=ljbN/hPTJ/MQylPQZ4f9xWTBvjU46RzxwnFYQzkKmRzsdiDGwb/2/CtPEYsLSYryv0ze
+	 q9RlLLPs35trz4g6n5Pyj8zOOz2Gk7ty0KZn6saVGCjXJdd5KoICXYEgeQEeGS1CupinQ
+	 NEHFt7DIRS3e2kU0qJ6KYtnCcEJLcjJSmy8emdcx4XQHuEj9XeO0HWasW2NlL/YVU+NK0
+	 o0CN0/gbUBBlKRBFXTOCUze21RVxfd4U3t6chCZAOgstOY57pO99lSL9zm/Q+0CE5VlYP
+	 O1/54CERrNR5RGbeuKmaqsBfnnQv7dMgioKxPccI/la1wGLljWNRqgBLHl1s6g1jMaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YitFCvWL;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mwnP1aRj;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9362A606A32F
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 22:09:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9362A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE42E606A322
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 22:19:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE42E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YitFCvWL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mwnP1aRj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796335769; x=1827871769;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=ACd+7XzNzJfg6zzY5iHgzKuxbBqHp4s/rFeU6ALR6yU=;
-  b=YitFCvWLwYnUJTqyFHQskvluTXeWrMBtW8PFjhsWXNR53R6McvnrURvT
-   +LIlAJ0bBl06nVjJkj0hpI5zbiR8zY/bRDj2jyzhmtiGRf0tjTEKJmUBh
-   OcjvQXNZqX6U42MukHgKb1DMjR4uAwE874xZVKJtvbP+Stoz7D96ldwMv
-   b2p+5hnl1UGs/80/UZYZwSnlV/7EbPcdRYHKu1ttpt/q9HrxMsccautWW
-   PlvvR+GP5KodYRQF5tcvxm2Ss19EtXatCWiNWh9j39mVLh82BSeGaap2G
-   RT8K6QjRplB0FLXnyDfkA5hR1ySfcioviun/mYjhbo7kLNvxDWAe4qs1C
+  t=1796336368; x=1827872368;
+  h=date:from:to:cc:subject:message-id;
+  bh=sgRunDH4RSoTvEMpanEpYFJXTtTcPBhwKKE3UHmIIvo=;
+  b=mwnP1aRjZcspqZIDAwFxfumZ0/SJCUqrfDYaUtZLguIGSoNIc2xWYifd
+   lecua0TL3AwCnUdl3qkN3+URZPUDs0HbelPSCayu8+QakelkfsaktVuYP
+   rpiccFe7SVVU0Z2nIiv7n4xb/1rHKT9lyFy6vBrpvshMHntzJAFKGWXV2
+   yF/eE6qIaip9hGDo1w9gyOq5SJUQmk3w3qEBun+Uzi1N/Jt9AffeYOXMO
+   yC0AtdUW8ntyoisCseqQ1JFU02Hs5Hrnzb+sU5escj3fjvb3eWobpvtOm
+   kw1DOac+g2lc6w/lY1pT+Jg8LUBT3FhAcoX5pEgHrVKoBSG0L6AXj6EFl
    w==;
-X-CSE-ConnectionGUID: Fs5F2e2NRh2/oSYr0ltvbg==
-X-CSE-MsgGUID: CfNbbgWuR1GvrS226/0UsQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5212974"
+X-CSE-ConnectionGUID: taEAyGwQSimirAGntm774A==
+X-CSE-MsgGUID: /87Lp8LCTDCUf85j69U8dQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5217594"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5212974"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:09:27 -0800
-X-CSE-ConnectionGUID: St+55FBlTSmgtboR1g8KsA==
-X-CSE-MsgGUID: /bbcOZcYQEau29+sgVo0oA==
+   d="scan'208";a="5217594"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:19:28 -0800
+X-CSE-ConnectionGUID: 7Q/I5/fUQya/r7EsAz7dMg==
+X-CSE-MsgGUID: 2v552uEfT2SSLksYdutF8Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14491911"
+   d="scan'208";a="14297573"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 14:09:26 -0800
+  by orviesa009.jf.intel.com with ESMTP; 03 Dec 2026 14:19:27 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZEzT-000000003yo-2izM;
-	Thu, 03 Dec 2026 22:09:23 +0000
-Date: Thu, 03 Dec 2026 23:08:44 +0100
+	id 1xZF9A-000000003zK-0Owy;
+	Thu, 03 Dec 2026 22:19:24 +0000
+Date: Thu, 03 Dec 2026 23:19:17 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [linux-next:master 7400/15362]
- drivers/hid/hid-logitech-headset.c:139:17: sparse: sparse: Initializer entry
- defined twice
-Message-ID: <20261203230801.GuFm2lDG-lkp@intel.com>
+Subject: kernel/trace/synth_event_gen_test.c:53:15: sparse: sparse:
+ Initializer entry defined twice
+Message-ID: <20261203231032.xYXvGxXX-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,80 +79,162 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-::::::=20
+:::::: 
 :::::: Manual check reason: "sparse: Initializer entry defined twice"
-::::::=20
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: "M=C3=A9ven Car" <meven29@gmail.com>
-CC: Jiri Kosina <jikos@kernel.org>
+CC: linux-kernel@vger.kernel.org
+TO: Magnus Lindholm <linmag7@gmail.com>
+CC: Matt Turner <mattst88@gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git=
- master
-head:   0b5bb03d26a268f2606e3f574b277a1105136328
-commit: eaefbfc33fc582a8a2daf4106b8305496831e5f8 [7400/15362] HID: logitech=
--headset: add a battery driver for the PRO X 2
-:::::: branch date: 3 hours ago
-:::::: commit date: 2 weeks ago
-config: parisc-randconfig-r2301-20261203 (https://download.01.org/0day-ci/a=
-rchive/20261203/20261203230801.GuFm2lDG-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 13.5.0
+Hi Magnus,
+
+First bad commit (maybe != root cause):
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   007722b8211f7b34fdf21b1e6a9c32497633ea29
+commit: d1ee975398a357be8f56836a87ae55c51770e4f0 alpha: enable lockdep hardirq state tracking
+date:   5 months ago
+:::::: branch date: 5 hours ago
+:::::: commit date: 5 months ago
+config: alpha-randconfig-r2305-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203231032.xYXvGxXX-lkp@intel.com/config)
+compiler: alpha-linux-gcc (GCC) 12.5.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261203/20261203230801.GuFm2lDG-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203231032.xYXvGxXX-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: d1ee975398a3 ("alpha: enable lockdep hardirq state tracking")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203230801.GuFm2lDG-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203231032.xYXvGxXX-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/hid/hid-logitech-headset.c:139:17: sparse: sparse: Initializer e=
-ntry defined twice
-   drivers/hid/hid-logitech-headset.c:139:17: sparse:   also defined here
+>> kernel/trace/synth_event_gen_test.c:53:15: sparse: sparse: Initializer entry defined twice
+   kernel/trace/synth_event_gen_test.c:53:15: sparse:   also defined here
+   kernel/trace/synth_event_gen_test.c:144:15: sparse: sparse: Initializer entry defined twice
+   kernel/trace/synth_event_gen_test.c:144:15: sparse:   also defined here
+--
+   kernel/trace/blktrace.c:547:14: sparse: sparse: incorrect type in initializer (different base types) @@     expected void *__tmp @@     got struct blk_trace * @@
+   kernel/trace/blktrace.c:547:14: sparse:     expected void *__tmp
+   kernel/trace/blktrace.c:547:14: sparse:     got struct blk_trace *
+   kernel/trace/blktrace.c:1884:14: sparse: sparse: incorrect type in initializer (different base types) @@     expected void *__tmp @@     got struct blk_trace * @@
+   kernel/trace/blktrace.c:1884:14: sparse:     expected void *__tmp
+   kernel/trace/blktrace.c:1884:14: sparse:     got struct blk_trace *
+>> kernel/trace/blktrace.c:673:14: sparse: sparse: Initializer entry defined twice
+   kernel/trace/blktrace.c:673:14: sparse:   also defined here
+   kernel/trace/blktrace.c:678:24: sparse: sparse: Initializer entry defined twice
+   kernel/trace/blktrace.c:678:24: sparse:   also defined here
+   kernel/trace/blktrace.c:682:24: sparse: sparse: Initializer entry defined twice
+   kernel/trace/blktrace.c:682:24: sparse:   also defined here
+   kernel/trace/blktrace.c:1906:14: sparse: sparse: Initializer entry defined twice
+   kernel/trace/blktrace.c:1906:14: sparse:   also defined here
+   kernel/trace/blktrace.c:1910:24: sparse: sparse: Initializer entry defined twice
+   kernel/trace/blktrace.c:1910:24: sparse:   also defined here
 
-vim +139 drivers/hid/hid-logitech-headset.c
+vim +53 kernel/trace/synth_event_gen_test.c
 
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  133 =20
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  134  static int logi_headset_ask(=
-struct logi_headset *headset)
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  135  {
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  136  	u8 *frame;
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  137  	int ret;
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  138 =20
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16 @139  	frame =3D kzalloc(LOGI_HEAD=
-SET_FRAME_SIZE, GFP_KERNEL);
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  140  	if (!frame)
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  141  		return -ENOMEM;
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  142 =20
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  143  	memcpy(frame, logi_headset_=
-battery_request,
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  144  	       sizeof(logi_headset_=
-battery_request));
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  145 =20
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  146  	/* Same fallback as hidraw,=
- for a device without an interrupt out endpoint. */
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  147  	ret =3D hid_hw_output_repor=
-t(headset->hdev, frame, LOGI_HEADSET_FRAME_SIZE);
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  148  	if (ret =3D=3D -ENOSYS)
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  149  		ret =3D hid_hw_raw_request=
-(headset->hdev, frame[0], frame,
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  150  					 LOGI_HEADSET_FRAME_SIZ=
-E,
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  151  					 HID_OUTPUT_REPORT, HID=
-_REQ_SET_REPORT);
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  152  	kfree(frame);
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  153 =20
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  154  	return ret;
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  155  }
-eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  156 =20
+9fe41efaca0841 Tom Zanussi             2020-01-29   40  
+9fe41efaca0841 Tom Zanussi             2020-01-29   41  /*
+9fe41efaca0841 Tom Zanussi             2020-01-29   42   * Test to make sure we can create a synthetic event, then add more
+9fe41efaca0841 Tom Zanussi             2020-01-29   43   * fields.
+9fe41efaca0841 Tom Zanussi             2020-01-29   44   */
+9fe41efaca0841 Tom Zanussi             2020-01-29   45  static int __init test_gen_synth_cmd(void)
+9fe41efaca0841 Tom Zanussi             2020-01-29   46  {
+9fe41efaca0841 Tom Zanussi             2020-01-29   47  	struct dynevent_cmd cmd;
+9fe41efaca0841 Tom Zanussi             2020-01-29   48  	u64 vals[7];
+9fe41efaca0841 Tom Zanussi             2020-01-29   49  	char *buf;
+9fe41efaca0841 Tom Zanussi             2020-01-29   50  	int ret;
+9fe41efaca0841 Tom Zanussi             2020-01-29   51  
+9fe41efaca0841 Tom Zanussi             2020-01-29   52  	/* Create a buffer to hold the generated command */
+9fe41efaca0841 Tom Zanussi             2020-01-29  @53  	buf = kzalloc(MAX_DYNEVENT_CMD_LEN, GFP_KERNEL);
+9fe41efaca0841 Tom Zanussi             2020-01-29   54  	if (!buf)
+9fe41efaca0841 Tom Zanussi             2020-01-29   55  		return -ENOMEM;
+9fe41efaca0841 Tom Zanussi             2020-01-29   56  
+9fe41efaca0841 Tom Zanussi             2020-01-29   57  	/* Before generating the command, initialize the cmd object */
+9fe41efaca0841 Tom Zanussi             2020-01-29   58  	synth_event_cmd_init(&cmd, buf, MAX_DYNEVENT_CMD_LEN);
+9fe41efaca0841 Tom Zanussi             2020-01-29   59  
+9fe41efaca0841 Tom Zanussi             2020-01-29   60  	/*
+9fe41efaca0841 Tom Zanussi             2020-01-29   61  	 * Create the empty gen_synth_test synthetic event with the
+9fe41efaca0841 Tom Zanussi             2020-01-29   62  	 * first 4 fields.
+9fe41efaca0841 Tom Zanussi             2020-01-29   63  	 */
+9fe41efaca0841 Tom Zanussi             2020-01-29   64  	ret = synth_event_gen_cmd_start(&cmd, "gen_synth_test", THIS_MODULE,
+9fe41efaca0841 Tom Zanussi             2020-01-29   65  					"pid_t", "next_pid_field",
+9fe41efaca0841 Tom Zanussi             2020-01-29   66  					"char[16]", "next_comm_field",
+9fe41efaca0841 Tom Zanussi             2020-01-29   67  					"u64", "ts_ns",
+9fe41efaca0841 Tom Zanussi             2020-01-29   68  					"u64", "ts_ms");
+9fe41efaca0841 Tom Zanussi             2020-01-29   69  	if (ret)
+9fe41efaca0841 Tom Zanussi             2020-01-29   70  		goto free;
+9fe41efaca0841 Tom Zanussi             2020-01-29   71  
+9fe41efaca0841 Tom Zanussi             2020-01-29   72  	/* Use synth_event_add_field to add the rest of the fields */
+9fe41efaca0841 Tom Zanussi             2020-01-29   73  
+9fe41efaca0841 Tom Zanussi             2020-01-29   74  	ret = synth_event_add_field(&cmd, "unsigned int", "cpu");
+9fe41efaca0841 Tom Zanussi             2020-01-29   75  	if (ret)
+9fe41efaca0841 Tom Zanussi             2020-01-29   76  		goto free;
+9fe41efaca0841 Tom Zanussi             2020-01-29   77  
+9fe41efaca0841 Tom Zanussi             2020-01-29   78  	ret = synth_event_add_field(&cmd, "char[64]", "my_string_field");
+9fe41efaca0841 Tom Zanussi             2020-01-29   79  	if (ret)
+9fe41efaca0841 Tom Zanussi             2020-01-29   80  		goto free;
+9fe41efaca0841 Tom Zanussi             2020-01-29   81  
+9fe41efaca0841 Tom Zanussi             2020-01-29   82  	ret = synth_event_add_field(&cmd, "int", "my_int_field");
+9fe41efaca0841 Tom Zanussi             2020-01-29   83  	if (ret)
+9fe41efaca0841 Tom Zanussi             2020-01-29   84  		goto free;
+9fe41efaca0841 Tom Zanussi             2020-01-29   85  
+9fe41efaca0841 Tom Zanussi             2020-01-29   86  	ret = synth_event_gen_cmd_end(&cmd);
+9fe41efaca0841 Tom Zanussi             2020-01-29   87  	if (ret)
+9fe41efaca0841 Tom Zanussi             2020-01-29   88  		goto free;
+9fe41efaca0841 Tom Zanussi             2020-01-29   89  
+9fe41efaca0841 Tom Zanussi             2020-01-29   90  	/*
+9fe41efaca0841 Tom Zanussi             2020-01-29   91  	 * Now get the gen_synth_test event file.  We need to prevent
+9fe41efaca0841 Tom Zanussi             2020-01-29   92  	 * the instance and event from disappearing from underneath
+9fe41efaca0841 Tom Zanussi             2020-01-29   93  	 * us, which trace_get_event_file() does (though in this case
+9fe41efaca0841 Tom Zanussi             2020-01-29   94  	 * we're using the top-level instance which never goes away).
+9fe41efaca0841 Tom Zanussi             2020-01-29   95  	 */
+9fe41efaca0841 Tom Zanussi             2020-01-29   96  	gen_synth_test = trace_get_event_file(NULL, "synthetic",
+9fe41efaca0841 Tom Zanussi             2020-01-29   97  					      "gen_synth_test");
+9fe41efaca0841 Tom Zanussi             2020-01-29   98  	if (IS_ERR(gen_synth_test)) {
+9fe41efaca0841 Tom Zanussi             2020-01-29   99  		ret = PTR_ERR(gen_synth_test);
+9fe41efaca0841 Tom Zanussi             2020-01-29  100  		goto delete;
+9fe41efaca0841 Tom Zanussi             2020-01-29  101  	}
+9fe41efaca0841 Tom Zanussi             2020-01-29  102  
+9fe41efaca0841 Tom Zanussi             2020-01-29  103  	/* Enable the event or you won't see anything */
+9fe41efaca0841 Tom Zanussi             2020-01-29  104  	ret = trace_array_set_clr_event(gen_synth_test->tr,
+9fe41efaca0841 Tom Zanussi             2020-01-29  105  					"synthetic", "gen_synth_test", true);
+9fe41efaca0841 Tom Zanussi             2020-01-29  106  	if (ret) {
+9fe41efaca0841 Tom Zanussi             2020-01-29  107  		trace_put_event_file(gen_synth_test);
+9fe41efaca0841 Tom Zanussi             2020-01-29  108  		goto delete;
+9fe41efaca0841 Tom Zanussi             2020-01-29  109  	}
+9fe41efaca0841 Tom Zanussi             2020-01-29  110  
+9fe41efaca0841 Tom Zanussi             2020-01-29  111  	/* Create some bogus values just for testing */
+9fe41efaca0841 Tom Zanussi             2020-01-29  112  
+9fe41efaca0841 Tom Zanussi             2020-01-29  113  	vals[0] = 777;			/* next_pid_field */
+279eef0531928a Tom Zanussi             2020-02-14  114  	vals[1] = (u64)(long)"hula hoops";	/* next_comm_field */
+9fe41efaca0841 Tom Zanussi             2020-01-29  115  	vals[2] = 1000000;		/* ts_ns */
+9fe41efaca0841 Tom Zanussi             2020-01-29  116  	vals[3] = 1000;			/* ts_ms */
+3c18a9be7c9d4f Steven Rostedt (VMware  2020-02-20  117) 	vals[4] = raw_smp_processor_id(); /* cpu */
+279eef0531928a Tom Zanussi             2020-02-14  118  	vals[5] = (u64)(long)"thneed";	/* my_string_field */
+9fe41efaca0841 Tom Zanussi             2020-01-29  119  	vals[6] = 598;			/* my_int_field */
+9fe41efaca0841 Tom Zanussi             2020-01-29  120  
+9fe41efaca0841 Tom Zanussi             2020-01-29  121  	/* Now generate a gen_synth_test event */
+9fe41efaca0841 Tom Zanussi             2020-01-29  122  	ret = synth_event_trace_array(gen_synth_test, vals, ARRAY_SIZE(vals));
+a4527fef9afe5c Shang XiaoJing          2022-11-17  123   free:
+a4527fef9afe5c Shang XiaoJing          2022-11-17  124  	kfree(buf);
+9fe41efaca0841 Tom Zanussi             2020-01-29  125  	return ret;
+9fe41efaca0841 Tom Zanussi             2020-01-29  126   delete:
+9fe41efaca0841 Tom Zanussi             2020-01-29  127  	/* We got an error after creating the event, delete it */
+9fe41efaca0841 Tom Zanussi             2020-01-29  128  	synth_event_delete("gen_synth_test");
+a4527fef9afe5c Shang XiaoJing          2022-11-17  129  	goto free;
+9fe41efaca0841 Tom Zanussi             2020-01-29  130  }
+9fe41efaca0841 Tom Zanussi             2020-01-29  131  
 
---=20
+:::::: The code at line 53 was first introduced by commit
+:::::: 9fe41efaca08416657efa8731c0d47ccb6a3f3eb tracing: Add synth event generation test module
+
+:::::: TO: Tom Zanussi <zanussi@kernel.org>
+:::::: CC: Steven Rostedt (VMware) <rostedt@goodmis.org>
+
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
