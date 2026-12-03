@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328295;
-	b=rZBpKufmwmah+rM4xyFMm8n0XO6rzf/uvJOX9rca0QndHlL/LlW/0KpXdTiTp79MX0ut
-	 89I923wUOB/rVUGZLkSlbslNtYbRmp5Jo0UZzlI/mSJdOBfpC5SxQH4ndIW8AFA/0eBH2
-	 KUskbSsy1rdbKuOOj9E3V4hjjFpI+DVZm38n7U29QPYRURApW+YFIYuu7vJzGy0tNURhN
-	 fBH/Q+ZY8HsMAbdtye5oBllET/6JuFfk2iNPOFQylc4i/lYEsjOa5UqLVgvyz/vrJrVK1
-	 Wrx8LS57gBbmwMgSLFLMyQYQj4VacqCDqLPYiwh/EscCIWFTDbZ8s/K8FOvocpsbxyA==
+	t=1796328805;
+	b=wDiD+zU0k1uTrZmi7q+YPzEzCsKhwx7MnJb6Mi66DXOcS3Bh602IGVX32QHSnrNVxgS5
+	 G9oO5JKw4Eqn1ac+OH8jFLHcKzccB1Cub6SxoCcMMI4FiYcotnf/aDB23E8aIIeEuCT8l
+	 +x3BP2J32w5r0IiKoj9k8vXEmQTBSaRB6oL1VVORrv/JadOFCsjDjtuzlFZOcv73WAnKT
+	 U+wUrVZxX9HFzTGE4qKrcTD7yvAoOCLxxetzDujvN/UsKS6DKu5v6VBLBSXpsmKEG2wA9
+	 skpnmqCFbFtgpFRRf9sMbp38MoJu2axySfDYGnFxYj1cwVxopZrcxVjrtBtFXsuvKRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328805;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=SO9uhdb7HAi1MsbFR2Jsuu11uiiDmBXYAcow0WiPdng=;
-	b=UXsyz3Rt448eCjDGRNIw2xVWUMamzl+sUoF9Orx/sDSmAiHfKLfVlT2XKiy1oyh/RSAl
-	 UdH0dygHofmRwTs8Mtowx4OQM8kRHXpK6h2OZ2zwGUP5M7ikpfWIagNjUUH2uWdCeq+UT
-	 T5U+6bB4ezdq0q4gDy+WcdyY3DFPlxfzL35HZofjIv24KUQnxDVJZlNOEAXnbGbiWPf36
-	 RjRUjTzzikIHllcGzy7LbKFU3iQ+nJhhdqfbGCiJhyW8Te3Wop4vyLd0O2cDDxu0ZYn/J
-	 MXCNxAWudplWwLYIQ2Uqg3Oj38yAalDGusd0IDQAZomOEypCCafyXvi/GXpJRrmiHAw==
+	bh=kFb7faBSA+bWYpgbecTU1N6ClcwnRuYw83+RLJhPD4E=;
+	b=R4l+iCaOI62MZ59+Uoyg2/+GVqvZBr0QwmxH6l2VN/EtI0iw0K00XfzXbM8zKWSBcCjS
+	 qrMX7qMyDNXQzkrBotrYkSyQMs4Rj3Oz0qqm4xCpkvBLUbHZ56ruerKtlW50+A2RdKguP
+	 1Sv9TOWlEpIV21IXmr/6NIO7BJRk/Qi5mD3w+XzGScPKwXqNoC6r57mntQX/39gMlvDKM
+	 4DwcuP+y3kOdtZBStpmNth883VTWwkCEtwEl9q46jIrnXVvVOogbWOPxksf1bBn3GzKDE
+	 CsZaBiP2+I1ggG+NnSQ4uX3Tj8alDkesCOKClg6jF3rinkL9Sh6un+N/yW6bVy7fTHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m9Ks5ypK;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ILN++WXs;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B402606A322
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 20:04:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B402606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A672C606A322
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 20:13:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A672C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m9Ks5ypK
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ILN++WXs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796328295; x=1827864295;
+  t=1796328804; x=1827864804;
   h=date:from:to:cc:subject:message-id;
-  bh=SO9uhdb7HAi1MsbFR2Jsuu11uiiDmBXYAcow0WiPdng=;
-  b=m9Ks5ypKNgdFrIIvAZjEMVcerF/y+AESJZlx7KywxMIK3byYnFYfEwjt
-   XT/YPFuaq/D2SE6fLvmdHO456T2aPhjdP0xTgkh6Hh78YF/RPLkcpc1kf
-   ilR1k4TFY6aL+A6wX2hIcZBQEe4/2/iUjHeqU3P/PZS6BBy8JAvhtBW52
-   424R6NgmeWqOKECgqWCiIUF2YRauwbxeSZUEcMjzDJsmNjA2MXSFmTxs0
-   U/hHkO1e4wTR1rtM6baTRgjjHGgPgcotFmyE83yewaJqbBwgiraC0Y+K0
-   5a2b35u8BWjY4BjTgPpeCqACUA+HTCSTy2Ze7aTtaDJDUCk5Y5kcLSrYw
+  bh=kFb7faBSA+bWYpgbecTU1N6ClcwnRuYw83+RLJhPD4E=;
+  b=ILN++WXsS3MLx1hPMHLiCk6/vj3iu2b0WEGMfzySbl4ysFJwUcklP2QB
+   hvdXPPE+T1Z5yMNL54rzwnAkTHXvLuax0Dn5l150hT/yXgSAqdH5dF/8w
+   xucYOFnnMlyq4Yvocl8vqJR/gM0W1TJT1qNf9dbIRUgcs0PopiZlhFBHn
+   8NMpbiHs4rrmQxWwekPl5BnnmrWgrMdD6Mb3D05YjYh7zMrgD2OYu5svv
+   FAqu2bNzlPPhDkK7BRgF6swHV+t4oGZhH5TTU5MAfCFeazBjcqgykOepU
+   mxsj68YrqPjv8Iw1e5d/JcDUBFGdUQ5+7eeobFNuSfPngswyLsjHgQbol
    g==;
-X-CSE-ConnectionGUID: qNDYOncXTj6Uia7wmkNW1w==
-X-CSE-MsgGUID: 0nyWyLOJSxKKMOVHgfJExQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5274062"
+X-CSE-ConnectionGUID: t0rW8iNOTZOxk+Ti/oXA8w==
+X-CSE-MsgGUID: GfxqwL4bRGq5tVwHQujfYA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5216345"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5274062"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:01:24 -0800
-X-CSE-ConnectionGUID: Y1vYmRRHRvCrN+TwLC5NDA==
-X-CSE-MsgGUID: Vpgd2U3VQmuNwFU36hWNBw==
+   d="scan'208";a="5216345"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:13:24 -0800
+X-CSE-ConnectionGUID: M7NRKPPrQZyocotxQgCXLA==
+X-CSE-MsgGUID: C3C6L3baRN+LaO/QFgv2yQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13936509"
+   d="scan'208";a="14404428"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 03 Dec 2026 12:01:23 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 03 Dec 2026 12:13:23 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZCzY-000000003v4-13SR;
-	Thu, 03 Dec 2026 20:01:20 +0000
-Date: Thu, 03 Dec 2026 21:01:10 +0100
+	id 1xZDBB-000000003wJ-1D0A;
+	Thu, 03 Dec 2026 20:13:21 +0000
+Date: Thu, 03 Dec 2026 21:12:24 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: 
- drivers/video/fbdev/omap2/omapfb/displays/panel-sharp-ls037v7dw01.c:310:9:
- sparse: sparse: Initializer entry defined twice
-Message-ID: <20261203205743.Gp739FpU-lkp@intel.com>
+Subject: drivers/net/ethernet/intel/idpf/idpf_main.c:377:9: sparse:
+ sparse: Initializer entry defined twice
+Message-ID: <20261203210434.BElO48hd-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -88,45 +87,47 @@ Precedence: list
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Chintan Patel <chintanlike@gmail.com>
-CC: Helge Deller <deller@gmx.de>
-CC: Thomas Zimmermann <tzimmermann@suse.de>
+CC: Paolo Abeni <pabeni@redhat.com>
+CC: Sridhar Samudrala <sridhar.samudrala@intel.com>
+CC: Simon Horman <horms@kernel.org>
+CC: Madhu Chittim <madhu.chittim@intel.com>
+CC: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+CC: Tony Nguyen <anthony.l.nguyen@intel.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   007722b8211f7b34fdf21b1e6a9c32497633ea29
-commit: bf9ec461a7d1b82bbc3fe110fba9e9533879849d fbdev: omapfb: Make FB_DEVICE dependency optional
-date:   10 months ago
+commit: 13068e9d57264d0a86b8195817a01155ba33d230 idpf: add support for IDPF PCI programming interface
+date:   1 year, 1 month ago
 :::::: branch date: 3 hours ago
-:::::: commit date: 10 months ago
-config: arm-randconfig-r2303-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203205743.Gp739FpU-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 11.5.0
+:::::: commit date: 1 year, 1 month ago
+config: um-randconfig-r2306-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203210434.BElO48hd-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203205743.Gp739FpU-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203210434.BElO48hd-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: bf9ec461a7d1 ("fbdev: omapfb: Make FB_DEVICE dependency optional")
+| Fixes: 13068e9d5726 ("idpf: add support for IDPF PCI programming interface")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203205743.Gp739FpU-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203210434.BElO48hd-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/video/fbdev/omap2/omapfb/displays/panel-sharp-ls037v7dw01.c:310:9: sparse: sparse: Initializer entry defined twice
-   drivers/video/fbdev/omap2/omapfb/displays/panel-sharp-ls037v7dw01.c:311:9: sparse:   also defined here
+>> drivers/net/ethernet/intel/idpf/idpf_main.c:377:9: sparse: sparse: Initializer entry defined twice
+   drivers/net/ethernet/intel/idpf/idpf_main.c:378:9: sparse:   also defined here
 
-vim +310 drivers/video/fbdev/omap2/omapfb/displays/panel-sharp-ls037v7dw01.c
+vim +377 drivers/net/ethernet/intel/idpf/idpf_main.c
 
-f76ee892a99e68 Tomi Valkeinen 2015-12-09  308  
-f76ee892a99e68 Tomi Valkeinen 2015-12-09  309  static const struct of_device_id sharp_ls_of_match[] = {
-f76ee892a99e68 Tomi Valkeinen 2015-12-09 @310  	{ .compatible = "omapdss,sharp,ls037v7dw01", },
-f76ee892a99e68 Tomi Valkeinen 2015-12-09  311  	{},
-f76ee892a99e68 Tomi Valkeinen 2015-12-09  312  };
-f76ee892a99e68 Tomi Valkeinen 2015-12-09  313  
-
-:::::: The code at line 310 was first introduced by commit
-:::::: f76ee892a99e68b55402b8d4b8aeffcae2aff34d omapfb: copy omapdss & displays for omapfb
-
-:::::: TO: Tomi Valkeinen <tomi.valkeinen@ti.com>
-:::::: CC: Tomi Valkeinen <tomi.valkeinen@ti.com>
+e850efed5e152e6b Phani Burra       2023-08-07  371  
+e850efed5e152e6b Phani Burra       2023-08-07  372  /* idpf_pci_tbl - PCI Dev idpf ID Table
+e850efed5e152e6b Phani Burra       2023-08-07  373   */
+e850efed5e152e6b Phani Burra       2023-08-07  374  static const struct pci_device_id idpf_pci_tbl[] = {
+e850efed5e152e6b Phani Burra       2023-08-07  375  	{ PCI_VDEVICE(INTEL, IDPF_DEV_ID_PF)},
+e850efed5e152e6b Phani Burra       2023-08-07  376  	{ PCI_VDEVICE(INTEL, IDPF_DEV_ID_VF)},
+13068e9d57264d0a Pavan Kumar Linga 2025-11-03 @377  	{ PCI_DEVICE_CLASS(IDPF_CLASS_NETWORK_ETHERNET_PROGIF, ~0)},
+e850efed5e152e6b Phani Burra       2023-08-07  378  	{ /* Sentinel */ }
+e850efed5e152e6b Phani Burra       2023-08-07  379  };
+e850efed5e152e6b Phani Burra       2023-08-07  380  MODULE_DEVICE_TABLE(pci, idpf_pci_tbl);
+e850efed5e152e6b Phani Burra       2023-08-07  381  
 
 -- 
 0-DAY CI Kernel Test Service
