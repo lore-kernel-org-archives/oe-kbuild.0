@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284433;
-	b=pxxxm+TEa3+8oPZPpOuzSNV13gPSbW++LuJHn2ogqEojzSFTRa2jfJACf1CEgasKru1P
-	 Eh6Vldo9ZZ3l1eABklhL5F+J0cTFN2hck/jB6504P3F1lLoMDt82gjHlbaxAdssif7c3d
-	 pD3t69EQOFdZ3yUzJDNBqbOSD4u8zYLEjcb3cgG3thh9u8cdZEWbCGV/MbADNEO26Guzg
-	 lysucLxrcA45YnXJi5FRU9I8jRVhBiqoWfhJoqi7SOPMaFsmc8hBi1TbYrLt9KkAlqYSD
-	 lJPGJJekM0I8s/X7ACrKWDo4TzPKepzzLFCuxkTi7v/mF6GkpahFxCdmOik32GCqblQ==
+	t=1796285093;
+	b=Mx8CXkxYVUVjAtDHkICaQdVeOYKUyooMiVdYNOWqF1tq5wnmeQQrmZLqgWqaKQbRGLqA
+	 dqW3QkBGowNTQddWgcTvxs3o+/y7h/QbbDA08VQAJgGZkHlDBLPE/oHaKZo7t8MfRqQIw
+	 LhdXjm+0zAhfaRKJPZc2A5gFH/u6ZFUy6ipvUM93d2fTSb/P/S3W+Bkk/C+cMlu7co3Z1
+	 M1NWO9fzopFAhcwqwmLGO370xJmocbeullB7Cs0OWm/x/6zNINJgEpeEUH6azf8hDG6ji
+	 m9ikA8QRucrEgScqTu5NpPDe+zOQ8DKEfUYFvL/M0+g+ATEIRoiWYNVxwGNSLTAY0dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285093;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=Qxpf8Hwo2eiAUEdiWyjyLCtgdc5s+Y8Ge7g1bmkN00I=;
-	b=ao4L7RYutEyrQcCHcqltJzKwaTdyf2UNtQkrz64G+3R8U5YPANUxqdSQW2TGDctc+biV
-	 LzGBhKQ2muy41nF57tw7GSBipFnGTycElGhLZD5lmNoSuesb/GKXFyuMs/ChrvvEJBhoR
-	 jCFZpqF+1he5mbzvFlXcsL6Sid90BRwpqonlakGFWPxySmi376zxLZOD25N36fApaO9So
-	 5sFALn//aLwwm/yf46Lmb3lJnUeILN4qsUC9pHpzzwD8hSsLOVvmIz4HfU0OgmswaP3eI
-	 oTzhI5n2JbExkLWx0P9A2LJCYknW3eq9sZdstdrIBcrwgSl2uxuaL39iA04rNUf/azw==
+	bh=A5LfjCBeoE18ZLC2K5tNWfMIc4OFd3ZTwzGnAjV7Lns=;
+	b=b3NPSnN8b6VDnYtoyWBf13WtCdoM1RFyfU8ytmEEbY3mgN934kChVuroikYIBFetFrfb
+	 UImA32Ahx5vkb7/mXw9dnRh7MIbeTNMatf0ydY93uiBqL3Mdp3ULWnm6w8rs+kwECq1ml
+	 pECarcMnUABn80AOmGjluH5js53U+OJEU2cPhJ4q/92bXBKUSWaB6Pv+2+qJlkqJ70Vbg
+	 tFfx8NfprYo81z4DVVIjz4udrSmHT9yFfx50xGJbYDzbevWLJ1oSfqTtahIgymbJhBNl4
+	 0ITaNFklYE81LhS0cTw5PcWEj2AGQ7KHqhJyL8+9hbshGLGeL8m8Cyw13pOS187D61w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DspZTGcw;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DijJRjOm;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10B2606A322
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 07:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B10B2606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558D2606A32C
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 08:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558D2606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DspZTGcw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DijJRjOm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796284432; x=1827820432;
+  t=1796285093; x=1827821093;
   h=date:from:to:cc:subject:message-id;
-  bh=Qxpf8Hwo2eiAUEdiWyjyLCtgdc5s+Y8Ge7g1bmkN00I=;
-  b=DspZTGcwak6qx6vwCYe1/Q977rvHvBtVvGgdq0/bn80pqzZhXNhMmaqT
-   nqjQeEmvCsLFksKQvvhRCHl8TXq0kyHwlrx2sdlyYv5tey9OvF25mJnAA
-   WY6VfGyVsP7VZhEthowdWfYJ/4tPOm+o5kkX8NB+GavaAff+xwfkjIb2q
-   Z5z0b5mp3T//bUCn7TjAMtsIUMiwUWY/S9BzEaZgyv/Be9x71ke48rRKd
-   y0daswybdQUpECFKd6CxhF/gnabCaXZKbukBQxHJgk+oZTRIeDv1mDlPQ
-   j01oI4PI9gE5ly4Mqlfw92A+JvLvsvdUYjTh5dydDxkgj4al1RKw0k4mq
+  bh=A5LfjCBeoE18ZLC2K5tNWfMIc4OFd3ZTwzGnAjV7Lns=;
+  b=DijJRjOmv1J5TvcvPjnEwkIt0ermPOWh9s6e1JwnxSjtBVU49IMO1evq
+   InAfzm5Y9wZxCktLHSdE6MK+FiIMxu9VUZ0dZHnROrtjhFbirO/MiwrPq
+   dk8DUPIGqG5Sn/eKK6Ff77ye4ZrgSBieRdARO+B9w69oJQlO5XPDbRaiU
+   0/FKqhu6kj9yHbLYOeZsv/xcr2QabUxdOcNoqRASw606jKWdA7ikYIfkV
+   peZ9hlL9HLQ4jcJguhSjRPKeUbB6RBBZ+b6cflotXCo3En4qfbAALxVZz
+   B6wwA/Dm1RWJaK3Xj6eP8aM9k3ztYQxC16R4RDQSNISV+hl8dvoA2nWsb
    A==;
-X-CSE-ConnectionGUID: rIajtsTFTyqG44Acg9FACQ==
-X-CSE-MsgGUID: QUnYe0CoSqyqP/x2nduMgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5239303"
+X-CSE-ConnectionGUID: ZzcUzoxCQqO3RdnxBW5PVA==
+X-CSE-MsgGUID: ubU+SLmLQumouDAVcmASHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5082037"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5239303"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:53:52 -0800
-X-CSE-ConnectionGUID: 09Tf2kECQ+eByAI1BFjNIA==
-X-CSE-MsgGUID: BAZmG2uGRuCGJC9KdU2JBg==
+   d="scan'208";a="5082037"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:04:53 -0800
+X-CSE-ConnectionGUID: m/472/zkSkij6GsWONZFqg==
+X-CSE-MsgGUID: 2PTRrktJSw2RuCk71ZnZ6w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13989427"
+   d="scan'208";a="13572134"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 02 Dec 2026 23:53:51 -0800
+  by orviesa004.jf.intel.com with ESMTP; 03 Dec 2026 00:04:52 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ1dV-000000003cS-1U7w;
-	Thu, 03 Dec 2026 07:53:49 +0000
-Date: Thu, 03 Dec 2026 08:53:45 +0100
+	id 1xZ1o9-000000003d0-3Pgf;
+	Thu, 03 Dec 2026 08:04:49 +0000
+Date: Thu, 03 Dec 2026 09:04:31 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [ardb:single-pass-kallsyms 8/8] ld.lld: error:
- vmlinux.o:(function test_ww_mutex_exit: .exit.text+0x6): relocation
- R_RISCV_HI20 out of range: 535523 is not in [-524288, 524287]; references
- '.L_MergedGlobals.81'
-Message-ID: <20261203084644.3UmUL1bm-lkp@intel.com>
+Subject: include/linux/compiler_types.h:702:45: error: call to
+ '__compiletime_assert_625' declared with attribute error: BUILD_BUG_ON
+ failed: NR_PAGE_ORDERS > F2FS_IOSTAT_RD_FOLIO_ORDERS
+Message-ID: <20261203085740.bvmOcdPT-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -88,71 +87,92 @@ Precedence: list
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: llvm@lists.linux.dev
-BCC: lkp@intel.com
+CC: linux-kernel@vger.kernel.org
+TO: Hajime Tazaki <thehajime@gmail.com>
+CC: Johannes Berg <johannes.berg@intel.com>
+CC: Ricardo Koller <ricarkol@google.com>
 
-TO: Ard Biesheuvel <ardb@kernel.org>
+Hi Hajime,
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git single-pass-kallsyms
-head:   d44ac1c961133ee48e858699c94d13fbee643b76
-commit: d44ac1c961133ee48e858699c94d13fbee643b76 [8/8] kallsyms: Generate the tables from vmlinux.o
-:::::: branch date: 18 hours ago
-:::::: commit date: 18 hours ago
-config: riscv-randconfig-2002-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203084644.3UmUL1bm-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 31d2179357f4fa69013af12b6480307c9ce750d4)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203084644.3UmUL1bm-lkp@intel.com/reproduce)
+FYI, the error/warning still remains.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: 626ff2b34dbb7679b798f7a4962a8b3def695045 um: allow deselecting CONFIG_MMU
+date:   2 months ago
+:::::: branch date: 7 hours ago
+:::::: commit date: 2 months ago
+config: um-randconfig-r2109-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203085740.bvmOcdPT-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203085740.bvmOcdPT-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 626ff2b34dbb ("um: allow deselecting CONFIG_MMU")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203084644.3UmUL1bm-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203085740.bvmOcdPT-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> ld.lld: error: vmlinux.o:(function test_ww_mutex_exit: .exit.text+0x6): relocation R_RISCV_HI20 out of range: 535523 is not in [-524288, 524287]; references '.L_MergedGlobals.81'
-   >>> referenced by test-ww_mutex.c:768 (kernel/locking/test-ww_mutex.c:768)
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function run_init_process: .text.unlikely.+0xe): relocation R_RISCV_HI20 out of range: 531586 is not in [-524288, 524287]; references '.L_MergedGlobals'
-   >>> referenced by main.c:1533 (init/main.c:1533)
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function debug_kernel: .init.text+0x44): relocation R_RISCV_HI20 out of range: 531721 is not in [-524288, 524287]; references 'console_printk'
-   >>> referenced by tishift.o
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function quiet_kernel: .init.text+0x84): relocation R_RISCV_HI20 out of range: 531721 is not in [-524288, 524287]; references 'console_printk'
-   >>> referenced by tishift.o
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function loglevel: .init.text+0xe2): relocation R_RISCV_HI20 out of range: 531721 is not in [-524288, 524287]; references 'console_printk'
-   >>> referenced by tishift.o
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function ring_buffer_benchmark_exit: .exit.text+0x46): relocation R_RISCV_HI20 out of range: 535576 is not in [-524288, 524287]; references '.L_MergedGlobals.87'
-   >>> referenced by test-ww_mutex.c:769 (kernel/locking/test-ww_mutex.c:769)
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function exit_misc_binfmt: .exit.text+0x86): relocation R_RISCV_HI20 out of range: 531822 is not in [-524288, 524287]; references '.L_MergedGlobals'
-   >>> referenced by ring_buffer_benchmark.c:488 (kernel/trace/ring_buffer_benchmark.c:488)
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function exit_script_binfmt: .exit.text+0xc0): relocation R_RISCV_HI20 out of range: 531822 is not in [-524288, 524287]; references 'script_format'
-   >>> referenced by ring_buffer_benchmark.c:488 (kernel/trace/ring_buffer_benchmark.c:488)
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function exit_elf_fdpic_binfmt: .exit.text+0x100): relocation R_RISCV_HI20 out of range: 531822 is not in [-524288, 524287]; references 'elf_fdpic_format'
-   >>> referenced by ring_buffer_benchmark.c:489 (kernel/trace/ring_buffer_benchmark.c:489)
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function configfs_exit: .exit.text+0x146): relocation R_RISCV_HI20 out of range: 531824 is not in [-524288, 524287]; references 'configfs_fs_type'
-   >>> referenced by ring_buffer_benchmark.c:489 (kernel/trace/ring_buffer_benchmark.c:489)
-   >>> defined in vmlinux.o
---
->> ld.lld: error: vmlinux.o:(function configfs_exit: .exit.text+0x156): relocation R_RISCV_HI20 out of range: 536550 is not in [-524288, 524287]; references 'configfs_dir_cachep'
-   >>> referenced by ring_buffer_benchmark.c:489 (kernel/trace/ring_buffer_benchmark.c:489)
-   >>> defined in vmlinux.o
-..
+   19 | #define container_of(ptr, type, member) ({                              \
+   |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   20 |         static_assert(__same_type(*(ptr), typeof_member(type, member)) || \
+   |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   21 |                       __same_type(*(ptr), void),                        \
+   |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |                       "pointer type mismatch in container_of()");       \
+   |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   23 |         (type *)((void *)(ptr) - offsetof(type, member)); })
+   |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   fs/f2fs/f2fs.h:2230:16: note: in expansion of macro 'container_of'
+   2230 |         return container_of(inode, struct f2fs_inode_info, vfs_inode);
+   |                ^~~~~~~~~~~~
+   In file included from <command-line>:
+   fs/f2fs/iostat.c: In function 'f2fs_init_iostat':
+>> include/linux/compiler_types.h:702:45: error: call to '__compiletime_assert_625' declared with attribute error: BUILD_BUG_ON failed: NR_PAGE_ORDERS > F2FS_IOSTAT_RD_FOLIO_ORDERS
+   702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+   |                                             ^
+   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
+   683 |                         prefix ## suffix();                             \
+   |                         ^~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+   702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+   |         ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+   40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+   |                                     ^~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+   51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+   |         ^~~~~~~~~~~~~~~~
+   fs/f2fs/iostat.c:339:9: note: in expansion of macro 'BUILD_BUG_ON'
+   339 |         BUILD_BUG_ON(NR_PAGE_ORDERS > F2FS_IOSTAT_RD_FOLIO_ORDERS);
+   |         ^~~~~~~~~~~~
+
+
+vim +/__compiletime_assert_625 +702 include/linux/compiler_types.h
+
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  688  
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  689  #define _compiletime_assert(condition, msg, prefix, suffix) \
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  690  	__compiletime_assert(condition, msg, prefix, suffix)
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  691  
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  692  /**
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  693   * compiletime_assert - break build and emit msg if condition is false
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  694   * @condition: a compile-time constant condition to check
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  695   * @msg:       a message to emit if condition is false
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  696   *
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  697   * In tradition of POSIX assert, this macro will break the build if the
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  698   * supplied condition is *false*, emitting the supplied error message if the
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  699   * compiler has support to do so.
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  700   */
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  701  #define compiletime_assert(condition, msg) \
+eb5c2d4b45e3d2 Will Deacon 2020-07-21 @702  	_compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  703  
+
+:::::: The code at line 702 was first introduced by commit
+:::::: eb5c2d4b45e3d2d5d052ea6b8f1463976b1020d5 compiler.h: Move compiletime_assert() macros into compiler_types.h
+
+:::::: TO: Will Deacon <will@kernel.org>
+:::::: CC: Will Deacon <will@kernel.org>
 
 -- 
 0-DAY CI Kernel Test Service
