@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307189;
-	b=RcjfFA9xV1OlErzybCP+HlxHFSZUOsngQ5WIMf5sEx8+wuR3+g5tOrJ7ZvsKxWSK4mMX
-	 inAF/Ry3TlaaiPfPPAZD1/3LApFZcyb3Y02/hizONO23f6nVt++N0XfcEHwjyDFQMdQho
-	 FcjbaFnpWiALOAwE2b+eXiM8gK8B1Y7QS+4tL7wkTxmmGy/lG9sN5C2UQm7OUtKE5TzwU
-	 l13Jrnj9gqPml9exg9kPjzSgFz1a7O07Oux1WKj11quaVvOAKmYcUkA+7dv8hdblL8twE
-	 D++TZCcCd5XhFWbxjaJcJJapGdiwPsjLH22iPuqjp99jITPcY1LPc2X4ObcL/jARn8A==
+	t=1796309049;
+	b=aKCIbf202nIJbNQxG0/zKDFNuu2LFDX++mvFruavimR3ymk9YOQLIuKUNIon4NMVJ61z
+	 7ASG4IySy+FslCQcgfNLThlXAUCvLlAkqnWM5qL4qsgTB5xNskeGjgLR5BZyP7FkmgzTX
+	 WaO7d9pXNYtvy1xGP9nHrlob7c8BtYES5ovR5TOzCzxXQNY4Gg8D26fD93UlLba5EEbSo
+	 VuySsbO1SGkBnof8NQ61meH/d7ZOq165hNUL4R7swMd0w+5Jg6wIKKxZhsq391mIghzoc
+	 yUkuj/keL34eekOjJPUelNtWPFODnkRa1dLvWgYDVQX3+IE2qmAYcSTSoKKnvzMO+/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309049;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=IL6R5ozCOAcjMT6zXjpvbNm9Kf8PQonzvhn4cMQEweE=;
-	b=rtzpskxYn8+8J7d2ls+twtmeNidQlKjj27Giqwd719HLT99Q45NYxyUYj72YiZuqDGNu
-	 P7ZuoMloTKvYSeIo1E10M2DGnGY7dNweCUgHGBbNGLhtznmM4KdH/yDEj+HHTvfoZES2h
-	 ui7LjNSzERnUmftdyO+AMXpstqg8uQbugMnH8C84yhB1EKMUHHxieKbgPIv9VddsdeLz2
-	 dcefFjtMuMeVXSpxOSQKgaF7q48emp82RvkbgoLK0tD3Np15KP2AzRaoWqfLbGCtyV+XT
-	 fahqOyLtezoqylDEe5nVSNfX1X4sk09h/Xe+dvHG96HCGPT6UsVe4c5tR/3EslasUTg==
+	bh=TQLRp6OF1jmH2Sp9A162PtcDtxpkwjgX0fAggZ0hutg=;
+	b=emlQULTjd/LS/p1xehq859xYcgd9Q0ot8ZJQK2KEkHLDbyK3uRq9FP61VSYhZBzA0FUa
+	 KBcp5FtEACVRrt+bHEzxVJSUaIqcRaoVANuiyE6IvVC5tdp0A8FA2vOyS9CWOpLKDxPn0
+	 W1kfp20I6G6V2K4E2nRdwFIxNwQ3IZXQ7ixN1mZvXrjorwiMcuOpPSsZCuHIsH/Ls6BA+
+	 jFLsIT79Qpvfyv8S6dZXYjMe0e1irdsCd7st1pMBAliWicWt4Zvv9Z2CTSXcviElCasd/
+	 H0HHm45WlAD6EyaYUD2CSyedF7+nB3WhbVgV5Nt4r99nqOY6K7FfXtD/LHEhnFeZ7gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LmXnOqdO;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kDHtxq2z;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D28606A336
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 14:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D28606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25352606A322
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 14:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25352606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LmXnOqdO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kDHtxq2z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796307189; x=1827843189;
+  t=1796309049; x=1827845049;
   h=date:from:to:cc:subject:message-id;
-  bh=IL6R5ozCOAcjMT6zXjpvbNm9Kf8PQonzvhn4cMQEweE=;
-  b=LmXnOqdO2VR8CRYgd5Qr5NlNW66nRi1rrzEqb63e8iPCQHcXqTv9eSOZ
-   YRYEd6E/ZOhknkJAPUwcoBF4z0txSgmXrFqjAVst0mHU5oCZgVHDoN8rO
-   5xodLrqRdiovriN/1pcqCv/Xgq/JXl+WJGuLjLy6qKSfBkMeX6qU0LGGs
-   97TnD3GZLvFsiPJDs+rT+EeMyrumfwby4rUDNCywQuBo4plNuEX6KPt3N
-   DfxGVCGegy4Shl5khbXDG4NS+sPYC3UYWPejexipRJMH9mc0k+GzljrAm
-   qYCNIV8/OSA652ca5EZpAuKK2gyiecN69GXJCK2yOI6DW8T9rpWOExoCv
-   g==;
-X-CSE-ConnectionGUID: N+e3QTzJSeOMFLlgmjjUbw==
-X-CSE-MsgGUID: 08VzwYd2R3mNkiE0VTAvlQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5273167"
+  bh=TQLRp6OF1jmH2Sp9A162PtcDtxpkwjgX0fAggZ0hutg=;
+  b=kDHtxq2z1x12yx+CYt2stozi+m+z3g0qj+WwcV25scX+Tg2O0SUHgICT
+   aKI/OxTmxQ6b2DzdJoSSXPxZyG8zdVBRs9PZvbitNYS+3vLTFAhqKoV+V
+   24S4kYwDWjospeNRe2ePBhz8RdKN9Dd4d0svlEQGNbXXs3s2gTai9rJBo
+   VbtaLBwGL2fCzWWpD5DzszbDe3AEbWB5sWBRUL25iAiN/GrTEZHG2CVsu
+   0dhvRmng5h6PkumLYID2245eYqDNPYwe7sOGtyOCUaoguAP7ZS3PezYdT
+   9QP4HJgkIH7zLkbX2qpwOCrgTq10nFK+9Ho6CxZH8db+0paT2o8qB/UtV
+   Q==;
+X-CSE-ConnectionGUID: XAmu3ReUQ6Wd0PVziyA5eQ==
+X-CSE-MsgGUID: eVeb/aJWS4Sk96rNAd9Waw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5266895"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5273167"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:13:08 -0800
-X-CSE-ConnectionGUID: fesUHXrVRHK6Tg5bR5tHlw==
-X-CSE-MsgGUID: nCK0sQZsTf+TDDanVutuDA==
+   d="scan'208";a="5266895"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:44:09 -0800
+X-CSE-ConnectionGUID: mNCYLUVwT/6iakcIcl/aog==
+X-CSE-MsgGUID: Qbnb1+Z3ReCbF9gIByxHmA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13621235"
+   d="scan'208";a="14140704"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 03 Dec 2026 06:13:07 -0800
+  by fmviesa006.fm.intel.com with ESMTP; 03 Dec 2026 06:44:08 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ7YW-000000003mE-15ns;
-	Thu, 03 Dec 2026 14:13:04 +0000
-Date: Thu, 03 Dec 2026 15:13:00 +0100
+	id 1xZ82X-000000003mc-1g1A;
+	Thu, 03 Dec 2026 14:44:05 +0000
+Date: Thu, 03 Dec 2026 15:43:47 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/iio/pressure/abp2030pa_spi.c:43:9: sparse: sparse:
- Initializer entry defined twice
-Message-ID: <20261203150450.Xq6jI0to-lkp@intel.com>
+Subject: drivers/hv/mshv_regions.c:23:18: sparse: sparse: Initializer
+ entry defined twice
+Message-ID: <20261203153741.5AxjBiBd-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -87,39 +87,61 @@ Precedence: list
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Petre Rodan <petre.rodan@subdimension.ro>
-CC: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+TO: Stanislav Kinsburskii <skinsburskii@linux.microsoft.com>
+CC: Wei Liu <wei.liu@kernel.org>
+CC: "Anirudh Rayabharam (Microsoft)" <anirudh@anirudhrb.com>
+CC: Nuno Das Neves <nunodasneves@linux.microsoft.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 47d323ce1e8934be36ec475b3bed7ad90d15d35d iio: pressure: add Honeywell ABP2 driver
+commit: e950c30a1051d27fd6dd9a48c53ffbc41ee773f2 mshv: Move region management to mshv_regions.c
 date:   12 months ago
 :::::: branch date: 13 hours ago
 :::::: commit date: 12 months ago
-config: i386-randconfig-2301-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203150450.Xq6jI0to-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+config: x86_64-randconfig-r2308-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203153741.5AxjBiBd-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203150450.Xq6jI0to-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203153741.5AxjBiBd-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 47d323ce1e89 ("iio: pressure: add Honeywell ABP2 driver")
+| Fixes: e950c30a1051 ("mshv: Move region management to mshv_regions.c")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203150450.Xq6jI0to-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203153741.5AxjBiBd-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/iio/pressure/abp2030pa_spi.c:43:9: sparse: sparse: Initializer entry defined twice
-   drivers/iio/pressure/abp2030pa_spi.c:44:9: sparse:   also defined here
+>> drivers/hv/mshv_regions.c:23:18: sparse: sparse: Initializer entry defined twice
+   drivers/hv/mshv_regions.c:23:18: sparse:   also defined here
 
-vim +43 drivers/iio/pressure/abp2030pa_spi.c
+vim +23 drivers/hv/mshv_regions.c
 
-47d323ce1e8934 Petre Rodan 2025-12-07  41  
-47d323ce1e8934 Petre Rodan 2025-12-07  42  static const struct of_device_id abp2_spi_match[] = {
-47d323ce1e8934 Petre Rodan 2025-12-07 @43  	{ .compatible = "honeywell,abp2030pa" },
-47d323ce1e8934 Petre Rodan 2025-12-07  44  	{ }
-47d323ce1e8934 Petre Rodan 2025-12-07  45  };
-47d323ce1e8934 Petre Rodan 2025-12-07  46  MODULE_DEVICE_TABLE(of, abp2_spi_match);
-47d323ce1e8934 Petre Rodan 2025-12-07  47  
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  16  
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  17  struct mshv_mem_region *mshv_region_create(u64 guest_pfn, u64 nr_pages,
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  18  					   u64 uaddr, u32 flags,
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  19  					   bool is_mmio)
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  20  {
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  21  	struct mshv_mem_region *region;
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  22  
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03 @23  	region = vzalloc(sizeof(*region) + sizeof(struct page *) * nr_pages);
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  24  	if (!region)
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  25  		return ERR_PTR(-ENOMEM);
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  26  
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  27  	region->nr_pages = nr_pages;
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  28  	region->start_gfn = guest_pfn;
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  29  	region->start_uaddr = uaddr;
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  30  	region->hv_map_flags = HV_MAP_GPA_READABLE | HV_MAP_GPA_ADJUSTABLE;
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  31  	if (flags & BIT(MSHV_SET_MEM_BIT_WRITABLE))
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  32  		region->hv_map_flags |= HV_MAP_GPA_WRITABLE;
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  33  	if (flags & BIT(MSHV_SET_MEM_BIT_EXECUTABLE))
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  34  		region->hv_map_flags |= HV_MAP_GPA_EXECUTABLE;
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  35  
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  36  	/* Note: large_pages flag populated when we pin the pages */
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  37  	if (!is_mmio)
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  38  		region->flags.range_pinned = true;
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  39  
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  40  	return region;
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  41  }
+e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  42  
 
 -- 
 0-DAY CI Kernel Test Service
