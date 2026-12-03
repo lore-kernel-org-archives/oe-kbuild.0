@@ -1,75 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335768;
-	b=Urmgee/uQWRobdWF6GY6YGzwyouMSIrFhE0AseVpQUc/lbPywfdSAYY67bjvaTPPqr8V
-	 25ytBSDXBgDwVNi1nEp8PV5Py/sis5GbVMydQXjyaLRq6XRKZ/Wj9MHT/HCTeE/OG6gtO
-	 hRc6sBSwLqjsZ8m6hgka7sJk51PKv63E5smMgcLRseqc8hM8byZEINWDoUDgaHl1UkJ7J
-	 inbuPCDJYrs/ElY7+7T9G8uJNpTsL9T0Eyk6pyLEQ5ijelCrJOshfIOipvXn5RM5SBkQd
-	 oz5mpwvcE8vrLFZuP9KerkkIKO1tIjwrdkQj/U8PsUOK1jFlrpMKIwCzYkL5l4wfbaw==
+	t=1796335769;
+	b=jRx30x5YzDdoHiZE/oElvgdmEM2KGg/D/TqiUzQfHI37flZg6GkMO4vzHYlT0r9/t/81
+	 UiPe351w3g5nAP6J+9Mm2MSCUcFlUnCtXlZvrMFV8+ss+gHgzq7oP4/mKmIKvKaKxbupk
+	 NPakrO0cx7U2F0N4owbQyjKxAuY4q1JI2HORL5rCYUx3V/2F+1NbhWmUlDPOhDc7dHyvg
+	 OkMJwQNBsjuAY4dJ4IXGpv3oxRCLHkuPQrUeGhnku2UlVwoh46Wys/u22Xmq9BhCwrNG5
+	 Ad2ayxvRrQH4UFv/B+NNhcJz1NoM06jKMe2wM8qBKDBiP04PIP4jN2J2E7oJk0fsz1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335768;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335769;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=bZUZLJHjxEMrqN9+NhhVGs0UM9d1PoYP2MqoKD6Z64o=;
-	b=NbOXRWiUnUQzvf96R31H7IagbBK+Lag2xOklu/lBL7t89n9LDB/1oIiXninvXyADOMbD
-	 PQtw8crl5yDcIBe70LwuDIJAB17ezw80BFL8UJ6IuL9+6BOSboh85BqEod6dPu2WHrvZd
-	 mWDH/RakvEyGZm7JjmkjRR3Gp41jmuXbxvlBp0aJhmowrhBluF23grdNL3zTBbvKHJM7S
-	 BtECy3MPSHGNEjQoYKmWx+Wds2kROP3oCEb1lMU2kZYqeILKOSHrEcX8p3JMNKvhQePpD
-	 VF8QjXMnGC1R9KDlgc7bQRsonGIpaU7quBynr4vuljBHH4gFN6ls0OEliv+jqHcqiAw==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ACd+7XzNzJfg6zzY5iHgzKuxbBqHp4s/rFeU6ALR6yU=;
+	b=v7tSFngQ58xyQwm+EGuro6w8NCC/ZdDVB0cnQs5jVQVbUPbK4CKn5up0JTfTxGXLiOjB
+	 5eNjX6Q9frO3HCZnQtQ9VbzGh+22id/4MQG1d/RNKR112AGz0pnS+hZ+u3S7m2nkNpVzO
+	 Go86RXnv+MEWKoC62KfwJP3e1qLkzN80wwPNq8O55wYc9G9kBE+SG+bvEI1Cne0OImRRz
+	 zOBL3MOsF1KTNQXhxQ9hLpY7kSilDiKobOgzPkhfkCpMjCgbvFxUvhSR2eK6XMlb9RtbL
+	 1Xe1xioCQta76N8PYCpawjwVDvCnlOh5FUTDXa6W1fUqyCyrEkxPopr1KUSE2c2seNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IoQyQ2rf;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YitFCvWL;
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A2F606A322
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 22:09:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A2F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9362A606A32F
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 22:09:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9362A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IoQyQ2rf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YitFCvWL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796335768; x=1827871768;
-  h=date:from:to:cc:subject:message-id;
-  bh=bZUZLJHjxEMrqN9+NhhVGs0UM9d1PoYP2MqoKD6Z64o=;
-  b=IoQyQ2rfRBKMVJyVg/2ggzwj5PuM202Dqn17x6DEgWo3EEiFTx/my8uq
-   6qbvQDAWWLz8G/DKxV5tlaKBgAANZ9jjM8Sybx+KTjHeYm0smzTfO7Re/
-   colOFEkV+DcKe7T04bXuiPhUv6ErQPBp37rS4pbayaBsaunGytOGotOS8
-   VPBaSEfxKJD4rcHwgd10IExUTktJuJ2kngElDBHWiGExFvLsWMPEGOIOe
-   AqcrRiTh7Msh84dL+bvaTCX5Oh4olqpkLI8DNgP9pLBx0t1yn0LEAJqan
-   PGzzFicNKQq8PNzG8AMztPrldZUb2wIOsfyArW07B5LIZ6+6V5NWDIxhl
-   A==;
-X-CSE-ConnectionGUID: wooTqdeDS56nsPut/k+Gtg==
-X-CSE-MsgGUID: vEKRqtbLQPSSBq++wMexzQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5212975"
+  t=1796335769; x=1827871769;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=ACd+7XzNzJfg6zzY5iHgzKuxbBqHp4s/rFeU6ALR6yU=;
+  b=YitFCvWLwYnUJTqyFHQskvluTXeWrMBtW8PFjhsWXNR53R6McvnrURvT
+   +LIlAJ0bBl06nVjJkj0hpI5zbiR8zY/bRDj2jyzhmtiGRf0tjTEKJmUBh
+   OcjvQXNZqX6U42MukHgKb1DMjR4uAwE874xZVKJtvbP+Stoz7D96ldwMv
+   b2p+5hnl1UGs/80/UZYZwSnlV/7EbPcdRYHKu1ttpt/q9HrxMsccautWW
+   PlvvR+GP5KodYRQF5tcvxm2Ss19EtXatCWiNWh9j39mVLh82BSeGaap2G
+   RT8K6QjRplB0FLXnyDfkA5hR1ySfcioviun/mYjhbo7kLNvxDWAe4qs1C
+   w==;
+X-CSE-ConnectionGUID: Fs5F2e2NRh2/oSYr0ltvbg==
+X-CSE-MsgGUID: CfNbbgWuR1GvrS226/0UsQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5212974"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5212975"
+   d="scan'208";a="5212974"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
   by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:09:27 -0800
-X-CSE-ConnectionGUID: 8USRwy3EQMyLplk1YUMrmQ==
-X-CSE-MsgGUID: 2Lesr/y9SHKEqdtGSe/QXA==
+X-CSE-ConnectionGUID: St+55FBlTSmgtboR1g8KsA==
+X-CSE-MsgGUID: /bbcOZcYQEau29+sgVo0oA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14491913"
+   d="scan'208";a="14491911"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
   by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 14:09:26 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZEzT-000000003yq-2yLf;
+	id 1xZEzT-000000003yo-2izM;
 	Thu, 03 Dec 2026 22:09:23 +0000
-Date: Thu, 03 Dec 2026 23:08:31 +0100
+Date: Thu, 03 Dec 2026 23:08:44 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/media/dvb-frontends/lnbp21.c:116:33: sparse: sparse:
- Initializer entry defined twice
-Message-ID: <20261203225748.42J3btGg-lkp@intel.com>
+Subject: [linux-next:master 7400/15362]
+ drivers/hid/hid-logitech-headset.c:139:17: sparse: sparse: Initializer entry
+ defined twice
+Message-ID: <20261203230801.GuFm2lDG-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -79,133 +82,80 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-:::::: 
+::::::=20
 :::::: Manual check reason: "sparse: Initializer entry defined twice"
-:::::: 
+::::::=20
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Steffen Eiden <seiden@linux.ibm.com>
-CC: Christian Borntraeger <borntraeger@linux.ibm.com>
-CC: Ilya Leoshkevich <iii@linux.ibm.com>
+TO: "M=C3=A9ven Car" <meven29@gmail.com>
+CC: Jiri Kosina <jikos@kernel.org>
 
-Hi Steffen,
-
-First bad commit (maybe != root cause):
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   007722b8211f7b34fdf21b1e6a9c32497633ea29
-commit: b290b5bff8505b0eafa04684b10c50cccfc64013 s390/Kconfig: remove PCI dependency from HAS_IOMEM
-date:   7 weeks ago
-:::::: branch date: 5 hours ago
-:::::: commit date: 7 weeks ago
-config: s390-randconfig-r2304-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203225748.42J3btGg-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project c81a35549c5c976f799dc394e6eaf41da1ff2f64)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git=
+ master
+head:   0b5bb03d26a268f2606e3f574b277a1105136328
+commit: eaefbfc33fc582a8a2daf4106b8305496831e5f8 [7400/15362] HID: logitech=
+-headset: add a battery driver for the PRO X 2
+:::::: branch date: 3 hours ago
+:::::: commit date: 2 weeks ago
+config: parisc-randconfig-r2301-20261203 (https://download.01.org/0day-ci/a=
+rchive/20261203/20261203230801.GuFm2lDG-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 13.5.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203225748.42J3btGg-lkp@intel.com/reproduce)
+reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
+/20261203/20261203230801.GuFm2lDG-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
 the same patch/commit), kindly add following tags
-| Fixes: b290b5bff850 ("s390/Kconfig: remove PCI dependency from HAS_IOMEM")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203225748.42J3btGg-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203230801.GuFm2lDG-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/media/dvb-frontends/lnbp21.c:116:33: sparse: sparse: Initializer entry defined twice
-   drivers/media/dvb-frontends/lnbp21.c:116:33: sparse:   also defined here
---
->> drivers/media/dvb-frontends/cxd2099.c:612:14: sparse: sparse: Initializer entry defined twice
-   drivers/media/dvb-frontends/cxd2099.c:612:14: sparse:   also defined here
---
->> drivers/media/dvb-frontends/stv6110x.c:415:20: sparse: sparse: Initializer entry defined twice
-   drivers/media/dvb-frontends/stv6110x.c:415:20: sparse:   also defined here
-   drivers/media/dvb-frontends/stv6110x.c:451:20: sparse: sparse: Initializer entry defined twice
-   drivers/media/dvb-frontends/stv6110x.c:451:20: sparse:   also defined here
---
->> drivers/media/dvb-frontends/lnbh29.c:138:16: sparse: sparse: Initializer entry defined twice
-   drivers/media/dvb-frontends/lnbh29.c:138:16: sparse:   also defined here
---
->> drivers/i3c/master/mipi-i3c-hci/dma.c:317:17: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/dma.c:317:17: sparse:   also defined here
-   drivers/i3c/master/mipi-i3c-hci/dma.c:350:25: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/dma.c:350:25: sparse:   also defined here
-   drivers/i3c/master/mipi-i3c-hci/dma.c:387:32: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/dma.c:387:32: sparse:   also defined here
-   drivers/i3c/master/mipi-i3c-hci/dma.c:837:19: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/dma.c:837:19: sparse:   also defined here
---
-   drivers/i3c/master/mipi-i3c-hci/cmd_v1.c: note: in included file:
->> drivers/i3c/master/mipi-i3c-hci/hci.h:128:16: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/hci.h:128:16: sparse:   also defined here
---
-   drivers/i3c/master/mipi-i3c-hci/core.c: note: in included file:
->> drivers/i3c/master/mipi-i3c-hci/hci.h:128:16: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/hci.h:128:16: sparse:   also defined here
-   drivers/i3c/master/mipi-i3c-hci/core.c:573:20: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/core.c:573:20: sparse:   also defined here
-   drivers/i3c/master/mipi-i3c-hci/core.c:623:20: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/core.c:623:20: sparse:   also defined here
-   drivers/i3c/master/mipi-i3c-hci/core.c:1200:9: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/core.c:1203:9: sparse:   also defined here
---
-   drivers/i3c/master/mipi-i3c-hci/cmd_v2.c: note: in included file:
->> drivers/i3c/master/mipi-i3c-hci/hci.h:128:16: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/hci.h:128:16: sparse:   also defined here
---
->> drivers/i3c/master/mipi-i3c-hci/pio.c:1049:19: sparse: sparse: Initializer entry defined twice
-   drivers/i3c/master/mipi-i3c-hci/pio.c:1049:19: sparse:   also defined here
+>> drivers/hid/hid-logitech-headset.c:139:17: sparse: sparse: Initializer e=
+ntry defined twice
+   drivers/hid/hid-logitech-headset.c:139:17: sparse:   also defined here
 
-vim +116 drivers/media/dvb-frontends/lnbp21.c
+vim +139 drivers/hid/hid-logitech-headset.c
 
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  111  
-8c1a23312b1201 drivers/media/dvb/frontends/lnbp21.c Igor M. Liplianin 2009-03-03  112  static struct dvb_frontend *lnbx2x_attach(struct dvb_frontend *fe,
-8c1a23312b1201 drivers/media/dvb/frontends/lnbp21.c Igor M. Liplianin 2009-03-03  113  				struct i2c_adapter *i2c, u8 override_set,
-8c1a23312b1201 drivers/media/dvb/frontends/lnbp21.c Igor M. Liplianin 2009-03-03  114  				u8 override_clear, u8 i2c_addr, u8 config)
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  115  {
-bf4afc53b77aea drivers/media/dvb-frontends/lnbp21.c Linus Torvalds    2026-02-21 @116  	struct lnbp21 *lnbp21 = kmalloc_obj(struct lnbp21);
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  117  	if (!lnbp21)
-13fef9335f4fe2 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-08-08  118  		return NULL;
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  119  
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  120  	/* default configuration */
-8c1a23312b1201 drivers/media/dvb/frontends/lnbp21.c Igor M. Liplianin 2009-03-03  121  	lnbp21->config = config;
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  122  	lnbp21->i2c = i2c;
-8c1a23312b1201 drivers/media/dvb/frontends/lnbp21.c Igor M. Liplianin 2009-03-03  123  	lnbp21->i2c_addr = i2c_addr;
-13fef9335f4fe2 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-08-08  124  	fe->sec_priv = lnbp21;
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  125  
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  126  	/* bits which should be forced to '1' */
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  127  	lnbp21->override_or = override_set;
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  128  
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  129  	/* bits which should be forced to '0' */
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  130  	lnbp21->override_and = ~override_clear;
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  131  
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  132  	/* detect if it is present or not */
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  133  	if (lnbp21_set_voltage(fe, SEC_VOLTAGE_OFF)) {
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  134  		kfree(lnbp21);
-13fef9335f4fe2 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-08-08  135  		return NULL;
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  136  	}
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  137  
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  138  	/* install release callback */
-b5b168d7b9e28e drivers/media/dvb/frontends/lnbp21.c Oliver Endriss    2006-08-08  139  	fe->ops.release_sec = lnbp21_release;
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  140  
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  141  	/* override frontend ops */
-dea74869f3c62b drivers/media/dvb/frontends/lnbp21.c Patrick Boettcher 2006-05-14  142  	fe->ops.set_voltage = lnbp21_set_voltage;
-dea74869f3c62b drivers/media/dvb/frontends/lnbp21.c Patrick Boettcher 2006-05-14  143  	fe->ops.enable_high_lnb_voltage = lnbp21_enable_high_lnb_voltage;
-0726681a7080ce drivers/media/dvb/frontends/lnbp21.c Abylay Ospan      2010-01-22  144  	if (!(override_clear & LNBH24_TEN)) /*22kHz logic controlled by demod*/
-9efc1bdd25d9cd drivers/media/dvb/frontends/lnbp21.c Oliver Endriss    2009-12-13  145  		fe->ops.set_tone = lnbp21_set_tone;
-3cd5270c411538 drivers/media/dvb/frontends/lnbp21.c Andy Walls        2009-05-22  146  	printk(KERN_INFO "LNBx2x attached on addr=%x\n", lnbp21->i2c_addr);
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  147  
-13fef9335f4fe2 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-08-08  148  	return fe;
-d020542fdaaa69 drivers/media/dvb/frontends/lnbp21.c Andrew de Quincey 2006-04-27  149  }
-8c1a23312b1201 drivers/media/dvb/frontends/lnbp21.c Igor M. Liplianin 2009-03-03  150  
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  133 =20
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  134  static int logi_headset_ask(=
+struct logi_headset *headset)
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  135  {
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  136  	u8 *frame;
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  137  	int ret;
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  138 =20
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16 @139  	frame =3D kzalloc(LOGI_HEAD=
+SET_FRAME_SIZE, GFP_KERNEL);
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  140  	if (!frame)
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  141  		return -ENOMEM;
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  142 =20
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  143  	memcpy(frame, logi_headset_=
+battery_request,
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  144  	       sizeof(logi_headset_=
+battery_request));
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  145 =20
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  146  	/* Same fallback as hidraw,=
+ for a device without an interrupt out endpoint. */
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  147  	ret =3D hid_hw_output_repor=
+t(headset->hdev, frame, LOGI_HEADSET_FRAME_SIZE);
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  148  	if (ret =3D=3D -ENOSYS)
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  149  		ret =3D hid_hw_raw_request=
+(headset->hdev, frame[0], frame,
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  150  					 LOGI_HEADSET_FRAME_SIZ=
+E,
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  151  					 HID_OUTPUT_REPORT, HID=
+_REQ_SET_REPORT);
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  152  	kfree(frame);
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  153 =20
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  154  	return ret;
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  155  }
+eaefbfc33fc582 M=C3=A9ven Car 2026-10-16  156 =20
 
-:::::: The code at line 116 was first introduced by commit
-:::::: bf4afc53b77aeaa48b5409da5c8da6bb4eff7f43 Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
-
-:::::: TO: Linus Torvalds <torvalds@linux-foundation.org>
-:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
-
--- 
+--=20
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
