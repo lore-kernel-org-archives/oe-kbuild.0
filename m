@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309049;
-	b=aKCIbf202nIJbNQxG0/zKDFNuu2LFDX++mvFruavimR3ymk9YOQLIuKUNIon4NMVJ61z
-	 7ASG4IySy+FslCQcgfNLThlXAUCvLlAkqnWM5qL4qsgTB5xNskeGjgLR5BZyP7FkmgzTX
-	 WaO7d9pXNYtvy1xGP9nHrlob7c8BtYES5ovR5TOzCzxXQNY4Gg8D26fD93UlLba5EEbSo
-	 VuySsbO1SGkBnof8NQ61meH/d7ZOq165hNUL4R7swMd0w+5Jg6wIKKxZhsq391mIghzoc
-	 yUkuj/keL34eekOjJPUelNtWPFODnkRa1dLvWgYDVQX3+IE2qmAYcSTSoKKnvzMO+/w==
+	t=1796309711;
+	b=w7W2Kf2DYu5QltBI4LQEe7yKnu1aSPKnt7i5JJTrDwpuHOEh55qVsI25e9xnMy3Z8ye2
+	 U8FTTKGiBCW4VcSZTu/dyalEdtWcwwrXE0AFhabkc2Bd9yHVdj4ytSixBU3r2wyogd4c0
+	 dPpZVjxogQeA3AI+VZ68P21zcwGhI8LzomkmlH+UsMZl1sPG8miC94IYuGjydnrdlHYDx
+	 YkuQq1EUGCtgQueGzWFWg7x+4cDdqUStKcGG0T0oeR+Pwhrj1gL+2JaRHKcDfNhnQWWb9
+	 2Fo0z02OjXI1pA6zRG0gkqOg9nJorm+mG9wzi22GzkRlxkuQ0i19GFC7x8GrWFAH0hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309711;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=TQLRp6OF1jmH2Sp9A162PtcDtxpkwjgX0fAggZ0hutg=;
-	b=emlQULTjd/LS/p1xehq859xYcgd9Q0ot8ZJQK2KEkHLDbyK3uRq9FP61VSYhZBzA0FUa
-	 KBcp5FtEACVRrt+bHEzxVJSUaIqcRaoVANuiyE6IvVC5tdp0A8FA2vOyS9CWOpLKDxPn0
-	 W1kfp20I6G6V2K4E2nRdwFIxNwQ3IZXQ7ixN1mZvXrjorwiMcuOpPSsZCuHIsH/Ls6BA+
-	 jFLsIT79Qpvfyv8S6dZXYjMe0e1irdsCd7st1pMBAliWicWt4Zvv9Z2CTSXcviElCasd/
-	 H0HHm45WlAD6EyaYUD2CSyedF7+nB3WhbVgV5Nt4r99nqOY6K7FfXtD/LHEhnFeZ7gw==
+	bh=9rH1pO775UyzCrsxAetkwIKJS6KI5k1yBJ00vGnkiEA=;
+	b=r1URYOoHiQy6EeVaD3nOCNozvL9w49HYa2OZKlxtdUXFhDZIKZjzFyKYBy6yzsWk01Kf
+	 loLI8ItWtkMg4KmBROfef+6SKwQA1mudArKcAGNURbfDFXQCpYuG66GbvqjtCrH4fe9IH
+	 jmtM8jelrdYQT4vjtGV3hIYEpaG/NDFmdJ1+m2VzuwZ3rdyCdbvHyUFVpvh252AefGHkZ
+	 hlfS0f35pC8F6skvnSicYZjElf5OHqeujNrXNgl58cneTHhJnKGamhbyxdDbExiVc83Rb
+	 G0LinYAzdntv/ZfgSq/Xu26dc/e6tR5pJDuWNpgl/7KrwgzpF6al7YbXgr0hE51mfAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kDHtxq2z;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=coyrFzFI;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25352606A322
-	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 14:44:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25352606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAFB606A322
+	for <oe-kbuild@lists.linux.dev>; Thu,  3 Dec 2026 14:55:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABAFB606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kDHtxq2z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=coyrFzFI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796309049; x=1827845049;
+  t=1796309710; x=1827845710;
   h=date:from:to:cc:subject:message-id;
-  bh=TQLRp6OF1jmH2Sp9A162PtcDtxpkwjgX0fAggZ0hutg=;
-  b=kDHtxq2z1x12yx+CYt2stozi+m+z3g0qj+WwcV25scX+Tg2O0SUHgICT
-   aKI/OxTmxQ6b2DzdJoSSXPxZyG8zdVBRs9PZvbitNYS+3vLTFAhqKoV+V
-   24S4kYwDWjospeNRe2ePBhz8RdKN9Dd4d0svlEQGNbXXs3s2gTai9rJBo
-   VbtaLBwGL2fCzWWpD5DzszbDe3AEbWB5sWBRUL25iAiN/GrTEZHG2CVsu
-   0dhvRmng5h6PkumLYID2245eYqDNPYwe7sOGtyOCUaoguAP7ZS3PezYdT
-   9QP4HJgkIH7zLkbX2qpwOCrgTq10nFK+9Ho6CxZH8db+0paT2o8qB/UtV
-   Q==;
-X-CSE-ConnectionGUID: XAmu3ReUQ6Wd0PVziyA5eQ==
-X-CSE-MsgGUID: eVeb/aJWS4Sk96rNAd9Waw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5266895"
+  bh=wl9aCktf0yvJqwwo2ejxmDeeTPOx1y6deyxE2M3Z4f4=;
+  b=coyrFzFIDrW2M761VX1yMZ/M1uEW7MtNHhN14dkSKS7k/CjRmY3eI4gh
+   lP0apdUHWbiS0X8Wc4GELVbT7tXtkUy2hM6vxOFHQeU38Ns9yi1E0oWua
+   O/AePDTaE9Ttr0fUlWrtG/b0tcU2Ff1xJpA//wXXGhGIyM16NbjTfEDpH
+   yb2mzYq5yup5JkSi0vjixDH2mOOxnAIHgN/T9QtBXNORg8RQFkmsH0oWZ
+   l9I8FkWYjYCU0e6Frgo90k/sQxnaI/xh7JrxAWTZjvTem5OR06QxXtEgf
+   Wctn2n4UbE6vBIWrGmcg8PZeEClHdgwMT5sYTVdD7FoiCziRNWeW2JiSC
+   g==;
+X-CSE-ConnectionGUID: ffX553Z8RxSRqczuyz4CUQ==
+X-CSE-MsgGUID: DPXFBLw5QbO5jjvjzU3PTg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="15521"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5266895"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:44:09 -0800
-X-CSE-ConnectionGUID: mNCYLUVwT/6iakcIcl/aog==
-X-CSE-MsgGUID: Qbnb1+Z3ReCbF9gIByxHmA==
+   d="scan'208";a="15521"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:55:09 -0800
+X-CSE-ConnectionGUID: R4N14DumQE6zoDfeEmRTAw==
+X-CSE-MsgGUID: 9sMYR8WfRXqubGC65VwCJg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="14140704"
+   d="scan'208";a="13754611"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 03 Dec 2026 06:44:08 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 03 Dec 2026 06:55:09 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ82X-000000003mc-1g1A;
-	Thu, 03 Dec 2026 14:44:05 +0000
-Date: Thu, 03 Dec 2026 15:43:47 +0100
+	id 1xZ8DB-000000003n8-3436;
+	Thu, 03 Dec 2026 14:55:05 +0000
+Date: Thu, 03 Dec 2026 15:54:17 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/hv/mshv_regions.c:23:18: sparse: sparse: Initializer
+Subject: drivers/edac/npcm_edac.c:519:9: sparse: sparse: Initializer
  entry defined twice
-Message-ID: <20261203153741.5AxjBiBd-lkp@intel.com>
+Message-ID: <20261203155322.qUra87Du-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -87,61 +87,55 @@ Precedence: list
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Stanislav Kinsburskii <skinsburskii@linux.microsoft.com>
-CC: Wei Liu <wei.liu@kernel.org>
-CC: "Anirudh Rayabharam (Microsoft)" <anirudh@anirudhrb.com>
-CC: Nuno Das Neves <nunodasneves@linux.microsoft.com>
+TO: Matt Turner <mattst88@gmail.com>
+CC: Magnus Lindholm <linmag7@gmail.com>
+
+Hi Matt,
+
+First bad commit (maybe != root cause):
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: e950c30a1051d27fd6dd9a48c53ffbc41ee773f2 mshv: Move region management to mshv_regions.c
-date:   12 months ago
-:::::: branch date: 13 hours ago
-:::::: commit date: 12 months ago
-config: x86_64-randconfig-r2308-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203153741.5AxjBiBd-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+commit: 533993a3ac5db0542b5b781cad47115eae182486 alpha: select EDAC_SUPPORT
+date:   3 months ago
+:::::: branch date: 14 hours ago
+:::::: commit date: 3 months ago
+config: alpha-randconfig-r2306-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203155322.qUra87Du-lkp@intel.com/config)
+compiler: alpha-linux-gcc (GCC) 10.5.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203153741.5AxjBiBd-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203155322.qUra87Du-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: e950c30a1051 ("mshv: Move region management to mshv_regions.c")
+| Fixes: 533993a3ac5d ("alpha: select EDAC_SUPPORT")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261203153741.5AxjBiBd-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261203155322.qUra87Du-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/hv/mshv_regions.c:23:18: sparse: sparse: Initializer entry defined twice
-   drivers/hv/mshv_regions.c:23:18: sparse:   also defined here
+>> drivers/edac/npcm_edac.c:519:9: sparse: sparse: Initializer entry defined twice
+   drivers/edac/npcm_edac.c:523:9: sparse:   also defined here
 
-vim +23 drivers/hv/mshv_regions.c
+vim +519 drivers/edac/npcm_edac.c
 
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  16  
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  17  struct mshv_mem_region *mshv_region_create(u64 guest_pfn, u64 nr_pages,
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  18  					   u64 uaddr, u32 flags,
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  19  					   bool is_mmio)
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  20  {
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  21  	struct mshv_mem_region *region;
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  22  
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03 @23  	region = vzalloc(sizeof(*region) + sizeof(struct page *) * nr_pages);
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  24  	if (!region)
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  25  		return ERR_PTR(-ENOMEM);
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  26  
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  27  	region->nr_pages = nr_pages;
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  28  	region->start_gfn = guest_pfn;
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  29  	region->start_uaddr = uaddr;
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  30  	region->hv_map_flags = HV_MAP_GPA_READABLE | HV_MAP_GPA_ADJUSTABLE;
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  31  	if (flags & BIT(MSHV_SET_MEM_BIT_WRITABLE))
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  32  		region->hv_map_flags |= HV_MAP_GPA_WRITABLE;
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  33  	if (flags & BIT(MSHV_SET_MEM_BIT_EXECUTABLE))
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  34  		region->hv_map_flags |= HV_MAP_GPA_EXECUTABLE;
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  35  
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  36  	/* Note: large_pages flag populated when we pin the pages */
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  37  	if (!is_mmio)
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  38  		region->flags.range_pinned = true;
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  39  
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  40  	return region;
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  41  }
-e950c30a1051d27 Stanislav Kinsburskii 2025-12-03  42  
+d244c610f1d9a9 Marvin Lin 2023-01-11  513  
+d244c610f1d9a9 Marvin Lin 2023-01-11  514  static const struct of_device_id npcm_edac_of_match[] = {
+d244c610f1d9a9 Marvin Lin 2023-01-11  515  	{
+d244c610f1d9a9 Marvin Lin 2023-01-11  516  		.compatible = "nuvoton,npcm750-memory-controller",
+d244c610f1d9a9 Marvin Lin 2023-01-11  517  		.data = &npcm750_edac
+d244c610f1d9a9 Marvin Lin 2023-01-11  518  	},
+d244c610f1d9a9 Marvin Lin 2023-01-11 @519  	{
+d244c610f1d9a9 Marvin Lin 2023-01-11  520  		.compatible = "nuvoton,npcm845-memory-controller",
+d244c610f1d9a9 Marvin Lin 2023-01-11  521  		.data = &npcm845_edac
+d244c610f1d9a9 Marvin Lin 2023-01-11  522  	},
+d244c610f1d9a9 Marvin Lin 2023-01-11  523  	{},
+d244c610f1d9a9 Marvin Lin 2023-01-11  524  };
+d244c610f1d9a9 Marvin Lin 2023-01-11  525  
+
+:::::: The code at line 519 was first introduced by commit
+:::::: d244c610f1d9a9d2976192c1d7e114a59fba02e0 EDAC/npcm: Add NPCM memory controller driver
+
+:::::: TO: Marvin Lin <milkfafa@gmail.com>
+:::::: CC: Borislav Petkov (AMD) <bp@alien8.de>
 
 -- 
 0-DAY CI Kernel Test Service
