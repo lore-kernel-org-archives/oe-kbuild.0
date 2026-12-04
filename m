@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362852;
-	b=ZRhEL6rsqNwtsVl2kP0w+IGYAKJk4Mj1+47zT0J4PcBaODuusKc7tn1Y1WrIACuYS1G+
-	 3aSU7VT0CsLeEJmyhE2Eir96xa8nf4aSiZWJi037MGaDSeHbAFSvfCE3HcSwEE82asoGJ
-	 7sIvVxNGNOspuZT63t4TDJUl+Sb0xVTX6JFWhfdjZnfTwRHeQKUOPhUDmq0Crv6pODKLa
-	 2VS+HaoqEhnRBSIZU+pkKtqJ46pnM7rHq4eXZ5dUQ8Cg4tE/ad9hEY5HiTUtNop5JtLKw
-	 G/RL47GWxghK1i4ORmYccx5OY87flhLLU7k4BRYt+qfgEd9rUOoUtDihOHcGLE3UwEQ==
+	t=1796365378;
+	b=3M7arEOZ1jhRcwRzMeVXpheaJ+gFXhmE3hOjt+SsQnbdFYa3bAFo0mHl5MyXBFy1qX9u
+	 B57ZrE4xunNaig6pNu2WkDsxRKZC7hIaJe2Ux9w8IpUHN1l/qlUlUR5Zz0xRiy3IS8RiC
+	 bENm7zFkxtbnNU8mD4eg33Oyw/lpc1YbgfwZpBCAw1xyB8zbOWtukyBqkHsCiBwX+6hv8
+	 LLp8Ec+Z8b2tdz6uRkXPr0nKefbRmT7qC3pT56rp1X9vJ/cILaef63yEeCkxn5dnqnbEf
+	 wobfFJK4fOuXhnhLs7rnvqzLqs+sWDhZ9NWZ5rCSHwzldr2oIMbcLiZKexDd/LawByA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365378;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=aMEN6gdtr1pJB4KqCJIXXvQhxMJaBC3pYfXZAZMlkxs=;
-	b=wn0q9N3KPoz0JqPbyOtT3UA/1DK3HEFilntjIWl6hQxIu6E4TI/2rqH0elPsjYsUqz1j
-	 GNULQ+weEQhbJ1Mkr8cBz9KZcgMW1ANrPqKznOBClOoDoUeyejvxnHQkKquthZ+2I+3xx
-	 d4vn3SwKV93mqjRHbgE1wUPzsZ1DTAAch8FRvSBRNJDpcH3dp4fTMJxGoh8wEZw6tIbta
-	 y/jQMboU/mRr/w2ly86QiJmdY8YAcM2FmtgRuPgtA5frpGrgrFzqbJOigaBM5Eo984Usy
-	 9YA6O+5E3rjfnCSSj0E42hXzBXwwHrYTC8J2kBjUrcetkbg7PpcBQQdDpod/L6XDSNw==
+	bh=2o/1tP9aw0A5mCL6Dkpm83t1Q7uwSu075v86CusYrVM=;
+	b=VMdb30zzGFJVlp2ckXYAtYTQZd23AI7VdrpVXuBGOXuEdiyZ1tq7fRngrcVG4mv5do7v
+	 ECEL+KAs0pvr0ercuD1m+q8ZH78YD2azcHsm62myIGxbcmTyQcZcDvNF8Yzs17TfKOxeI
+	 RsPDuQUrMTAfqh5ed7oRYwB8trs9G4LkSg1aytTxYtxoRz06x0x3+7U7aHJPfZkOOUgnN
+	 iGgAGXkY516kaosVVebUrvpo/EYnZKg1xYZxbOOi3dKxMqFJ9krl/tvtq2bW+sQXQAUAf
+	 cT38IT8WdgAmS7HO5N9VyBjkF5ClACDYwMBMypq8cObl3aI88zGv/ntk8ozemdS+G4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SqZr7oFU;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBvKpHch;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391F8606A322
-	for <oe-kbuild@lists.linux.dev>; Fri,  4 Dec 2026 05:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 391F8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA5F606A32D
+	for <oe-kbuild@lists.linux.dev>; Fri,  4 Dec 2026 06:22:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA5F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SqZr7oFU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBvKpHch
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796362853; x=1827898853;
+  t=1796365378; x=1827901378;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=aMEN6gdtr1pJB4KqCJIXXvQhxMJaBC3pYfXZAZMlkxs=;
-  b=SqZr7oFUmBV0co8ddJac6pt8DtAbnWrcwMDzDDiJMsoTuLQQsogD9QqS
-   iMyHJzJzrBMuZYjD0ZxmwgbLag+myEPQLunNFVSpgeX5oAirwBhbh+gDk
-   0LnNDeL+sNuzZOSZaQIbzI6RRsmJtFj+Pq0IfVK2Wyzz3yw6cQKg7OsYI
-   E8IAQxqDGlQ9hNMJJ1YmnQZNrJXPO2WBcFGRKMaJa7Grjyx+D7A6mDxmw
-   s0/bSwEW4W89RgkXq+t46DPFhmdsGg4Xps56VnwG38WlU16+kEEn1Thln
-   OymrAY64knRQVspqSnG3ISaG/Z47pjJff6PJiKl1IkD7dPsP9T0S2lbTx
-   g==;
-X-CSE-ConnectionGUID: g5zIFXdISC+kgn5dgJq/Rw==
-X-CSE-MsgGUID: KA+s3ZSeSbygGIxk6KgVvw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5348854"
+  bh=2o/1tP9aw0A5mCL6Dkpm83t1Q7uwSu075v86CusYrVM=;
+  b=BBvKpHchM5ew6AbGkE02JyanMMbytL/PdYF4Go/LxSKYAsllGBMzJkK3
+   d82TdwQpyUBByaenchFOTfBVyAWtD5AyvhRgsaK0WzOxj6y3WLjnugNkn
+   3rPFGQAW2vW9hfHeF28NQp7cPnW/D/vcRoGF/9n5xZKCjBK7XEJXpkvs4
+   qcQMJAvdbJ+AMCwKkrQwnBc6JrH5Q+lxYaLREsJgZnRUPXPYtxj7iC3gD
+   LVweQ7NIxufcl/B1pRWKo3nKnJhtO061eaa4uOxQlftB2KFbvR6MhuBZ8
+   hAWingWdtAnwmA/aqVHYMtAmUSQf4Jh0mgT3BVv/zS9fz9/+yryPt9sRc
+   A==;
+X-CSE-ConnectionGUID: Qht/jB66QFKT+pBy9GqZeA==
+X-CSE-MsgGUID: MyHNI9bJTYKXlHedyR7+EQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5224810"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5348854"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:40:52 -0800
-X-CSE-ConnectionGUID: gywt+F/oTkWbKcxMobcIVA==
-X-CSE-MsgGUID: TKtrXLExS7yIFE55Unb6IA==
+   d="scan'208";a="5224810"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:22:57 -0800
+X-CSE-ConnectionGUID: FnrgZ0EWQkO2wVTwqko2AQ==
+X-CSE-MsgGUID: YczQ4Z2sQsu6V5TMvJX4/g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14247964"
+   d="scan'208";a="13816214"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa002.fm.intel.com with ESMTP; 03 Dec 2026 21:40:51 -0800
+  by orviesa005.jf.intel.com with ESMTP; 03 Dec 2026 22:22:56 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZM2K-00000001jJV-15HV;
-	Fri, 04 Dec 2026 05:40:48 +0000
-Date: Fri, 4 Dec 2026 13:40:38 +0800
+	id 1xZMh3-00000001jPZ-3RCB;
+	Fri, 04 Dec 2026 06:22:53 +0000
+Date: Fri, 4 Dec 2026 14:22:17 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec
- read callers
-Message-ID: <20261204133635.LSX6hR8k-lkp@intel.com>
+Subject: Re: [PATCH 1/3] ALSA: hda: core: Fix command creation error handling
+Message-ID: <20261204141252.0oLIqhYH-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -83,14 +82,13 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "same reports for this branch"
 :::::: 
 
 BCC: lkp@intel.com
-CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
-References: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
+In-Reply-To: <20261203170741.3873-2-sreekuttan2156239@gmail.com>
+References: <20261203170741.3873-2-sreekuttan2156239@gmail.com>
 TO: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 TO: perex@perex.cz
 TO: tiwai@suse.de
@@ -112,84 +110,65 @@ https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
 url:    https://github.com/intel-lab-lkp/linux/commits/Sreeraj-S-Kurup/ALSA-hda-core-Fix-command-creation-error-handling/20261203-170500
 base:   https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git for-next
-patch link:    https://lore.kernel.org/r/20261203170741.3873-3-sreekuttan2156239%40gmail.com
-patch subject: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec read callers
-:::::: branch date: 12 hours ago
-:::::: commit date: 12 hours ago
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261204/20261204133635.LSX6hR8k-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 63b30c97f6082ebf34b31bdd81bb50df7672b67b)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204133635.LSX6hR8k-lkp@intel.com/reproduce)
+patch link:    https://lore.kernel.org/r/20261203170741.3873-2-sreekuttan2156239%40gmail.com
+patch subject: [PATCH 1/3] ALSA: hda: core: Fix command creation error handling
+:::::: branch date: 13 hours ago
+:::::: commit date: 13 hours ago
+config: arc-allmodconfig (https://download.01.org/0day-ci/archive/20261204/20261204141252.0oLIqhYH-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204141252.0oLIqhYH-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261204133635.LSX6hR8k-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261204141252.0oLIqhYH-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> sound/hda/core/hdmi_chmap.c:221:6: error: expected ')'
-     221 |         int current;
-         |             ^
-   include/asm-generic/current.h:9:17: note: expanded from macro 'current'
-       9 | #define current get_current()
-         |                 ^
-   include/asm-generic/current.h:8:45: note: expanded from macro 'get_current'
-       8 | #define get_current() (current_thread_info()->task)
-         |                                             ^
-   sound/hda/core/hdmi_chmap.c:221:6: note: to match this '('
-   include/asm-generic/current.h:9:17: note: expanded from macro 'current'
-       9 | #define current get_current()
-         |                 ^
-   include/asm-generic/current.h:8:23: note: expanded from macro 'get_current'
-       8 | #define get_current() (current_thread_info()->task)
-         |                       ^
->> sound/hda/core/hdmi_chmap.c:223:2: error: member reference type 'int' is not a pointer
-     223 |         current = hdmi_get_channel_count(codec, cvt_nid);
-         |         ^~~~~~~
-   include/asm-generic/current.h:9:17: note: expanded from macro 'current'
-       9 | #define current get_current()
-         |                 ^~~~~~~~~~~~~
-   include/asm-generic/current.h:8:47: note: expanded from macro 'get_current'
-       8 | #define get_current() (current_thread_info()->task)
-         |                        ~~~~~~~~~~~~~~~~~~~~~  ^
-   sound/hda/core/hdmi_chmap.c:224:6: error: member reference type 'int' is not a pointer
-     224 |         if (current < 0)
-         |             ^~~~~~~
-   include/asm-generic/current.h:9:17: note: expanded from macro 'current'
-       9 | #define current get_current()
-         |                 ^~~~~~~~~~~~~
-   include/asm-generic/current.h:8:47: note: expanded from macro 'get_current'
-       8 | #define get_current() (current_thread_info()->task)
-         |                        ~~~~~~~~~~~~~~~~~~~~~  ^
-   sound/hda/core/hdmi_chmap.c:227:13: error: member reference type 'int' is not a pointer
-     227 |         if (chs != current)
-         |                    ^~~~~~~
-   include/asm-generic/current.h:9:17: note: expanded from macro 'current'
-       9 | #define current get_current()
-         |                 ^~~~~~~~~~~~~
-   include/asm-generic/current.h:8:47: note: expanded from macro 'get_current'
-       8 | #define get_current() (current_thread_info()->task)
-         |                        ~~~~~~~~~~~~~~~~~~~~~  ^
-   4 errors generated.
+   sound/hda/core/device.c: In function 'snd_hdac_check_power_state':
+>> sound/hda/core/device.c:1150:30: error: too few arguments to function 'codec_read'; expected 6, have 5
+    1150 |         unsigned int state = codec_read(hdac, nid, 0,
+         |                              ^~~~~~~~~~
+   sound/hda/core/device.c:1063:12: note: declared here
+    1063 | static int codec_read(struct hdac_device *hdac, hda_nid_t nid,
+         |            ^~~~~~~~~~
+--
+   In file included from sound/soc/codecs/hdac_hda.c:19:
+   include/sound/hda_codec.h: In function 'snd_hda_codec_read':
+>> include/sound/hda_codec.h:333:16: error: too few arguments to function 'snd_hdac_codec_read'; expected 6, have 5
+     333 |         return snd_hdac_codec_read(&codec->core, nid, flags, verb, parm);
+         |                ^~~~~~~~~~~~~~~~~~~
+   In file included from include/sound/hdaudio_ext.h:5,
+                    from sound/soc/codecs/hdac_hda.c:17:
+   include/sound/hdaudio.h:157:5: note: declared here
+     157 | int snd_hdac_codec_read(struct hdac_device *hdac, hda_nid_t nid,
+         |     ^~~~~~~~~~~~~~~~~~~
+   include/sound/hda_codec.h: In function 'snd_hda_codec_write_sync':
+   include/sound/hda_codec.h:351:16: error: too few arguments to function 'snd_hdac_codec_read'; expected 6, have 5
+     351 |         return snd_hdac_codec_read(&codec->core, nid, flags, verb, parm);
+         |                ^~~~~~~~~~~~~~~~~~~
+   include/sound/hdaudio.h:157:5: note: declared here
+     157 | int snd_hdac_codec_read(struct hdac_device *hdac, hda_nid_t nid,
+         |     ^~~~~~~~~~~~~~~~~~~
 
 
-vim +221 sound/hda/core/hdmi_chmap.c
+vim +/codec_read +1150 sound/hda/core/device.c
 
-739ffee97ed550a sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  217  
-739ffee97ed550a sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  218  static void hdmi_set_channel_count(struct hdac_device *codec,
-739ffee97ed550a sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  219  				   hda_nid_t cvt_nid, int chs)
-739ffee97ed550a sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  220  {
-ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03 @221  	int current;
-ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  222  
-ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03 @223  	current = hdmi_get_channel_count(codec, cvt_nid);
-ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  224  	if (current < 0)
-ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  225  		return;
-ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  226  
-ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  227  	if (chs != current)
-739ffee97ed550a sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  228  		snd_hdac_codec_write(codec, cvt_nid, 0,
-739ffee97ed550a sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  229  				    AC_VERB_SET_CVT_CHAN_COUNT, chs - 1);
-739ffee97ed550a sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  230  }
-739ffee97ed550a sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  231  
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1136  
+78dd5e21b075053 sound/hda/hdac_device.c Takashi Iwai        2015-10-28  1137  /**
+78dd5e21b075053 sound/hda/hdac_device.c Takashi Iwai        2015-10-28  1138   * snd_hdac_check_power_state - check whether the actual power state matches
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1139   * with the target state
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1140   *
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1141   * @hdac: the HDAC device
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1142   * @nid: NID to send the command
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1143   * @target_state: target state to check for
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1144   *
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1145   * Return true if state matches, false if not
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1146   */
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1147  bool snd_hdac_check_power_state(struct hdac_device *hdac,
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1148  		hda_nid_t nid, unsigned int target_state)
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1149  {
+1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08 @1150  	unsigned int state = codec_read(hdac, nid, 0,
 
 -- 
 0-DAY CI Kernel Test Service
