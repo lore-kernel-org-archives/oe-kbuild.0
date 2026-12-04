@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344775;
-	b=XNV3EplKfeC3zw8NMPFKAiNKVHi6xwgeYbovQFvrq8BOJ4eHvFPGhmo/zUTFBUiSIOwk
-	 cq9ULTmgpX2IkJrGzH11dcr4XlEpill9o/s84HJlaFXwvQpB+H2Fbx+ymA2GqPxWMRtOA
-	 xNpffFngJVE69pGE5aEM9Ol8wngmPmAeFFIy/Zqodax4VJt5oSmBJhN9K1EdpzaS42He2
-	 229ATjB6JRYdP6g40nxab5IPMMhoSZ57IHfpKXBowmDY4BHcNRGvWrXKF9ZPqtA4EBwag
-	 rc2cr051n78UmR0OQjoVxPZuNPlRQoM+Ai1yU8gmVrV4dftBktByT/s4SZiFi6sgv7Q==
+	t=1796344791;
+	b=rei9SpRFcV3KMszmCW7/WgFkpzUrN4P9V0hqEM40uAgpRSgX/SzItBKWg+UZkmT587MI
+	 GKx7+uzOm5ElDjhsPhVqrgmErQvGu91CxG0acUR7R8SKD7pgTrH6LQ83CZKtvY1rswOWn
+	 GN6NOrSsMmLaci2hEowfmjBxHnySf4SxKq+0SWKFeQ5pPXcbL74H2NiJI27iFZ0pRS96Y
+	 1VZlQB3a7eAeCBgNiHyX6ny6eQOUBLRcW4DmW9zZ0PYTKA42bD798/1pPgqX264kHyW/Y
+	 L8f2MgJjrnY6oT9EFb3wuV76lnryklUBsUFR57Ric+MxZyO8UXo+hO7zMdi2lvF/hGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344791;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=cvoiTtziclt2/kOUUgk1nfejeRWvKyE0xWytbeRWUjg=;
-	b=Lcn+sLiKdFIHWhcTUF/v5V3EC2IBX+Of1n5h/uo+sqfU1OurvbL2Oeg377oWaI0TkM/X
-	 Wz/UOSxmCE86DePsvLXH+vYHZqzsmbRh3kh2Xzm3LQXVdACo1Bn2bcWk/eOVvWRNTSVPp
-	 HqIONsIEdc/03rV6XHtKpWhXlZITsu60JARdb7qBh9FgnyLxOwKC4pJtEFrftT+Ln/3BC
-	 Em+l5JuBe7naEJ85zyeVZvosOnfu6C7myNpb9s9d8eWF4MU0UZqJb84PKeQWAkVMjbwQK
-	 pPtEhtWOgOZPKR/Tz7O5ZpouyEqohltINsMIJtte0z/lfNyuRtIUI9jcoP/iTJg3nYA==
+	bh=lSs9bNDB+YPJzYjM4yTmTeFQ1du8VMuMKmtxWIAlaDo=;
+	b=MfD2L30SOHiKaXOyGZZna3VGRF84fbSds2KhzHaXflPlxz/heWPrQ72A99O8qUwtUqv2
+	 VqxHrE3Cm7ZhKGmOsjgPNZD/RNBk0Ms0/pqi3ztRSlfW/4reA+M+njKGxI03XSuzAsPpi
+	 Ut6k0mtIIwglTR3ruzDcOGlXSWi2bfoIkiO878kyv1bduHaI+cacRJqqc5zHWchhlmrge
+	 pWhM7GzMamwMkt85xP6lvMb37P39r63gAe8bjUjiCkophUrPpJgeJswBPhOmMJv/jAwWG
+	 VGbsjE4veYydjdemXluNZ+FXJaT7PNvmMPthXaf36uLOwAR5FQi5ud8qRXTzyL/zaCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Om4HacFk;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbjgnuqS;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664E4606A322
-	for <oe-kbuild@lists.linux.dev>; Fri,  4 Dec 2026 00:39:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 664E4606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5201A606A32C
+	for <oe-kbuild@lists.linux.dev>; Fri,  4 Dec 2026 00:39:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5201A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Om4HacFk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbjgnuqS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796344775; x=1827880775;
+  t=1796344791; x=1827880791;
   h=date:from:to:cc:subject:message-id;
-  bh=cvoiTtziclt2/kOUUgk1nfejeRWvKyE0xWytbeRWUjg=;
-  b=Om4HacFk2N7vfH9ntAKrP/6qafaDPydTV3QZvOYMrd3FoO2htnX/WWxD
-   RDpPXpMkd4i6QD2SFFPw4PwXp/HQyS2U+mw30pV16lL57SmL7/BGtqOpT
-   ikgUa7T/o5If0U/HYTYVxm4/AraN5XhPH7tFqQtxKi9k8MAhfNUwdayF2
-   0+3gpq2Wg4sYxuQTIaknSHMMS+vLmrgTRBx159YGD8ow/4CPDaGB7ISX7
-   ZkjTTEJdcZ1BDNKLeaSyj/F4+FI59usOr2vhHzB6VTlW8goeKF4ItL2le
-   VQAvyGxQK0pO0KaLM0zEzb4qukhUm4YNemCH6WnbrddzJrpQhbxQ/Ozxx
-   w==;
-X-CSE-ConnectionGUID: tjrtapMXSRmf4CppAdgQFg==
-X-CSE-MsgGUID: NeSUyIPJT+eNpC9lIWwDEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5317486"
+  bh=lSs9bNDB+YPJzYjM4yTmTeFQ1du8VMuMKmtxWIAlaDo=;
+  b=RbjgnuqS1Z4ofrtzWPt3kYKjGZo/31LGnM5cJQke5XuE2jQJ64GBWwW8
+   ZbpGFj5ioDWEAb/wUNra3sy4LvPsfL2ltDurgZ9phYiA4T13WGqcDW7GO
+   FtI3ZJFPMDFBLTXWhuaBeVdmlAp8JUj4ywmBA0N9fToDHt8i4AQni8x7x
+   V8tyATsx6Igv+btcva/pzBr9is529BJaE3hRPFZ+8cmxJLEbWFakm+Z86
+   MBQgqqsEN0itSAxQaR9R/Dvp2HYBGQsR1PxEs0cF6mHs4ZpZ36IS8Cv/8
+   EYCH+m/hf4Akr0OggRfc5r043l5uqkaY9jDYf5TOrA+50nwR2CAzxKgk/
+   A==;
+X-CSE-ConnectionGUID: 2ai1EkIOTKq8+TUnkZcUNw==
+X-CSE-MsgGUID: X+zZpN9STuSg/+1KRJBzZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5202433"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5317486"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 16:39:35 -0800
-X-CSE-ConnectionGUID: yHw5yo37SqiGJRu/awIYZw==
-X-CSE-MsgGUID: +b8b1r5gSleYzfZbOVbw9w==
+   d="scan'208";a="5202433"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 16:39:36 -0800
+X-CSE-ConnectionGUID: PcT3shmoQ9yxMXELOfjWWQ==
+X-CSE-MsgGUID: y9V0Ta2HTLmEHRymUgq+uw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13732016"
+   d="scan'208";a="15593611"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 03 Dec 2026 16:39:34 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 03 Dec 2026 16:39:34 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZHKm-0000000045j-0Pdj;
+	id 1xZHKm-0000000045c-0GLL;
 	Fri, 04 Dec 2026 00:39:32 +0000
-Date: Fri, 04 Dec 2026 01:38:39 +0100
+Date: Fri, 04 Dec 2026 01:38:37 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/scsi/mpt3sas/mpt3sas_hwmon.c:154:13: sparse: sparse:
- Initializer entry defined twice
-Message-ID: <20261204013343.6EoQNfrj-lkp@intel.com>
+Subject: drivers/iio/imu/inv_icm45600/inv_icm45600_i2c.c:76:12:
+ sparse: sparse: Initializer entry defined twice
+Message-ID: <20261204012937.GisddHww-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -87,89 +87,63 @@ Precedence: list
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Louis Sautier <sautier.louis@gmail.com>
-CC: "Martin K. Petersen" <martin.petersen@oracle.com>
-CC: Damien Le Moal <dlemoal@kernel.org>
+TO: Remi Buisson <remi.buisson@tdk.com>
+CC: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   007722b8211f7b34fdf21b1e6a9c32497633ea29
-commit: 8cbaf7b1ab4dd9ced322b6ebf60b079cc3a3d8d2 scsi: mpt3sas: Add hwmon support
-date:   5 months ago
+commit: d4684c4363f947d7b10ba8bcbf2c2941a616656d iio: imu: inv_icm45600: add I2C driver for inv_icm45600 driver
+date:   1 year, 2 months ago
 :::::: branch date: 7 hours ago
-:::::: commit date: 5 months ago
-config: alpha-randconfig-r2305-20261203 (https://download.01.org/0day-ci/archive/20261204/20261204013343.6EoQNfrj-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 12.5.0
+:::::: commit date: 1 year, 2 months ago
+config: m68k-randconfig-r2302-20261203 (https://download.01.org/0day-ci/archive/20261204/20261204012937.GisddHww-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 10.5.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204013343.6EoQNfrj-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204012937.GisddHww-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 8cbaf7b1ab4d ("scsi: mpt3sas: Add hwmon support")
+| Fixes: d4684c4363f9 ("iio: imu: inv_icm45600: add I2C driver for inv_icm45600 driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261204013343.6EoQNfrj-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261204012937.GisddHww-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/scsi/mpt3sas/mpt3sas_hwmon.c:154:13: sparse: sparse: Initializer entry defined twice
-   drivers/scsi/mpt3sas/mpt3sas_hwmon.c:154:13: sparse:   also defined here
+>> drivers/iio/imu/inv_icm45600/inv_icm45600_i2c.c:76:12: sparse: sparse: Initializer entry defined twice
+   drivers/iio/imu/inv_icm45600/inv_icm45600_i2c.c:80:9: sparse:   also defined here
 
-vim +154 drivers/scsi/mpt3sas/mpt3sas_hwmon.c
+vim +76 drivers/iio/imu/inv_icm45600/inv_icm45600_i2c.c
 
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  119  
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  120  /**
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  121   * mpt3sas_hwmon_register - register an hwmon device for the IOC
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  122   * @ioc: per adapter object
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  123   * Context: sleep.
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  124   *
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  125   * Succeeds without registering when no temperature sensors are present,
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  126   * so cards without thermal monitoring do not expose an empty hwmon node.
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  127   * Paired with mpt3sas_hwmon_unregister() from the driver's remove path.
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  128   *
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  129   * Return: 0 for success, non-zero for failure.
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  130   */
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  131  int mpt3sas_hwmon_register(struct MPT3SAS_ADAPTER *ioc)
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  132  {
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  133  	struct device *parent = &ioc->pdev->dev;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  134  	struct mpt3sas_hwmon *h;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  135  	struct device *hwdev;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  136  	Mpi2ConfigReply_t mpi_reply;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  137  	Mpi2IOUnitPage7_t page;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  138  	int r;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  139  
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  140  	r = mpt3sas_config_get_iounit_pg7(ioc, &mpi_reply, &page);
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  141  	if (r)
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  142  		return r;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  143  
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  144  	/*
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  145  	 * A page where both *TemperatureUnits are NOT_PRESENT covers
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  146  	 * two cases: cards that genuinely lack sensors, and firmware
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  147  	 * errors that left the page zero-filled (the accessor mirrors
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  148  	 * _config_request() behaviour). Either way: skip registration.
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  149  	 */
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  150  	if (page.IOCTemperatureUnits == MPI2_IOUNITPAGE7_IOC_TEMP_NOT_PRESENT &&
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  151  	    page.BoardTemperatureUnits == MPI2_IOUNITPAGE7_BOARD_TEMP_NOT_PRESENT)
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  152  		return 0;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  153  
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01 @154  	h = kzalloc_obj(*h);
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  155  	if (!h)
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  156  		return -ENOMEM;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  157  
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  158  	h->ioc = ioc;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  159  	h->ioc_present = page.IOCTemperatureUnits != MPI2_IOUNITPAGE7_IOC_TEMP_NOT_PRESENT;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  160  	h->board_present = page.BoardTemperatureUnits != MPI2_IOUNITPAGE7_BOARD_TEMP_NOT_PRESENT;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  161  
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  162  	hwdev = hwmon_device_register_with_info(parent, "mpt3sas", h,
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  163  						&mpt3sas_hwmon_chip_info,
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  164  						NULL);
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  165  	if (IS_ERR(hwdev)) {
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  166  		kfree(h);
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  167  		return PTR_ERR(hwdev);
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  168  	}
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  169  
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  170  	h->hwmon_dev = hwdev;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  171  	ioc->hwmon = h;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  172  	return 0;
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  173  }
-8cbaf7b1ab4dd9 Louis Sautier 2026-07-01  174  
+d4684c4363f947 Remi Buisson 2025-10-07  53  
+d4684c4363f947 Remi Buisson 2025-10-07  54  static const struct of_device_id inv_icm45600_of_matches[] = {
+d4684c4363f947 Remi Buisson 2025-10-07  55  	{
+d4684c4363f947 Remi Buisson 2025-10-07  56  		.compatible = "invensense,icm45605",
+d4684c4363f947 Remi Buisson 2025-10-07  57  		.data = &inv_icm45605_chip_info,
+d4684c4363f947 Remi Buisson 2025-10-07  58  	}, {
+d4684c4363f947 Remi Buisson 2025-10-07  59  		.compatible = "invensense,icm45606",
+d4684c4363f947 Remi Buisson 2025-10-07  60  		.data = &inv_icm45606_chip_info,
+d4684c4363f947 Remi Buisson 2025-10-07  61  	}, {
+d4684c4363f947 Remi Buisson 2025-10-07  62  		.compatible = "invensense,icm45608",
+d4684c4363f947 Remi Buisson 2025-10-07  63  		.data = &inv_icm45608_chip_info,
+d4684c4363f947 Remi Buisson 2025-10-07  64  	}, {
+d4684c4363f947 Remi Buisson 2025-10-07  65  		.compatible = "invensense,icm45634",
+d4684c4363f947 Remi Buisson 2025-10-07  66  		.data = &inv_icm45634_chip_info,
+d4684c4363f947 Remi Buisson 2025-10-07  67  	}, {
+d4684c4363f947 Remi Buisson 2025-10-07  68  		.compatible = "invensense,icm45686",
+d4684c4363f947 Remi Buisson 2025-10-07  69  		.data = &inv_icm45686_chip_info,
+d4684c4363f947 Remi Buisson 2025-10-07  70  	}, {
+d4684c4363f947 Remi Buisson 2025-10-07  71  		.compatible = "invensense,icm45687",
+d4684c4363f947 Remi Buisson 2025-10-07  72  		.data = &inv_icm45687_chip_info,
+d4684c4363f947 Remi Buisson 2025-10-07  73  	}, {
+d4684c4363f947 Remi Buisson 2025-10-07  74  		.compatible = "invensense,icm45688p",
+d4684c4363f947 Remi Buisson 2025-10-07  75  		.data = &inv_icm45688p_chip_info,
+d4684c4363f947 Remi Buisson 2025-10-07 @76  	}, {
+d4684c4363f947 Remi Buisson 2025-10-07  77  		.compatible = "invensense,icm45689",
+d4684c4363f947 Remi Buisson 2025-10-07  78  		.data = &inv_icm45689_chip_info,
+d4684c4363f947 Remi Buisson 2025-10-07  79  	},
+d4684c4363f947 Remi Buisson 2025-10-07  80  	{ }
+d4684c4363f947 Remi Buisson 2025-10-07  81  };
+d4684c4363f947 Remi Buisson 2025-10-07  82  MODULE_DEVICE_TABLE(of, inv_icm45600_of_matches);
+d4684c4363f947 Remi Buisson 2025-10-07  83  
 
 -- 
 0-DAY CI Kernel Test Service
