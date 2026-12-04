@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360859;
-	b=Le+T0mrHeYWxwLoughsWJvg0KktAHgxicOpt2kGFhfUaRLRrYKO/KRiuwHThW1uTSRd+
-	 yNot9j8Hq9B1yVQjKic5O02H0KKK4MeqqCSBX/HP1fwVV2UPelyn8tEXT3nnSRdNaTHoE
-	 M/A/rXqmx1y+Al40WQkp7wF7QDpHVxy1sfWpp9ChbFPq5K32FxsI1UkMGGj3PwuN2qquY
-	 rNFnkrzd8GlDNbER950gtLomJeBaesn57hcyvOwnGyLNK5PZSO4BcU//GXklHoikDEHav
-	 JJmgUxkNZSPVCNRKwUyElOrP3/NsJRONh1DJ//nfaLQ70VKzTgIV4yuDcUaw1ivbFWw==
+	t=1796361101;
+	b=aXq8Wf4TL1i+UFPmoBoPRlYfarCZQRICS03kXePCz1atl0StoNERxZ0EHtl8fkymtTyd
+	 /adpq9pPlJ+f4gHJfX6Cqo5n295vTxeKRC11/GUZ+Dlw+jBEL1s4Ydqvs5kJ0iwW12rNZ
+	 aLhbQf4q/cy1c0OiZbFv9py7Rofo3cOBTI/mfIZNrFeqENOT73rKkyofi4ANtrmkIroI9
+	 NQb6zsJWcpQXmH4/AIL/h0VcC+0aeHqI3BT9e4gRNuYqlWbPYgoLwBpQOBMACbXbPEpHu
+	 dq/wQP68/J5HPYqTf4+rwxOB4fDU35e4JqP/d4BMXU44XjO5Zd3n4r7Xb/1HPV9NcnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361101;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=z0MdmRdowwHIhsd+v8dtB0G94a2KqMhqfHicv/3jZ8Y=;
-	b=zpDCeo7h1M78N1Hw9vHKitaAq19VwdMKoaFDZCEqoA2L2gJs/PjNM/yk5x9f2MV9+wlI
-	 0EjfX6l36nynYn4qMm36igsK8uYMqUE2FT4zG/D8eXoVnWwx5UtTPWQqpcan5DOmeZjgE
-	 sYNNJRk5fobkB/PaiT9ooEv2Uelc/oUde/btY37N463ONxyNTVBo2lfE2MXTKY9LinpuH
-	 D5XKWWxGnKkUiUhMnp5Wm/IxqRgtZWyRdAyJHFzhFl0MbQ/tus5weYZR2E6gRRWG6R1pU
-	 EAXouxleTwvNJw+bOa2HyjmVB3Ja0fkasM8bst1cHd6DREjJu/KojZk6GFu9q73+AuA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=kZSzIVWliReWy1G4rNZwLwF5IWrQR91EvDpfMMjaT1U=;
+	b=M1sRr1Vap7nsmwpOm2hJtYk7QECVOnWsSOTjs29iAcYDK6QALaOBg4R3yErS0/VwMXQg
+	 TcxvYR54Hr0z8hpsSxSW4yp47RUL/PERgLcSqA4+VV+i9sMYd+I0Mhu4yOFbNu11g/V0q
+	 SgR3GL9YLl7Xm5/AOEPHUQnWwGwlwh9ZFVKSqC6KqmlC/0eZTNulqyBN+XqetlDvQHBbi
+	 CojXxROEuZAFV9MZetVDPjaKrsALU0E6Of9BJXYYRhyUknGMU7D+r/J76nOd8YC78vt7/
+	 LndhteNGevRtvIEn0u0lLeYLzSmv2OKJ9OI0pTxg0F7Zessjhm8/aLx80ZCd8nwOHrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IG2YKmEV;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JDlCBRTt;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1666A606A322
-	for <oe-kbuild@lists.linux.dev>; Fri,  4 Dec 2026 05:07:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1666A606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F48606A322
+	for <oe-kbuild@lists.linux.dev>; Fri,  4 Dec 2026 05:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F48606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IG2YKmEV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JDlCBRTt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796360859; x=1827896859;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=z0MdmRdowwHIhsd+v8dtB0G94a2KqMhqfHicv/3jZ8Y=;
-  b=IG2YKmEV/Ge3FbqCTImwIs0T7iFe2aTLM2304QkOnTTKWHaYXSUGKtbs
-   EflLRjaxiaRCOhyMwAVVMpdT6tXAQFhe/aO6UGxjBdkzpdwfSNgwAq5VI
-   +tzmDE7w9LzKzO3ynAxpiluelP5kp7G7pnPXLbkAyWVDCRJxBBCqNxrbv
-   TWkpxQ5sQNmX2LEw7JlWSO/OoGtTt+pmFsNOzxlIXQJojimMEWrgauyVD
-   Ci8Wg6ZGXb5x6WoPVA+S7zMIOo4L73yWcuq5wdpTRuySG8NmYjOktTEl6
-   4BYbjxmi5nDmk77Bui0ei2bfz0DYMywYckifGlUqKOAGxcaQHxLdzq+Sv
-   w==;
-X-CSE-ConnectionGUID: FAxooVyLSAabMg3yFdN+kg==
-X-CSE-MsgGUID: 0GoxnAXmRSun4bSOCOU/hg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5219810"
+  t=1796361101; x=1827897101;
+  h=date:from:to:cc:subject:message-id;
+  bh=kZSzIVWliReWy1G4rNZwLwF5IWrQR91EvDpfMMjaT1U=;
+  b=JDlCBRTtexG2uJV++fPvn4NWFS4hDeOGGK6S7/CfwUPlr5wQ8ZIR0TKi
+   1Y5KLSA+t0CxUy9v5ORW8xbkWHfOm0NVs2A+aHilO2PUZu4BBonlbSG+c
+   jdgiegszRlBMAcjEX7GDQyK/ujkzHOGpEp7+BwZfP8A8qFLFt2P7OiPcO
+   CGoe06xb84aXfFg8oQhpxgMCk9qK9ArYTMusxTkJtnpNXp3JvKZ1or6UU
+   tW3y90HHm1MjqF8XNhsR+iXOSdy3SaY6XGDbCmuoKru/tAFrr7POEBWP6
+   nGIeL3FvziBxSonNe059cssIa2bg7h2cV5dN4QpwrjmtZt32/N2r1dNwg
+   A==;
+X-CSE-ConnectionGUID: VDIUXnC6QDqxigJ2HRY9OQ==
+X-CSE-MsgGUID: 2hrx8X9oSoSDgDSt3YzuLg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5314735"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5219810"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:07:39 -0800
-X-CSE-ConnectionGUID: ZL60ZclzRKCA2UfK5dUY7A==
-X-CSE-MsgGUID: 2p3XA+OSSqek7MOSv0B0Cg==
+   d="scan'208";a="5314735"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:11:40 -0800
+X-CSE-ConnectionGUID: p9G8SZCARU2Np4pSNzHpZw==
+X-CSE-MsgGUID: UnI38MtRS+qINUGjFFOarw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14181610"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa003.fm.intel.com with ESMTP; 03 Dec 2026 21:07:37 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="14297147"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa006.fm.intel.com with ESMTP; 03 Dec 2026 21:11:39 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZLWB-00000001jCT-2P3T;
-	Fri, 04 Dec 2026 05:07:35 +0000
-Date: Fri, 4 Dec 2026 13:06:55 +0800
+	id 1xZLa5-000000004B8-0McM;
+	Fri, 04 Dec 2026 05:11:37 +0000
+Date: Fri, 04 Dec 2026 06:11:04 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: Re: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec
- read callers
-Message-ID: <20261204130455.Lkkkehps-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: [paulmckrcu:dev 27/45] kernel/rcu/srcutree.c:1802
+ srcu_expedited_fastpath() warn: inconsistent returns '&sup->srcu_cb_mutex'.
+Message-ID: <20261204060905.yQweoe6H-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -78,117 +79,128 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-:::::: 
-:::::: Manual check reason: "too many reports for this commit"
-:::::: 
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
-References: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
-TO: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-TO: perex@perex.cz
-TO: tiwai@suse.de
-TO: lgirdwood@gmail.com
-TO: broonie@kernel.org
-CC: linux-sound@vger.kernel.org
-CC: linux-kernel@vger.kernel.org
-CC: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+TO: Kunwu Chan <kunwu.chan@gmail.com>
+CC: "Paul E. McKenney" <paulmck@kernel.org>
 
-Hi Sreeraj,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on tiwai-sound/for-next]
-[also build test ERROR on tiwai-sound/for-linus broonie-sound/for-next linus/master v7.4-rc5 next-20261203]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Sreeraj-S-Kurup/ALSA-hda-core-Fix-command-creation-error-handling/20261203-170500
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git for-next
-patch link:    https://lore.kernel.org/r/20261203170741.3873-3-sreekuttan2156239%40gmail.com
-patch subject: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec read callers
-:::::: branch date: 12 hours ago
-:::::: commit date: 12 hours ago
-config: powerpc64-randconfig-1001-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204130455.Lkkkehps-lkp@intel.com/config)
-compiler: powerpc64-linux-gcc (GCC) 10.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204130455.Lkkkehps-lkp@intel.com/reproduce)
+tree:   https://github.com/paulmckrcu/linux dev
+head:   bd3077e798e3587ef9aa91c6d8122ca2f0e08064
+commit: 4d6bfbe56520fd9a7cfef0441160265fe52bf8ce [27/45] srcu: Try idle expedited GPs in the caller
+:::::: branch date: 5 hours ago
+:::::: commit date: 5 hours ago
+config: s390-randconfig-2200-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204060905.yQweoe6H-lkp@intel.com/config)
+compiler: s390-linux-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261204130455.Lkkkehps-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261204060905.yQweoe6H-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+smatch warnings:
+kernel/rcu/srcutree.c:1802 srcu_expedited_fastpath() warn: inconsistent returns '&sup->srcu_cb_mutex'.
+kernel/rcu/srcutree.c:1802 srcu_expedited_fastpath() warn: inconsistent returns '&sup->srcu_gp_mutex'.
 
-   sound/hda/core/hdmi_chmap.c: In function 'hdmi_set_channel_count':
-   sound/hda/core/hdmi_chmap.c:221:2: error: function declaration isn't a prototype [-Werror=strict-prototypes]
-     221 |  int current;
-         |  ^~~
-   In file included from include/linux/sched.h:12,
-                    from arch/powerpc/include/asm/elf.h:8,
-                    from include/linux/elf.h:6,
-                    from include/linux/module.h:20,
-                    from sound/hda/core/hdmi_chmap.c:6:
->> arch/powerpc/include/asm/current.h:26:17: error: conflicting types for 'get_current'
-      26 | #define current get_current()
-         |                 ^~~~~~~~~~~
-   sound/hda/core/hdmi_chmap.c:221:6: note: in expansion of macro 'current'
-     221 |  int current;
-         |      ^~~~~~~
-   arch/powerpc/include/asm/current.h:15:35: note: previous definition of 'get_current' was here
-      15 | static inline struct task_struct *get_current(void)
-         |                                   ^~~~~~~~~~~
-   sound/hda/core/hdmi_chmap.c:223:10: error: lvalue required as left operand of assignment
-     223 |  current = hdmi_get_channel_count(codec, cvt_nid);
-         |          ^
-   cc1: some warnings being treated as errors
---
-   hdmi_chmap.c: In function 'hdmi_set_channel_count':
-   hdmi_chmap.c:221:2: error: function declaration isn't a prototype [-Werror=strict-prototypes]
-     221 |  int current;
-         |  ^~~
-   In file included from include/linux/sched.h:12,
-                    from arch/powerpc/include/asm/elf.h:8,
-                    from include/linux/elf.h:6,
-                    from include/linux/module.h:20,
-                    from hdmi_chmap.c:6:
->> arch/powerpc/include/asm/current.h:26:17: error: conflicting types for 'get_current'
-      26 | #define current get_current()
-         |                 ^~~~~~~~~~~
-   hdmi_chmap.c:221:6: note: in expansion of macro 'current'
-     221 |  int current;
-         |      ^~~~~~~
-   arch/powerpc/include/asm/current.h:15:35: note: previous definition of 'get_current' was here
-      15 | static inline struct task_struct *get_current(void)
-         |                                   ^~~~~~~~~~~
-   hdmi_chmap.c:223:10: error: lvalue required as left operand of assignment
-     223 |  current = hdmi_get_channel_count(codec, cvt_nid);
-         |          ^
-   cc1: some warnings being treated as errors
+vim +1802 kernel/rcu/srcutree.c
 
-
-vim +/get_current +26 arch/powerpc/include/asm/current.h
-
-584224e4095d8ab include/asm-powerpc/current.h      David Gibson    2005-11-09  14  
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  15  static inline struct task_struct *get_current(void)
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  16  {
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  17  	struct task_struct *task;
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  18  
-e354d7dc81d0e81 arch/powerpc/include/asm/current.h Nicholas Piggin 2019-06-13  19  	/* get_current can be cached by the compiler, so no volatile */
-e354d7dc81d0e81 arch/powerpc/include/asm/current.h Nicholas Piggin 2019-06-13  20  	asm ("ld %0,%1(13)"
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  21  	: "=r" (task)
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  22  	: "i" (offsetof(struct paca_struct, __current)));
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  23  
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  24  	return task;
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31  25  }
-5fe8e8b88e68e51 include/asm-powerpc/current.h      Hugh Dickins    2006-10-31 @26  #define current	get_current()
-584224e4095d8ab include/asm-powerpc/current.h      David Gibson    2005-11-09  27  
+dad81a2026841b Paul E. McKenney 2017-03-25  1713  
+dad81a2026841b Paul E. McKenney 2017-03-25  1714  /*
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1715   * Try one reader-free GP without waiting for mutexes or readers.
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1716   * Take both mutexes before GP start to exclude an older callback tail.
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1717   * Disable preemption across both mutexes to keep the GP moving.
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1718   */
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1719  static bool srcu_expedited_fastpath(struct srcu_struct *ssp)
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1720  {
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1721  	unsigned long cookie, flags;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1722  	int cpu;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1723  	int ss_state;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1724  	struct srcu_usage *sup = ssp->srcu_sup;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1725  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1726  	if (!srcu_init_done || rcu_scheduler_active != RCU_SCHEDULER_RUNNING ||
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1727  	    (READ_ONCE(ssp->srcu_reader_flavor) & SRCU_READ_FLAVOR_SLOWGP))
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1728  		return false;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1729  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1730  	/* Pending callbacks are a hint to use the worker. */
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1731  	for_each_possible_cpu(cpu)
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1732  		if (rcu_segcblist_n_cbs(&per_cpu_ptr(ssp->sda, cpu)->srcu_cblist))
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1733  			return false;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1734  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1735  	/* Reader hint. Ordered scans follow GP start. */
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1736  	if (srcu_readers_active(ssp))
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1737  		return false;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1738  	cookie = get_state_synchronize_srcu(ssp);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1739  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1740  	preempt_disable();
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1741  	if (!mutex_trylock(&sup->srcu_gp_mutex))
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1742  		goto out_preempt;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1743  	if (!mutex_trylock(&sup->srcu_cb_mutex))
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1744  		goto out_gp;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1745  	raw_spin_lock_irqsave_rcu_node(sup, flags);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1746  	if (poll_state_synchronize_srcu(ssp, cookie)) {
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1747  		raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1748  		mutex_unlock(&sup->srcu_cb_mutex);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1749  		mutex_unlock(&sup->srcu_gp_mutex);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1750  		preempt_enable();
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1751  		return true;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1752  	}
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1753  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1754  	ss_state = smp_load_acquire(&sup->srcu_size_state); /* See init_srcu_struct_nodes(). */
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1755  	/* Keep per-CPU sequence maintenance in the normal driver. */
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1756  	if (rcu_seq_state(READ_ONCE(sup->srcu_gp_seq)) != SRCU_STATE_IDLE ||
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1757  	    ULONG_CMP_LT(sup->srcu_gp_seq, sup->srcu_gp_seq_needed) ||
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1758  	    !((sup->srcu_gp_seq + RCU_SEQ_GP) & counter_wrap_check) ||
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1759  	    (ss_state != SRCU_SIZE_SMALL && ss_state != SRCU_SIZE_BIG)) {
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1760  		raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1761  		goto out_cb;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1762  	}
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1763  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1764  	smp_store_release(&sup->srcu_gp_seq_needed, cookie); /* See srcu_funnel_gp_start(). */
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1765  	WRITE_ONCE(sup->srcu_gp_seq_needed_exp, cookie);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1766  	srcu_gp_start(ssp);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1767  	raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1768  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1769  	/* Match the scan and flip order in srcu_advance_state(). */
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1770  	if (!srcu_readers_inactive_check(ssp))
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1771  		goto out_reschedule;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1772  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1773  	srcu_flip(ssp);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1774  	raw_spin_lock_irqsave_rcu_node(sup, flags);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1775  	rcu_seq_set_state(&sup->srcu_gp_seq, SRCU_STATE_SCAN2);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1776  	sup->srcu_n_exp_nodelay = 0;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1777  	raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1778  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1779  	if (!srcu_readers_inactive_check(ssp))
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1780  		goto out_reschedule;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1781  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1782  	/*
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1783  	 * Contention can set ALLOC during a SMALL GP. Both states queue
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1784  	 * callbacks on the boot CPU. Leave allocation to the worker.
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1785  	 */
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1786  	__srcu_gp_end(ssp, false, ss_state);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1787  	preempt_enable();
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1788  	return poll_state_synchronize_srcu(ssp, cookie);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1789  
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1790  out_reschedule:
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1791  	/*
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1792  	 * Hand off this GP before unlocking. The caller's callback
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1793  	 * may need another GP.
+dad81a2026841b Paul E. McKenney 2017-03-25  1794  	 */
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1795  	irq_work_queue(&sup->irq_work);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1796  out_cb:
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1797  	mutex_unlock(&sup->srcu_cb_mutex);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1798  out_gp:
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1799  	mutex_unlock(&sup->srcu_gp_mutex);
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1800  out_preempt:
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1801  	preempt_enable();
+4d6bfbe56520fd Kunwu Chan       2026-12-02 @1802  	return false;
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1803  }
+4d6bfbe56520fd Kunwu Chan       2026-12-02  1804  
 
 -- 
 0-DAY CI Kernel Test Service
