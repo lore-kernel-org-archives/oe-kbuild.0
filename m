@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796464561;
-	b=2PIQidvta6zxLGTC/WqJxG9XBgLWAFvlzM2jpbMIjMss1+GbaSqNmF7K5jSJUmsXBDm0
-	 AvHIIGfv+qT50yBFFuXSUXXBjgmUFXX359vukxZ/3OFWaEql2E5siXSxk3zbcGXemWUSm
-	 PGPdy4BwiVnWytfFpevfi5zksnaNuOZKf3jz29zFjuYuDVRBYsIK5+r4Ef60sq+YcVCAE
-	 oewUDJnLNT6QjHnBUCE6dnAE6FbxQ5ya/xzENLSI5D+oXADypvQpIWexR0Ycl4mn83CJq
-	 9Z/ouFOw7x1ZMemrXeY8jn8p8XLSxTazSWhSWhl2llQ7TFqGv7BhqZkSpFVNWbW0nJg==
+	b=OWgiUCr7VB+k/2zwUgJYVTBqOUIQNifgT8CAQOtbxFr7GJrcAVTpYFfIkNhinNJg8uAV
+	 wNAi3Wvs5KQDVrhsoVEK4Cv0DDLyUXqeMxOvNCdu7/SEW59X8BfV5nmTZV0O4RTpnvoAx
+	 /yObjU/qlMHhpNfNCVoLSfmo5WtG5UxVLwXXO0FfL3tNoRVsooZoUXjsCPV0rXzZmMRIL
+	 ZGpTuu1wjWgia5Loa0qjZgW5BS/ABmD9Cr49NbnhfpC+Hoi+vHAEU6PGwE3SfNlBS/MXy
+	 rzI7oxatTQAkk/U6+0pCYs4k4VP4TX1Aptz7IDi3MiKdjspX2FPFxdkCBrO3Ts1z/zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796464561;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=9sqM8PHm/2q/ceW9tiw1s/a/KC2aA7Kk/UPLnd7RYFg=;
-	b=26ixSJ8YfcZ38cu5XcOhdxdF4cbnQ+Axsrqh6TUmaFeADX//AUaFJRESkqvoa+DHSdE4
-	 1/4QcjIHDyGMcqN4nYw93xS2l61dqdiSJF+zZ8iHNkM1SN7DTEVKHu/6aa7chS/67UhO5
-	 1kVpd3MIY95CC3RnV0pTNNW5vbY2QnQ4g+bLYajUJjVsaBoUz2lNxztw885Lqpb6Ae23s
-	 ZA3CF7lJGXAeBtdX0TjN4OlaN92tDlwjR2wg4OS3wdVV2B7L5/sSnL10MFKDa6U8V5Jzu
-	 fBZuUWAxAgvy2HYMilim15Ziljp1pRFOBCkPEGu6uRxPk5pUvkVI/r6UKADBUmixtcQ==
+	bh=d/1eufID3D8YQWuKxBexDm0aW3CGMROTj/wAt+2yCm4=;
+	b=onSldbQDvTOTalcoZkgZBe3q2UrLkgwW9C5Yr1RrZiFFQqqcTH753wDwYITfCPK6OiXv
+	 ec5wSzqYxKsOU4emm5DIudB9pOy7t6YfYxUg8Lcm8V9f0o4D+PQMZQOo5kt37Es+Zix1I
+	 YDKl+8XR16rrtSouDH4s1JcwrEBflI9QCP17mHGb9cS4Y6ErzNEex6MraEIxN7rDFbV7A
+	 GlkfycUx5C6TKr+THjc3H2QOb0iGNUEx9kRsTJOoiy7V7nJ3AzOWQpZDNM6TwVgZaG2xE
+	 330KkpN/JX1Yx5l5zNq/kJCFz0cXR3rh52dx9qi/PL3fnWQMEogOSfr6mz/ovjZnkNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZXy4Frxn;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q5BlhgHG;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FC0606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302DE606A334
 	for <oe-kbuild@lists.linux.dev>; Sat,  5 Dec 2026 09:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27FC0606A332
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 302DE606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZXy4Frxn
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q5BlhgHG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796464561; x=1828000561;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=9sqM8PHm/2q/ceW9tiw1s/a/KC2aA7Kk/UPLnd7RYFg=;
-  b=ZXy4Frxn/bgF3jqduMbP1wmIJf4OGHB8+Mf3ID2/+mR/iV0liLMGQVmh
-   lqlmYsh25FvTcFoYHt8sMV9+mRkqxPSOKwictl3Yd8DL0ycnueeXdShTK
-   xqyy52xxqNfpdXGA11TJ0P/7uFOb4Qll4pbksKnSjdGF6oHm4ULPYNmx+
-   xIUfttp3VXKNvmt2cJr7U6bWMULYLltaUDPOd0dFVnur8bZdMHFBLDuoc
-   utDu+vLlb2OsD4Co+0MSKA04b85YvLw2kQWI2Fp2h+ZRTtih7AnV7QAet
-   IAX2DRjliO1Q5N8SXQybBnTIBhiOqooorOsrjTWUeRKg7WfdpUyFTuvCD
-   g==;
-X-CSE-ConnectionGUID: YLm3Fsu7Q16dEqvqMzdlBw==
-X-CSE-MsgGUID: nh4vSe8pS92KbLqJWxwupw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442053"
+  bh=d/1eufID3D8YQWuKxBexDm0aW3CGMROTj/wAt+2yCm4=;
+  b=Q5BlhgHGfFCAGfm/kzwz5QaX0VALUxvKYcjcgPBL9gunIHMl56/t/0TJ
+   h0c6CqFAcEgb5CGANrA1zoePbXr3Uzqa/9mEqvwoUmTTG7wmha9DThw5g
+   nMqEQ5sBstZvJn+psLVk+hBnqk1nqPohkbE+oL3ys7NVm/Gfd/VOgnkH0
+   05hpmdTJRg2MenPSytou0kdTvVN8nI0olQoKNfrxVCRri6tgsgAH73jl3
+   pBMPLMGyIgSLDQFF/Rsz8z2I6RiP+l3NGsTdjFW6g+NufIfOj+i9zBAxy
+   s4PGFu4Zmmn8jgHjxGltM5szRisHG6tyGQvHnkAdN2SDb2yTG/JoXAeUt
+   Q==;
+X-CSE-ConnectionGUID: bhpzcgOvR6WD7y7W4N4sJg==
+X-CSE-MsgGUID: uR/sihjsSEyrNWmTBphARg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442054"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442053"
+   d="scan'208";a="5442054"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
   by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:00 -0800
-X-CSE-ConnectionGUID: M61OAzQVSeeV4WQd2O3NbQ==
-X-CSE-MsgGUID: ZXhyteHGQ8WkXMVW81X8nQ==
+X-CSE-ConnectionGUID: GU78EK5uRnuW/kIuHIezVQ==
+X-CSE-MsgGUID: TwYPSWTnTuimleCueMR/HQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292198"
+   d="scan'208";a="14292200"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:55:59 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUm-00000001m1k-3rtz;
+	id 1xZmUm-00000001m1m-3w91;
 	Sat, 05 Dec 2026 09:55:56 +0000
-Date: Sat, 5 Dec 2026 17:54:59 +0800
+Date: Sat, 5 Dec 2026 17:55:03 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
 Subject: Re: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec
  read callers
-Message-ID: <20261204214555.vAWVsPAZ-lkp@intel.com>
+Message-ID: <20261204224338.85xbZ8oi-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -87,6 +87,7 @@ Content-Disposition: inline
 :::::: 
 
 BCC: lkp@intel.com
+CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
 In-Reply-To: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
 References: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
@@ -113,70 +114,33 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Sreeraj-S-Kurup/ALSA-hda-
 base:   https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git for-next
 patch link:    https://lore.kernel.org/r/20261203170741.3873-3-sreekuttan2156239%40gmail.com
 patch subject: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec read callers
-:::::: branch date: 20 hours ago
-:::::: commit date: 20 hours ago
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261204/20261204214555.vAWVsPAZ-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204214555.vAWVsPAZ-lkp@intel.com/reproduce)
+:::::: branch date: 21 hours ago
+:::::: commit date: 21 hours ago
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261204/20261204224338.85xbZ8oi-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204224338.85xbZ8oi-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261204214555.vAWVsPAZ-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261204224338.85xbZ8oi-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   sound/hda/core/hdmi_chmap.c: In function 'hdmi_set_channel_count':
->> sound/hda/core/hdmi_chmap.c:221:9: error: function declaration isn't a prototype [-Werror=strict-prototypes]
+>> sound/hda/core/hdmi_chmap.c:221:6: error: a function declaration without a prototype is deprecated in all versions of C [-Werror,-Wstrict-prototypes]
      221 |         int current;
-         |         ^~~
-   In file included from arch/x86/include/asm/processor.h:17,
-                    from arch/x86/include/asm/timex.h:5,
-                    from include/linux/timex.h:67,
-                    from include/linux/time32.h:13,
-                    from include/linux/time.h:60,
-                    from include/linux/stat.h:19,
-                    from include/linux/module.h:13,
-                    from sound/hda/core/hdmi_chmap.c:6:
->> arch/x86/include/asm/current.h:28:17: error: conflicting types for 'get_current'; have 'int()'
+         |             ^
+   arch/x86/include/asm/current.h:28:28: note: expanded from macro 'current'
       28 | #define current get_current()
-         |                 ^~~~~~~~~~~
-   sound/hda/core/hdmi_chmap.c:221:13: note: in expansion of macro 'current'
-     221 |         int current;
-         |             ^~~~~~~
-   arch/x86/include/asm/current.h:20:44: note: previous definition of 'get_current' with type 'struct task_struct *(void)'
-      20 | static __always_inline struct task_struct *get_current(void)
-         |                                            ^~~~~~~~~~~
->> sound/hda/core/hdmi_chmap.c:223:17: error: lvalue required as left operand of assignment
-     223 |         current = hdmi_get_channel_count(codec, cvt_nid);
-         |                 ^
-   cc1: some warnings being treated as errors
---
-   hdmi_chmap.c: In function 'hdmi_set_channel_count':
-   hdmi_chmap.c:221:9: error: function declaration isn't a prototype [-Werror=strict-prototypes]
-     221 |         int current;
-         |         ^~~
-   In file included from arch/x86/include/asm/processor.h:17,
-                    from arch/x86/include/asm/timex.h:5,
-                    from include/linux/timex.h:67,
-                    from include/linux/time32.h:13,
-                    from include/linux/time.h:60,
-                    from include/linux/stat.h:19,
-                    from include/linux/module.h:13,
-                    from hdmi_chmap.c:6:
->> arch/x86/include/asm/current.h:28:17: error: conflicting types for 'get_current'; have 'int()'
+         |                            ^
+>> sound/hda/core/hdmi_chmap.c:221:6: error: conflicting types for 'get_current'
+   arch/x86/include/asm/current.h:28:17: note: expanded from macro 'current'
       28 | #define current get_current()
-         |                 ^~~~~~~~~~~
-   hdmi_chmap.c:221:13: note: in expansion of macro 'current'
-     221 |         int current;
-         |             ^~~~~~~
-   arch/x86/include/asm/current.h:20:44: note: previous definition of 'get_current' with type 'struct task_struct *(void)'
-      20 | static __always_inline struct task_struct *get_current(void)
-         |                                            ^~~~~~~~~~~
-   hdmi_chmap.c:223:17: error: lvalue required as left operand of assignment
-     223 |         current = hdmi_get_channel_count(codec, cvt_nid);
          |                 ^
-   cc1: some warnings being treated as errors
+   arch/x86/include/asm/current.h:20:44: note: previous definition is here
+      20 | static __always_inline struct task_struct *get_current(void)
+         |                                            ^
+   2 errors generated.
 
 
 vim +221 sound/hda/core/hdmi_chmap.c
@@ -187,7 +151,7 @@ vim +221 sound/hda/core/hdmi_chmap.c
 739ffee97ed550a sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  220  {
 ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03 @221  	int current;
 ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  222  
-ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03 @223  	current = hdmi_get_channel_count(codec, cvt_nid);
+ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  223  	current = hdmi_get_channel_count(codec, cvt_nid);
 ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  224  	if (current < 0)
 ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  225  		return;
 ff0a879067c2df2 sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  226  
