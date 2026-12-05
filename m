@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796464565;
-	b=eIKbqFh8awOOREzQVACITKoVH5cXjtQCUAq3W1aViu9UfjSqXHgRiWS/bZCH0/2ctAUi
-	 yy/muRO3CdT3C/L6VoZnPlHkroMVxwgj6GEFuuYdwWY9WY+9SGCOBSmbr+Dfn8ztYmgab
-	 RVGqdBLrX2uWonExxRhk0YCFOwiLNq4a2MRnjYzBbCqNXsVfaK/QVxSVyKYGOm+J7Oum0
-	 FDQzzZC4/fpfxA6if2g5JzKHRG04eQP9fC13vYqpQDj0XZHV2GXsk3nwtEna3OrNWcx9M
-	 ceMZaykFUcWN+kLfi5S81plWXqAFPDgkCtDcsze5b6L/6LYXNV2zDHX76AKypDy2IoA==
+	b=0K3lqoHh38qV84w+KT/BI2PHRgSPrHZn02Z/exM1RAoat6/u/NxzCp65PQl3qtihIvKm
+	 utRXkpuDKfB1EUrRihscYqEaUK/Y9ZrMLEhszX4w9DplalCbbru/VWi6lfL4DayGSQrzg
+	 uJC4TFPw+WokQDn2EvsZVrllcnRiktbtpf9aZ1Y1i0Ad+yoPBH41gkid6ipTXTd09s8Hd
+	 rCcRYjawrGGfS71M6u4zd0bvX05RVDUH78/7j+A8+N/dYMOD8w/eMJwU674+CGeYgoc/d
+	 wQ0au5QRQbxDf8QOWmxn5x15mYgWqqbWl0b/etwM6YiN8clYiVYj8f4XPGA2DDqaxJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796464565;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=VDsaxyRfkqNP6VO36IwuZp2ptLZ5aKfV3+osDZbfUvw=;
-	b=iudUVvIVgpfGJk19CUuoGNDT0JaK0u1DmbS5qxTvZmhXqTY6KhHo/yyfwYQ5Tw141ubG
-	 kDT+jEKXcB+DEv6paF6JiktRdueArOcewWMQUHa/iHtTz6VAmvtOD3jhPS6JFoZybPNlF
-	 QOWVbbLYLVjzhQJfr15IwvfM9E8/ZClBP+Eo+mIMe6p69mzvR1YytLnRZEFo8UYbir03y
-	 jHnUW0dDfX23ElCBdczRvhRNmhBNtM3ELfhF+UQrF/vBdCZHsU8JymeQxFt+/u+bKE8Y7
-	 8P6qwITQD90iAWs7LlfbKjS2or4cJMt4y4ZqNG43j9dHEzwictFEqA9iDS72oFJKZ8Q==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=DPO3Sc0ZDx4RtsQnnX7XCn2bGqW4jGWPLfIYaozAJ7E=;
+	b=0sWnsiUSvzNxVqH92I9v/aJ8Lqn76BHltsXyYrhPMjegQmfFGYzG2oZDZKcq6XquabkW
+	 52lK+FVGhuLMFLzdq80Q2b+4rnRy7Fvn6nzN+FRYfuAXde64Gxv0i1DG92ixtQXqbGjNX
+	 HPviyQAilAm41998d6qLXHHAacwj3qpB4qcwQTVgdX5Nx+CS60QdmphTT/iwfTDrcOqML
+	 CPU+2W9gX6nhncMG+Y9bup4TaL7c1ntrLq+cA+1ggtAP2HpzWUAEHPMIlcqP1EM78K1yR
+	 VX33X/dDzKISwQry1jJEH9My/YbbBm1fmCcHlE4/dSGSqa9DqcDBrTumnlL0DR5HPjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lGMWsjj2;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dN7O5knW;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6DF60A260D
-	for <oe-kbuild@lists.linux.dev>; Sat,  5 Dec 2026 09:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C6DF60A260D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77439606A6BB
+	for <oe-kbuild@lists.linux.dev>; Sat,  5 Dec 2026 09:56:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77439606A6BB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lGMWsjj2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dN7O5knW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796464565; x=1828000565;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=VDsaxyRfkqNP6VO36IwuZp2ptLZ5aKfV3+osDZbfUvw=;
-  b=lGMWsjj2Fs1mvpAUzbHviEwHjo6bugCmagh+sriGWi4DhDzUXvhUKkYM
-   Jpd7OlPXm8MhzTrBKzC+8br1gZMiYMvj4bVciv6B7ROh/YncjopXH+Q+5
-   EzzRA6kNfBQ/Md0gSdfBmhVK3SOc6wh3Koug4aMT0UUYtn/WflsCpnJG1
-   DaavpgGoxmHFzVT9SFQDzlw+VLEBTFV/Lt7YLnXr/PWnlYNlvJDeYhTRX
-   AU3+4TqDsGBok/SnxmyAJ8c1NFpUcX+phuOWzMF41IDBx/gsQxYSOWCTe
-   ofv2jfsBGf8G2A60wnMXBiCDKHnJsNZuR5w1njnW9oU4IeJfpInmYfzMJ
-   Q==;
-X-CSE-ConnectionGUID: Y+XF4eRGSyiIsEON4+t5AQ==
-X-CSE-MsgGUID: Bm9wd8kETgqlQP73L3qnbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442072"
+  h=date:from:to:cc:subject:message-id;
+  bh=DPO3Sc0ZDx4RtsQnnX7XCn2bGqW4jGWPLfIYaozAJ7E=;
+  b=dN7O5knWC64TmjrffrH2MqHUKJcR2jEMSRut95G+MlGmuIzUtHH22DpP
+   7N0MuvOforCm0c16iqrdLq1UW4ZldgUPbIrkxYHKB7AEWHsQ9oDjJaXGu
+   s3bPJYDlpzb8NUpli3ToYGWXcH/u1K8QmHiyEqoyZN5nb0T/EfwmAGOXV
+   iCsWRfocObPxlR5We67xKVAjx1qbCJtrBSqFs3LEzo6Dv7GzK18wdF1PL
+   Tu0pxs7QRhkSytWLXsbUTswgyjiKztNEvUS/SL9gkPnvJ+6vEeBz0Pivm
+   HJHeumH9aYE0e0WdyyjkM7tSEw+kI57GTPIhg0XIugZNdKY/PStCKdQLI
+   g==;
+X-CSE-ConnectionGUID: jrLE9dCfQDa9fU2hK54RuA==
+X-CSE-MsgGUID: dZHweoqqQjyZeh5QWtcnQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442068"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442072"
+   d="scan'208";a="5442068"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
   by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:01 -0800
-X-CSE-ConnectionGUID: 1C14GmzCQ9+Lieij+xH+4w==
-X-CSE-MsgGUID: Nj8grJ4FQ3Woc24BBXpFwQ==
+X-CSE-ConnectionGUID: 6YqMlEMVQl6udMwgVChGSA==
+X-CSE-MsgGUID: 0OoAn/plR363CrN8lBHl+g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292240"
+   d="scan'208";a="14292232"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUn-00000001m37-2PMP;
+	id 1xZmUn-00000001m3R-2roS;
 	Sat, 05 Dec 2026 09:55:57 +0000
-Date: Sat, 5 Dec 2026 17:55:35 +0800
+Date: Sat, 05 Dec 2026 17:55:07 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH v9 12/14] futex: Wire up get_robust_list2 syscall
-Message-ID: <20261205064219.yBlWWdrS-lkp@intel.com>
+Subject: {standard input}:2398: Error: Insn jl has an instruction
+ mpyuw with limm in its delay slot.
+Message-ID: <20261204231201.4pctKYGC-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,10 +79,6 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 
 :::::: 
 :::::: Manual check reason: "too many reports for this commit"
@@ -90,155 +86,36 @@ Content-Transfer-Encoding: 8bit
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261204-tonyk-robust_futex-v9-12-743d68d488b5@igalia.com>
-References: <20261204-tonyk-robust_futex-v9-12-743d68d488b5@igalia.com>
-TO: "André Almeida" <andrealmeid@igalia.com>
-TO: Ingo Molnar <mingo@redhat.com>
-TO: Peter Zijlstra <peterz@infradead.org>
-TO: Darren Hart <dvhart@infradead.org>
-TO: Davidlohr Bueso <dave@stgolabs.net>
-TO: Arnd Bergmann <arnd@arndb.de>
-TO: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-TO: Waiman Long <longman@redhat.com>
-TO: Ryan Houdek <Sonicadvance1@gmail.com>
-TO: Florian Weimer <fweimer@redhat.com>
-TO: Thomas Gleixner <tglx@kernel.org>
 CC: linux-kernel@vger.kernel.org
-CC: linux-kselftest@vger.kernel.org
-CC: linux-api@vger.kernel.org
-CC: kernel-dev@igalia.com
-CC: libc-coord@lists.openwall.com
-CC: "André Almeida" <andrealmeid@igalia.com>
+TO: Vivek Aknurwar <vivek.aknurwar@oss.qualcomm.com>
+CC: Sudeep Holla <sudeep.holla@arm.com>
+CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+CC: Alexey Klimov <alexey.klimov@linaro.org>
 
-Hi André,
+Hi Vivek,
 
-kernel test robot noticed the following build errors:
+FYI, the error/warning still remains.
 
-[auto build test ERROR on 39cc4e512ebcd2a6d106d710285040a4e43c2dd9]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/futex-Use-explicit-sizes-for-compat_robust_list-structs/20261204-131517
-base:   39cc4e512ebcd2a6d106d710285040a4e43c2dd9
-patch link:    https://lore.kernel.org/r/20261204-tonyk-robust_futex-v9-12-743d68d488b5%40igalia.com
-patch subject: [PATCH v9 12/14] futex: Wire up get_robust_list2 syscall
-:::::: branch date: 6 hours ago
-:::::: commit date: 6 hours ago
-config: csky-defconfig (https://download.01.org/0day-ci/archive/20261205/20261205064219.yBlWWdrS-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205064219.yBlWWdrS-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   007722b8211f7b34fdf21b1e6a9c32497633ea29
+commit: 6c2fd7a71e7ab490a0a9d591486d923712012f59 firmware: arm_scmi: Increase performance MAX_OPPS limit to 64
+date:   12 months ago
+:::::: branch date: 22 hours ago
+:::::: commit date: 12 months ago
+config: arc-allmodconfig (https://download.01.org/0day-ci/archive/20261204/20261204231201.4pctKYGC-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204231201.4pctKYGC-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 6c2fd7a71e7a ("firmware: arm_scmi: Increase performance MAX_OPPS limit to 64")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261205064219.yBlWWdrS-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261204231201.4pctKYGC-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[463]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:464:1: note: in expansion of macro '__SYSCALL'
-     464 | __SYSCALL(463, sys_setxattrat)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: warning: initialized field overwritten [-Woverride-init]
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                   ^
-   ./arch/csky/include/generated/asm/syscall_table_32.h:465:1: note: in expansion of macro '__SYSCALL'
-     465 | __SYSCALL(464, sys_getxattrat)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[464]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:465:1: note: in expansion of macro '__SYSCALL'
-     465 | __SYSCALL(464, sys_getxattrat)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: warning: initialized field overwritten [-Woverride-init]
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                   ^
-   ./arch/csky/include/generated/asm/syscall_table_32.h:466:1: note: in expansion of macro '__SYSCALL'
-     466 | __SYSCALL(465, sys_listxattrat)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[465]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:466:1: note: in expansion of macro '__SYSCALL'
-     466 | __SYSCALL(465, sys_listxattrat)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: warning: initialized field overwritten [-Woverride-init]
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                   ^
-   ./arch/csky/include/generated/asm/syscall_table_32.h:467:1: note: in expansion of macro '__SYSCALL'
-     467 | __SYSCALL(466, sys_removexattrat)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[466]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:467:1: note: in expansion of macro '__SYSCALL'
-     467 | __SYSCALL(466, sys_removexattrat)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: warning: initialized field overwritten [-Woverride-init]
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                   ^
-   ./arch/csky/include/generated/asm/syscall_table_32.h:468:1: note: in expansion of macro '__SYSCALL'
-     468 | __SYSCALL(467, sys_open_tree_attr)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[467]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:468:1: note: in expansion of macro '__SYSCALL'
-     468 | __SYSCALL(467, sys_open_tree_attr)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: warning: initialized field overwritten [-Woverride-init]
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                   ^
-   ./arch/csky/include/generated/asm/syscall_table_32.h:469:1: note: in expansion of macro '__SYSCALL'
-     469 | __SYSCALL(468, sys_file_getattr)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[468]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:469:1: note: in expansion of macro '__SYSCALL'
-     469 | __SYSCALL(468, sys_file_getattr)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: warning: initialized field overwritten [-Woverride-init]
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                   ^
-   ./arch/csky/include/generated/asm/syscall_table_32.h:470:1: note: in expansion of macro '__SYSCALL'
-     470 | __SYSCALL(469, sys_file_setattr)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[469]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:470:1: note: in expansion of macro '__SYSCALL'
-     470 | __SYSCALL(469, sys_file_setattr)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: warning: initialized field overwritten [-Woverride-init]
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                   ^
-   ./arch/csky/include/generated/asm/syscall_table_32.h:471:1: note: in expansion of macro '__SYSCALL'
-     471 | __SYSCALL(470, sys_listns)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[470]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:471:1: note: in expansion of macro '__SYSCALL'
-     471 | __SYSCALL(470, sys_listns)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: warning: initialized field overwritten [-Woverride-init]
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                   ^
-   ./arch/csky/include/generated/asm/syscall_table_32.h:472:1: note: in expansion of macro '__SYSCALL'
-     472 | __SYSCALL(471, sys_rseq_slice_yield)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[471]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:472:1: note: in expansion of macro '__SYSCALL'
-     472 | __SYSCALL(471, sys_rseq_slice_yield)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: warning: initialized field overwritten [-Woverride-init]
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                   ^
-   ./arch/csky/include/generated/asm/syscall_table_32.h:473:1: note: in expansion of macro '__SYSCALL'
-     473 | __SYSCALL(472, sys_fchroot)
-         | ^~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:35: note: (near initialization for 'sys_call_table[472]')
-   ./arch/csky/include/generated/asm/syscall_table_32.h:473:1: note: in expansion of macro '__SYSCALL'
-     473 | __SYSCALL(472, sys_fchroot)
-         | ^~~~~~~~~
-   ./arch/csky/include/generated/asm/syscall_table_32.h:474:16: error: 'sys_set_robust_list2' undeclared here (not in a function); did you mean 'sys_set_robust_list'?
-     474 | __SYSCALL(473, sys_set_robust_list2)
-         |                ^~~~~~~~~~~~~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:36: note: in definition of macro '__SYSCALL'
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                    ^~~~
->> ./arch/csky/include/generated/asm/syscall_table_32.h:475:16: error: 'sys_get_robust_list2' undeclared here (not in a function); did you mean 'sys_get_robust_list'?
-     475 | __SYSCALL(474, sys_get_robust_list2)
-         |                ^~~~~~~~~~~~~~~~~~~~
-   arch/csky/kernel/syscall_table.c:8:36: note: in definition of macro '__SYSCALL'
-       8 | #define __SYSCALL(nr, call)[nr] = (call),
-         |                                    ^~~~
+   Assembler messages:
+>> {standard input}:2398: Error: Insn jl has an instruction mpyuw with limm in its delay slot.
 
 -- 
 0-DAY CI Kernel Test Service
