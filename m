@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796464562;
-	b=icmNpdJnkvzGOpfmFOvWgm4Gb/Btc2lS3i8Ref2sZwCj0ryMVyiLx1u1dRGQpQONWfSr
-	 T3oUnK5J2XZ/gVJA8ChuP/R8PZFBmXmEI+MNYcoLBmio2fXEVcAXtTFdHtl2+FyyL5vDK
-	 5CMX+VWZapr62VgVEqiF6wnRY2kbcApzj9wv0umtBP6GsVuteGpJLxhiJApa7n72vRmzd
-	 oQTEnaR+XxLpJ2J2LDb8+0aIbAKinLrx+2v2sb6OCneX/Qt8CjqgqUSDKYNU4ssuVGPWU
-	 iqTt1z2J3giG+/1kYn0l6pYB8ggh/JTk7WsTcjhMEZXqG2be2RMfCbny5n4cC7/S7Jw==
+	b=PwMGFcXjh0560MOxmHsZjRmUmirtmPGp8YuWPooqa6kZWCit5IgQlGD8shG2nhZibTNX
+	 mV15LAGasuTF/BKRrRAVaK7PMFi2Z5LevTzqxCDBqvsqzxxQXepsXKcCyzwlC7KHEc8dH
+	 BxYC0Q31wGAE3/9ufpjzz+qrUTG9PHwdKen60HzFFZGiFnGCiT09aFN6LkJUiixOedgkp
+	 gXVAsBfIt1XSIKfFKfjgSfwLYKpgZHHpp3FxzviYys/cTxc5QWP9gg7P9lYSVfNZHRL/N
+	 8Zgh5Yg0as7NNhRoapNKPds/eu7hVI/dxn2gNBUGx+HNhhip2IPakxUOuPWDmaE27ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796464562;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=O45G+pd66Fw9y1bPgUig7Bs2xdhQNiBzT36dzpBv734=;
-	b=Y+vWGGVtqUBPKyp9Fo92mYe0w+UWJI260kKOkhlUlnlXZCt8fuxoMzLAc1Yv6R7jrRww
-	 y59WuoZhCt6mOKMKo4b/Ar+PA7IpXaFWxOvtBHufG+ID65Qi0gQEcjdcDQoBC00k92GUb
-	 8NScyPN+nPUJw157STg5DuMmdVWlftBk4VZOhK8wVvNv2HaYFNBztnwMZjOILTaOgTXaT
-	 Kd2u6zzBUlzS0OmGHcBkRxXbqpSwxT0MnYBSI8Bz+vLov5kEBI4N8dfAjmDqofM8atMiy
-	 nJq4obueNBnX2EFmqLIvw4DeugN6G9JYI/lDgkVzLHpJVvSrqhDOTRH2+9o6jzX711w==
+	bh=a+Es7JChilZIoIK8RFysZrC3PlJVHDx11eBWFKXSLXY=;
+	b=fLyWh1VSar0bTy5YEPuuqRJekXqZriRrKvrfeH524bUniHUUEbycYoyOivej+kfU25ez
+	 YAjsQrut1/toKU1Nsaa7OOURhAsb5+9qLonfVmXbUpS/NXlMnNfimlXNhuq+bEVhUKaJh
+	 O6phCxytvr9R0FpaLRxq0YqV1WsJWeWq7tfdQDT9mCJS4kSu423zHczqqv7ZKtYKKjMPS
+	 30NBqorS6Y6Lr8Nt8SSGsC1vOAQMMEv3EuNAoH1haiF4t49efjoJ6Hw01MeOpyUhLeMZ3
+	 ed9Ya+6SLOn8BSREMic4HX9CxMbVan4CISmWmFA5dIsqbdUOH0a0xyjSawU+j4goKCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="GZ2yzK/w";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XIM90QKM;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7F4606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4EC606A33B
 	for <oe-kbuild@lists.linux.dev>; Sat,  5 Dec 2026 09:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7F4606A33F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F4EC606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GZ2yzK/w
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XIM90QKM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796464562; x=1828000562;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=O45G+pd66Fw9y1bPgUig7Bs2xdhQNiBzT36dzpBv734=;
-  b=GZ2yzK/w0RSOvuneZ16ROz3KzE0ZULM3WUafXKkSrtS1KQxmWrqsOvS4
-   3LTNB1zYFKOgb+EcgwyQXsd+lTSPkePIaT1y42UixBMb4z1Kr7qFAfYq4
-   bnMoBSKVhYf/kUtrtmOoSk1DJcSPyX0Gq9YstNEadpNVTKyHbTCbB6Plu
-   mvrA+J/yfp+gKXKV1xcQN04JX9tV3LhthuqFK0yxGbfcSI/6St97Pzz24
-   4HdyRlmBjCXdr4sZdj1NKsW9lNr1k81J+fmvdIg3jK9X277I4g02ezJCF
-   FrDCFDkNaJcPaIG8e5uWHFCvpjya/q7xg40AA+LPx3yvOvdvczsHcB73m
-   w==;
-X-CSE-ConnectionGUID: vpdAC7SVT/+1tXNBuNjIFw==
-X-CSE-MsgGUID: BdRJ0wxoRkirudQyMsjdsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442059"
+  bh=a+Es7JChilZIoIK8RFysZrC3PlJVHDx11eBWFKXSLXY=;
+  b=XIM90QKMNaRsm0jdZICImEUwlcCctR/roxU+h64LArmWuUlrQ/N9Zjsa
+   xXIasQ4QM+q55WrmNqbId1y4td/q9aVDAr4fbKLhrTgEXlsBRTarb1Jw1
+   6bGoHBmh6cIRtAQYSfvub23u+F1IwhHXl6ErpRbm+VPPerIIJJqcDlGM7
+   gOOGXifF678P5Ldjdo0jTBaDzxatGTT8EeFI2KQFtGhmj2ke4HJh7EUGs
+   4huJ+YGLnkmR056LET8hPmAgaaFo2hUOzb4uSzK9AdjNYlx5DKfD0235/
+   EHI7l4mEBNPE2zFgmVPg8NZT3rze3RPtE0vUhPsaAp3t854aUGzb98R+h
+   g==;
+X-CSE-ConnectionGUID: ytLOUVYEQwOgxsPSEXaXFA==
+X-CSE-MsgGUID: LJ6FtZ4dR9eouB/euEJMlw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442058"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442059"
+   d="scan'208";a="5442058"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
   by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:00 -0800
-X-CSE-ConnectionGUID: 8g8OwoyVQwO8MEVxKL5ZhA==
-X-CSE-MsgGUID: Q5ZTgF39SceevpaXCTqZ3Q==
+X-CSE-ConnectionGUID: /MaDiFrGQaab3bNEGgR1Uw==
+X-CSE-MsgGUID: gENtiFeKS6WXnVSxomZNGw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292213"
+   d="scan'208";a="14292211"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:55:59 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUn-00000001m2D-0aqD;
+	id 1xZmUn-00000001m28-0QKt;
 	Sat, 05 Dec 2026 09:55:57 +0000
-Date: Sat, 5 Dec 2026 17:55:38 +0800
+Date: Sat, 5 Dec 2026 17:55:33 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
 Subject: Re: [PATCH bpf-next 1/2] bpf: Track CPUs that have executed a BPF
  program
-Message-ID: <20261205073055.qJNZEdix-lkp@intel.com>
+Message-ID: <20261205063005.WWNb6AQm-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -133,21 +133,21 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Viktor-Malik/bpf-Track-CP
 base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
 patch link:    https://lore.kernel.org/r/5cf89312e3fea4409dc1fc9da6aa37b1e7a7f3b5.1796391323.git.vmalik%40redhat.com
 patch subject: [PATCH bpf-next 1/2] bpf: Track CPUs that have executed a BPF program
-:::::: branch date: 10 hours ago
-:::::: commit date: 10 hours ago
-config: sparc64-defconfig (https://download.01.org/0day-ci/archive/20261205/20261205073055.qJNZEdix-lkp@intel.com/config)
+:::::: branch date: 9 hours ago
+:::::: commit date: 9 hours ago
+config: um-defconfig (https://download.01.org/0day-ci/archive/20261205/20261205063005.WWNb6AQm-lkp@intel.com/config)
 compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 63b30c97f6082ebf34b31bdd81bb50df7672b67b)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205073055.qJNZEdix-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205063005.WWNb6AQm-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261205073055.qJNZEdix-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261205063005.WWNb6AQm-lkp@intel.com/
 
 All errors (new ones prefixed by >>, old ones prefixed by <<):
 
->> ERROR: modpost: drivers/net/ppp/ppp_generic.ko: symbol 'bpf_pred_flush_enabled' undefined!
->> ERROR: modpost: drivers/net/ppp/ppp_generic.ko: symbol 'bpf_prog_ran' undefined!
+>> ERROR: modpost: drivers/net/tun.ko: symbol 'bpf_pred_flush_enabled' undefined!
+>> ERROR: modpost: drivers/net/tun.ko: symbol 'bpf_prog_ran' undefined!
 
 -- 
 0-DAY CI Kernel Test Service
