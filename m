@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464560;
-	b=sj/Yq0tOyDoz7BglnZicJSpG3XbPxXbfRXoE+wS12UYFyEKog3aN25zkaKbuxaTi9ByX
-	 yXlTwhBu0Lwv+JqA0iiO109mQ/7wklo1JoIsUbEGu+d1qFOCDxx5jCPOInSvTrMNzyUOQ
-	 h3yF0pViZbv59CDJJo7QkVIa7BfyYXs/GyVjk9clzBeu8cTAJJzbL4le0fflWq1Uwuoav
-	 uZz8hThr2lrRiWF5iMRgls4LS4wjUZR4zBFnyDl9Seof81gvjOpSD3ld5zCDNfA+A4gdU
-	 /ogPjDWiJAMk6wRkLl2cRPUv33sy2HwE0YfLANHW1naOxuV8FNzh+x/1rrcVDyle0BQ==
+	t=1796464561;
+	b=JcELV1hq0rRsJJ4gU6g8hpWpDon3lnvJz6c+CjwsDvkuwFEGe/hIuL6GCHmZymerNWlC
+	 RSrQujCk5+sExaeoU8Hi9xj5qcImGZ8T99eD3z5Dvddv9YPBHqGptT3eP3mF8PIVoAB45
+	 PG/kLkjpPkzXxn8jWAU3qpGIBtl5hBFbZK8Dy/xFRJ9/wQVOCWGgkrpjgcHA5ay33t9Vt
+	 GWhl7Llm1zFiI1zxGPDqLWRAeQ2KaF15EcJvzvrV9l/v73svboUMbRRYZuEsLyB76JPEK
+	 0IAnDushXz+clUFXU33UHUYa5wDkdlm4suNKhQKFtLcGz3A3I0lfapIMbj4P9H0NkTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464561;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=dpgGlo8BzAZ2jTkNe2mDQwQtevV89P5ciecCr2HmiKI=;
-	b=nCSSsi7HaT6N8lWTg3R+3BvuRqLoU2EDxrcYOyiwP/yFR9dRDFUeQjDTEDKgXFGHTk+q
-	 TznGgExwEJxT9iOTqC0kqpDnegVBgPzvuoWE4yENEmO/pAzLZgjXcl5g1J5NaFZ3Y5FMn
-	 blA04qTuolZB3RxkMWW0fUhkqrM96MVTAMJAX8EXEmUBXfJVZ3F29+hQmF/036D/wSUt6
-	 DJzsmw+zG8O7f4P54FDzZ8dzrS69ST1EEbuYWbLgJxil2msSVPHphNT3RHPifFgS2R2it
-	 ftZt3Te0hXks90h9gKpwxx2CB8Ajc0AYLCiiyuQR1ia1Um6PEmCo9bjgyH+sswctWFQ==
+	bh=EitLZvLCvSMSWzYHCOKwQvePjklFhLk9pe3jXVQmrcg=;
+	b=rGF+6NB/ZHpWuIMzd+UM0vy5GqIA4Tp+DSTpQWmSkhyVpG9g4CuNd7jvqJGFHVvr6kmz
+	 VcPZSJuY/UdU2XsnG50wxd6uV4fwbduGs3S1jjdUXJF08vmq/KGlMt+W+vnOxJrAmaI1K
+	 6GAkELCYsxHcLjh//+nnoC0ddTIZbqpJ5Is7Hk37AC3wTWQ/xlLFDDG2DfKBKZZ5g60G1
+	 IUfKF7ap54hNISZt//C0WumuBV7Wf6KkPiBpE8f7PnFPPDfnX5OiEA1Nh17MAlfeepkdc
+	 lI2LMUYcKSDmpGbU51Va4ofMZA8kLi89SpqbIBbcZ3gGAW6YWEyO6IjHLP7BYCjFFuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JxKB7iF8;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VhOalawl;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE55606A322
-	for <oe-kbuild@lists.linux.dev>; Sat,  5 Dec 2026 09:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AE55606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8352606A330
+	for <oe-kbuild@lists.linux.dev>; Sat,  5 Dec 2026 09:56:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8352606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JxKB7iF8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VhOalawl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796464560; x=1828000560;
+  t=1796464561; x=1828000561;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=dpgGlo8BzAZ2jTkNe2mDQwQtevV89P5ciecCr2HmiKI=;
-  b=JxKB7iF8X+XaZvqwb+4dUy7XNUJv09PiVTrRao1f0FlwK7rCZDvMb8zk
-   fznijlXOaMenB0TARpRsUoPIzJzUju7keRcyIzrrKkO9+v9I96Wgtp1i/
-   pdaQZv1pqJA/PkiQ8dKaCsQfNgelEbLPgrnxpL654pIklqSasmwKSsKwv
-   qPS5O6JOcb7ULhTKke1Fjd1Le0a/33gAryTEE+hwOuqBTgb1vNCyAganb
-   eELs3gYiTHCeureAiB8lQBE3McOrs3KKIy9XmdqLe3Couk8XwPx5P2kYs
-   xqdHlwf2SBB4V9AthGpB8ajCFEPPSttODTipgH9b4xcmVghWLEwRQMd6C
-   A==;
-X-CSE-ConnectionGUID: gYhnXy3iSbikaBoSyMvwgQ==
-X-CSE-MsgGUID: clei8AM8TESBxAEsXzasYw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442051"
+  bh=EitLZvLCvSMSWzYHCOKwQvePjklFhLk9pe3jXVQmrcg=;
+  b=VhOalawlAxVvSb5vZjJAs2TAGAi5JlYxm++XYk2XLRhhcge8hXQqazLC
+   r8Wj1Ai1CLIao7HHOWtJGmUonJP5t7D31kFEJ2x3ArrCeLI3XD89wM9t4
+   +3TnucC5+yAIlRTiZJq4sbr3GOZ6+JI/sFNj8QRaOvvYMA8Wz22PDMxk9
+   onVWpFTTjL8RObXA0C1PgutVgjHF2LNHgPbCv46RDfMptgbBEybw8l66/
+   RfGysg9qeWJPIty6DRUxCMSU4vLLbkWhYlVoimgZCbxx1Xe/27TldoY3p
+   4h8Zvun6LDA5pmkuttqkB7Yzg55jYBw1Yg7nIdJjHxc+unhZV0tNKIrpb
+   g==;
+X-CSE-ConnectionGUID: 3lHHJcDCRE2j0G9fSVUfVw==
+X-CSE-MsgGUID: 8MrZM+lwRhCn5I78wbMxrw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442052"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442051"
+   d="scan'208";a="5442052"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
   by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:00 -0800
-X-CSE-ConnectionGUID: OKPZ9uLsTfuLfK2zVnGxkg==
-X-CSE-MsgGUID: p62hY1CxSAORIaIBDuVKOA==
+X-CSE-ConnectionGUID: kQc1BD7yTFupMKuA4rR0xw==
+X-CSE-MsgGUID: sIpVahOhTNm7gxNboEV+Pg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292185"
+   d="scan'208";a="14292190"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:55:59 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUm-00000001m1V-35Du;
+	id 1xZmUm-00000001m1i-3mvt;
 	Sat, 05 Dec 2026 09:55:56 +0000
-Date: Sat, 5 Dec 2026 17:55:12 +0800
+Date: Sat, 5 Dec 2026 17:54:57 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH 05/13] platform/x86: lenovo: tlmi: New tlmi driver for
- common WMI implementation
-Message-ID: <20261205013343.OMNtwiK9-lkp@intel.com>
+Subject: Re: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec
+ read callers
+Message-ID: <20261204210053.LDipIkXg-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -88,89 +88,114 @@ Content-Disposition: inline
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261204022032.3074618-6-mpearson-lenovo@squebb.ca>
-References: <20261204022032.3074618-6-mpearson-lenovo@squebb.ca>
-TO: Mark Pearson <mpearson-lenovo@squebb.ca>
-TO: mpearson-lenovo@squebb.ca
-CC: derekjohn.clark@gmail.com
-CC: i@rong.moe
-CC: hansg@kernel.org
-CC: ilpo.jarvinen@linux.intel.com
-CC: platform-driver-x86@vger.kernel.org
+In-Reply-To: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
+References: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
+TO: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+TO: perex@perex.cz
+TO: tiwai@suse.de
+TO: lgirdwood@gmail.com
+TO: broonie@kernel.org
+CC: linux-sound@vger.kernel.org
 CC: linux-kernel@vger.kernel.org
+CC: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-Hi Mark,
+Hi Sreeraj,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc5 next-20261203]
+[auto build test ERROR on tiwai-sound/for-next]
+[also build test ERROR on tiwai-sound/for-linus broonie-sound/for-next linus/master v7.4-rc5 next-20261203]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mark-Pearson/platform-x86-lenovo-think-lmi-Convert-name-arrays-to-pointers/20261203-212010
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261204022032.3074618-6-mpearson-lenovo%40squebb.ca
-patch subject: [PATCH 05/13] platform/x86: lenovo: tlmi: New tlmi driver for common WMI implementation
-:::::: branch date: 13 hours ago
-:::::: commit date: 13 hours ago
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261205/20261205013343.OMNtwiK9-lkp@intel.com/config)
+url:    https://github.com/intel-lab-lkp/linux/commits/Sreeraj-S-Kurup/ALSA-hda-core-Fix-command-creation-error-handling/20261203-170500
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git for-next
+patch link:    https://lore.kernel.org/r/20261203170741.3873-3-sreekuttan2156239%40gmail.com
+patch subject: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec read callers
+:::::: branch date: 20 hours ago
+:::::: commit date: 20 hours ago
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261204/20261204210053.LDipIkXg-lkp@intel.com/config)
 compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205013343.OMNtwiK9-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204210053.LDipIkXg-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261205013343.OMNtwiK9-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261204210053.LDipIkXg-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   drivers/platform/x86/lenovo/tlmi-config.c: In function 'tlmi_config_probe':
->> drivers/platform/x86/lenovo/tlmi-config.c:73:73: error: implicit declaration of function 'MKDEV' [-Wimplicit-function-declaration]
-      73 |         td->class_dev = device_create(&firmware_attributes_class, NULL, MKDEV(0, 0),
-         |                                                                         ^~~~~
+   sound/hda/core/hdmi_chmap.c: In function 'hdmi_set_channel_count':
+>> sound/hda/core/hdmi_chmap.c:221:9: error: function declaration isn't a prototype [-Werror=strict-prototypes]
+     221 |         int current;
+         |         ^~~
+   In file included from arch/x86/include/asm/processor.h:17,
+                    from arch/x86/include/asm/timex.h:5,
+                    from include/linux/timex.h:67,
+                    from include/linux/time32.h:13,
+                    from include/linux/time.h:60,
+                    from include/linux/stat.h:19,
+                    from include/linux/module.h:13,
+                    from sound/hda/core/hdmi_chmap.c:6:
+>> arch/x86/include/asm/current.h:28:17: error: conflicting types for 'get_current'; have 'int()'
+      28 | #define current get_current()
+         |                 ^~~~~~~~~~~
+   sound/hda/core/hdmi_chmap.c:221:13: note: in expansion of macro 'current'
+     221 |         int current;
+         |             ^~~~~~~
+   arch/x86/include/asm/current.h:20:44: note: previous definition of 'get_current' with type 'struct task_struct *(void)'
+      20 | static __always_inline struct task_struct *get_current(void)
+         |                                            ^~~~~~~~~~~
+>> sound/hda/core/hdmi_chmap.c:223:17: error: lvalue required as left operand of assignment
+     223 |         current = hdmi_get_channel_count(codec, cvt_nid);
+         |                 ^
+   cc1: some warnings being treated as errors
+--
+   hdmi_chmap.c: In function 'hdmi_set_channel_count':
+   hdmi_chmap.c:221:9: error: function declaration isn't a prototype [-Werror=strict-prototypes]
+     221 |         int current;
+         |         ^~~
+   In file included from arch/x86/include/asm/processor.h:17,
+                    from arch/x86/include/asm/timex.h:5,
+                    from include/linux/timex.h:67,
+                    from include/linux/time32.h:13,
+                    from include/linux/time.h:60,
+                    from include/linux/stat.h:19,
+                    from include/linux/module.h:13,
+                    from hdmi_chmap.c:6:
+>> arch/x86/include/asm/current.h:28:17: error: conflicting types for 'get_current'; have 'int()'
+      28 | #define current get_current()
+         |                 ^~~~~~~~~~~
+   hdmi_chmap.c:221:13: note: in expansion of macro 'current'
+     221 |         int current;
+         |             ^~~~~~~
+   arch/x86/include/asm/current.h:20:44: note: previous definition of 'get_current' with type 'struct task_struct *(void)'
+      20 | static __always_inline struct task_struct *get_current(void)
+         |                                            ^~~~~~~~~~~
+   hdmi_chmap.c:223:17: error: lvalue required as left operand of assignment
+     223 |         current = hdmi_get_channel_count(codec, cvt_nid);
+         |                 ^
+   cc1: some warnings being treated as errors
 
 
-vim +/MKDEV +73 drivers/platform/x86/lenovo/tlmi-config.c
+vim +221 sound/hda/core/hdmi_chmap.c
 
-25b27328a38db62 Mark Pearson 2026-12-03  52  
-25b27328a38db62 Mark Pearson 2026-12-03  53  static int tlmi_config_probe(struct wmi_device *wdev, const void *context)
-25b27328a38db62 Mark Pearson 2026-12-03  54  {
-25b27328a38db62 Mark Pearson 2026-12-03  55  	struct component_match *match = NULL;
-25b27328a38db62 Mark Pearson 2026-12-03  56  	guid_t tlmi_attr_guid;
-25b27328a38db62 Mark Pearson 2026-12-03  57  	struct think_lmi *td;
-25b27328a38db62 Mark Pearson 2026-12-03  58  	int ret;
-25b27328a38db62 Mark Pearson 2026-12-03  59  
-25b27328a38db62 Mark Pearson 2026-12-03  60  	guid_parse(TLMI_ATTRIBUTE_GUID, &tlmi_attr_guid);
-25b27328a38db62 Mark Pearson 2026-12-03  61  
-25b27328a38db62 Mark Pearson 2026-12-03  62  	/* At minimum need to support BIOS settings */
-25b27328a38db62 Mark Pearson 2026-12-03  63  	if (!wmidev_exists(&tlmi_attr_guid))
-25b27328a38db62 Mark Pearson 2026-12-03  64  		return -EOPNOTSUPP;
-25b27328a38db62 Mark Pearson 2026-12-03  65  
-25b27328a38db62 Mark Pearson 2026-12-03  66  	td = devm_kzalloc(&wdev->dev, sizeof(struct think_lmi), GFP_KERNEL);
-25b27328a38db62 Mark Pearson 2026-12-03  67  	if (!td)
-25b27328a38db62 Mark Pearson 2026-12-03  68  		return -ENOMEM;
-25b27328a38db62 Mark Pearson 2026-12-03  69  
-25b27328a38db62 Mark Pearson 2026-12-03  70  	td->config_wdev = wdev;
-25b27328a38db62 Mark Pearson 2026-12-03  71  	dev_set_drvdata(&wdev->dev, td);
-25b27328a38db62 Mark Pearson 2026-12-03  72  
-25b27328a38db62 Mark Pearson 2026-12-03 @73  	td->class_dev = device_create(&firmware_attributes_class, NULL, MKDEV(0, 0),
-25b27328a38db62 Mark Pearson 2026-12-03  74  				      NULL, "%s", "tlmi");
-25b27328a38db62 Mark Pearson 2026-12-03  75  	if (IS_ERR(td->class_dev))
-25b27328a38db62 Mark Pearson 2026-12-03  76  		return PTR_ERR(td->class_dev);
-25b27328a38db62 Mark Pearson 2026-12-03  77  	dev_set_drvdata(td->class_dev, td);
-25b27328a38db62 Mark Pearson 2026-12-03  78  
-25b27328a38db62 Mark Pearson 2026-12-03  79  	/* Register the other components */
-25b27328a38db62 Mark Pearson 2026-12-03  80  	tlmi_attr_match_add(&wdev->dev, &match);
-25b27328a38db62 Mark Pearson 2026-12-03  81  
-25b27328a38db62 Mark Pearson 2026-12-03  82  	ret = component_master_add_with_match(&wdev->dev, &aggregate_ops, match);
-25b27328a38db62 Mark Pearson 2026-12-03  83  	if (ret)
-25b27328a38db62 Mark Pearson 2026-12-03  84  		device_unregister(td->class_dev);
-25b27328a38db62 Mark Pearson 2026-12-03  85  
-25b27328a38db62 Mark Pearson 2026-12-03  86  	return ret;
-25b27328a38db62 Mark Pearson 2026-12-03  87  }
-25b27328a38db62 Mark Pearson 2026-12-03  88  
+739ffee97ed550 sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  217  
+739ffee97ed550 sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  218  static void hdmi_set_channel_count(struct hdac_device *codec,
+739ffee97ed550 sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  219  				   hda_nid_t cvt_nid, int chs)
+739ffee97ed550 sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  220  {
+ff0a879067c2df sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03 @221  	int current;
+ff0a879067c2df sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  222  
+ff0a879067c2df sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03 @223  	current = hdmi_get_channel_count(codec, cvt_nid);
+ff0a879067c2df sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  224  	if (current < 0)
+ff0a879067c2df sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  225  		return;
+ff0a879067c2df sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  226  
+ff0a879067c2df sound/hda/core/hdmi_chmap.c Sreeraj S Kurup     2026-12-03  227  	if (chs != current)
+739ffee97ed550 sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  228  		snd_hdac_codec_write(codec, cvt_nid, 0,
+739ffee97ed550 sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  229  				    AC_VERB_SET_CVT_CHAN_COUNT, chs - 1);
+739ffee97ed550 sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  230  }
+739ffee97ed550 sound/hda/hdmi_chmap.c      Subhransu S. Prusty 2016-03-04  231  
 
 -- 
 0-DAY CI Kernel Test Service
