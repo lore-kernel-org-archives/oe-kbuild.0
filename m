@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796464564;
-	b=GFIb8pYIvG9Ta4SGQcJS6zt0v6YVR934hg4YBcjcyYY3PH4AvG9lenv6vNy6db5OFcHg
-	 dHyMILTmXOF0GZfo8KXmmhCZXCFAh4QJP9GNGGzLDKeGd3aISd/crmpLM6KH3GTiGDGrp
-	 ob2vAn4j1nsuYrzYhQt0kIzq4/K+zz6bK4GROVSaWsTrHaSPP6nrylQKya+NAXfmGIyC9
-	 Us69Pt006FvhOcHLugJz4PBw8wc7Hwh3oRczb1z1uX9/4oNWUo4OuGzhXBKWiUkg+isEU
-	 cvqONgF1guOd5lfmziQ4Ai/ptj9zHnsYQKg7EV5pDiO/17H7meHqX7ydCOiGt1W57+g==
+	b=XeKKmwyLXX0wCRfeA+IYaSYkKYJYhOo3HqN2DjV3Mpwlq3HDjrYXwUkDJu/PmF4J6ppt
+	 ZzXgYOyoH1wCmxB8fSRhLpQchcdEJhX8ni+jbC5u3oEK/d+a15JDhBnSd956YV1RK+XR6
+	 ddjrknxNL9h0SYK6sLkZ+16vhZw/JV3KSouNOzGYRHwWh9l26jf65MxFQw/1wtmQtnqNH
+	 6rfdENTAxVfGhCoVA+oG9QJ4YYI/+m0MY0/auWSLn9oqZ5uj9y+uN6KIekkkqs8wOBczy
+	 dAOW5Xt+vCqtwQpzwCoTUG7bEdHy8N8XPHqqVVJB2HX69kJwRuBnAmxWP8CLl5RxXbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796464564;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,64 +13,64 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding;
-	bh=A76dx/KMQ7ppjekswW2ghWdDYKZOIBEC8RJ+a6xglVg=;
-	b=OTSXYiROgYnFZL2zJ71965RZCT5gDARi+gSLMqagvRsmJSCBRVCm8KXEISmB1TRO9EUS
-	 PTdle2Xs/pBVQvrSqWyQ/OVfk1tWYMr8TJYu4+0ECHt+b5k3IqkEvxBG+1XGJhd8n1JMj
-	 kmCMGyTxTAqkyC7iuYbnw8PoEWt0lfIGqjgKLJpghTNBn/tZJBHARZ1/UN+LyTwOR8mqS
-	 YW1WJ5EO02PJU58Q4pdn42Gz1K++VpmNVtY/fLtRPzJKo2TOcYFPDh9pd08EFv1pJU5ZQ
-	 Q7PXLqDUlUBtIzKLPcS1i6O+t98WTFQybquW2+IIb3Oal7CYa7vjNvsnSnYWIo/WMRw==
+	bh=dDUZnGXvCgkf2+tI+R3MiW+fVjAlACXg9x8neNd+100=;
+	b=IxEVtN9KPJehcb3cRQXuFkQswLVvIVVrIheKuGorSbTtRnNTq55UlPlOgi9QQp4gXfMm
+	 /tF1G09DQmBSW1MkLCos91SfJ2tQJXM+HYrB4wMQbu5klA4hdX0OIfce8hno1p5aVTXTe
+	 PwjV6udOcCU+nNlh9qm9fp+jyoF540RmDfsp9wsXiZlObhVlpE99R/Nz4J4kYFi04Q9yL
+	 z4XaCxP+40ugv9KykKnTuojXet8AwpQrLH501h021+GqXrBM1Br9RAxdItQC/FArei2x9
+	 S84k+l6YzMnV5+fcky50r1FQKzbS+G/3hUHAWg6T6ZjSpnwpSKvAqN04kbb7QDS+DZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ts8IxgJw;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=grFaycNV;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140E0606A69A
-	for <oe-kbuild@lists.linux.dev>; Sat,  5 Dec 2026 09:56:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140E0606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11158606A686
+	for <oe-kbuild@lists.linux.dev>; Sat,  5 Dec 2026 09:56:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11158606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ts8IxgJw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=grFaycNV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796464563; x=1828000563;
+  t=1796464564; x=1828000564;
   h=date:from:to:cc:subject:message-id:mime-version:
    content-transfer-encoding;
-  bh=A76dx/KMQ7ppjekswW2ghWdDYKZOIBEC8RJ+a6xglVg=;
-  b=Ts8IxgJwzYqcDme9xw8yNwWQLsz5f8T/n82eKIDhbyn6rLZ7em6ISV5f
-   CCXQKmFd/MsKa7T8f2oQrQWfhsrPIw1xuuZ+kugm1/ON2yvqNqHvwFubB
-   Kb80Bd1nmREbvY9kwf95pKxt+PnjmNKe9uoDLNkJO01kdFl/ChZIqQlUq
-   ZeJAR3Csp/wlTEWrArr5QUCxId1Azj/X+jVhqlw//o4Jv6QDoEZrKuf6e
-   ooOSAgrwYlbkI0PAQZp6Kmzagis8QMdSg2dDIkgEh7JKJ+dMyisLdtNIU
-   bZSIMlyXhBTeq3IjSKSDtT71KNLBNVjpDnbtO1zl1UKci/YwgDQvY4dDY
-   g==;
-X-CSE-ConnectionGUID: LKUBvQGYTryERcNw0EMYMw==
-X-CSE-MsgGUID: udqsEV4nRqy5Df+VmkmW3g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442063"
+  bh=dDUZnGXvCgkf2+tI+R3MiW+fVjAlACXg9x8neNd+100=;
+  b=grFaycNVLMeFrADri4HKypjU10M2SHassKnx+ov8uTC639miqozKWpY5
+   dAzBohev8C+6eqtOj5PTmnSA4mO2EQBv+TElkhVxIcYClkqDqXlWX6BJJ
+   AZHlOz3YUETwjhT3HMi/SsVEfgXjKCzNdzlxhvWzU6Qx5T3gAQcEKpnEU
+   KQhbOBcLrsiZH7bt4DNeQwoDpD+DSUiy1BR5gb+5Ot/Y0crb7SdF0rtTY
+   tp5/vbz4DilhuzdDoYE1wQoBy1Vmu+T7wroC4C0ifdubWUK/nuaitUrHR
+   AKUf/kJfV0n6bSZ3aBqiPMoB3BENPVbq11kv7Ta7Hx5SPjCsTt3lO2ZZG
+   A==;
+X-CSE-ConnectionGUID: YSrjfnzrTHK/fdVDU2pTSg==
+X-CSE-MsgGUID: qmt5o2mVSsOU3EFzSn1Yqg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442067"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442063"
+   d="scan'208";a="5442067"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:00 -0800
-X-CSE-ConnectionGUID: TvdiOyptSTCopfxF2KxMXA==
-X-CSE-MsgGUID: QVZqOIfeSLuWhW7mHuEygA==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:01 -0800
+X-CSE-ConnectionGUID: 3gsYFLD6TpGVGCSSGLtBJw==
+X-CSE-MsgGUID: iYM5dUZ9RfWFEvcZj52rHA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292221"
+   d="scan'208";a="14292230"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUn-00000001m2q-1tGs;
+	id 1xZmUn-00000001m2o-1oLC;
 	Sat, 05 Dec 2026 09:55:57 +0000
-Date: Sat, 5 Dec 2026 17:55:45 +0800
+Date: Sat, 5 Dec 2026 17:55:43 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
 Subject: Re: [PATCH v9 11/14] futex: Wire up set_robust_list2 syscall
-Message-ID: <20261205115549.qKiLhVQj-lkp@intel.com>
+Message-ID: <20261205094459.tmprxlxp-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -89,6 +89,7 @@ Content-Transfer-Encoding: 8bit
 :::::: 
 
 BCC: lkp@intel.com
+CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
 In-Reply-To: <20261204-tonyk-robust_futex-v9-11-743d68d488b5@igalia.com>
 References: <20261204-tonyk-robust_futex-v9-11-743d68d488b5@igalia.com>
@@ -120,21 +121,31 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/futex-Use-ex
 base:   39cc4e512ebcd2a6d106d710285040a4e43c2dd9
 patch link:    https://lore.kernel.org/r/20261204-tonyk-robust_futex-v9-11-743d68d488b5%40igalia.com
 patch subject: [PATCH v9 11/14] futex: Wire up set_robust_list2 syscall
-:::::: branch date: 12 hours ago
-:::::: commit date: 12 hours ago
-config: m68k-m5407c3_defconfig (https://download.01.org/0day-ci/archive/20261205/20261205115549.qKiLhVQj-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205115549.qKiLhVQj-lkp@intel.com/reproduce)
+:::::: branch date: 9 hours ago
+:::::: commit date: 9 hours ago
+config: hexagon-defconfig (https://download.01.org/0day-ci/archive/20261205/20261205094459.tmprxlxp-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 63b30c97f6082ebf34b31bdd81bb50df7672b67b)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205094459.tmprxlxp-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261205115549.qKiLhVQj-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261205094459.tmprxlxp-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   m68k-linux-ld: arch/m68k/kernel/syscalltable.o: in function `sys_call_table':
->> (.rodata+0x764): undefined reference to `sys_set_robust_list2'
+   In file included from arch/hexagon/kernel/syscalltab.c:29:
+>> ./arch/hexagon/include/generated/asm/syscall_table_32.h:474:16: error: use of undeclared identifier 'sys_set_robust_list2'; did you mean 'sys_set_robust_list'?
+     474 | __SYSCALL(473, sys_set_robust_list2)
+         |                ^~~~~~~~~~~~~~~~~~~~
+         |                sys_set_robust_list
+   arch/hexagon/kernel/syscalltab.c:14:37: note: expanded from macro '__SYSCALL'
+      14 | #define __SYSCALL(nr, call) [nr] = (call),
+         |                                     ^~~~
+   include/linux/syscalls.h:584:17: note: 'sys_set_robust_list' declared here
+     584 | asmlinkage long sys_set_robust_list(struct robust_list_head __user *head,
+         |                 ^
+   1 error generated.
 
 -- 
 0-DAY CI Kernel Test Service
