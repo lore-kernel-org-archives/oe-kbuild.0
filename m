@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365378;
-	b=3M7arEOZ1jhRcwRzMeVXpheaJ+gFXhmE3hOjt+SsQnbdFYa3bAFo0mHl5MyXBFy1qX9u
-	 B57ZrE4xunNaig6pNu2WkDsxRKZC7hIaJe2Ux9w8IpUHN1l/qlUlUR5Zz0xRiy3IS8RiC
-	 bENm7zFkxtbnNU8mD4eg33Oyw/lpc1YbgfwZpBCAw1xyB8zbOWtukyBqkHsCiBwX+6hv8
-	 LLp8Ec+Z8b2tdz6uRkXPr0nKefbRmT7qC3pT56rp1X9vJ/cILaef63yEeCkxn5dnqnbEf
-	 wobfFJK4fOuXhnhLs7rnvqzLqs+sWDhZ9NWZ5rCSHwzldr2oIMbcLiZKexDd/LawByA==
+	t=1796464501;
+	b=gBh/zdI3J7glyga3ySm8Z37WDgK8BvGZrshr7hz70L9T+yq1t4BdBlVRnoONKaxsbCbx
+	 +cs1UmvyLUZp6dn6AWUvH+Z/BkwJJ0Nzxi8N0qEDqLY5NyM1bLzK/5G0bEeF5AfZAKP9s
+	 8EIw3RVLMAWG4G5373XKxrLVIVkMXNMgXFVgiTntg6/nwe7vgJ0K0pFcenWjx1ogsjhnv
+	 3oXJlWSkGUXqLRZ0WlFes/x1L0ZP4wWx0ijlxUoYsv0nXQGmyA+t/DYzKeV015arfN+Mk
+	 GMOe8GM4aQdobeW7C4Ygk+wN7jIA235GBBOL8Z04xamMnsoc/SHj9Qqd3plpOfPdlEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464501;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=2o/1tP9aw0A5mCL6Dkpm83t1Q7uwSu075v86CusYrVM=;
-	b=VMdb30zzGFJVlp2ckXYAtYTQZd23AI7VdrpVXuBGOXuEdiyZ1tq7fRngrcVG4mv5do7v
-	 ECEL+KAs0pvr0ercuD1m+q8ZH78YD2azcHsm62myIGxbcmTyQcZcDvNF8Yzs17TfKOxeI
-	 RsPDuQUrMTAfqh5ed7oRYwB8trs9G4LkSg1aytTxYtxoRz06x0x3+7U7aHJPfZkOOUgnN
-	 iGgAGXkY516kaosVVebUrvpo/EYnZKg1xYZxbOOi3dKxMqFJ9krl/tvtq2bW+sQXQAUAf
-	 cT38IT8WdgAmS7HO5N9VyBjkF5ClACDYwMBMypq8cObl3aI88zGv/ntk8ozemdS+G4A==
+	bh=pXYN0FxV5xvAv4lPsZp/2GoPsr3FglJUrLT4ah2CX4g=;
+	b=DpcPnMnajpJtHdv7QPY3aODV27SveKthK53n+dyYlZ9Q/M8oug9Ic58lhBZ/zHQd2E2W
+	 EEU2RrOJLOz+pjThAixFsNKzyFhQcRLScQjGPDvIwpHGIEFRum/3FG2twVyjYrzhFhMfE
+	 DHYm7mQfx8X03jNtqHSpocHFV+Cd4lWSijXdOiWwcWJaZ/IXJ4DFsWA5K+YBI/hPHevgV
+	 cadXdrub/fl6Ql18mIweAp9pBSE9ykjmIvRSABvvyc/VnjrZmwtxmzEm5KxBJvMfTKM6R
+	 Ps5/J41kGOLrWHjvBhRzGwNtDjWoqbBP3tB0YEBdVoMqfyXxO+kY4qTXWN3/p8HFNeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBvKpHch;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c8AQFIJm;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA5F606A32D
-	for <oe-kbuild@lists.linux.dev>; Fri,  4 Dec 2026 06:22:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA5F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E627606A32F
+	for <oe-kbuild@lists.linux.dev>; Sat,  5 Dec 2026 09:54:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E627606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBvKpHch
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c8AQFIJm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796365378; x=1827901378;
+  t=1796464501; x=1828000501;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=2o/1tP9aw0A5mCL6Dkpm83t1Q7uwSu075v86CusYrVM=;
-  b=BBvKpHchM5ew6AbGkE02JyanMMbytL/PdYF4Go/LxSKYAsllGBMzJkK3
-   d82TdwQpyUBByaenchFOTfBVyAWtD5AyvhRgsaK0WzOxj6y3WLjnugNkn
-   3rPFGQAW2vW9hfHeF28NQp7cPnW/D/vcRoGF/9n5xZKCjBK7XEJXpkvs4
-   qcQMJAvdbJ+AMCwKkrQwnBc6JrH5Q+lxYaLREsJgZnRUPXPYtxj7iC3gD
-   LVweQ7NIxufcl/B1pRWKo3nKnJhtO061eaa4uOxQlftB2KFbvR6MhuBZ8
-   hAWingWdtAnwmA/aqVHYMtAmUSQf4Jh0mgT3BVv/zS9fz9/+yryPt9sRc
+  bh=pXYN0FxV5xvAv4lPsZp/2GoPsr3FglJUrLT4ah2CX4g=;
+  b=c8AQFIJmyhaNP+P1UaOWI6cKB25LSFRwA/7qLqjkTDBdc28Bl1+EUwZp
+   zbxFQjooEWrbF7f0foYzMHtH/pOPW81ANr/87ZSRC7XwxPBnW/1AW/nmc
+   479v6PAe1+j6UBr2suf5GJrjwyIxqWKc556/vdecBWQQXu+Ul5NmdR1s/
+   A1NZRjNP8rkR/cGXVrIA7Lld+jRj6f77/011dJqkhMCwF/u9JxAS7vHfx
+   OuvjqZZIurQNfrY1p3pwoHhtRRBxFI7fhKR2rXWWxSVcx1QYfuqPxPz/O
+   2iY3u3YixNRsI07iJSz01s8FoZBGobsmlEGM34CcF91Nd9nWYxzXsW4Qb
    A==;
-X-CSE-ConnectionGUID: Qht/jB66QFKT+pBy9GqZeA==
-X-CSE-MsgGUID: MyHNI9bJTYKXlHedyR7+EQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5224810"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5224810"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:22:57 -0800
-X-CSE-ConnectionGUID: FnrgZ0EWQkO2wVTwqko2AQ==
-X-CSE-MsgGUID: YczQ4Z2sQsu6V5TMvJX4/g==
+X-CSE-ConnectionGUID: ww46iMuCRNeAeCpzAz+TzQ==
+X-CSE-MsgGUID: 6GNYtGiIRJCBOOFHheJ1PQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5378789"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5378789"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:55:00 -0800
+X-CSE-ConnectionGUID: yEsGETJpQ3S+EwbsI3GFsg==
+X-CSE-MsgGUID: dzFOe+EBQNGAQ4qQvqwSUg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13816214"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14700266"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa005.jf.intel.com with ESMTP; 03 Dec 2026 22:22:56 -0800
+  by orviesa009.jf.intel.com with ESMTP; 05 Dec 2026 01:54:59 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZMh3-00000001jPZ-3RCB;
-	Fri, 04 Dec 2026 06:22:53 +0000
-Date: Fri, 4 Dec 2026 14:22:17 +0800
+	id 1xZmTo-00000001m11-2c3c;
+	Sat, 05 Dec 2026 09:54:56 +0000
+Date: Sat, 5 Dec 2026 17:54:53 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH 1/3] ALSA: hda: core: Fix command creation error handling
-Message-ID: <20261204141252.0oLIqhYH-lkp@intel.com>
+Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+Message-ID: <20261204175104.FmIRQ3T0-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -82,93 +82,81 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "same reports for this branch"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261203170741.3873-2-sreekuttan2156239@gmail.com>
-References: <20261203170741.3873-2-sreekuttan2156239@gmail.com>
-TO: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-TO: perex@perex.cz
-TO: tiwai@suse.de
-TO: lgirdwood@gmail.com
-TO: broonie@kernel.org
-CC: linux-sound@vger.kernel.org
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
+TO: Ahmed Tiba <ahmed.tiba@arm.com>
+TO: "Rafael J. Wysocki" <rafael@kernel.org>
+TO: Tony Luck <tony.luck@intel.com>
+TO: Borislav Petkov <bp@alien8.de>
+TO: Hanjun Guo <guohanjun@huawei.com>
+TO: Mauro Carvalho Chehab <mchehab@kernel.org>
+CC: linux-media@vger.kernel.org
+TO: Shuai Xue <xueshuai@linux.alibaba.com>
+TO: Len Brown <lenb@kernel.org>
+TO: Saket Dumbre <saket.dumbre@intel.com>
+TO: Davidlohr Bueso <dave@stgolabs.net>
+TO: Jonathan Cameron <jic23@kernel.org>
+TO: Dave Jiang <dave.jiang@intel.com>
+TO: Alison Schofield <alison.schofield@intel.com>
+TO: Vishal Verma <vishal.l.verma@intel.com>
+TO: Ira Weiny <iweiny@kernel.org>
+TO: Li Ming <ming.li@zohomail.com>
+TO: Mahesh J Salgaonkar <mahesh@linux.ibm.com>
+TO: "Oliver O'Halloran" <oohall@gmail.com>
+TO: Bjorn Helgaas <helgaas@kernel.org>
+TO: Ahmed Tiba <ahmed.tiba@arm.com>
+TO: Rob Herring <robh@kernel.org>
+TO: Krzysztof Kozlowski <krzk@kernel.org>
+TO: Conor Dooley <conor+dt@kernel.org>
+TO: Jonathan Corbet <corbet@lwn.net>
+TO: Shuah Khan <skhan@linuxfoundation.org>
 CC: linux-kernel@vger.kernel.org
-CC: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+CC: linux-acpi@vger.kernel.org
+CC: acpica-devel@lists.linux.dev
+CC: linux-cxl@vger.kernel.org
 
-Hi Sreeraj,
+Hi Ahmed,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on tiwai-sound/for-next]
-[also build test ERROR on tiwai-sound/for-linus broonie-sound/for-next linus/master v7.4-rc5 next-20261203]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sreeraj-S-Kurup/ALSA-hda-core-Fix-command-creation-error-handling/20261203-170500
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git for-next
-patch link:    https://lore.kernel.org/r/20261203170741.3873-2-sreekuttan2156239%40gmail.com
-patch subject: [PATCH 1/3] ALSA: hda: core: Fix command creation error handling
-:::::: branch date: 13 hours ago
-:::::: commit date: 13 hours ago
-config: arc-allmodconfig (https://download.01.org/0day-ci/archive/20261204/20261204141252.0oLIqhYH-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204141252.0oLIqhYH-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Ahmed-Tiba/ACPI-APEI-GHES-wait-for-RCU-readers-before-unmapping/20261203-134006
+base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+patch link:    https://lore.kernel.org/r/20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b%40arm.com
+patch subject: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+:::::: branch date: 20 hours ago
+:::::: commit date: 20 hours ago
+config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261204/20261204175104.FmIRQ3T0-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204175104.FmIRQ3T0-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261204141252.0oLIqhYH-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261204175104.FmIRQ3T0-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   sound/hda/core/device.c: In function 'snd_hdac_check_power_state':
->> sound/hda/core/device.c:1150:30: error: too few arguments to function 'codec_read'; expected 6, have 5
-    1150 |         unsigned int state = codec_read(hdac, nid, 0,
-         |                              ^~~~~~~~~~
-   sound/hda/core/device.c:1063:12: note: declared here
-    1063 | static int codec_read(struct hdac_device *hdac, hda_nid_t nid,
-         |            ^~~~~~~~~~
---
-   In file included from sound/soc/codecs/hdac_hda.c:19:
-   include/sound/hda_codec.h: In function 'snd_hda_codec_read':
->> include/sound/hda_codec.h:333:16: error: too few arguments to function 'snd_hdac_codec_read'; expected 6, have 5
-     333 |         return snd_hdac_codec_read(&codec->core, nid, flags, verb, parm);
-         |                ^~~~~~~~~~~~~~~~~~~
-   In file included from include/sound/hdaudio_ext.h:5,
-                    from sound/soc/codecs/hdac_hda.c:17:
-   include/sound/hdaudio.h:157:5: note: declared here
-     157 | int snd_hdac_codec_read(struct hdac_device *hdac, hda_nid_t nid,
-         |     ^~~~~~~~~~~~~~~~~~~
-   include/sound/hda_codec.h: In function 'snd_hda_codec_write_sync':
-   include/sound/hda_codec.h:351:16: error: too few arguments to function 'snd_hdac_codec_read'; expected 6, have 5
-     351 |         return snd_hdac_codec_read(&codec->core, nid, flags, verb, parm);
-         |                ^~~~~~~~~~~~~~~~~~~
-   include/sound/hdaudio.h:157:5: note: declared here
-     157 | int snd_hdac_codec_read(struct hdac_device *hdac, hda_nid_t nid,
-         |     ^~~~~~~~~~~~~~~~~~~
-
-
-vim +/codec_read +1150 sound/hda/core/device.c
-
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1136  
-78dd5e21b075053 sound/hda/hdac_device.c Takashi Iwai        2015-10-28  1137  /**
-78dd5e21b075053 sound/hda/hdac_device.c Takashi Iwai        2015-10-28  1138   * snd_hdac_check_power_state - check whether the actual power state matches
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1139   * with the target state
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1140   *
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1141   * @hdac: the HDAC device
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1142   * @nid: NID to send the command
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1143   * @target_state: target state to check for
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1144   *
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1145   * Return true if state matches, false if not
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1146   */
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1147  bool snd_hdac_check_power_state(struct hdac_device *hdac,
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1148  		hda_nid_t nid, unsigned int target_state)
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08  1149  {
-1b5e6167c27e1d3 sound/hda/hdac_device.c Subhransu S. Prusty 2015-10-08 @1150  	unsigned int state = codec_read(hdac, nid, 0,
+   sh4-linux-ld: drivers/media/i2c/tc358746.o: in function `tc358746_probe':
+   tc358746.c:(.text+0x1d2c): undefined reference to `devm_clk_hw_register'
+   sh4-linux-ld: tc358746.c:(.text+0x1d38): undefined reference to `devm_of_clk_add_hw_provider'
+   sh4-linux-ld: tc358746.c:(.text+0x1d3c): undefined reference to `of_clk_hw_simple_get'
+   sh4-linux-ld: drivers/ras/cper-esource.o: in function `cper_esource_get_estatus_len':
+>> cper-esource.c:(.text+0x260): undefined reference to `cper_estatus_check_header'
+   sh4-linux-ld: drivers/ras/cper-esource.o: in function `cper_esource_process':
+>> cper-esource.c:(.text+0x468): undefined reference to `cper_estatus_check'
+>> sh4-linux-ld: cper-esource.c:(.text+0x46c): undefined reference to `ghes_severity'
+>> sh4-linux-ld: cper-esource.c:(.text+0x470): undefined reference to `__ghes_print_estatus'
+>> sh4-linux-ld: cper-esource.c:(.text+0x484): undefined reference to `ghes_estatus_cached'
+>> sh4-linux-ld: cper-esource.c:(.text+0x488): undefined reference to `ghes_print_estatus'
+>> sh4-linux-ld: cper-esource.c:(.text+0x48c): undefined reference to `ghes_estatus_cache_add'
+>> sh4-linux-ld: cper-esource.c:(.text+0x490): undefined reference to `ghes_cper_handle_status'
 
 -- 
 0-DAY CI Kernel Test Service
