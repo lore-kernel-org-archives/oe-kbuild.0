@@ -1,77 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796556475;
-	b=I72+JgdzaHtl3KpcQks9W0JqWI3JLmsNaWEI4uYrt8miP7yhZ9ThUlIQgu+v8S3h3zYU
-	 HJVwkQGAd4ik923S0BhvHERCDeCNq4FLGYoPlOb372rznA4m+qcWJ94hjxP3GqFE+3dBc
-	 VaiUq3UkZ/16QujYRk4W3XoElIRkjb/zB8jgtG83rz2qxRne3k+9f+KggD/OjwBtWWu9l
-	 f5bp5qg10/xjOVcOfhWKrmfmmP+lP4hmmgGbqgq3iktRwhCGZ1cVTl62glhBdJzJEPuhr
-	 Y9VuwzISYsuS+XVvpH9GmBEVqoK8u0eJTvp9/iG+6qFFnlDMZl/Ctdkrw4vnZrn2f2Q==
+	b=HxjzPwKyaD8NUZFqp2dBia8h1fgBhYwUpErEfNpF/WcYsPOVPk6PhaErie9zmEkO3YQG
+	 EPkm8N9C9CsCWxvEM6jfmufarBBn+gl9YxFZfaQq0rHAMEN57fQDevtqBkGecdCWOp/9Z
+	 gXzTTOrruXMv6d9APQ1WlpsZ17xPlgm0cRbAHHzfqz1E/d8a+W9e9JgTt7elr4s4xA0nB
+	 dZ/YRnHbTn/IBYYte7j1RUnUYV5eigGdeFEO8nwS+2IDPynymhS8QjqEkz1PxIyFba+4O
+	 Q45qEKqICr9387egtPZCV6NgVaB3A4MPrApW6rhs1w/SyqGhAxXbtJ8l7uGME7CeptQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796556475;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=bHlXU4SqDwaxTNQyF0/BHt0eyn7OBJF79TGcSu9m1FA=;
-	b=ZIncONFHX5kUmqB98q0fTGKr8yC2kBPQZKNEykeQeHkEoIADITs+oUV4MJW5F5LX0WL4
-	 P4rWUkXNsSmJKPIexU1gQK8aiksVR2ODz79YQOz7kl/f/If4JDLy70fsBRDqLP6oPVOgz
-	 B10aYgZOGKDCLCWd3zsAO0RHHbhrhFBpQrmhrqoezw8KAm34B2jK7J35FFFpL7hhhV96u
-	 wMiuFefHXkPvz73NGrqqKbpWDwxHAq1I7JUAQ4azm1P4wQckc5eJL9M3lIM1KAlb3unLZ
-	 wQAGF+Twof1VKRB8NN2NiMGEt26EBEuzl2aeCM2oOqVFneqNdm4Zz/lvnkiPGjxDjYg==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=4yBTm+ybTDRpYIaT81JELRGXNey+7rT8WGtNObJyQwg=;
+	b=lmxDk7z06/M/NxON2owbHoabQRXxo0Q/XQsIysq36Y+B633WalzEwUfpdm2jGPkuYeSX
+	 DchH9CY4p5+/6YOA9+ezsj4qWGpCbRDi+h7b87hEB1CrsdnLG5uaVD6xdMdhZYry+lPL1
+	 DmXbraMm8HwkB1wWidcXgREUy7+zopi+KOdlcfwQvOcqwThV25yXpx41fkFN9+0ufc6OZ
+	 e6oqvCxD9UGmLUTnNDDvMuV6KqODFTq8+FVf1fj9PS/6VoGbbL/qWK3Rg/8r0s8P0MXK2
+	 kTUnL+NPDGEKtxjQCPwGMgYqJ6oWDUHX49onnU6mn/FqK6+ElN73LkJAk/vjGXxLVzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AE6g08Eu;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IROatqoL;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7677606A322
-	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 11:27:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7677606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC87606A321
+	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 11:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC87606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AE6g08Eu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IROatqoL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796556474; x=1828092474;
-  h=date:from:to:cc:subject:message-id;
-  bh=bHlXU4SqDwaxTNQyF0/BHt0eyn7OBJF79TGcSu9m1FA=;
-  b=AE6g08EuzEl2Y6Mg/EeocM1K3VtpHoNwRfT5pmZ5FyY23Gv65GQn9zCE
-   iiKLgANJbNELClPRGsOQVthDdAwqWoNOcH+YO2KUx79TDynUHstj/8dGc
-   G0cvYviJRxL1XRxRhrc4BWNMRPcoHDd8fG1sC4pMXV/Ro8HNA0j4cc/bL
-   sim8Ekaqo0NjeupNvKURlNqU7/guBM7xX0Ji8v3mAUgR1SpsOqsusMftS
-   aXUUjVipkAFY1weDgsIyBy5h8POEg48t3jT97suOR1v7k0ev3gUrh5AoM
-   k8ujs2tWUR8pLy/QdMxk+9a+L8WbNIYffVKtbkttGJjEeDceERYzL0iQf
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=4yBTm+ybTDRpYIaT81JELRGXNey+7rT8WGtNObJyQwg=;
+  b=IROatqoLvwNokhhjRvjvpeFrswIXSusSzVwUTzrC5v4Y/AJQU7dxTLb9
+   5rFBC7NZOZYi4mvqX9u47RVsTgXNAS8DJxu41FVa7en6VCGog8JPs4n5Q
+   wba6SjyyJ0xao2eV0Oo0zvhoJfB5K5jZII9SSDDMDrl4IpgCfoUKQS7tB
+   mJG9yBuDcKWp9rvR/ZoM3ZKfRQ3oP//lbyjcCDybzPxcscOJppghojVHf
+   Ltq7coVXnj0F0wDw1G3vlVpiIjr/fA0AVXNx8UADqU/ya8q4shQ34L5yO
+   BOrHO9pxAiSoOmsm54xbkx/Q3nlyKOZ/+56iHesnk6n4O2bTrM1mI8sIG
    A==;
-X-CSE-ConnectionGUID: tsWKkBWhR4ynALND/sgofA==
-X-CSE-MsgGUID: 9xBnatzhS4aE+9DcNjfAdA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5498623"
+X-CSE-ConnectionGUID: xBiOi8gASGSQJqaVz38QNg==
+X-CSE-MsgGUID: u9vpdiStToegAPovfjMULQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5384233"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5498623"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:27:53 -0800
-X-CSE-ConnectionGUID: 7WB04MFNQXCVkY9CZ1sMqQ==
-X-CSE-MsgGUID: 2+9a1agcTXO+J6miy//NIg==
+   d="scan'208";a="5384233"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:27:53 -0800
+X-CSE-ConnectionGUID: KQ8++mE3SoiejN5+mJxIag==
+X-CSE-MsgGUID: fO70ZBVnRFG1QPe/ny0DxQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14803981"
+   d="scan'208";a="14498734"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 06 Dec 2026 03:27:52 -0800
+  by orviesa007.jf.intel.com with ESMTP; 06 Dec 2026 03:27:52 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaAPG-000000004sv-1Zd6;
+	id 1xaAPG-000000004si-0iJa;
 	Sun, 06 Dec 2026 11:27:50 +0000
-Date: Sun, 06 Dec 2026 12:27:27 +0100
+Date: Sun, 6 Dec 2026 12:27:19 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [android-common:android18-7.3 10/10] fs/fuse/file.c:1104
- fuse_readpages_end() warn: variable dereferenced before check 'mapping' (see
- line 1088)
-Message-ID: <20261204105804.IlagTkbS-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Cc: lkp@intel.com
+Subject: Re: [PATCH 2/2] [v8] gpiolib: remove linux/gpio.h
+Message-ID: <20261204091423.8VQ3UEUe-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -80,68 +77,76 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "linux-review patch is more than 7 days old, verify it wasn't already superseded"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: cros-kernel-buildreports@googlegroups.com
+In-Reply-To: <20261123085723.156933-3-arnd@kernel.org>
+References: <20261123085723.156933-3-arnd@kernel.org>
+TO: Arnd Bergmann <arnd@kernel.org>
+TO: Linus Walleij <linusw@kernel.org>
+TO: Bartosz Golaszewski <brgl@kernel.org>
+CC: Arnd Bergmann <arnd@arndb.de>
+CC: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+CC: Johannes Berg <johannes@sipsolutions.net>
+CC: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+CC: Kent Gibson <warthog618@gmail.com>
+CC: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+CC: linux-kernel@vger.kernel.org
+CC: linux-mips@vger.kernel.org
+CC: linux-sh@vger.kernel.org
+CC: linux-gpio@vger.kernel.org
+CC: linux-wireless@vger.kernel.org
 
-tree:   https://android.googlesource.com/kernel/common android18-7.3
-head:   61d02782b82c7c4c976ef9ee933389832feadcd7
-commit: 9dfbf6c7bc425b019ef9b2fba2e47c8f20d9a2cc [10/10] ANDROID: fuse-bpf: Add open, release, flush and fsync
-:::::: branch date: 11 hours ago
-:::::: commit date: 3 weeks ago
-config: x86_64-randconfig-2200-20261203 (https://download.01.org/0day-ci/archive/20261204/20261204105804.IlagTkbS-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-smatch: v0.5.0-9187-g5189e3fb
+Hi Arnd,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc5]
+[cannot apply to brgl/gpio/for-next wireless-next/main wireless/main next-20261203]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Arnd-Bergmann/gpiolib-turn-off-legacy-interface-by-default/20261123-095722
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261123085723.156933-3-arnd%40kernel.org
+patch subject: [PATCH 2/2] [v8] gpiolib: remove linux/gpio.h
+:::::: branch date: 11 days ago
+:::::: commit date: 11 days ago
+config: sh-randconfig-2000-20261203 (https://download.01.org/0day-ci/archive/20261204/20261204091423.8VQ3UEUe-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 12.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204091423.8VQ3UEUe-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261204105804.IlagTkbS-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261204091423.8VQ3UEUe-lkp@intel.com/
 
-smatch warnings:
-fs/fuse/file.c:1104 fuse_readpages_end() warn: variable dereferenced before check 'mapping' (see line 1088)
+All errors (new ones prefixed by >>):
 
-vim +/mapping +1104 fs/fuse/file.c
+   arch/sh/boards/mach-rsk/devices-rsk7203.c: In function 'rsk7203_devices_setup':
+>> arch/sh/boards/mach-rsk/devices-rsk7203.c:127:9: error: implicit declaration of function 'gpio_request'; did you mean 'symbol_request'? [-Werror=implicit-function-declaration]
+     127 |         gpio_request(GPIO_FN_TXD0, NULL);
+         |         ^~~~~~~~~~~~
+         |         symbol_request
+   cc1: some warnings being treated as errors
 
-a4c9ab1d4975746 Joanne Koong     2025-07-15  1075  
-a697d95fcdbb3bb Miklos Szeredi   2026-03-26  1076  static void fuse_readpages_end(struct fuse_args *args, int err)
-db50b96c0f28a21 Miklos Szeredi   2005-09-09  1077  {
-c1aa96a52e9594f Miklos Szeredi   2006-01-16  1078  	int i;
-134831e36bbdd6c Miklos Szeredi   2019-09-10  1079  	struct fuse_io_args *ia = container_of(args, typeof(*ia), ap.args);
-134831e36bbdd6c Miklos Szeredi   2019-09-10  1080  	struct fuse_args_pages *ap = &ia->ap;
-134831e36bbdd6c Miklos Szeredi   2019-09-10  1081  	size_t count = ia->read.in.size;
-134831e36bbdd6c Miklos Szeredi   2019-09-10  1082  	size_t num_read = args->out_args[0].size;
-02d47e213dce6e2 Joanne Koong     2025-08-29  1083  	struct address_space *mapping;
-02d47e213dce6e2 Joanne Koong     2025-08-29  1084  	struct inode *inode;
-ce534fb052928ce Miklos Szeredi   2010-05-25  1085  
-02d47e213dce6e2 Joanne Koong     2025-08-29  1086  	WARN_ON_ONCE(!ap->num_folios);
-02d47e213dce6e2 Joanne Koong     2025-08-29  1087  	mapping = ap->folios[0]->mapping;
-02d47e213dce6e2 Joanne Koong     2025-08-29 @1088  	inode = mapping->host;
-c1aa96a52e9594f Miklos Szeredi   2006-01-16  1089  
-5c5c5e51b26413d Miklos Szeredi   2008-04-30  1090  	/*
-5c5c5e51b26413d Miklos Szeredi   2008-04-30  1091  	 * Short read means EOF. If file size is larger, truncate it
-5c5c5e51b26413d Miklos Szeredi   2008-04-30  1092  	 */
-134831e36bbdd6c Miklos Szeredi   2019-09-10  1093  	if (!err && num_read < count)
-134831e36bbdd6c Miklos Szeredi   2019-09-10  1094  		fuse_short_read(inode, ia->read.attr_ver, num_read, ap);
-5c5c5e51b26413d Miklos Szeredi   2008-04-30  1095  
-451418fc928b5ec Andrew Gallagher 2013-11-05  1096  	fuse_invalidate_atime(inode);
-c1aa96a52e9594f Miklos Szeredi   2006-01-16  1097  
-0c67c37e1710b2a Joanne Koong     2025-02-11  1098  	for (i = 0; i < ap->num_folios; i++) {
-4ea907108a5ca80 Joanne Koong     2025-09-25  1099  		iomap_finish_folio_read(ap->folios[i], ap->descs[i].offset,
-4ea907108a5ca80 Joanne Koong     2025-09-25  1100  					ap->descs[i].length, err);
-0c67c37e1710b2a Joanne Koong     2025-02-11  1101  		folio_put(ap->folios[i]);
-0c67c37e1710b2a Joanne Koong     2025-02-11  1102  	}
-134831e36bbdd6c Miklos Szeredi   2019-09-10  1103  	if (ia->ff)
-9dfbf6c7bc425b0 Paul Lawrence    2021-12-02 @1104  		fuse_file_put(mapping ? mapping->host : NULL, ia->ff, false);
-134831e36bbdd6c Miklos Szeredi   2019-09-10  1105  
-134831e36bbdd6c Miklos Szeredi   2019-09-10  1106  	fuse_io_free(ia);
-c1aa96a52e9594f Miklos Szeredi   2006-01-16  1107  }
-c1aa96a52e9594f Miklos Szeredi   2006-01-16  1108  
+
+vim +127 arch/sh/boards/mach-rsk/devices-rsk7203.c
+
+3787aa112c653b3 arch/sh/boards/renesas/rsk7203/setup.c Paul Mundt  2008-05-19  123  
+3787aa112c653b3 arch/sh/boards/renesas/rsk7203/setup.c Paul Mundt  2008-05-19  124  static int __init rsk7203_devices_setup(void)
+3787aa112c653b3 arch/sh/boards/renesas/rsk7203/setup.c Paul Mundt  2008-05-19  125  {
+7a5c679b52d0647 arch/sh/boards/board-rsk7203.c         Magnus Damm 2008-10-08  126  	/* Select pins for SCIF0 */
+7a5c679b52d0647 arch/sh/boards/board-rsk7203.c         Magnus Damm 2008-10-08 @127  	gpio_request(GPIO_FN_TXD0, NULL);
 
 -- 
 0-DAY CI Kernel Test Service
