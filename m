@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796556598;
-	b=5UsKRxWiOiN9G7a5F7IrjBdq+02Qi7gGiFuwAHyvuq6MVZa0lx2unZn350wUIusIj2xh
-	 W9KDZ78VTQ4T/L37QHrr6ZbwYtbU9+LRwbNmbzEkjTsEZTNLEEij/Gc50WwYn2a5ynEkc
-	 WlDKIQzUFVYBl9brC8hTVJsItVr9i9mAUSwEC2c1KzKLFsf92QbBc8zOscqePsCVYsmX7
-	 OKYFRC0pUbZm35NBhU3tIGnZpL21zBAUyEiwhl/BJjD0xPy6s1XP7ED+AoEYBfYjDHLa5
-	 wl4tFxX89A85rHp7eXIqBA0mv+JI6vy6mnES1CP8rZeOO7pXJNI804lWi6V9g0N6p4Q==
+	t=1796556599;
+	b=EcXZJjqkry2MeO1j70eXbeKIGg6+0QcKLUM8I6HteVTvtFl+FgJwICMq12cI3btExixI
+	 /n1Kho9l+7ePOaZ0qmBB+ONSfg6HF8h7/Hb3+p1EY3DpwrVoISvzv4fJKASuFKgEm8wvu
+	 y+3O6Gk2YKRLen5UXgVZ8Y+ISdU87bvRHzIX6m3Ikfhr7RzOp5PG9F9+NcoO71XZRIcwZ
+	 vzVxgpCL1J0DJ6sbrAm3FEIJPHZoWIZ5W45nqzto4SoRwcDKiQkw3MD78rdRFvKLJWxkd
+	 jZ0hqDZO5NUA+5U8UyvwNH2Qhj1W284xdxe7/9ydvyof2rnpGa0KRJVwjy0h9O7in2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796556598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796556599;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=e6/JRXPIHgykF2In7i/BAxLvaIWfsgLj7AM5CL2ibcc=;
-	b=P3XLjUdMDCZ9oMQ2886oHMiLy3WH6ojZ9kbE5LZwBXjWM6Lex4k2y4jSlSUBl8UWS18G
-	 6JLwCqRtVAxLaJQzTob09VLzC/AC76SvJdi3TCd46MaFSpGZWvytoONhyIXUO07JdUw75
-	 KS51UNIGFVNW7nEahMhpjqOHfj0SqiDcSBPsDqy10VWeRpsFfYA1UheEevEmFQ4O9Y7bO
-	 GdKhtZ9caS2S4PPJEoB23WdBYMFEIHbJUvCT5Bpo3FqaikOQLvw7sQanNdDBlhPCXV2nx
-	 HyzPCG+HGyVg1HOazxFPr7bp6CMui02S1G+zSWt1IjC1mDG4++Mnipfj3ulHPe9gXqw==
+	bh=n9PMV9CtSAtSq3mI23HyCvGMT/yBnaWs9AiSBaY3hHc=;
+	b=WsPX3PNhDWX9CmWkWyW2Z1aD47zVlhb3qoxuG+nZrDTsGg818zSI62LOW6sQ1rOz/y6Y
+	 6nqX/i4EOVY26coMEA0VFP1s3uBmbtk4AVjXmmisL7muH5sqDiT+zy6oapkmteO7QMmEY
+	 C9dS6jYjMyXYy8PVIr4D9g4sYb/ASMKlyZa0L7k7EW+5reftjMrLqspea+8pBjmKmD6z+
+	 IPCB2Cqp4+/2Tbp1jtUdTMYelSmkGymELYSipbhfMgkhUupFVMct40NY61M0PgzHlx6H2
+	 6/zf450uZ1JtrmXJvnPk0J9+Ps5yJsnSZ6/3RAn95Af191iXRMq/gacV4KaV7cSK3pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eyjNErgN;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LQY+mJyW;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF8E606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9420606A330
 	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 11:29:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF8E606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9420606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eyjNErgN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LQY+mJyW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796556598; x=1828092598;
+  t=1796556599; x=1828092599;
   h=date:from:to:cc:subject:message-id;
-  bh=e6/JRXPIHgykF2In7i/BAxLvaIWfsgLj7AM5CL2ibcc=;
-  b=eyjNErgNmMmfGIrN+Y7TEo/dj0eSsTbU4GL183nAVOaPjV1S/9DwmY1z
-   r2GjNNkjPzojpA8gWoiDMTUGmjJcU9wXpfXxisUrGpSflMZTRBBmI6hEF
-   Qhc4GqgoE0LC9wFKFUcB2Z8ezb7lC+jibtuWVLYd1lgRS0rdn38OBYs3V
-   oWXhouyZrPrQO8tnQFdGmS35UTnWAvSq6a2aVOPEVXHkbdN3s2BxeSq6k
-   NlDR4oWh76C6EAWiu8wR7Kw5avuQAD8h4s/D2QQaJPjbRQqP25D8gGY2u
-   r0CCL3qas62QWyfNcvv2gRU9ptJ4aIt7QlZ7Slpm6uYiuHq0RN3jvlRaO
-   g==;
-X-CSE-ConnectionGUID: c5kND5qgRx2SS6yM1NzPiQ==
-X-CSE-MsgGUID: 3IYlLb1zTpio1sqh62uVmg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5498751"
+  bh=n9PMV9CtSAtSq3mI23HyCvGMT/yBnaWs9AiSBaY3hHc=;
+  b=LQY+mJyW8IueXrLJqJymFRe1bFyixQ/bVXcVCSKkdJPJnZTFyqsm9P6H
+   idnOGx+lyn2iKX1gQaGRv1eKiBUXKoa6Ua0KMszhdtDH7+uNbnL6mHo0c
+   dklL25i+wYPN5sj6SGdAxVw2Z/1n+2Z7JLKwlwuwoUkJBCHRVOaWCD3Ht
+   +4l03jU7z9MDzr48egjj8eeOi68f2A8M1YbnT6mp3CsXaBfimQH3TcaTN
+   088gaJwuGHQKSxSA/tVEclTTW0kmaC2UV2/7JwgI+kkOJHsfls//1jJsM
+   PjbQSS0vxp1f4aJppldp1QGIt90K7KwMmFj4Fc948iS05D2eAee4rMZqn
+   Q==;
+X-CSE-ConnectionGUID: 0HodeUWIR72yJInYvJ11JQ==
+X-CSE-MsgGUID: l12of7F1SEOevn3TIP4PIw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5393354"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5498751"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:29:57 -0800
-X-CSE-ConnectionGUID: u7+XHxZKSduwVAgUxQbWhA==
-X-CSE-MsgGUID: m8nz8rHjQVy0vSsrhcdruQ==
+   d="scan'208";a="5393354"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:29:58 -0800
+X-CSE-ConnectionGUID: LAuyBqf/Q02OPAa6Fbz9ew==
+X-CSE-MsgGUID: Hx/H6RAZT5uXe4J7DZmbcA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14968461"
+   d="scan'208";a="14266606"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 06 Dec 2026 03:29:56 -0800
+  by orviesa008.jf.intel.com with ESMTP; 06 Dec 2026 03:29:57 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaARF-000000004y8-3ax7;
-	Sun, 06 Dec 2026 11:29:53 +0000
-Date: Sun, 06 Dec 2026 12:28:55 +0100
+	id 1xaARH-000000004zX-03YE;
+	Sun, 06 Dec 2026 11:29:55 +0000
+Date: Sun, 06 Dec 2026 12:29:33 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [android-common:android17-6.18-p3s 53/53]
- fs/xfs/xfs_rtalloc.c:1268 xfs_growfs_check_rtgeom() warn: missing unwind
- goto?
-Message-ID: <20261205125507.TJTdoWD3-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [qcom:arm64-for-7.5 245/363]
+ arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtb: /soc@0/isp@900b000:
+ failed to match any schema with compatible: ['qcom,kaanapali-camss']
+Message-ID: <20261206005237.RD51oCi4-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,97 +81,42 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: cros-kernel-buildreports@googlegroups.com
+TO: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+CC: Bjorn Andersson <andersson@kernel.org>
+CC: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+CC: Abel Vesa <abel.vesa@oss.qualcomm.com>
+CC: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-tree:   https://android.googlesource.com/kernel/common android17-6.18-p3s
-head:   aba8e8350b8c86e5c055ccaf7822aa262797a94b
-commit: 92f6a7b6cfda18b3da0862e402d849efd79c80a3 [53/53] xfs: fix the zoned RT growfs check for zone alignment
-:::::: branch date: 2 days ago
-:::::: commit date: 11 months ago
-config: x86_64-randconfig-2200-20261203 (https://download.01.org/0day-ci/archive/20261205/20261205125507.TJTdoWD3-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux arm64-for-7.5
+head:   286c11fc35dcd121fed499cbab4ca5f0dbc9f35d
+commit: 807dfb950e3e4f447b7e75db8afaea8c20580e34 [245/363] arm64: dts: qcom: kaanapali-mtp-camera-s5kjn5: Add DT overlay
+:::::: branch date: 25 hours ago
+:::::: commit date: 3 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261206/20261206005237.RD51oCi4-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206005237.RD51oCi4-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261205125507.TJTdoWD3-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261206005237.RD51oCi4-lkp@intel.com/
 
-New smatch warnings:
-fs/xfs/xfs_rtalloc.c:1268 xfs_growfs_check_rtgeom() warn: missing unwind goto?
-
-Old smatch warnings:
-fs/xfs/xfs_rtalloc.c:1301 xfs_growfs_rt_prep_groups() warn: impossible condition '(*new_rgcount > ((-1))) => (0-u32max > u32max)'
-
-vim +1268 fs/xfs/xfs_rtalloc.c
-
-e3088ae2dcae3c Christoph Hellwig 2024-11-03  1230  
-59a57acbce282d Darrick J. Wong   2024-11-20  1231  int
-bde86b42d2825d Christoph Hellwig 2024-11-03  1232  xfs_growfs_check_rtgeom(
-bde86b42d2825d Christoph Hellwig 2024-11-03  1233  	const struct xfs_mount	*mp,
-59a57acbce282d Darrick J. Wong   2024-11-20  1234  	xfs_rfsblock_t		dblocks,
-bde86b42d2825d Christoph Hellwig 2024-11-03  1235  	xfs_rfsblock_t		rblocks,
-bde86b42d2825d Christoph Hellwig 2024-11-03  1236  	xfs_extlen_t		rextsize)
-bde86b42d2825d Christoph Hellwig 2024-11-03  1237  {
-59a57acbce282d Darrick J. Wong   2024-11-20  1238  	xfs_extlen_t		min_logfsbs;
-bde86b42d2825d Christoph Hellwig 2024-11-03  1239  	struct xfs_mount	*nmp;
-bde86b42d2825d Christoph Hellwig 2024-11-03  1240  
-bde86b42d2825d Christoph Hellwig 2024-11-03  1241  	nmp = xfs_growfs_rt_alloc_fake_mount(mp, rblocks, rextsize);
-bde86b42d2825d Christoph Hellwig 2024-11-03  1242  	if (!nmp)
-bde86b42d2825d Christoph Hellwig 2024-11-03  1243  		return -ENOMEM;
-59a57acbce282d Darrick J. Wong   2024-11-20  1244  	nmp->m_sb.sb_dblocks = dblocks;
-59a57acbce282d Darrick J. Wong   2024-11-20  1245  
-59a57acbce282d Darrick J. Wong   2024-11-20  1246  	xfs_rtrmapbt_compute_maxlevels(nmp);
-88a70768df138b Darrick J. Wong   2024-11-20  1247  	xfs_rtrefcountbt_compute_maxlevels(nmp);
-59a57acbce282d Darrick J. Wong   2024-11-20  1248  	xfs_trans_resv_calc(nmp, M_RES(nmp));
-bde86b42d2825d Christoph Hellwig 2024-11-03  1249  
-bde86b42d2825d Christoph Hellwig 2024-11-03  1250  	/*
-bde86b42d2825d Christoph Hellwig 2024-11-03  1251  	 * New summary size can't be more than half the size of the log.  This
-bde86b42d2825d Christoph Hellwig 2024-11-03  1252  	 * prevents us from getting a log overflow, since we'll log basically
-bde86b42d2825d Christoph Hellwig 2024-11-03  1253  	 * the whole summary file at once.
-bde86b42d2825d Christoph Hellwig 2024-11-03  1254  	 */
-59a57acbce282d Darrick J. Wong   2024-11-20  1255  	min_logfsbs = min_t(xfs_extlen_t, xfs_log_calc_minimum_size(nmp),
-59a57acbce282d Darrick J. Wong   2024-11-20  1256  			nmp->m_rsumblocks * 2);
-bde86b42d2825d Christoph Hellwig 2024-11-03  1257  
-db44d088a5ab03 Darrick J. Wong   2025-06-12  1258  	trace_xfs_growfs_check_rtgeom(mp, min_logfsbs);
-db44d088a5ab03 Darrick J. Wong   2025-06-12  1259  
-59a57acbce282d Darrick J. Wong   2024-11-20  1260  	if (min_logfsbs > mp->m_sb.sb_logblocks)
-92f6a7b6cfda18 Christoph Hellwig 2025-12-16  1261  		goto out_inval;
-01b71e64bb875b Christoph Hellwig 2024-11-17  1262  
-01b71e64bb875b Christoph Hellwig 2024-11-17  1263  	if (xfs_has_zoned(mp)) {
-01b71e64bb875b Christoph Hellwig 2024-11-17  1264  		uint32_t	gblocks = mp->m_groups[XG_TYPE_RTG].blocks;
-01b71e64bb875b Christoph Hellwig 2024-11-17  1265  		uint32_t	rem;
-01b71e64bb875b Christoph Hellwig 2024-11-17  1266  
-01b71e64bb875b Christoph Hellwig 2024-11-17  1267  		if (rextsize != 1)
-01b71e64bb875b Christoph Hellwig 2024-11-17 @1268  			return -EINVAL;
-92f6a7b6cfda18 Christoph Hellwig 2025-12-16  1269  		div_u64_rem(nmp->m_sb.sb_rblocks, gblocks, &rem);
-01b71e64bb875b Christoph Hellwig 2024-11-17  1270  		if (rem) {
-01b71e64bb875b Christoph Hellwig 2024-11-17  1271  			xfs_warn(mp,
-01b71e64bb875b Christoph Hellwig 2024-11-17  1272  "new RT volume size (%lld) not aligned to RT group size (%d)",
-92f6a7b6cfda18 Christoph Hellwig 2025-12-16  1273  				nmp->m_sb.sb_rblocks, gblocks);
-92f6a7b6cfda18 Christoph Hellwig 2025-12-16  1274  			goto out_inval;
-01b71e64bb875b Christoph Hellwig 2024-11-17  1275  		}
-01b71e64bb875b Christoph Hellwig 2024-11-17  1276  	}
-01b71e64bb875b Christoph Hellwig 2024-11-17  1277  
-92f6a7b6cfda18 Christoph Hellwig 2025-12-16  1278  	kfree(nmp);
-59a57acbce282d Darrick J. Wong   2024-11-20  1279  	return 0;
-92f6a7b6cfda18 Christoph Hellwig 2025-12-16  1280  out_inval:
-92f6a7b6cfda18 Christoph Hellwig 2025-12-16  1281  	kfree(nmp);
-92f6a7b6cfda18 Christoph Hellwig 2025-12-16  1282  	return -EINVAL;
-bde86b42d2825d Christoph Hellwig 2024-11-03  1283  }
-bde86b42d2825d Christoph Hellwig 2024-11-03  1284  
-
-:::::: The code at line 1268 was first introduced by commit
-:::::: 01b71e64bb875b329e5b04715d96a477b86ba5de xfs: support growfs on zoned file systems
-
-:::::: TO: Christoph Hellwig <hch@lst.de>
-:::::: CC: Christoph Hellwig <hch@lst.de>
+dtcheck warnings: (new ones prefixed by >>)
+>> arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtb: /soc@0/isp@900b000: failed to match any schema with compatible: ['qcom,kaanapali-camss']
+>> arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtb: /soc@0/phy@9523000: failed to match any schema with compatible: ['qcom,kaanapali-csi2-phy']
+   arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtb: /soc@0/phy@9525000: failed to match any schema with compatible: ['qcom,kaanapali-csi2-phy']
+   arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtb: /soc@0/phy@9527000: failed to match any schema with compatible: ['qcom,kaanapali-csi2-phy']
+   arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtb: /soc@0/phy@9529000: failed to match any schema with compatible: ['qcom,kaanapali-csi2-phy']
+>> arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtb: /soc@0/phy@952b000: failed to match any schema with compatible: ['qcom,kaanapali-csi2-phy']
+>> arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtb: /soc@0/phy@952d000: failed to match any schema with compatible: ['qcom,kaanapali-csi2-phy']
 
 -- 
 0-DAY CI Kernel Test Service
