@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796543322;
-	b=BseuKgwMTzEORtIVc75lyBo1L4sMGl+ICTVfSz2EdBcJu2ySjPKkndxRoJaIhJhKVcKa
-	 VA171B2XU2AzR+adiwzvvZaYpE4+lPeXd97g3C0o9osl3+L8CyXbrfotbWoguN1Q85wSj
-	 pTqmFtR/nUeO9ka2IfAPO2/mNvxMeN3e006Et0mlOZn83GnqpQgYQ6NNHigQLNmfJfC6V
-	 ZYJoDji0aJ4Vq0eP5REiEaI0xfSkJtxQmZVOVcM3u2caQnwKGqwpM4dPvALXmrxsrmNWM
-	 Lo+kCmtSY7EgdpUVK/cksXVvOYGuy4ts38rb+RV4S/jyQ6tvukdAvClaTTDlrhQbhDA==
+	t=1796546928;
+	b=Yr+tcsL2xIqqNajh7E5cSs/MsRG3KYtWLD+71ARt8PQv8QisrbDs1fCr8p/DowkHRuL7
+	 XRWUe0LuMAoJszK1hfNgWbFz80ON0MfJwJnFxdXatsAvkfkrEatJUNOb35Aclv2jA+IM+
+	 6qlwi0kAbAmGW6XDZ1/RJc6BgSdz8iE3Q3x5dr5c9pmZkxKvC3vpk2qbI5R3gZguYzYGJ
+	 nqZboxFN0h04YFEDS0kifBtP8XBzu+tTiZvJZDLA089RoS0ZWgJz6x2F8FAnkNJHJSsN8
+	 42U9WCnVbQrbW81kgI0cn8TpPC4k/XDkg9BRADGG2qKFoo7Rr7yLx/MH8gsUQ5a4QQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796543322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546928;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding;
-	bh=04PkTpeka62Cq2CxpwA9VrwsQS5BUWSN2IjxgNsrzFQ=;
-	b=SA8eQN6wnavoiQtdwDtkgCStdNFqPxxc5tcENGEah8DNGV7nVpbbgXv+1SOnwn5SRIjK
-	 BCr5PcJ3d64YAdREdUYFcG894Gb0JfrPNVR068xKBXzyYg37eqyzFftU+0b0LNSc0+vs/
-	 axt4r0cTbX4s45EDPenaBXQOTMVLpBPGWhYJfvAS5I25QF7Jx70KUHQ6osHqDXYxXEAq7
-	 P2edlHpvMri6nn6cBegdbBjc29IXENMK7vv32ToLYdJaW57GdushgnERtzIeIEAQb2J8U
-	 ym2VDHMORU/dB9mKjFyD3kWOBM4D7+2yCVf4uJ2knivsYU3D4b96p9cL/0vVO6VDjyg==
+	bh=gjQ3V9sV+UN2mid2xcgnogZ8VN+aGvnSUAs5N0kIvjY=;
+	b=wxK+borDzM5fPPv2pPWOs8Cn136YEQp9ZF3AtXwvamHlMjHbrYxIPPOwgnMiSzvCBpWx
+	 v4w5q3O6FZWFnCl+1au35RT4uSjxUth/XdWOlaEFFOYdnCVAopyQANIrK5dbvJxgEtZTl
+	 iv1MepuOsfKyOSDYiSHQmy13FQUUN+6uXL8p2FYZ30GoLUUc0HH4bKdKy+Wbhh+cSNoCO
+	 gITbhLTk/m06i9DsRfKY72DdTonG/+ULrvUz8q6btgztfrEGaR5EBvQ28ijHgYg0dEO1T
+	 6KAugANtIxjb97N4tW3I0pdNvYtygIjkwpbXo4x9JOFYuTeFVzWU06X5P/5FvV5v2Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="TVYis/jW";
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TTKwGQYH;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26DB606A31F
-	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 07:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D26DB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A8D606A31F
+	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 08:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84A8D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TVYis/jW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TTKwGQYH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796543322; x=1828079322;
+  t=1796546928; x=1828082928;
   h=date:from:to:cc:subject:message-id:mime-version:
    content-transfer-encoding;
-  bh=04PkTpeka62Cq2CxpwA9VrwsQS5BUWSN2IjxgNsrzFQ=;
-  b=TVYis/jWS1vj3tplFcrN9CyZfZnlcT4se984E4k8PVAdo/s8sKXfwjyN
-   fwr1+mocfaH0u0ppcYPOVRzTNHIyHCfwXF5p8KkBRYJ1t6WjWlnlQQxMX
-   GdmOr9mmw4Jxd+qbFOHxblfTEIpdq/s/A/uoQtqj+LSrt9iWX5rG00N22
-   0NMZU+3M8o4prHB2ICSJzLAUiDJV4pK635sYU2pCc7KggMVwAkPO+6ZCw
-   6jMQVQSLVHldB4v6hgGYr9OBeWf0IeJC77iIoKHhvNC2+QfyP5Xi61isA
-   g2U5kDFTd3VcPauv29H4soMO8fg/QWyhjWtUjYHIaAuzC9CmW8L5UDumJ
-   g==;
-X-CSE-ConnectionGUID: FxgznOGXT/ONuj5iK1d92Q==
-X-CSE-MsgGUID: TptcqVSuR8iEqAt8QGG1dQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5550170"
+  bh=XLwdFXuuz48NsIfj9K6Aw2HbAHHSruL4usozewnWb7M=;
+  b=TTKwGQYHh/jRyESKc2lp8vE0te97wyj992M0PJmWeODa9NFiJ49wxUlc
+   RD5OlP9XEYUnSoYhgiwC8lqH7cUOA50o7/d7WqC4bVW3m7IJRcfInsW+Z
+   wqNxKIk3byh46oHArdaBtIUnP9B52b8S6aYYc7dhCQI4d3wQEaEYjtcmG
+   62aur7H5G9kBorvOzUtJsBCx3+PXYOksTIfGTDiajrwyQQ7v3C/3Q6Iwh
+   p5scSzIA4FsQzhSi/nCQ1bERzBGzrYwqvXB5I+X2TyrpfhvcAAl0cyZgb
+   A/4Ow3tJGj0r0tkSAAw9SpoEZdGpwkOJPuskPWdUF2/vOk5d+2PRhteW6
+   Q==;
+X-CSE-ConnectionGUID: rb7YsrN2SkWjKyq/0B1z0A==
+X-CSE-MsgGUID: 64tTxHKeQwGvsGkLSwt34A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="35845"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5550170"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 23:48:41 -0800
-X-CSE-ConnectionGUID: tvrrJEnUQtSq0HMhGqm6Wg==
-X-CSE-MsgGUID: v39keES8RW+6rMmpmgocoQ==
+   d="scan'208";a="35845"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 00:48:47 -0800
+X-CSE-ConnectionGUID: ULBLrf0ORjO2sglgJuPv+A==
+X-CSE-MsgGUID: S2U4mi9tR4eIFqFNNfKEXg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14656786"
+   d="scan'208";a="14741743"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa003.fm.intel.com with ESMTP; 05 Dec 2026 23:48:40 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 06 Dec 2026 00:48:46 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xa6z7-00000001nZl-2Q1w;
-	Sun, 06 Dec 2026 07:48:37 +0000
-Date: Sun, 6 Dec 2026 15:47:51 +0800
+	id 1xa7vH-00000001ndx-1fjn;
+	Sun, 06 Dec 2026 08:48:43 +0000
+Date: Sun, 6 Dec 2026 16:48:28 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH v9 3/7] treewide: Prepare for expanding comm length
-Message-ID: <20261206153711.S2gETzKz-lkp@intel.com>
+Subject: Re: [PATCH v9 5/7] sched: Extend task command name with
+ TASK_COMM_EXT_LEN
+Message-ID: <20261206163948.ylGuwMIb-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -89,10 +90,9 @@ Content-Transfer-Encoding: 8bit
 :::::: 
 
 BCC: lkp@intel.com
-CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
-References: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
+In-Reply-To: <20261205-tonyk-long_name-v9-5-98244983d8b3@igalia.com>
+References: <20261205-tonyk-long_name-v9-5-98244983d8b3@igalia.com>
 TO: "André Almeida" <andrealmeid@igalia.com>
 TO: Peter Zijlstra <peterz@infradead.org>
 TO: Juri Lelli <juri.lelli@redhat.com>
@@ -119,107 +119,78 @@ CC: "André Almeida" <andrealmeid@igalia.com>
 
 Hi André,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
+[auto build test WARNING on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
 
 url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
 base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
-patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-3-98244983d8b3%40igalia.com
-patch subject: [PATCH v9 3/7] treewide: Prepare for expanding comm length
-:::::: branch date: 6 hours ago
-:::::: commit date: 6 hours ago
-config: hexagon-randconfig-1001-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206153711.S2gETzKz-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206153711.S2gETzKz-lkp@intel.com/reproduce)
+patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-5-98244983d8b3%40igalia.com
+patch subject: [PATCH v9 5/7] sched: Extend task command name with TASK_COMM_EXT_LEN
+:::::: branch date: 7 hours ago
+:::::: commit date: 7 hours ago
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261206/20261206163948.ylGuwMIb-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206163948.ylGuwMIb-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261206153711.S2gETzKz-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261206163948.ylGuwMIb-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
->> drivers/hwtracing/stm/core.c:637:3: error: incompatible integer to pointer conversion initializing 'const char *' with an expression of type 'int' [-Wint-conversion]
-     637 |                 strscpy_pad(comm, TASK_COMM_LEN);
-         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/string.h:146:2: note: expanded from macro 'strscpy_pad'
-     146 |         CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
-      26 | #define CONCATENATE(a, b) __CONCAT(a, b)
-         |                           ^
-   include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
-      25 | #define __CONCAT(a, b) a ## b
-         |                        ^
-   <scratch space>:76:1: note: expanded from here
-      76 | __strscpy_pad0
-         | ^
-   include/linux/string.h:83:2: note: expanded from macro '__strscpy_pad0'
-      83 |         sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +        \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      84 |                                     __must_be_cstr(dst) + __must_be_cstr(src))
-         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/string.h:115:14: note: expanded from macro 'sized_strscpy_pad'
-     115 |         const char *__src = (src);                                      \
-         |                     ^       ~~~~~
-   1 error generated.
+   drivers/gpu/drm/i915/display/intel_display_driver.c: In function 'intel_display_driver_check_access':
+>> drivers/gpu/drm/i915/display/intel_display_driver.c:450:63: warning: '%s' directive output may be truncated writing up to 63 bytes into a region of size 32 [-Wformat-truncation=]
+     450 |                 snprintf(allowed_task, sizeof(allowed_task), "%s[%d]",
+         |                                                               ^~
+   drivers/gpu/drm/i915/display/intel_display_driver.c:450:17: note: 'snprintf' output between 4 and 77 bytes into a destination of size 32
+     450 |                 snprintf(allowed_task, sizeof(allowed_task), "%s[%d]",
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     451 |                          display->access.allowed_task->comm,
+         |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     452 |                          task_pid_vnr(display->access.allowed_task));
+         |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-vim +637 drivers/hwtracing/stm/core.c
+vim +450 drivers/gpu/drm/i915/display/intel_display_driver.c
 
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  617  
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  618  static ssize_t stm_char_write(struct file *file, const char __user *buf,
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  619  			      size_t count, loff_t *ppos)
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  620  {
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  621  	struct stm_file *stmf = file->private_data;
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  622  	struct stm_device *stm = stmf->stm;
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  623  	char *kbuf;
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  624  	int err;
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  625  
-f08b18266c7116 Alexander Shishkin 2015-12-22  626  	if (count + 1 > PAGE_SIZE)
-f08b18266c7116 Alexander Shishkin 2015-12-22  627  		count = PAGE_SIZE - 1;
-f08b18266c7116 Alexander Shishkin 2015-12-22  628  
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  629  	/*
-cb6102bd99efe3 Alexander Shishkin 2018-10-05  630  	 * If no m/c have been assigned to this writer up to this
-cb6102bd99efe3 Alexander Shishkin 2018-10-05  631  	 * point, try to use the task name and "default" policy entries.
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  632  	 */
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  633  	if (!stmf->output.nr_chans) {
-cb6102bd99efe3 Alexander Shishkin 2018-10-05  634  		char comm[sizeof(current->comm)];
-cb6102bd99efe3 Alexander Shishkin 2018-10-05  635  		char *ids[] = { comm, "default", NULL };
-cb6102bd99efe3 Alexander Shishkin 2018-10-05  636  
-29c2faa51b3ed9 André Almeida      2026-12-05 @637  		strscpy_pad(comm, TASK_COMM_LEN);
-cb6102bd99efe3 Alexander Shishkin 2018-10-05  638  
-cb6102bd99efe3 Alexander Shishkin 2018-10-05  639  		err = stm_assign_first_policy(stmf->stm, &stmf->output, ids, 1);
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  640  		/*
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  641  		 * EBUSY means that somebody else just assigned this
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  642  		 * output, which is just fine for write()
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  643  		 */
-cb6102bd99efe3 Alexander Shishkin 2018-10-05  644  		if (err)
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  645  			return err;
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  646  	}
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  647  
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  648  	kbuf = kmalloc(count + 1, GFP_KERNEL);
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  649  	if (!kbuf)
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  650  		return -ENOMEM;
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  651  
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  652  	err = copy_from_user(kbuf, buf, count);
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  653  	if (err) {
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  654  		kfree(kbuf);
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  655  		return -EFAULT;
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  656  	}
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  657  
-8e0469a4f3e647 Alexander Shishkin 2016-06-28  658  	pm_runtime_get_sync(&stm->dev);
-8e0469a4f3e647 Alexander Shishkin 2016-06-28  659  
-ee27f44e1592d8 Mikhail Lappo      2024-04-29  660  	count = stm_write(stm, &stmf->output, 0, kbuf, count, NULL);
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  661  
-8e0469a4f3e647 Alexander Shishkin 2016-06-28  662  	pm_runtime_mark_last_busy(&stm->dev);
-8e0469a4f3e647 Alexander Shishkin 2016-06-28  663  	pm_runtime_put_autosuspend(&stm->dev);
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  664  	kfree(kbuf);
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  665  
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  666  	return count;
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  667  }
-7bd1d4093c2fa3 Alexander Shishkin 2015-09-22  668  
+bd738d859e71acb Imre Deak      2024-01-04  425  
+bd738d859e71acb Imre Deak      2024-01-04  426  /**
+bd738d859e71acb Imre Deak      2024-01-04  427   * intel_display_driver_check_access - Check if the current thread has disaplay HW access
+f5d38d4fa88441b Jani Nikula    2024-12-04  428   * @display: display device instance
+bd738d859e71acb Imre Deak      2024-01-04  429   *
+bd738d859e71acb Imre Deak      2024-01-04  430   * Check whether the current thread has display HW access, print a debug
+bd738d859e71acb Imre Deak      2024-01-04  431   * message if it doesn't. Such accesses are modeset commits and connector
+bd738d859e71acb Imre Deak      2024-01-04  432   * probing. If the function returns %false any HW access should be prevented.
+bd738d859e71acb Imre Deak      2024-01-04  433   *
+bd738d859e71acb Imre Deak      2024-01-04  434   * Returns %true if the current thread has display HW access, %false
+bd738d859e71acb Imre Deak      2024-01-04  435   * otherwise.
+bd738d859e71acb Imre Deak      2024-01-04  436   */
+f5d38d4fa88441b Jani Nikula    2024-12-04  437  bool intel_display_driver_check_access(struct intel_display *display)
+bd738d859e71acb Imre Deak      2024-01-04  438  {
+bd738d859e71acb Imre Deak      2024-01-04  439  	char current_task[TASK_COMM_LEN + 16];
+bd738d859e71acb Imre Deak      2024-01-04  440  	char allowed_task[TASK_COMM_LEN + 16] = "none";
+bd738d859e71acb Imre Deak      2024-01-04  441  
+f5d38d4fa88441b Jani Nikula    2024-12-04  442  	if (display->access.any_task_allowed ||
+f5d38d4fa88441b Jani Nikula    2024-12-04  443  	    display->access.allowed_task == current)
+bd738d859e71acb Imre Deak      2024-01-04  444  		return true;
+bd738d859e71acb Imre Deak      2024-01-04  445  
+29c2faa51b3ed9d André Almeida  2026-12-05  446  	snprintf(current_task, sizeof(current_task), "%.*s[%d]",
+29c2faa51b3ed9d André Almeida  2026-12-05  447  		 TASK_COMM_LEN - 1, current->comm, task_pid_vnr(current));
+bd738d859e71acb Imre Deak      2024-01-04  448  
+f5d38d4fa88441b Jani Nikula    2024-12-04  449  	if (display->access.allowed_task)
+bd738d859e71acb Imre Deak      2024-01-04 @450  		snprintf(allowed_task, sizeof(allowed_task), "%s[%d]",
+c159dfbdd4fc62f Linus Torvalds 2025-01-26  451  			 display->access.allowed_task->comm,
+f5d38d4fa88441b Jani Nikula    2024-12-04  452  			 task_pid_vnr(display->access.allowed_task));
+bd738d859e71acb Imre Deak      2024-01-04  453  
+f5d38d4fa88441b Jani Nikula    2024-12-04  454  	drm_dbg_kms(display->drm,
+bd738d859e71acb Imre Deak      2024-01-04  455  		    "Reject display access from task %s (allowed to %s)\n",
+bd738d859e71acb Imre Deak      2024-01-04  456  		    current_task, allowed_task);
+bd738d859e71acb Imre Deak      2024-01-04  457  
+bd738d859e71acb Imre Deak      2024-01-04  458  	return false;
+bd738d859e71acb Imre Deak      2024-01-04  459  }
+bd738d859e71acb Imre Deak      2024-01-04  460  
 
 -- 
 0-DAY CI Kernel Test Service
