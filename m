@@ -1,78 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796556603;
-	b=hhCy4LMMItdBAyx/A9qxdZycR1lyvXjkEKnAT/tSyoKoONJQBfVLF+qC6VpDK3Pe02Vq
-	 FLpQlCcanrCWWPM1+t/NBGLbq6V+9+GfjxWnEZ0qdgHZ3aeANV0Zh5Hmry9aMNhnip/MN
-	 w8bCceQVRZ9Vx1VXSzoZNhVWNHuEDQpxXhYgsVbTwlbw/lwIm1lxpGmR1fcaKzqImDFAD
-	 UlkRW9TKnMiguEj2NllmJC2eKFsLG/wasG1axrDvJv6ArWI5UyW/k0dUiP1HeJtftwNDY
-	 m8OnVhubu9dSOrEBljjtiq9wk+FIuc1Lb/fgZKcQEyLp/YF9Y3UneVvuwptRfchDWPA==
+	b=FJucFmzKAJbqcqaSUkhhM7gTyPcw4C+MXszx7Xs9LsUf/6eCQYWiGybDXbltwQNfxFAK
+	 CsonOpDY6ePZtD08CaYm3hq3Qu5vbpaoXq+6tS5t8DVHZnusNoJaO9E2LSFfkCd0JMbTe
+	 zxOSzm/t2+dKZOV7PeytCYScTDSE6LuEfanRBdYlgWW4CR3j2GiXECr9Je3HFaplZSYdv
+	 KTpTRTbc4Roj3c/IOYNT93H4axHOAg+DuCj/XkxlRZ+3ireOK5xiMOjEHJSSoq+u3H1yn
+	 2YkkjTp7wJr7sPFefhDZfT9zWggF597JKWXMCGSeEmr4QCGVNHCtd9k2gD+O0lyW8qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796556603;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ec7IbAMF/YNAX1VySN2KOReeMMvAf5Vjh/SCvbP6meg=;
-	b=Wdv9LlJKPi1IhAcDlorDM/Zdm2Nxf8tbpvgXrs3kiMS4qpNwGTJoaQDbbZRCzLz9Cxui
-	 7uPGW/N7UBPMLdnCtcbp2rQU6k3oFjcISXXcYTqymmoR970H24MVuU8cxLj2hyrZGULh5
-	 mLTuMoQ52yoDy53eksKKcmIKGdjGYYrSgc3B8BPacTPT2RAszCRJjmqQ5+e6QhsbePICb
-	 Thm6U5udy1dVesULrek9exxYz+uFnHzxaCYtzNiH6xqott3DyXbk/ZV58uebrIA4oecvy
-	 5v7Ia5cx3em4RFonVQLhUqRoPP9zcggOqoNbKjbTUDa/zJYrxGZr8iXEVI0io8cAUig==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=uF10Uon2Ys2sxVhCnEkURBfNC1uIGA5p0rpIVT5l+cs=;
+	b=n1yRN5B32LzvVUA8TFsMF+bGNV0JGN6z9p8Vt2rT/nw6/NGi9d9sLYT9okb9MLX4OO2u
+	 oA8Qkf5tT2fj16SFZsNkJnTMkgfzQLLK4aWnMeavjonYIJBJLjzTfN31gjROhH8+lsrE4
+	 JRY52lYFnjEwKEZg86VlpEuWRz3nQR8hBtjsjfxh8vIJ+LdfUP/gw5+aXFCXll2rKdy23
+	 CY4EsqQ4ENR0sqw/aazmWADdaTg7JU2mqxviBeXRKEjvxQVlm2QVaq2v3wdhi9PFRvzQu
+	 QQGnCH+xWXrUD9hGgKKjMEtKiYaxHI1lARe4ey/swk0U5b86ZZpd62SIkfKMD3wlxJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YAlGBL0s;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CgyZ0HGn;
 	arc=none smtp.remote-ip=192.198.163.13
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 852B1606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AF7606A6B0
 	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 11:30:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 852B1606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1AF7606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YAlGBL0s
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CgyZ0HGn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796556603; x=1828092603;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=ec7IbAMF/YNAX1VySN2KOReeMMvAf5Vjh/SCvbP6meg=;
-  b=YAlGBL0sZMmirIDC/tD/yPuPIjLD2Md8lD9K9oGlyo7ABT7ka0bB0i9j
-   jeTACkKBE4UVqcDU55QujjkQP0ggATiJmupjFs7zssCNXPvj9GD2PFH8T
-   /fan7Ul0RyCoaw3mhoBoxuEXixS/E8WtMw2Q89lIcoRsWb/lrv9r7oWpd
-   3IFJu7ZgytvZUyoqrp7mdCv0JWvLSj6+4/8DDY9mRjQMRQEOULRTI7xc/
-   awqaC2BPNq7Wzy6H9qse2tR1XMjkXYgV2OvNnti7xSbJCDja9lz2/GDzG
-   mrybY7Z2SMFOUrr2C89sGbpvARB20uZ7vnO/uzkiPMa0hc307DrDl8nYt
-   w==;
-X-CSE-ConnectionGUID: Tu1SH/icQJKCj4MjNJ10pw==
-X-CSE-MsgGUID: ctUwqZJ0SAmYZD273HlkoQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5455615"
+  h=date:from:to:cc:subject:message-id;
+  bh=uF10Uon2Ys2sxVhCnEkURBfNC1uIGA5p0rpIVT5l+cs=;
+  b=CgyZ0HGngSau1KtsruVW9Hjie3kag2+q1wHt7nqygF7fUlDyI47wxYpa
+   HKRO0Cm9sO0mku5xe75TiSRNQb291DyNx0uA7LOFuIrOitruEueBllv7p
+   nHfgBC1yf7Yp3Qs4PIj9zbmSVttAWlLyCMbcQHJdvbplDriGdeHO3NSHJ
+   vohb1iJxc2Djrugd7V/8Uxn0tIY1tXwyZWsTmUszF45hfwK+ooifHjgv3
+   vj3xoSWFjEIUjIwZCj8oGIFfnYpN98v9wlDDqWkuC24MkSO+K2QBuFKMn
+   R9zuEx/JPE7iKGhzLC7l07q2uut5Udlvm2K0mixWP56rNHd8cLaw28ZKt
+   g==;
+X-CSE-ConnectionGUID: 8j8LDRWKRie6M+XsyRsKRQ==
+X-CSE-MsgGUID: 605toVplSx+8xCQJF023Fg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5455617"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5455615"
+   d="scan'208";a="5455617"
 Received: from fmviesa003.fm.intel.com ([10.60.135.143])
   by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:29:58 -0800
-X-CSE-ConnectionGUID: 8Q2CF6q7RnOblvJxvha6rQ==
-X-CSE-MsgGUID: yX84e77+SySRK6vsgbtlhA==
+X-CSE-ConnectionGUID: l5BlFlalS4iCVRTTNePK6A==
+X-CSE-MsgGUID: C1uANVMZRJqb4us5qPpf3Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14693668"
+   d="scan'208";a="14693670"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
   by fmviesa003.fm.intel.com with ESMTP; 06 Dec 2026 03:29:57 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaARH-000000004zm-168y;
-	Sun, 06 Dec 2026 11:29:55 +0000
-Date: Sun, 06 Dec 2026 12:29:42 +0100
+	id 1xaARG-000000004zD-3A52;
+	Sun, 06 Dec 2026 11:29:54 +0000
+Date: Sun, 06 Dec 2026 12:29:28 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [usb:usb-next 72/170]
- drivers/usb/phy/phy-generic.c:251:5-12: ERROR: PTR_ERR applied after
- initialization to constant on line 249
-Message-ID: <20261206061638.J67xJBOC-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: [mm:for-test 7/9] drivers/hid/hid-steam.c:557
+ steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__566'
+Message-ID: <20261205235240.OCkVbLkf-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,210 +79,103 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-usb@vger.kernel.org
-TO: Yang Siyuan <hsyysy@163.com>
-CC: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+CC: David Hildenbrand <david@kernel.org>
+TO: Andrew Morton <akpm@linux-foundation.org>
+CC: Linux Memory Management List <linux-mm@kvack.org>
+CC: "David Hildenbrand (Arm)" <david@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-=
-next
-head:   d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
-commit: dfece7fda33d51a2e272cdf306bf560cb3dad43a [72/170] usb: phy: generic=
-: request the vbus supply only when it is described
-:::::: branch date: 2 days ago
-:::::: commit date: 2 days ago
-config: openrisc-randconfig-r2100-20261205 (https://download.01.org/0day-ci=
-/archive/20261206/20261206061638.J67xJBOC-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 13.5.0
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mm/linux.git for-test
+head:   656b03dcaa85ba97640ea128f109a9cb7d3e3ee3
+commit: a1902c68f5c324480c01a7713347e10cfb31eb0f [7/9] Merge https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable into for-next
+:::::: branch date: 5 hours ago
+:::::: commit date: 5 hours ago
+config: loongarch-randconfig-2200-20261205 (https://download.01.org/0day-ci/archive/20261205/20261205235240.OCkVbLkf-lkp@intel.com/config)
+compiler: loongarch64-linux-gcc (GCC) 15.3.0
+smatch: v0.5.0-9187-g5189e3fb
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261206061638.J67xJBOC-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261205235240.OCkVbLkf-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/usb/phy/phy-generic.c:251:5-12: ERROR: PTR_ERR applied after ini=
-tialization to constant on line 249
+smatch warnings:
+drivers/hid/hid-steam.c:557 steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__566'
 
-vim +251 drivers/usb/phy/phy-generic.c
+vim +/__UNIQUE_ID_x__566 +557 drivers/hid/hid-steam.c
 
-f6d92a05c86754 drivers/usb/otg/nop-usb-xceiv.c Ajay Kumar Gupta          20=
-09-02-06  195 =20
-b267ddf6a5abec drivers/usb/phy/phy-generic.c   Linus Walleij             20=
-19-12-31  196  int usb_phy_gen_create_phy(struct device *dev, struct usb_ph=
-y_generic *nop)
-f6d92a05c86754 drivers/usb/otg/nop-usb-xceiv.c Ajay Kumar Gupta          20=
-09-02-06  197  {
-af9f51c5512f9d drivers/usb/phy/phy-generic.c   Felipe Balbi              20=
-13-10-24  198  	enum usb_phy_type type =3D USB_PHY_TYPE_USB2;
-e9f2cefb0cdc2a drivers/usb/phy/phy-generic.c   Robert Jarzmik            20=
-14-12-06  199  	int err =3D 0;
-af9f51c5512f9d drivers/usb/phy/phy-generic.c   Felipe Balbi              20=
-13-10-24  200  	u32 clk_rate =3D 0;
-af9f51c5512f9d drivers/usb/phy/phy-generic.c   Felipe Balbi              20=
-13-10-24  201 =20
-1360eb44d2af7b drivers/usb/phy/phy-generic.c   Geert Uytterhoeven        20=
-26-01-21  202  	device_property_read_u32(dev, "clock-frequency", &clk_rate);
-88167fc0b22aac drivers/usb/phy/phy-generic.c   Uwe Kleine-K=C3=B6nig       =
-   2015-07-06  203  	nop->gpiod_reset =3D devm_gpiod_get_optional(dev, "res=
-et",
-88167fc0b22aac drivers/usb/phy/phy-generic.c   Uwe Kleine-K=C3=B6nig       =
-   2015-07-06  204  						   GPIOD_ASIS);
-9eb0797722895f drivers/usb/phy/phy-generic.c   Robert Jarzmik            20=
-15-01-30  205  	err =3D PTR_ERR_OR_ZERO(nop->gpiod_reset);
-7acc9973e3c42d drivers/usb/phy/phy-generic.c   Robert Jarzmik            20=
-14-12-06  206  	if (!err) {
-da89dba1a0c69e drivers/usb/phy/phy-generic.c   Paul Zimmerman            20=
-15-01-15  207  		nop->gpiod_vbus =3D devm_gpiod_get_optional(dev,
-88167fc0b22aac drivers/usb/phy/phy-generic.c   Uwe Kleine-K=C3=B6nig       =
-   2015-07-06  208  						 "vbus-detect",
-88167fc0b22aac drivers/usb/phy/phy-generic.c   Uwe Kleine-K=C3=B6nig       =
-   2015-07-06  209  						 GPIOD_ASIS);
-9eb0797722895f drivers/usb/phy/phy-generic.c   Robert Jarzmik            20=
-15-01-30  210  		err =3D PTR_ERR_OR_ZERO(nop->gpiod_vbus);
-7acc9973e3c42d drivers/usb/phy/phy-generic.c   Robert Jarzmik            20=
-14-12-06  211  	}
-e9f2cefb0cdc2a drivers/usb/phy/phy-generic.c   Robert Jarzmik            20=
-14-12-06  212 =20
-e0b27d38ffb755 drivers/usb/phy/phy-generic.c   Yang Yingliang            20=
-22-09-22  213  	if (err)
-e0b27d38ffb755 drivers/usb/phy/phy-generic.c   Yang Yingliang            20=
-22-09-22  214  		return dev_err_probe(dev, err,
-e0b27d38ffb755 drivers/usb/phy/phy-generic.c   Yang Yingliang            20=
-22-09-22  215  				     "Error requesting RESET or VBUS GPIO\n");
-9eb0797722895f drivers/usb/phy/phy-generic.c   Robert Jarzmik            20=
-15-01-30  216  	if (nop->gpiod_reset)
-9eb0797722895f drivers/usb/phy/phy-generic.c   Robert Jarzmik            20=
-15-01-30  217  		gpiod_direction_output(nop->gpiod_reset, 1);
-af9f51c5512f9d drivers/usb/phy/phy-generic.c   Felipe Balbi              20=
-13-10-24  218 =20
-4dd10fbbeb9c33 drivers/usb/phy/phy-generic.c   Kees Cook                 20=
-26-10-28  219  	nop->phy.otg =3D devm_kzalloc_obj(dev, *nop->phy.otg);
-e4d7dc6674efd7 drivers/usb/otg/nop-usb-xceiv.c Roger Quadros             20=
-13-03-12  220  	if (!nop->phy.otg)
-41adf109334650 drivers/usb/otg/nop-usb-xceiv.c Heikki Krogerus           20=
-12-02-13  221  		return -ENOMEM;
-41adf109334650 drivers/usb/otg/nop-usb-xceiv.c Heikki Krogerus           20=
-12-02-13  222 =20
-300034f97b0476 drivers/usb/phy/phy-generic.c   Geert Uytterhoeven        20=
-26-01-21  223  	nop->clk =3D devm_clk_get_optional(dev, "main_clk");
-c9d032cbcac4ee drivers/usb/phy/phy-generic.c   Geert Uytterhoeven        20=
-26-01-21  224  	if (IS_ERR(nop->clk))
-c9d032cbcac4ee drivers/usb/phy/phy-generic.c   Geert Uytterhoeven        20=
-26-01-21  225  		return dev_err_probe(dev, PTR_ERR(nop->clk),
-c9d032cbcac4ee drivers/usb/phy/phy-generic.c   Geert Uytterhoeven        20=
-26-01-21  226  				     "Can't get phy clock\n");
-2319fb88e16e56 drivers/usb/otg/nop-usb-xceiv.c Roger Quadros             20=
-13-03-12  227 =20
-300034f97b0476 drivers/usb/phy/phy-generic.c   Geert Uytterhoeven        20=
-26-01-21  228  	if (clk_rate) {
-0eba387973f521 drivers/usb/otg/nop-usb-xceiv.c Roger Quadros             20=
-13-03-12  229  		err =3D clk_set_rate(nop->clk, clk_rate);
-c9d032cbcac4ee drivers/usb/phy/phy-generic.c   Geert Uytterhoeven        20=
-26-01-21  230  		if (err)
-c9d032cbcac4ee drivers/usb/phy/phy-generic.c   Geert Uytterhoeven        20=
-26-01-21  231  			return dev_err_probe(dev, err,
-c9d032cbcac4ee drivers/usb/phy/phy-generic.c   Geert Uytterhoeven        20=
-26-01-21  232  					     "Error setting clock rate\n");
-2319fb88e16e56 drivers/usb/otg/nop-usb-xceiv.c Roger Quadros             20=
-13-03-12  233  	}
-2319fb88e16e56 drivers/usb/otg/nop-usb-xceiv.c Roger Quadros             20=
-13-03-12  234 =20
-32c6fefb291bf8 drivers/usb/phy/phy-generic.c   Sascha Hauer              20=
-22-10-12  235  	nop->vcc =3D devm_regulator_get_optional(dev, "vcc");
-32c6fefb291bf8 drivers/usb/phy/phy-generic.c   Sascha Hauer              20=
-22-10-12  236  	if (IS_ERR(nop->vcc) && PTR_ERR(nop->vcc) !=3D -ENODEV)
-32c6fefb291bf8 drivers/usb/phy/phy-generic.c   Sascha Hauer              20=
-22-10-12  237  		return dev_err_probe(dev, PTR_ERR(nop->vcc),
-32c6fefb291bf8 drivers/usb/phy/phy-generic.c   Sascha Hauer              20=
-22-10-12  238  				     "could not get vcc regulator\n");
-58f735fe4778d3 drivers/usb/otg/nop-usb-xceiv.c Roger Quadros             20=
-13-03-12  239 =20
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26  240  	/*
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26  241  	 * vbus is an optional supply that only exists when the fir=
-mware
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26  242  	 * describes it. The legacy usb_phy_generic devices registe=
-red by USB
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26  243  	 * glue drivers have no firmware node, and requesting an ex=
-clusive
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26  244  	 * dummy supply only makes the regulator core warn.
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26  245  	 */
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26  246  	if (device_property_present(dev, "vbus-supply"))
-03e607cbb29313 drivers/usb/phy/phy-generic.c   Sean Anderson             20=
-22-04-25  247  		nop->vbus_draw =3D devm_regulator_get_exclusive(dev, "vbus=
-");
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26  248  	else
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26 @249  		nop->vbus_draw =3D NULL;
-dfece7fda33d51 drivers/usb/phy/phy-generic.c   Yang Siyuan               20=
-26-10-26  250 =20
-03e607cbb29313 drivers/usb/phy/phy-generic.c   Sean Anderson             20=
-22-04-25 @251  	if (PTR_ERR(nop->vbus_draw) =3D=3D -ENODEV)
-03e607cbb29313 drivers/usb/phy/phy-generic.c   Sean Anderson             20=
-22-04-25  252  		nop->vbus_draw =3D NULL;
-03e607cbb29313 drivers/usb/phy/phy-generic.c   Sean Anderson             20=
-22-04-25  253  	if (IS_ERR(nop->vbus_draw))
-03e607cbb29313 drivers/usb/phy/phy-generic.c   Sean Anderson             20=
-22-04-25  254  		return dev_err_probe(dev, PTR_ERR(nop->vbus_draw),
-03e607cbb29313 drivers/usb/phy/phy-generic.c   Sean Anderson             20=
-22-04-25  255  				     "could not get vbus regulator\n");
-03e607cbb29313 drivers/usb/phy/phy-generic.c   Sean Anderson             20=
-22-04-25  256 =20
-53b6fc28ea8e98 drivers/usb/phy/phy-generic.c   Sebastian Andrzej Siewior 20=
-13-07-30  257  	nop->dev		=3D dev;
-41adf109334650 drivers/usb/otg/nop-usb-xceiv.c Heikki Krogerus           20=
-12-02-13  258  	nop->phy.dev		=3D nop->dev;
-41adf109334650 drivers/usb/otg/nop-usb-xceiv.c Heikki Krogerus           20=
-12-02-13  259  	nop->phy.label		=3D "nop-xceiv";
-41adf109334650 drivers/usb/otg/nop-usb-xceiv.c Heikki Krogerus           20=
-12-02-13  260  	nop->phy.set_suspend	=3D nop_set_suspend;
-90f4232f31f087 drivers/usb/otg/nop-usb-xceiv.c Roger Quadros             20=
-13-03-12  261  	nop->phy.type		=3D type;
-41adf109334650 drivers/usb/otg/nop-usb-xceiv.c Heikki Krogerus           20=
-12-02-13  262 =20
-e47d92545c2972 drivers/usb/phy/phy-generic.c   Antoine Tenart            20=
-14-10-30  263  	nop->phy.otg->state		=3D OTG_STATE_UNDEFINED;
-19c1eac2685b62 drivers/usb/phy/phy-generic.c   Antoine Tenart            20=
-14-10-30  264  	nop->phy.otg->usb_phy		=3D &nop->phy;
-41adf109334650 drivers/usb/otg/nop-usb-xceiv.c Heikki Krogerus           20=
-12-02-13  265  	nop->phy.otg->set_host		=3D nop_set_host;
-41adf109334650 drivers/usb/otg/nop-usb-xceiv.c Heikki Krogerus           20=
-12-02-13  266  	nop->phy.otg->set_peripheral	=3D nop_set_peripheral;
-562898808cb17f drivers/usb/phy/phy-generic.c   Sean Anderson             20=
-24-01-23  267  	nop->phy.otg->set_vbus          =3D nop_set_vbus;
-41adf109334650 drivers/usb/otg/nop-usb-xceiv.c Heikki Krogerus           20=
-12-02-13  268 =20
-53b6fc28ea8e98 drivers/usb/phy/phy-generic.c   Sebastian Andrzej Siewior 20=
-13-07-30  269  	return 0;
-53b6fc28ea8e98 drivers/usb/phy/phy-generic.c   Sebastian Andrzej Siewior 20=
-13-07-30  270  }
-53b6fc28ea8e98 drivers/usb/phy/phy-generic.c   Sebastian Andrzej Siewior 20=
-13-07-30  271  EXPORT_SYMBOL_GPL(usb_phy_gen_create_phy);
-53b6fc28ea8e98 drivers/usb/phy/phy-generic.c   Sebastian Andrzej Siewior 20=
-13-07-30  272 =20
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  516  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  517  static int steam_send_report_id(struct steam_device *steam,
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  518  		u8 *cmd, int size, u8 report_id)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  519  {
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  520  	struct hid_report *r;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  521  	u8 *buf;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  522  	unsigned int retries = 50;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  523  	int ret;
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  524  	u32 len;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  525  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  526  	r = steam->hdev->report_enum[HID_FEATURE_REPORT].report_id_hash[report_id];
+cd11d1a6114bd4 Lee Jones           2022-07-08  527  	if (!r) {
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  528  		hid_err(steam->hdev, "No HID_FEATURE_REPORT present for ID %u\n", report_id);
+cd11d1a6114bd4 Lee Jones           2022-07-08  529  		return -EINVAL;
+cd11d1a6114bd4 Lee Jones           2022-07-08  530  	}
+cd11d1a6114bd4 Lee Jones           2022-07-08  531  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  532  	len = hid_report_len(r);
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  533  	if (len < 64)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  534  		return -EINVAL;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  535  
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  536  	buf = hid_alloc_report_buf(r, GFP_KERNEL);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  537  	if (!buf)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  538  		return -ENOMEM;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  539  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  540  	/* The report ID is always consistent */
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  541  	buf[0] = report_id;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  542  	memcpy(buf + 1, cmd, size);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  543  
+de435b770cd949 Vicki Pfau          2026-07-29  544  	hid_dbg(steam->hdev, "Sending report %*ph\n", size, cmd);
+de435b770cd949 Vicki Pfau          2026-07-29  545  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  546  	if (!(steam->quirks & STEAM_QUIRK_IBEX))
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  547  		len += 1;
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  548  
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  549  	/*
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  550  	 * Sometimes the wireless controller fails with EPIPE
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  551  	 * when sending a feature report.
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  552  	 * Doing a HID_REQ_SET_REPORT and waiting for a while
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  553  	 * seems to fix that.
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  554  	 */
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  555  	do {
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  556  		ret = hid_hw_raw_request(steam->hdev, report_id,
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11 @557  				buf, max(size + 1, len),
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  558  				HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  559  		if (ret != -EPIPE)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  560  			break;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  561  		msleep(20);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  562  	} while (--retries);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  563  
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  564  	kfree(buf);
+cfa66cba6d02ff Vicki Pfau          2026-08-11  565  	/*
+cfa66cba6d02ff Vicki Pfau          2026-08-11  566  	 * Don't log if the failure is -ENODEV, as this
+cfa66cba6d02ff Vicki Pfau          2026-08-11  567  	 * can happen normally on disconnect.
+cfa66cba6d02ff Vicki Pfau          2026-08-11  568  	 */
+cfa66cba6d02ff Vicki Pfau          2026-08-11  569  	if (ret < 0 && ret != -ENODEV)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  570  		hid_err(steam->hdev, "%s: error %d (%*ph)\n", __func__,
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  571  				ret, size, cmd);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  572  	return ret;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  573  }
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  574  
 
-:::::: The code at line 251 was first introduced by commit
-:::::: 03e607cbb2931374db1825f371e9c7f28526d3f4 usb: phy: generic: Get the =
-vbus supply
+:::::: The code at line 557 was first introduced by commit
+:::::: 0a80b4e8ec6a6e40937c7abdf8fb2ebe6cc7c1e5 HID: steam: Initial 2026 Steam Controller support
 
-:::::: TO: Sean Anderson <sean.anderson@seco.com>
-:::::: CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+:::::: TO: Vicki Pfau <vi@endrift.com>
+:::::: CC: Jiri Kosina <jkosina@suse.com>
 
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
