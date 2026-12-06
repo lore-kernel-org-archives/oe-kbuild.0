@@ -1,75 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796556538;
-	b=OY0suov4ik6f5yBrm2GvOh5RyquqcFOLc/0chyeknGkJUuzmku8vsUMDtQrFhGWj7019
-	 R+ZwJCk+1KZ+F3Gbl2UfExkzJUSv9u2OlUruC/7EI5n/3WcCGfS5GLpegvXfdZaCwLtTk
-	 x/SoMUau1EQPND2LLYuD7psjBEXnPHzpKU/gG9CvsnHysbWl4JHWO9rbOL4+alyDF9gn9
-	 Gc9muHCZ8oaSJH782I7lr0cVDe65ybspZm8nINLCH7SoCsx7Rf5s2yQKbbZHMD633c1KM
-	 upKApuxFMq4Cij7ac3+nCCAZWmXIcvYwLkTlz15G+VNo+EAk46OhrCjv1vfR15rNR+A==
+	b=c/nuq6V3el+KMOly0JrKDr9bm9So5YRNmK/gnkKPpQlpKOfFBAiPdvK8DFuQ5JrNRfaY
+	 LnC0+G2rSdHPr7ZIw5I7Tvt+8AOjgopU/uf3rwAMQzDUmj+H4zhOkAUahyz/KCThLpHJm
+	 CIjezG1/YjPn4M6g/KLBHjFy2tBqbcXoCpwhw9XbaSbc2Bt0XWw9mc/9nmE58JJUWCDIL
+	 fUWoWr9D9AI8zktWdXdVKUTaU061Zn+DeSSuphtQVcj8nqr2C+WY+XK1ymFBHh9osZflg
+	 oeg6mXypTWIQXeHf8glyjreQZyDjM54pAn03fiYfHj+Z3Yl6kKDChXp9CSOBOXnE1zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796556538;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=m9HG0pr45+flp1zSKhs5hVFljTiSZN/fHn+Lmqr87Bc=;
-	b=GAhqAYn2up0oI9JmGJ9GeUe4GGbUU1YLldXiNlVd/49K2vmeM5vfuZi8YyqIxgIeC1Jf
-	 p6vNRpKoYheddnjmP4tm1nhyzM4wI60gjVI5MVJemYcGS5enpBVI928sN+Fz0HEwXoG4F
-	 DjZQeraDwQJTHD0iGAbNsom/lRXjj5xmkwFwVEueJ13tFInpDSMISvIrREbmsSKCJnKBB
-	 xLlad27rKBFR/8Qi/lVRK9zH1vCl+dCF0yt9ctkqMdU1OYfkdgcuZDixevO2JjnfZ1MgD
-	 CZZjWR0dbejyV16S+s4Z1aGEo4KDyNvwnp6RoMxIvgIGqnEqnlu1QViUypzQLJ8DySg==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=HouisYFty30/xmv2BRi0tAAoyNKCVYIg4ZxMIB2Ac2c=;
+	b=YTKbPY+uf7bUa6udbTNZICNoGoWvEvWTzI31PYkl8yoQzIotdMzLIHInKf0PT9SrXaPV
+	 Ry3eogZ4NcTMAtHHsl+IQ/jAUJZ6Xs8aXwOBGYrVFTJKhrE0Rcis4eSMxjymzh1TcxiCW
+	 2woP4MZuANsnEf+kTpyrj/1tnSfY15JzGRa21zIZ0xgKCY0c0DqhNJhn0g8HttTyT+xFJ
+	 Vsdgj9eHOLm+62LkFvlDjVIek6dq0Be9yu4MA3eQGM/6OKO16LNBeOQiO9MXMn5ZaRLMJ
+	 Sr2pPKNnZLR1KMkblAxhNJhPOxFWjhgtGW9OB2IlCKGxX/Feo5ZR87QMurrVtSfuYKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VY5wV9I1;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="HRA/1MTw";
 	arc=none smtp.remote-ip=192.198.163.19
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA49606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A68606A680
 	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 11:28:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FA49606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A68606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VY5wV9I1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HRA/1MTw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796556538; x=1828092538;
-  h=date:from:to:cc:subject:message-id;
-  bh=m9HG0pr45+flp1zSKhs5hVFljTiSZN/fHn+Lmqr87Bc=;
-  b=VY5wV9I1IDx8MYT9mBey9+CN3doOOSn9aIxHusnh8QwE0UEh9MfEok7P
-   +2xl66kJxJTW/n+GAeM5GMtbLSOjBA/xDa1MV8xBM9wLr1e5Di8P3tgmL
-   fb5w6l0b4Ct3i3FEWPlQ51GlMUxZjq2uI23RVbC2yHgp8IcaTBxwt/LDZ
-   CtpGeQbfMOVSBvTvMuE45BvFbGFnlcay80WuzEzY0klTVwwX5HKwV954+
-   nXYnlpdw/GasZEh8FZAah70KN+5FpjWKRtepTHzVtNxb9l9fkQL6/wMVK
-   s3cevhz+Ire4b1Iln/W2ljsWvQPqmOckDJWMJ10XxZPyKOSqoTT+97Xjt
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=HouisYFty30/xmv2BRi0tAAoyNKCVYIg4ZxMIB2Ac2c=;
+  b=HRA/1MTw33D3XrcUU7Qp/9nY47mT35FGV3ezwCfBZp+ru2sd5ZHTw+B9
+   bYTFTd5a+qDEm7IHQKBL/R8YScFZ4XFJoL40nM5ZMe3i8sPOOrsPhniZi
+   EO3K7m+zy2D5ADQ4FKLfuxJ896Ff61R3iX2pXyIJJE589QXK+8tVpwOXr
+   Cli2n8ADvIa9x0Hx+07HPt+sw/BY4/7AFFsAGPs9NW8U7CBUldWDBQyV2
+   4w2goVNOMdVMGBdvgDWjD0GSWNqku06BQiZfIi+REMND6e/obZ5Ye2Rtp
+   NHRlqdQVVnz566yuf6u8ADuScloE+GkH3IFJUeBUYQ8hb9khstN93/GZe
    Q==;
-X-CSE-ConnectionGUID: MRyIQkAkTayDo/hgq44wdQ==
-X-CSE-MsgGUID: JLb8jlUaSoGXaX6f19xtfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5498700"
+X-CSE-ConnectionGUID: tFSUr4HpSB+PKDSj/iMyYQ==
+X-CSE-MsgGUID: Vu8AoF8fTaKN6Gs/rKVhaw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5498703"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5498700"
+   d="scan'208";a="5498703"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
   by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:28:55 -0800
-X-CSE-ConnectionGUID: ZrwtGbIiQdW7mcQi30IZtA==
-X-CSE-MsgGUID: hLVNGvOaTY+UKl7IXqHCCQ==
+X-CSE-ConnectionGUID: T/M2DECzQJWTUzWjpNKv0A==
+X-CSE-MsgGUID: GwcqeCBITbyl+0fXUrVQGg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14804107"
+   d="scan'208";a="14804111"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
   by fmviesa006.fm.intel.com with ESMTP; 06 Dec 2026 03:28:55 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaAQG-000000004wC-32PH;
-	Sun, 06 Dec 2026 11:28:52 +0000
-Date: Sun, 06 Dec 2026 12:28:31 +0100
+	id 1xaAQH-000000004wc-0Vls;
+	Sun, 06 Dec 2026 11:28:53 +0000
+Date: Sun, 06 Dec 2026 12:28:48 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [mm:for-test 7/9] drivers/hid/hid-steam.c:557
- steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__666'
-Message-ID: <20261205053536.Dcd3w2XL-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [qcom:arm64-for-7.5 258/363]
+ arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dtb: smp2p-lpass
+ (qcom,smp2p): 'sleepstate' does not match any of the regexes:
+ =?us-ascii?Q?'^master-kernel|slave-kernel|ipa-ap-to-modem|ipa-modem-to-a?=
+ =?us-ascii?Q?p|wlan-ap-to-wpss|wlan-wpss-to-ap$',?= '^pinctrl-[0-9]+$'
+Message-ID: <20261205104930.yizoXtsn-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -79,102 +82,53 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: David Hildenbrand <david@kernel.org>
-TO: Andrew Morton <akpm@linux-foundation.org>
-CC: Linux Memory Management List <linux-mm@kvack.org>
-CC: "David Hildenbrand (Arm)" <david@kernel.org>
+TO: Richard Acayan <mailingradian@gmail.com>
+CC: Bjorn Andersson <andersson@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mm/linux.git for-test
-head:   3c6c50d8613971b859bcb19da7578d45d8c5de5b
-commit: f84413d42eb5eca3c7b796d56cd1cf6588a0de2f [7/9] Merge https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable into for-next
-:::::: branch date: 16 hours ago
-:::::: commit date: 16 hours ago
-config: arm64-randconfig-2200-20261204 (https://download.01.org/0day-ci/archive/20261205/20261205053536.Dcd3w2XL-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 14.4.0
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux arm64-for-7.5
+head:   286c11fc35dcd121fed499cbab4ca5f0dbc9f35d
+commit: 2334f8419168336614b03c2279639614e5e94fb1 [258/363] arm64: dts: qcom: sdm670: add adsp
+:::::: branch date: 11 hours ago
+:::::: commit date: 2 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261205/20261205104930.yizoXtsn-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205104930.yizoXtsn-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261205053536.Dcd3w2XL-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261205104930.yizoXtsn-lkp@intel.com/
 
-smatch warnings:
-drivers/hid/hid-steam.c:557 steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__666'
-
-vim +/__UNIQUE_ID_x__666 +557 drivers/hid/hid-steam.c
-
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  516  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  517  static int steam_send_report_id(struct steam_device *steam,
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  518  		u8 *cmd, int size, u8 report_id)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  519  {
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  520  	struct hid_report *r;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  521  	u8 *buf;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  522  	unsigned int retries = 50;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  523  	int ret;
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  524  	u32 len;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  525  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  526  	r = steam->hdev->report_enum[HID_FEATURE_REPORT].report_id_hash[report_id];
-cd11d1a6114bd4 Lee Jones           2022-07-08  527  	if (!r) {
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  528  		hid_err(steam->hdev, "No HID_FEATURE_REPORT present for ID %u\n", report_id);
-cd11d1a6114bd4 Lee Jones           2022-07-08  529  		return -EINVAL;
-cd11d1a6114bd4 Lee Jones           2022-07-08  530  	}
-cd11d1a6114bd4 Lee Jones           2022-07-08  531  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  532  	len = hid_report_len(r);
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  533  	if (len < 64)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  534  		return -EINVAL;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  535  
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  536  	buf = hid_alloc_report_buf(r, GFP_KERNEL);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  537  	if (!buf)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  538  		return -ENOMEM;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  539  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  540  	/* The report ID is always consistent */
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  541  	buf[0] = report_id;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  542  	memcpy(buf + 1, cmd, size);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  543  
-de435b770cd949 Vicki Pfau          2026-07-29  544  	hid_dbg(steam->hdev, "Sending report %*ph\n", size, cmd);
-de435b770cd949 Vicki Pfau          2026-07-29  545  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  546  	if (!(steam->quirks & STEAM_QUIRK_IBEX))
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  547  		len += 1;
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  548  
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  549  	/*
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  550  	 * Sometimes the wireless controller fails with EPIPE
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  551  	 * when sending a feature report.
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  552  	 * Doing a HID_REQ_SET_REPORT and waiting for a while
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  553  	 * seems to fix that.
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  554  	 */
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  555  	do {
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  556  		ret = hid_hw_raw_request(steam->hdev, report_id,
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11 @557  				buf, max(size + 1, len),
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  558  				HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  559  		if (ret != -EPIPE)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  560  			break;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  561  		msleep(20);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  562  	} while (--retries);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  563  
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  564  	kfree(buf);
-cfa66cba6d02ff Vicki Pfau          2026-08-11  565  	/*
-cfa66cba6d02ff Vicki Pfau          2026-08-11  566  	 * Don't log if the failure is -ENODEV, as this
-cfa66cba6d02ff Vicki Pfau          2026-08-11  567  	 * can happen normally on disconnect.
-cfa66cba6d02ff Vicki Pfau          2026-08-11  568  	 */
-cfa66cba6d02ff Vicki Pfau          2026-08-11  569  	if (ret < 0 && ret != -ENODEV)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  570  		hid_err(steam->hdev, "%s: error %d (%*ph)\n", __func__,
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  571  				ret, size, cmd);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  572  	return ret;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  573  }
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  574  
-
-:::::: The code at line 557 was first introduced by commit
-:::::: 0a80b4e8ec6a6e40937c7abdf8fb2ebe6cc7c1e5 HID: steam: Initial 2026 Steam Controller support
-
-:::::: TO: Vicki Pfau <vi@endrift.com>
-:::::: CC: Jiri Kosina <jkosina@suse.com>
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi:50.37-57.5: Warning (unit_address_vs_reg): /chosen/framebuffer@9c000000: node has a unit name, but no reg or ranges property
+   arch/arm64/boot/dts/qcom/pm660.dtsi:219.9-228.4: Warning (avoid_unnecessary_addr_size): /soc@0/spmi@c440000/pmic@1: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+   arch/arm64/boot/dts/qcom/sdm670.dtsi:2321.27-2376.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dtb: smp2p-lpass (qcom,smp2p): 'sleepstate' does not match any of the regexes: '^master-kernel|slave-kernel|ipa-ap-to-modem|ipa-modem-to-ap|wlan-ap-to-wpss|wlan-wpss-to-ap$', '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/qcom/qcom,smp2p.yaml
+>> arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dtb: power-management@c300000 (qcom,sdm670-aoss-qmp): compatible:0: 'qcom,sdm670-aoss-qmp' is not one of ['qcom,eliza-aoss-qmp', 'qcom,glymur-aoss-qmp', 'qcom,hawi-aoss-qmp', 'qcom,kaanapali-aoss-qmp', 'qcom,maili-aoss-qmp', 'qcom,milos-aoss-qmp', 'qcom,nord-aoss-qmp', 'qcom,qcs615-aoss-qmp', 'qcom,qcs8300-aoss-qmp', 'qcom,qdu1000-aoss-qmp', 'qcom,sa8255p-aoss-qmp', 'qcom,sa8775p-aoss-qmp', 'qcom,sar2130p-aoss-qmp', 'qcom,sc7180-aoss-qmp', 'qcom,sc7280-aoss-qmp', 'qcom,sc8180x-aoss-qmp', 'qcom,sc8280xp-aoss-qmp', 'qcom,sdx75-aoss-qmp', 'qcom,sdm845-aoss-qmp', 'qcom,sm6350-aoss-qmp', 'qcom,sm7150-aoss-qmp', 'qcom,sm8150-aoss-qmp', 'qcom,sm8250-aoss-qmp', 'qcom,sm8350-aoss-qmp', 'qcom,sm8450-aoss-qmp', 'qcom,sm8550-aoss-qmp', 'qcom,sm8650-aoss-qmp', 'qcom,sm8750-aoss-qmp', 'qcom,x1e80100-aoss-qmp']
+   	from schema $id: http://devicetree.org/schemas/soc/qcom/qcom,aoss-qmp.yaml
+>> arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dtb: /soc@0/power-management@c300000: failed to match any schema with compatible: ['qcom,sdm670-aoss-qmp', 'qcom,aoss-qmp']
+   arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dtb: /soc@0/remoteproc@62400000: failed to match any schema with compatible: ['qcom,sdm670-adsp-pas']
+--
+   arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi:50.37-57.5: Warning (unit_address_vs_reg): /chosen/framebuffer@9c000000: node has a unit name, but no reg or ranges property
+   arch/arm64/boot/dts/qcom/pm660.dtsi:219.9-228.4: Warning (avoid_unnecessary_addr_size): /soc@0/spmi@c440000/pmic@1: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+   arch/arm64/boot/dts/qcom/sdm670.dtsi:2321.27-2376.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sdm670-google-sargo.dtb: smp2p-lpass (qcom,smp2p): 'sleepstate' does not match any of the regexes: '^master-kernel|slave-kernel|ipa-ap-to-modem|ipa-modem-to-ap|wlan-ap-to-wpss|wlan-wpss-to-ap$', '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/qcom/qcom,smp2p.yaml
+>> arch/arm64/boot/dts/qcom/sdm670-google-sargo.dtb: power-management@c300000 (qcom,sdm670-aoss-qmp): compatible:0: 'qcom,sdm670-aoss-qmp' is not one of ['qcom,eliza-aoss-qmp', 'qcom,glymur-aoss-qmp', 'qcom,hawi-aoss-qmp', 'qcom,kaanapali-aoss-qmp', 'qcom,maili-aoss-qmp', 'qcom,milos-aoss-qmp', 'qcom,nord-aoss-qmp', 'qcom,qcs615-aoss-qmp', 'qcom,qcs8300-aoss-qmp', 'qcom,qdu1000-aoss-qmp', 'qcom,sa8255p-aoss-qmp', 'qcom,sa8775p-aoss-qmp', 'qcom,sar2130p-aoss-qmp', 'qcom,sc7180-aoss-qmp', 'qcom,sc7280-aoss-qmp', 'qcom,sc8180x-aoss-qmp', 'qcom,sc8280xp-aoss-qmp', 'qcom,sdx75-aoss-qmp', 'qcom,sdm845-aoss-qmp', 'qcom,sm6350-aoss-qmp', 'qcom,sm7150-aoss-qmp', 'qcom,sm8150-aoss-qmp', 'qcom,sm8250-aoss-qmp', 'qcom,sm8350-aoss-qmp', 'qcom,sm8450-aoss-qmp', 'qcom,sm8550-aoss-qmp', 'qcom,sm8650-aoss-qmp', 'qcom,sm8750-aoss-qmp', 'qcom,x1e80100-aoss-qmp']
+   	from schema $id: http://devicetree.org/schemas/soc/qcom/qcom,aoss-qmp.yaml
+>> arch/arm64/boot/dts/qcom/sdm670-google-sargo.dtb: /soc@0/power-management@c300000: failed to match any schema with compatible: ['qcom,sdm670-aoss-qmp', 'qcom,aoss-qmp']
+   arch/arm64/boot/dts/qcom/sdm670-google-sargo.dtb: /soc@0/remoteproc@62400000: failed to match any schema with compatible: ['qcom,sdm670-adsp-pas']
 
 -- 
 0-DAY CI Kernel Test Service
