@@ -1,78 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796560863;
-	b=Ea/kVY74CTORAdVr6/gFocT2m+wEt+JguR9PSYBH2pIzkGTkWJ2/e8JAbMW/YB8i5zfV
-	 /iQm3yqDkFA5BwKyKvzInGK6VK76pLC6sS/T2iOHznZNTpSbXc7eY2170te4Cr8ZAPjZZ
-	 RT8ZecYN3C4CuLIfpc1uQ0uHHbpoTRK2BQBrX4w1fvBK220Aci+4JuZ02f9ox3dNfV38t
-	 5z7+c7m/hTLJhuzCAPE2QeKLvfaRu/BrhCjywf+qAeaImZjJpYQhuChiF5muBK8eJyaxh
-	 SCwHflu/NmxtL2jWogaRVpeacWJq0vC6HZyGt5IfC7jOBe/hdV9RGj48enKOxsvwu4Q==
+	t=1796563318;
+	b=fAj5j/1P0Xm8Vom8UcH64aIXBzsNJkhKZBsYQQcE+MZEcTt2IdDSc9WQm/pvsq5BGkLu
+	 O8bx3lRLtXwgXkD2jqEmRX46iXcsZDPj5ZtGdc5wTzCa+uLhmPIZcXpAJ4jIOogZ1esmn
+	 0z6hOvCKtgWRGoDhNwGG3+09mgtOMCRkRNjsEFAGfEHf2sWROueXxO6leN/YZKuBxTfbF
+	 X7ZGZsFegLN2BzQYumgJFF0HFP/tJFtdLvvuuGHiA3zhU7IV7MNAAPysgAIjQJhoRnoYd
+	 veC5uGmt18/nqbxA+w48XO0ufJ342u9Ar/ldE7dAmESddPpTZpfSJecBmQmoUqobuaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796563318;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=/1rF709yM+HxplTKWHiNzYa+ZomXfrp/kTXTzssFvnE=;
-	b=Cq3zZ2dNyGoLjeDDzd9eYTKGtv978rNfmOvFsOCInxs/Qwgaf0JjlFbjBWuPsE3ne3lm
-	 /I4qgMIwE7hD4R3dOmPKg0mLUKNQpLv13Glr/52ICN34+AWVKzqeR7B4/8yKqOja2Y/5E
-	 qeZb8kbD6tfqApGIsfXmN8JXmOVU/D2nyca692j4tXaFs33Jf+ATH1jK69n6SFD1Fcd88
-	 XSb7v5lYO6S2iJcO0JiDdXsWvjx0yGyJHBw6B+UjNMOXNcCk1Ay9hk0BWYoRdDrw2PSrr
-	 LwPkfTVKkDiS5icb72GLJ1o/Fl0/MUkP9Q5n++nCPrRN/U228fTVGr1m+5SvinSIGAQ==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=Uye31580QrA+UPaYppWd4UzRAxOCaATXNUBZEEU4HW4=;
+	b=ujAns1Z463EEGrK9nWcYRMWQ2hoAYZDUBz+fsl1l1KBiVoLPnwj5IfsMM2gn0nGNQNpk
+	 +ldH76n7Bz5OLFGwcTpRbtZAryaguLmjjN1OIjq58uKmhWvHEuegv1I45I1eF+34POYHr
+	 X2bny1bNkkTLWrnRZagX2YmT0KA7qCDpHxoKQRVyGYxXDRqAWT3tOaJFU3rtvC1GAmTc5
+	 PhYrXj31WefMmAg9Fk46Du3iL8Y7uhq00mSIWDUqd/KOxbcfxI1ADP6F1RWdMWXPklvei
+	 iomdyTTD8vSy6TEmdcLkkcvGoMz+TQA/MN2PMFACpw8zxanLDU7ZLYhITO9VT2UVpbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="mft/0hLK";
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="mwp+aHH/";
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261DD606A31F
-	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 12:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 261DD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CD1606A334
+	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 13:21:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4CD1606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mft/0hLK
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mwp+aHH/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796560861; x=1828096861;
-  h=date:from:to:cc:subject:message-id;
-  bh=/1rF709yM+HxplTKWHiNzYa+ZomXfrp/kTXTzssFvnE=;
-  b=mft/0hLKrajMWn+PF3PV7I14obz+Z2Z3HDN6boD1wVkWppagJU+Obm5f
-   EdGsVpuO3B/KCHQCgzmX+upe8LqbnznQ/VY0/uk2i0n4FMad3wAqfoh6n
-   yxDzjRXfdThJTJXYBAlx4jmEoZRXOUrjm5DvAfTNsIaP5W/m7VqEGEFqt
-   xM04W+xInd6o5JwswREYD/LZVz+8sJOG73zv7TwqokLocbsbdk6TBP67t
-   8UPUCIFG6sa505J8Mx4S8jdKq+q1YgwHpev2SMjgc8Qo4RA3+aM7+99PF
-   fnQRuKZhws6omYgiYa5/7xHc94kqy+iNRHUjEpoAlsh4z4zy7d2cceuqb
+  t=1796563317; x=1828099317;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=Uye31580QrA+UPaYppWd4UzRAxOCaATXNUBZEEU4HW4=;
+  b=mwp+aHH/uuZnlSU6oPGUzn6rwC7QxsovjJgpvxUfHOPpeKV0OVSs3tYQ
+   KpvkrxO/H0dv0ZXCBuLwiQ1h7FrSOGaqOUPPo+baninphyQUmvWTOB/o1
+   k2Fx8pXTcD3ymp0rO4jDn2Pws1hNZ8ipYORj4mtm31I/9Qb2cEtqdnQtG
+   Aj9Mdas/dsM7hjBs3uhu3nYWVjIsGZk6MgeeB3KiAkq9td89PBavbj+sz
+   4EKqsNjTZDpaxHxgBpJ9EIRFSro5iGsovPrGyGBnIYFEFUn6Mel/MrQ0T
+   lAPJmTx9vJ6s82/Yf5xE760nYlFlgy92x7v4WcbCglAj2+TdfHa1SFzXq
    A==;
-X-CSE-ConnectionGUID: WlNBvLpqTEaPb8y2UlD0nA==
-X-CSE-MsgGUID: YCILpnKZTX+Lco6RxzrWSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5528557"
+X-CSE-ConnectionGUID: rJ+k0BXuQ/is4ewGivCiYw==
+X-CSE-MsgGUID: YrWpdZKIROCfvxZta+ACiQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5409626"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5528557"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 04:41:00 -0800
-X-CSE-ConnectionGUID: DmA3usc2SAiGBrOceGgsHw==
-X-CSE-MsgGUID: FRkO+di+Q+SxRyCdpRO19g==
+   d="scan'208";a="5409626"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 05:21:56 -0800
+X-CSE-ConnectionGUID: 84RsOA5oRn6ZZQ1ZEnJ9hw==
+X-CSE-MsgGUID: HVanEOFhTgusoieQvaZICQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="16116187"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 06 Dec 2026 04:40:59 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="14595471"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 06 Dec 2026 05:21:55 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaBY1-0000000051u-15pM;
-	Sun, 06 Dec 2026 12:40:57 +0000
-Date: Sun, 06 Dec 2026 13:40:38 +0100
+	id 1xaCBc-00000001nsr-2mss;
+	Sun, 06 Dec 2026 13:21:52 +0000
+Date: Sun, 6 Dec 2026 21:20:56 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [linusw-nomadik:b4/ux500-dts-after-powerdomains 19/24]
- arch/arm/boot/dts/st/ste-snowball.dtb: dma-controller@801c0000
- (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes:
- '^pinctrl-[0-9]+$'
-Message-ID: <20261206134003.PupJHoLL-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH 4/8] drm/intel-display: introduce new kernel module for
+ Intel display
+Message-ID: <20261206211756.SM35to9G-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -81,317 +78,194 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-arm-kernel@lists.infradead.org
-TO: Linus Walleij <linusw@kernel.org>
+In-Reply-To: <89d3ef4c53e7e69db6fc39f6a54631af4086c20b.1796304421.git.jani.nikula@intel.com>
+References: <89d3ef4c53e7e69db6fc39f6a54631af4086c20b.1796304421.git.jani.nikula@intel.com>
+TO: Jani Nikula <jani.nikula@intel.com>
+TO: intel-gfx@lists.freedesktop.org
+TO: intel-xe@lists.freedesktop.org
+CC: jani.nikula@intel.com
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-nomadik.git b4/ux500-dts-after-powerdomains
-head:   ae42eb16eb9221996e254e026cead3f25fad4f8c
-commit: eb3b6ca2a69c5995198033ef737856ec54426d80 [19/24] ARM: dts: ux500: Correct memory-mapped controller unit addresses
-:::::: branch date: 2 days ago
-:::::: commit date: 11 days ago
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261206/20261206134003.PupJHoLL-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206134003.PupJHoLL-lkp@intel.com/reproduce)
+Hi Jani,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on 510efc2b4932f99250fd283990d633498e301ce2]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Jani-Nikula/drm-xe-Enable-unclaimed-register-detection-on-xe-for-pre-LNL/20261203-153053
+base:   510efc2b4932f99250fd283990d633498e301ce2
+patch link:    https://lore.kernel.org/r/89d3ef4c53e7e69db6fc39f6a54631af4086c20b.1796304421.git.jani.nikula%40intel.com
+patch subject: [PATCH 4/8] drm/intel-display: introduce new kernel module for Intel display
+:::::: branch date: 3 days ago
+:::::: commit date: 3 days ago
+config: arc-allyesconfig (https://download.01.org/0day-ci/archive/20261206/20261206211756.SM35to9G-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206211756.SM35to9G-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261206134003.PupJHoLL-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261206211756.SM35to9G-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: snowball_cfg1: ste,config: b'\x00\x00\x00-' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: snowball_cfg1: ste,config: b'\x00\x00\x00-' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: snowball_cfg1: ste,config: b'\x00\x00\x00-' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: snowball_cfg1: ste,config: b'\x00\x00\x008' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-snowball.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: prcmu@80157000 (stericsson,db8500-prcmu): ab8500:gpio: 'adi1', 'dmic', 'extcpena', 'gpio-line-names', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,db8500-prcmu.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: ab8500 (stericsson,ab8500): gpio: 'adi1', 'dmic', 'extcpena', 'gpio-line-names', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,ab8500.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: spi@80002000 (arm,pl022): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/spi/spi-pl022.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: msp@80123000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-snowball.dtb: msp@80123000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: stuib_cfg1: ste,config: b'\x00\x00\x007' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: stuib_cfg2: ste,config: b'\x00\x00\x008' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: stuib_cfg1: ste,config: b'\x00\x00\x006' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: stuib_cfg2: ste,config: b'\x00\x00\x007' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: prcmu@80157000 (stericsson,db8500-prcmu): ab8500:gpio: 'adi1', 'dmic', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,db8500-prcmu.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: ab8500 (stericsson,ab8500): gpio: 'adi1', 'dmic', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,ab8500.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: /soc/i2c@80004000/tc35892@42: failed to match any schema with compatible: ['toshiba,tc35892']
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: /soc/i2c@80004000/tc35892@42/tc3589x_gpio: failed to match any schema with compatible: ['tc3589x-gpio']
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: /soc/i2c@80128000/bh1780@29: failed to match any schema with compatible: ['rohm,bh1780gli']
-   arch/arm/boot/dts/st/ste-hrefprev60-stuib.dtb: spi@80002000 (arm,pl022): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/spi/spi-pl022.yaml
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: tvk_cfg: ste,config: b'\x00\x00\x008' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: tvk_cfg1: ste,config: b'\x00\x00\x008' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: tvk_cfg2: ste,config: b'\x00\x00\x008' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: tvk_cfg1: ste,config: b'\x00\x00\x007' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: prcmu@80157000 (stericsson,db8500-prcmu): ab8500:gpio: 'adi1', 'dmic', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,db8500-prcmu.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: ab8500 (stericsson,ab8500): gpio: 'adi1', 'dmic', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,ab8500.yaml
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: /soc/i2c@80004000/tc35892@42: failed to match any schema with compatible: ['toshiba,tc35892']
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: /soc/i2c@80004000/tc35892@42/tc3589x_gpio: failed to match any schema with compatible: ['tc3589x-gpio']
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: /soc/i2c@80004000/tc35893@44: failed to match any schema with compatible: ['toshiba,tc35893']
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: /soc/i2c@80004000/tc35893@44/tc3589x_gpio: failed to match any schema with compatible: ['toshiba,tc3589x-gpio']
-   arch/arm/boot/dts/st/ste-hrefprev60-tvk.dtb: /soc/i2c@80004000/tc35893@44/tc3589x_keypad: failed to match any schema with compatible: ['toshiba,tc3589x-keypad']
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: stuib_cfg1: ste,config: b'\x00\x00\x00C' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: stuib_cfg2: ste,config: b'\x00\x00\x008' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: default_hrefv60_cfg2: ste,config: b'\x00\x00\x00>' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: default_hrefv60_cfg3: ste,config: b'\x00\x00\x00>' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: prcmu@80157000 (stericsson,db8500-prcmu): ab8500:gpio: 'adi1', 'dmic', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,db8500-prcmu.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: ab8500 (stericsson,ab8500): gpio: 'adi1', 'dmic', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,ab8500.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: /soc/i2c@80128000/bh1780@29: failed to match any schema with compatible: ['rohm,bh1780gli']
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: msp@80123000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dtb: msp@80123000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: tvk_cfg2: ste,config: b'\x00\x00\x00D' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: tvk_cfg1: ste,config: b'\x00\x00\x008' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: default_hrefv60_cfg2: ste,config: b'\x00\x00\x00>' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: default_hrefv60_cfg3: ste,config: b'\x00\x00\x00>' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: prcmu@80157000 (stericsson,db8500-prcmu): ab8500:gpio: 'adi1', 'dmic', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,db8500-prcmu.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: ab8500 (stericsson,ab8500): gpio: 'adi1', 'dmic', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,ab8500.yaml
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: /soc/i2c@80004000/tc35893@44: failed to match any schema with compatible: ['toshiba,tc35893']
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: /soc/i2c@80004000/tc35893@44/tc3589x_gpio: failed to match any schema with compatible: ['toshiba,tc3589x-gpio']
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: /soc/i2c@80004000/tc35893@44/tc3589x_keypad: failed to match any schema with compatible: ['toshiba,tc3589x-keypad']
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: /soc/i2c@80128000/bh1780@29: failed to match any schema with compatible: ['rohm,bh1780gli']
-   arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dtb: msp@80123000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: tvk_cfg1: ste,config: b'\x00\x00\x008' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: tvk_cfg2: ste,config: b'\x00\x00\x00>' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: default_href520_cfg1: ste,config: b'\x00\x00\x00>' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: default_href520_cfg2: ste,config: b'\x00\x00\x00>' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-href520-tvk.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: prcmu@80157000 (stericsson,db8500-prcmu): ab8505:gpio: 'adi1', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,db8500-prcmu.yaml
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: ab8505 (stericsson,ab8505): gpio: 'adi1', 'extcpena', 'gpio10', 'gpio11', 'gpio12', 'gpio13', 'gpio16', 'gpio2', 'gpio24', 'gpio25', 'gpio26', 'gpio35', 'gpio36', 'gpio37', 'gpio38', 'gpio39', 'gpio4', 'gpio42', 'modsclsda', 'pwm', 'sysclkreq2', 'sysclkreq4', 'usbuicc', 'ycbcr' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,ab8500.yaml
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: /soc/i2c@80004000/tc35893@44: failed to match any schema with compatible: ['toshiba,tc35893']
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: /soc/i2c@80004000/tc35893@44/tc3589x_gpio: failed to match any schema with compatible: ['toshiba,tc3589x-gpio']
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: /soc/i2c@80004000/tc35893@44/tc3589x_keypad: failed to match any schema with compatible: ['toshiba,tc3589x-keypad']
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: /soc/i2c@80128000/bh1780@29: failed to match any schema with compatible: ['rohm,bh1780gli']
-   arch/arm/boot/dts/st/ste-href520-tvk.dtb: spi@80111000 (arm,pl022): Unevaluated properties are not allowed ('power-domains' was unexpected)
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: golden_cfg1: ste,config: b'\x00\x00\x00+' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: golden_cfg1: ste,config: b'\x00\x00\x00+' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: golden_cfg2: ste,config: b'\x00\x00\x003' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: golden_cfg1: ste,config: b'\x00\x00\x00+' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: prcmu@80157000 (stericsson,db8500-prcmu): ab8505:gpio: 'gpio' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,db8500-prcmu.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: ab8505 (stericsson,ab8505): gpio: 'gpio' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,ab8500.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: msp@80124000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: msp@80124000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-golden.dtb: msp@80125000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: janice_cfg3: ste,config: b'\x00\x00\x00+' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: janice_cfg1: ste,config: b'\x00\x00\x00)' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: janice_cfg2: ste,config: b'\x00\x00\x001' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: janice_cfg3: ste,config: b'\x00\x00\x001' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: msp@80124000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: msp@80124000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: msp@80125000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: msp@80125000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-janice.dtb: mcde@a0350000 (ste,mcde): 'epod-supply' is a required property
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: gavini_cfg1: ste,config: b'\x00\x00\x00+' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: gavini_cfg1: ste,config: b'\x00\x00\x00)' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: gavini_cfg2: ste,config: b'\x00\x00\x001' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: gavini_cfg3: ste,config: b'\x00\x00\x001' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: /soc/i2c@80004000/proximity@39: failed to match any schema with compatible: ['sharp,gp2a030s00f']
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: msp@80124000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: msp@80124000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: msp@80125000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dtb: msp@80125000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: codina_cfg1: ste,config: b'\x00\x00\x003' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: codina_cfg2: ste,config: b'\x00\x00\x003' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: codina_cfg1: ste,config: b'\x00\x00\x003' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: default_cfg1: ste,config: b'\x00\x00\x00(' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: /soc/i2c@80110000/isp@50: failed to match any schema with compatible: ['zinitix,bt404-isp']
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: msp@80124000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: msp@80124000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: msp@80125000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina.dtb: msp@80125000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: codina_cfg2: ste,config: b'\x00\x00\x003' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: codina_cfg3: ste,config: b'\x00\x00\x001' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: codina_cfg1: ste,config: b'\x00\x00\x002' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: default_cfg1: ste,config: b'\x00\x00\x00(' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: /soc/i2c@80110000/isp@50: failed to match any schema with compatible: ['zinitix,bt404-isp']
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: msp@80124000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: msp@80124000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: msp@80125000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dtb: msp@80125000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: skomer_cfg1: ste,config: b'\x00\x00\x003' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: skomer_cfg1: ste,config: b'\x00\x00\x001' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: skomer_cfg1: ste,config: b'\x00\x00\x002' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: skomer_cfg2: ste,config: b'\x00\x00\x003' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: prcmu@80157000 (stericsson,db8500-prcmu): ab8505:gpio: 'gpio' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,db8500-prcmu.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: ab8505 (stericsson,ab8505): gpio: 'gpio' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,ab8500.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: msp@80124000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: msp@80124000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dtb: msp@80125000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
---
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: kyle_cfg1: ste,config: b'\x00\x00\x003' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: kyle_cfg1: ste,config: b'\x00\x00\x001' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: kyle_cfg1: ste,config: b'\x00\x00\x002' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: kyle_cfg2: ste,config: b'\x00\x00\x003' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: /soc/usb_per5@a03e0000: failed to match any schema with compatible: ['stericsson,db8500-musb']
->> arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: dma-controller@801c0000 (stericsson,db8500-dma40): 'power-domains' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/dma/stericsson,dma40.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: prcmu@80157000 (stericsson,db8500-prcmu): ab8505:gpio: 'gpio' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,db8500-prcmu.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: ab8505 (stericsson,ab8505): gpio: 'gpio' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/mfd/stericsson,ab8500.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: msp@80124000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: msp@80124000 (stericsson,ux500-msp-i2s): Unevaluated properties are not allowed ('power-domains' was unexpected)
-   	from schema $id: http://devicetree.org/schemas/sound/stericsson,ux500-msp-i2s.yaml
-   arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dtb: msp@80125000 (stericsson,ux500-msp-i2s): 'v-ape-supply' is a required property
+All errors (new ones prefixed by >>):
+
+   In file included from arch/arc/include/asm/io.h:234,
+                    from include/linux/io.h:12,
+                    from include/linux/irq.h:20,
+                    from include/asm-generic/hardirq.h:17,
+                    from ./arch/arc/include/generated/asm/hardirq.h:1,
+                    from include/linux/hardirq.h:11,
+                    from include/linux/interrupt.h:11,
+                    from include/linux/pci.h:39,
+                    from drivers/gpu/drm/i915/display/intel_vga.c:7:
+   drivers/gpu/drm/i915/display/intel_vga.c: In function 'intel_vga_read':
+>> include/asm-generic/io.h:576:14: error: call to '_inb' declared with attribute error: inb()) requires CONFIG_HAS_IOPORT
+     576 | #define _inb _inb
+   include/asm-generic/io.h:677:13: note: in expansion of macro '_inb'
+     677 | #define inb _inb
+         |             ^~~~
+   drivers/gpu/drm/i915/display/intel_vga.c:167:24: note: in expansion of macro 'inb'
+     167 |                 return inb(reg);
+         |                        ^~~
+   In function 'intel_vga_write',
+       inlined from 'intel_vga_disable' at drivers/gpu/drm/i915/display/intel_vga.c:242:2:
+>> include/asm-generic/io.h:630:15: error: call to '_outb' declared with attribute error: outb() requires CONFIG_HAS_IOPORT
+     630 | #define _outb _outb
+   include/asm-generic/io.h:689:14: note: in expansion of macro '_outb'
+     689 | #define outb _outb
+         |              ^~~~~
+   drivers/gpu/drm/i915/display/intel_vga.c:175:17: note: in expansion of macro 'outb'
+     175 |                 outb(val, reg);
+         |                 ^~~~
+   In function 'intel_vga_read',
+       inlined from 'intel_vga_disable' at drivers/gpu/drm/i915/display/intel_vga.c:243:8:
+>> include/asm-generic/io.h:576:14: error: call to '_inb' declared with attribute error: inb()) requires CONFIG_HAS_IOPORT
+     576 | #define _inb _inb
+   include/asm-generic/io.h:677:13: note: in expansion of macro '_inb'
+     677 | #define inb _inb
+         |             ^~~~
+   drivers/gpu/drm/i915/display/intel_vga.c:167:24: note: in expansion of macro 'inb'
+     167 |                 return inb(reg);
+         |                        ^~~
+   In function 'intel_vga_write',
+       inlined from 'intel_vga_disable' at drivers/gpu/drm/i915/display/intel_vga.c:245:2:
+>> include/asm-generic/io.h:630:15: error: call to '_outb' declared with attribute error: outb() requires CONFIG_HAS_IOPORT
+     630 | #define _outb _outb
+   include/asm-generic/io.h:689:14: note: in expansion of macro '_outb'
+     689 | #define outb _outb
+         |              ^~~~~
+   drivers/gpu/drm/i915/display/intel_vga.c:175:17: note: in expansion of macro 'outb'
+     175 |                 outb(val, reg);
+         |                 ^~~~
+   In function 'intel_vga_read',
+       inlined from 'intel_vga_disable' at drivers/gpu/drm/i915/display/intel_vga.c:247:8:
+>> include/asm-generic/io.h:576:14: error: call to '_inb' declared with attribute error: inb()) requires CONFIG_HAS_IOPORT
+     576 | #define _inb _inb
+   include/asm-generic/io.h:677:13: note: in expansion of macro '_inb'
+     677 | #define inb _inb
+         |             ^~~~
+   drivers/gpu/drm/i915/display/intel_vga.c:167:24: note: in expansion of macro 'inb'
+     167 |                 return inb(reg);
+         |                        ^~~
+   In function 'intel_vga_write',
+       inlined from 'intel_vga_disable' at drivers/gpu/drm/i915/display/intel_vga.c:267:2:
+>> include/asm-generic/io.h:630:15: error: call to '_outb' declared with attribute error: outb() requires CONFIG_HAS_IOPORT
+     630 | #define _outb _outb
+   include/asm-generic/io.h:689:14: note: in expansion of macro '_outb'
+     689 | #define outb _outb
+         |              ^~~~~
+   drivers/gpu/drm/i915/display/intel_vga.c:175:17: note: in expansion of macro 'outb'
+     175 |                 outb(val, reg);
+         |                 ^~~~
+
+
+vim +/_inb +576 include/asm-generic/io.h
+
+3f7e212df82ca04 Arnd Bergmann   2009-05-13  568  
+9216efafc52ff99 Thierry Reding  2014-10-01  569  /*
+9216efafc52ff99 Thierry Reding  2014-10-01  570   * {in,out}{b,w,l}() access little endian I/O. {in,out}{b,w,l}_p() can be
+9216efafc52ff99 Thierry Reding  2014-10-01  571   * implemented on hardware that needs an additional delay for I/O accesses to
+9216efafc52ff99 Thierry Reding  2014-10-01  572   * take effect.
+9216efafc52ff99 Thierry Reding  2014-10-01  573   */
+9216efafc52ff99 Thierry Reding  2014-10-01  574  
+f009c89df79abea John Garry      2020-03-28  575  #if !defined(inb) && !defined(_inb)
+f009c89df79abea John Garry      2020-03-28 @576  #define _inb _inb
+6f043e757445969 Niklas Schnelle 2024-10-24  577  #ifdef CONFIG_HAS_IOPORT
+214ba3584b2e2c5 Stafford Horne  2020-07-26  578  static inline u8 _inb(unsigned long addr)
+9216efafc52ff99 Thierry Reding  2014-10-01  579  {
+87fe2d543f81730 Sinan Kaya      2018-04-05  580  	u8 val;
+87fe2d543f81730 Sinan Kaya      2018-04-05  581  
+87fe2d543f81730 Sinan Kaya      2018-04-05  582  	__io_pbr();
+87fe2d543f81730 Sinan Kaya      2018-04-05  583  	val = __raw_readb(PCI_IOBASE + addr);
+abbbbc83a210e95 Will Deacon     2019-02-22  584  	__io_par(val);
+87fe2d543f81730 Sinan Kaya      2018-04-05  585  	return val;
+9216efafc52ff99 Thierry Reding  2014-10-01  586  }
+6f043e757445969 Niklas Schnelle 2024-10-24  587  #else
+6f043e757445969 Niklas Schnelle 2024-10-24  588  u8 _inb(unsigned long addr)
+6f043e757445969 Niklas Schnelle 2024-10-24  589  	__compiletime_error("inb()) requires CONFIG_HAS_IOPORT");
+6f043e757445969 Niklas Schnelle 2024-10-24  590  #endif
+9216efafc52ff99 Thierry Reding  2014-10-01  591  #endif
+9216efafc52ff99 Thierry Reding  2014-10-01  592  
+f009c89df79abea John Garry      2020-03-28  593  #if !defined(inw) && !defined(_inw)
+f009c89df79abea John Garry      2020-03-28  594  #define _inw _inw
+6f043e757445969 Niklas Schnelle 2024-10-24  595  #ifdef CONFIG_HAS_IOPORT
+f009c89df79abea John Garry      2020-03-28  596  static inline u16 _inw(unsigned long addr)
+9216efafc52ff99 Thierry Reding  2014-10-01  597  {
+87fe2d543f81730 Sinan Kaya      2018-04-05  598  	u16 val;
+87fe2d543f81730 Sinan Kaya      2018-04-05  599  
+87fe2d543f81730 Sinan Kaya      2018-04-05  600  	__io_pbr();
+c1d55d50139bea6 Stafford Horne  2020-07-29  601  	val = __le16_to_cpu((__le16 __force)__raw_readw(PCI_IOBASE + addr));
+abbbbc83a210e95 Will Deacon     2019-02-22  602  	__io_par(val);
+87fe2d543f81730 Sinan Kaya      2018-04-05  603  	return val;
+9216efafc52ff99 Thierry Reding  2014-10-01  604  }
+6f043e757445969 Niklas Schnelle 2024-10-24  605  #else
+6f043e757445969 Niklas Schnelle 2024-10-24  606  u16 _inw(unsigned long addr)
+6f043e757445969 Niklas Schnelle 2024-10-24  607  	__compiletime_error("inw() requires CONFIG_HAS_IOPORT");
+6f043e757445969 Niklas Schnelle 2024-10-24  608  #endif
+9216efafc52ff99 Thierry Reding  2014-10-01  609  #endif
+9216efafc52ff99 Thierry Reding  2014-10-01  610  
+f009c89df79abea John Garry      2020-03-28  611  #if !defined(inl) && !defined(_inl)
+f009c89df79abea John Garry      2020-03-28  612  #define _inl _inl
+6f043e757445969 Niklas Schnelle 2024-10-24  613  #ifdef CONFIG_HAS_IOPORT
+214ba3584b2e2c5 Stafford Horne  2020-07-26  614  static inline u32 _inl(unsigned long addr)
+9216efafc52ff99 Thierry Reding  2014-10-01  615  {
+87fe2d543f81730 Sinan Kaya      2018-04-05  616  	u32 val;
+87fe2d543f81730 Sinan Kaya      2018-04-05  617  
+87fe2d543f81730 Sinan Kaya      2018-04-05  618  	__io_pbr();
+c1d55d50139bea6 Stafford Horne  2020-07-29  619  	val = __le32_to_cpu((__le32 __force)__raw_readl(PCI_IOBASE + addr));
+abbbbc83a210e95 Will Deacon     2019-02-22  620  	__io_par(val);
+87fe2d543f81730 Sinan Kaya      2018-04-05  621  	return val;
+9216efafc52ff99 Thierry Reding  2014-10-01  622  }
+6f043e757445969 Niklas Schnelle 2024-10-24  623  #else
+6f043e757445969 Niklas Schnelle 2024-10-24  624  u32 _inl(unsigned long addr)
+6f043e757445969 Niklas Schnelle 2024-10-24  625  	__compiletime_error("inl() requires CONFIG_HAS_IOPORT");
+6f043e757445969 Niklas Schnelle 2024-10-24  626  #endif
+9216efafc52ff99 Thierry Reding  2014-10-01  627  #endif
+9216efafc52ff99 Thierry Reding  2014-10-01  628  
+f009c89df79abea John Garry      2020-03-28  629  #if !defined(outb) && !defined(_outb)
+f009c89df79abea John Garry      2020-03-28 @630  #define _outb _outb
+6f043e757445969 Niklas Schnelle 2024-10-24  631  #ifdef CONFIG_HAS_IOPORT
+f009c89df79abea John Garry      2020-03-28  632  static inline void _outb(u8 value, unsigned long addr)
+9216efafc52ff99 Thierry Reding  2014-10-01  633  {
+a7851aa54c0cdd2 Sinan Kaya      2018-04-05  634  	__io_pbw();
+a7851aa54c0cdd2 Sinan Kaya      2018-04-05  635  	__raw_writeb(value, PCI_IOBASE + addr);
+a7851aa54c0cdd2 Sinan Kaya      2018-04-05  636  	__io_paw();
+9216efafc52ff99 Thierry Reding  2014-10-01  637  }
+6f043e757445969 Niklas Schnelle 2024-10-24  638  #else
+6f043e757445969 Niklas Schnelle 2024-10-24  639  void _outb(u8 value, unsigned long addr)
+6f043e757445969 Niklas Schnelle 2024-10-24  640  	__compiletime_error("outb() requires CONFIG_HAS_IOPORT");
+6f043e757445969 Niklas Schnelle 2024-10-24  641  #endif
+9216efafc52ff99 Thierry Reding  2014-10-01  642  #endif
+9216efafc52ff99 Thierry Reding  2014-10-01  643  
 
 -- 
 0-DAY CI Kernel Test Service
