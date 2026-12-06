@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796548132;
-	b=Ftnzi703MOW4J9X7+KLG9RQb5ro+IipF0YdB9XChX3jUgXjfuRzV8TgoGKvpFdSSMA6W
-	 HPsawZ9oYwKISFQt3mpoW/DruwuqyCuhyAYeRW1IhGnFjoY1WAw84dKDJyUhVjtw3AwOx
-	 HMpVErG2vm0DOtLgeRFCSRyaQe/5CRTSjmyxygZH6YQtRLuCtiAffMzfK2ZFMsKsCRUNm
-	 K8ZgsClJefKQrNbwtePxZqWnoyX8wlxhD8zdRgpWFdZBHfn//zVeCPzxPFD3vUdnIixqA
-	 m5k8phAHLEfimQ9pVGNJXBmt3NfwFsiq4Fdxe3PnL5O51EEyY6fL0Z2EEH9oIe7BW5w==
+	t=1796554794;
+	b=0+p29DRUPVhtz1X35n1SbznFNPiBXHIryB37LiBktWKP4Ybuxclom0dBH6dwDVOMSgez
+	 iFN794Dc7p358ie8mZAdMxlqC2GhHkIKFafMuB4ThvYKbwZpIVYXOujK9TW5MuOMQV+EX
+	 vZl9e6qoYMQQje3ZCKEfAJ92yVt3VeBVvKtd6ZWluCtwerNmlbYizXZ7kYqT/fPHbFhMy
+	 F17wJk/s+hdfUt701w0cfNPsk57PNEELG3FXp9v0JoymdLWJ4sgKHthN8cLnKmtv2XNBl
+	 si7b704298Knmg84W/HNaGWzR4dzOL6D+Uheh1prORh9jXX+qpNl1rgS5tSSxhbQY0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796548132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554794;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding;
-	bh=cwiqDHxY3KcMRkKmTNQSkc/iZyDFEQ0hAYQ5QOueyI8=;
-	b=WNhV4AA98QRY5cBDIJtyQu2bz1u6bQA7/wHBqFHFj9UvpYgrWlyEgPaHpyDaeI22pmgz
-	 hEt0D9o+dbF771PzsfVGJqOhrkglulZ8eNc/kaSm1rDZzjdGgzG+xf359mWRkTbz4vNVu
-	 6wOnfKEdERvLBIzshT64caa6W6+NxlvevS3qrPmS0Qaab4bfuWufrKFFwVcPi4Gq/251n
-	 pczFQqFrrDygysPAT4FBIKwfDDeb6EYA24QS6BB0k98x6vyUGFsV7o1ipKVKbTO0yAgzl
-	 M0g2Nv17vggRL1mkNEC0UCpkpbJUnJcS9rTpVeQSZW6g8bJ9vZ9ajmtnfPbhUvYyK8A==
+	bh=kEDoh4OlYz3FngNTrYbt5knmx/ggdvCQKUp+wcriN64=;
+	b=JeX7aikI2QmSyX0z/uVSMRJqVDpHOXc8OHWAk9kwnGO4c5xePcRIkSzP101wB63tigTU
+	 fFa6U+g2pN16XcBnBmblg5lNeAVytfoDFcoSxK32Bcav3AYFzihYIht5PzEiiDTFXVQog
+	 Ps76cetCT+KXcEbX0gTU1y1wVF1x+pwAnbxlfNEnwXXXIFh7aY0GJ5x06r/01DT8zA4UC
+	 Pg1v3VJEfOswYVvWBRaBqTBITCddG5PXb0oTnG1Mu82zWXHC9FCa3cMq1+kpLJp+51D1v
+	 BjRX44RiCZu4JTnW8Nh5UXS2NUGW0O2ttvZA1rZaJweBzfShDv8NAN/6ieqcN5gdqog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="n0Eb+P/D";
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TmiNyCSs;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00485606A31F
-	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 09:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00485606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C66C606A31F
+	for <oe-kbuild@lists.linux.dev>; Sun,  6 Dec 2026 10:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C66C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n0Eb+P/D
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TmiNyCSs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796548131; x=1828084131;
+  t=1796554793; x=1828090793;
   h=date:from:to:cc:subject:message-id:mime-version:
    content-transfer-encoding;
-  bh=cwiqDHxY3KcMRkKmTNQSkc/iZyDFEQ0hAYQ5QOueyI8=;
-  b=n0Eb+P/DLCmXoD6Qvgs8ksWkN3ni3yanQeDVdYFDqCJzWpkne4/cveCr
-   K6LrLxuFxWgmiHjXisC+8kk1t3ozrlVw8JNl/AyT7drutUfbJtSgrTYLh
-   3ibxEWqRcJicLJeMr6sLNBjCOtZMXXGLc88lzHgXQNGMGB7MZWQT5C15a
-   8dnGTKxIBRszybY4aGXxkkEoio8lNBvaAnKigOcfuFjtltyMY+ibW2rQi
-   zL6H7Nynqm8Pyiy9rdlb4b8CD7PinevCMb0IcGEN0pv5aiNvi7IA4qSix
-   t9aQV1S9p5NpIz4Uy9GFWGyykIQDkPL7U4Szwu29SVNNjOpRsNp3GYo2m
-   g==;
-X-CSE-ConnectionGUID: YvD/3W3eTQWPK7UI12f53Q==
-X-CSE-MsgGUID: HG6zb5uWStWDlfxRRIdgBg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5399148"
+  bh=kEDoh4OlYz3FngNTrYbt5knmx/ggdvCQKUp+wcriN64=;
+  b=TmiNyCSsg5t+ZVcj3Wa0tPgXfK7FsyP9Zp5qbXhZgFI3Exa+usjED4YM
+   Y7UAszutcecwxbhz7F91IXWo74rauEMy3BJgF7GOx/3ZTxzzXRf2qXNdi
+   /VxsVPsxRwc5y+1bmTH3OGZbCODLzZZGeJleXlvhErnJD/Ac72Wpayz2t
+   S5OiaWf9+0qxTE1pQjfYutu3vwLxBBaC89/j5m4JTSPDpbrSqgLFbyxka
+   hToFwhkZwImf66mezfmePdlGqlOk/CGa+lD/Z9X90/zmM1VcNOs+BaXEk
+   7QWQie4Vbzck4kQu4z8qGn5r58reL6jAsDP2nw0SZxjQzvSaehBtGJdmh
+   Q==;
+X-CSE-ConnectionGUID: zj7+IvK9QC2eUhG8qATEBQ==
+X-CSE-MsgGUID: 8Dn73Uo9QfebWB/ETSaFYA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5580110"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5399148"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 01:08:49 -0800
-X-CSE-ConnectionGUID: f6junszTRKemfa/c3d83jA==
-X-CSE-MsgGUID: K9SNr0OoQLOrx1R4AR/idw==
+   d="scan'208";a="5580110"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 02:59:52 -0800
+X-CSE-ConnectionGUID: WUS5q2SHTl6iFIDwIxoxdg==
+X-CSE-MsgGUID: po64iM+hRpqqMMCfb+1lTQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14889527"
+   d="scan'208";a="16450460"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 06 Dec 2026 01:08:47 -0800
+  by fmviesa013.fm.intel.com with ESMTP; 06 Dec 2026 02:59:51 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xa8Ee-00000001nf3-1KvA;
-	Sun, 06 Dec 2026 09:08:44 +0000
-Date: Sun, 6 Dec 2026 17:08:39 +0800
+	id 1xa9y8-00000001nkn-24gj;
+	Sun, 06 Dec 2026 10:59:48 +0000
+Date: Sun, 6 Dec 2026 18:59:41 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
 Subject: Re: [PATCH v9 3/7] treewide: Prepare for expanding comm length
-Message-ID: <20261206170223.e3UyTAYK-lkp@intel.com>
+Message-ID: <20261206184736.XcOaqJyb-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -85,7 +85,7 @@ Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "same reports for this branch"
 :::::: 
 
 BCC: lkp@intel.com
@@ -118,92 +118,88 @@ CC: "André Almeida" <andrealmeid@igalia.com>
 
 Hi André,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
+[auto build test WARNING on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
 
 url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
 base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
 patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-3-98244983d8b3%40igalia.com
 patch subject: [PATCH v9 3/7] treewide: Prepare for expanding comm length
-:::::: branch date: 7 hours ago
-:::::: commit date: 7 hours ago
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261206/20261206170223.e3UyTAYK-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206170223.e3UyTAYK-lkp@intel.com/reproduce)
+:::::: branch date: 9 hours ago
+:::::: commit date: 9 hours ago
+config: nios2-randconfig-1001-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206184736.XcOaqJyb-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206184736.XcOaqJyb-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261206170223.e3UyTAYK-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261206184736.XcOaqJyb-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
    In file included from include/linux/bitmap.h:13,
                     from include/linux/cpumask.h:11,
-                    from arch/x86/include/asm/paravirt.h:19,
-                    from arch/x86/include/asm/irqflags.h:100,
-                    from include/linux/irqflags.h:18,
-                    from arch/x86/include/asm/special_insns.h:10,
-                    from arch/x86/include/asm/processor.h:25,
-                    from include/linux/sched.h:13,
+                    from include/linux/smp.h:13,
+                    from include/linux/interrupt_rc.h:18,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/sched.h:38,
                     from include/linux/ratelimit.h:6,
                     from include/linux/dev_printk.h:16,
                     from include/linux/device.h:15,
                     from include/linux/pm_runtime.h:11,
                     from drivers/hwtracing/stm/core.c:10:
    drivers/hwtracing/stm/core.c: In function 'stm_char_write':
->> include/linux/string.h:115:29: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
-     115 |         const char *__src = (src);                                      \
-         |                             ^
-   include/linux/string.h:83:9: note: in expansion of macro 'sized_strscpy_pad'
-      83 |         sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +        \
-         |         ^~~~~~~~~~~~~~~~~
+>> include/linux/string.h:115:22: warning: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+     const char *__src = (src);     \
+                         ^
+   include/linux/string.h:83:2: note: in expansion of macro 'sized_strscpy_pad'
+     sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) + \
+     ^~~~~~~~~~~~~~~~~
    include/linux/args.h:25:24: note: in expansion of macro '__strscpy_pad0'
-      25 | #define __CONCAT(a, b) a ## b
-         |                        ^
+    #define __CONCAT(a, b) a ## b
+                           ^
    include/linux/args.h:26:27: note: in expansion of macro '__CONCAT'
-      26 | #define CONCATENATE(a, b) __CONCAT(a, b)
-         |                           ^~~~~~~~
-   include/linux/string.h:146:9: note: in expansion of macro 'CONCATENATE'
-     146 |         CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
-         |         ^~~~~~~~~~~
-   drivers/hwtracing/stm/core.c:637:17: note: in expansion of macro 'strscpy_pad'
-     637 |                 strscpy_pad(comm, TASK_COMM_LEN);
-         |                 ^~~~~~~~~~~
+    #define CONCATENATE(a, b) __CONCAT(a, b)
+                              ^~~~~~~~
+   include/linux/string.h:146:2: note: in expansion of macro 'CONCATENATE'
+     CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
+     ^~~~~~~~~~~
+   drivers/hwtracing/stm/core.c:637:3: note: in expansion of macro 'strscpy_pad'
+      strscpy_pad(comm, TASK_COMM_LEN);
+      ^~~~~~~~~~~
 --
    In file included from include/linux/bitmap.h:13,
                     from include/linux/cpumask.h:11,
-                    from arch/x86/include/asm/paravirt.h:19,
-                    from arch/x86/include/asm/irqflags.h:100,
-                    from include/linux/irqflags.h:18,
-                    from arch/x86/include/asm/special_insns.h:10,
-                    from arch/x86/include/asm/processor.h:25,
-                    from include/linux/sched.h:13,
+                    from include/linux/smp.h:13,
+                    from include/linux/interrupt_rc.h:18,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/sched.h:38,
                     from include/linux/ratelimit.h:6,
                     from include/linux/dev_printk.h:16,
                     from include/linux/device.h:15,
                     from include/linux/pm_runtime.h:11,
                     from core.c:10:
    core.c: In function 'stm_char_write':
->> include/linux/string.h:115:29: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
-     115 |         const char *__src = (src);                                      \
-         |                             ^
-   include/linux/string.h:83:9: note: in expansion of macro 'sized_strscpy_pad'
-      83 |         sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +        \
-         |         ^~~~~~~~~~~~~~~~~
+>> include/linux/string.h:115:22: warning: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+     const char *__src = (src);     \
+                         ^
+   include/linux/string.h:83:2: note: in expansion of macro 'sized_strscpy_pad'
+     sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) + \
+     ^~~~~~~~~~~~~~~~~
    include/linux/args.h:25:24: note: in expansion of macro '__strscpy_pad0'
-      25 | #define __CONCAT(a, b) a ## b
-         |                        ^
+    #define __CONCAT(a, b) a ## b
+                           ^
    include/linux/args.h:26:27: note: in expansion of macro '__CONCAT'
-      26 | #define CONCATENATE(a, b) __CONCAT(a, b)
-         |                           ^~~~~~~~
-   include/linux/string.h:146:9: note: in expansion of macro 'CONCATENATE'
-     146 |         CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
-         |         ^~~~~~~~~~~
-   core.c:637:17: note: in expansion of macro 'strscpy_pad'
-     637 |                 strscpy_pad(comm, TASK_COMM_LEN);
-         |                 ^~~~~~~~~~~
+    #define CONCATENATE(a, b) __CONCAT(a, b)
+                              ^~~~~~~~
+   include/linux/string.h:146:2: note: in expansion of macro 'CONCATENATE'
+     CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
+     ^~~~~~~~~~~
+   core.c:637:3: note: in expansion of macro 'strscpy_pad'
+      strscpy_pad(comm, TASK_COMM_LEN);
+      ^~~~~~~~~~~
 
 
 vim +115 include/linux/string.h
