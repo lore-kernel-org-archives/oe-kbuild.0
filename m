@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635182;
-	b=wKe57QAaTaOlFx2z2/rfAz+3UypGRTymzc/qw03QD97MiJ3vac4Ttc+2sSZgbsQbBggd
-	 nIK9zT6JXVHTIC4ItJyLVNiq2VuFWNblB48NAbPOEDNu187CHvkEfijZ6XXIHs1N0NXIH
-	 sQKe0gxy17uVAcOSeOjefan0ag3guAB0/Z17HAd9OwMDnLGJWWt/Mo2ksXINS8rQa/do3
-	 jPcpZueHaMMKXdD4mSV/VlEPqaeYvNLnbuEjcbTkLsVLEWQpqh5a041c8OxqPrXG/qNfz
-	 6jZSJDxrCC3vkDHQ+fb6cQhSNPwtWwPfIce8LG6yJH7xrbc2G1srwtVrQXFJwBvLsKw==
+	t=1796639837;
+	b=lMhd5cWjayL9S5ULPYdz57vu+AmqOgp816gsBz6x5ORa2NQPm0FJOGoZMykdaU3aLBRE
+	 QB4etljpg+Nyobqpr7JvGxgxpxOnQDw3BviotUpck5OqNE91f0rJDqwDQjdTwe6ZvBZdj
+	 wXL+xQW4QGxaE0WsZzVCSvhnPAfMR5uRZWNBfEv4FqR9Vkb4MSNGk7kQOHdkM+vpLKb/J
+	 +ePxVHvUaj/7AreVnslpiVSBFBvX3siOBRP1tr2abvESDCX3Ct1s4B5axnDnxCm4yEiXu
+	 cR9SK1RBi+rRXlmSWKoprUkTi2ReFymkeXwq3VjX3YxNtWO9p1wHDU7d0V+nCLmIUIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639837;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=k+1pMrtb3R9GaKYuk/6xTg2pA3GQP3F6DxRsJ3JHRZw=;
-	b=em0F40uEWh/Ks80eKPdz4JMBkSepVaOZj5JKfFH455kcKKb3M+H4lwxKs/SjzGoKhKkl
-	 uYNyy0E6daOFZJDHsUHnf+U8L4dPHg0GqiLCgz0vvv5Q1oFQrXereHoPRNpwhcrFteTpM
-	 O5pB10it1qZpUCeq0uEyWE1R+JAFZaDGZWOOjPdfV3rTFo1wHBGQZaM0XIZDxNA0JNKtk
-	 YzHhNvlITR/iEZyQbsvzarlP7KqkT5r2QjDwM72Dfdc5VX24uVUpr3RX99G7P9DQyKsCi
-	 GvF/Ha25zFCMKTT2cbv9APTpNv2YLzPdwQJp9arWG5e4jX24aKhrTRUf8ZD19zqMQaw==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=tMt6t8zbRubIiAWvbSlJd4k6EXiCT3jZ0zq3TCMpk4o=;
+	b=bM5B+cXckax7Gp8secEVfoVdeW4OlTLwwkTfKXpeoFU+I4anQ/VHPXbBc05fi71xPBgN
+	 RSapPmHwMJUGRpKdltU+9MkoWIZ6TUMbpzhyF6cJAwN/yg7ty5uplcxhrPm4hf6k/vjQ5
+	 mtWiuAcT28mwC7brxaZ7OzWO5Yv7kB1UNAhqpgnEC6Hq+zUF5+lfZkKsTUHcepj3Ap0GS
+	 KK875+qBSVYFGraPhzvklQHb9uvCds0shf5qwo565nRiInvU7JYe7SGzjv9Kh7366lMbR
+	 XUlQRK1qNKuhDDL4eGOi6HXHDlQ0t9uHyRGfDeux3G9En6KIrx7AJKX4X+kB08KkkbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="TKDdEP/x";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BqlWTUgm;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12E3606A31D
-	for <oe-kbuild@lists.linux.dev>; Mon,  7 Dec 2026 09:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B12E3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41186606A31D
+	for <oe-kbuild@lists.linux.dev>; Mon,  7 Dec 2026 10:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41186606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TKDdEP/x
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BqlWTUgm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796635182; x=1828171182;
-  h=date:from:to:cc:subject:message-id;
-  bh=k+1pMrtb3R9GaKYuk/6xTg2pA3GQP3F6DxRsJ3JHRZw=;
-  b=TKDdEP/x4rTm+R5BIkIp6pV6Fu250zBr1YjzFzzeeQGhSQhDGM+4uT8r
-   RHh8jZnZP9k1ihJpw2GR5q8Vl3g1T7PyJCCgjTAmCayiCPQ5gHauB2C08
-   1U4BTZ/DaoVvr3S/3U8xsorAasyhJHs9Lqn8m4yjzBYvJmkaN4nO2jYnK
-   kGHqrDUK1MUWNwCvP0BKlnDzsgUkzjuOjDqUceO+Bh5DAMwCN4Y+S4z53
-   OhAllADdw8vpRR9Cwkb+1YsJRTZk+j2/26j7HtmxCPql4iZ7j39vV78AY
-   TnhjypAqEvF8jd76SPYPUb2kMyA3ooKAW/J1CzSDRToe41T1WEy9H6LLQ
-   w==;
-X-CSE-ConnectionGUID: nk4RHF1aRU+mqwrC/HP5Nw==
-X-CSE-MsgGUID: wwFjnmXhSluugeOZHrvKLA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5480153"
+  t=1796639836; x=1828175836;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=tMt6t8zbRubIiAWvbSlJd4k6EXiCT3jZ0zq3TCMpk4o=;
+  b=BqlWTUgmXaaL/BEVFqDnalh8v5lIh+7TwF1FWTnLgzBfwVcshMkpVPk/
+   2c6fvc/vO5i7WXTrLO05lNi6WBjIOj3TYzXGrJKmV4QiuywJOokWEfl/A
+   hvLU2KJQFwvU1kVRSMpwSR3twFE4TtCG1aHGFnK0G2K0/tYQ9dEMzfTJC
+   XimHB7lsNMIZ/ekzR5D3tGKygRFmMxVUzGeDKltbeDVmFiTcKKGevMouA
+   WHaPyfCusry9LtvvpA5t9gcL+vu3BWNWOeM3J20sFHNWYYVuqtEiXqlUU
+   jJbIAzn2c/mbGopVZPAF/p2qv9B86ccBUVXXvYpbtlbKqOA1nEjrho5i/
+   A==;
+X-CSE-ConnectionGUID: TQcwkMuVQ+yXBUotnxL8vA==
+X-CSE-MsgGUID: GhV5jNhqQ1msOwV7ojW3/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5469852"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5480153"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:19:41 -0800
-X-CSE-ConnectionGUID: s7I+4JpFSMOazCywG6LYLg==
-X-CSE-MsgGUID: d4/A0TTURRayZfaQIGWxtA==
+   d="scan'208";a="5469852"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:37:16 -0800
+X-CSE-ConnectionGUID: 9T9c1GtWQMyqdT9M1pkMgw==
+X-CSE-MsgGUID: ydtxSNzzTuGqPj6WT/IyMQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14572004"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 07 Dec 2026 01:19:40 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="14686604"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 07 Dec 2026 02:37:15 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaUsj-000000005Ti-46xs;
-	Mon, 07 Dec 2026 09:19:37 +0000
-Date: Mon, 07 Dec 2026 10:19:11 +0100
+	id 1xaW5o-00000001pQD-3f57;
+	Mon, 07 Dec 2026 10:37:12 +0000
+Date: Mon, 7 Dec 2026 18:36:57 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [qcom:arm64-for-7.5 277/364]
- arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000
- (qcom,soundwire-v3.1.0): 'oneOf' conditional failed, one must be fixed:
-Message-ID: <20261207101157.cnqLWoFZ-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [RFC PATCH v1 1/4] mm: introduce VM_VOLATILE and
+ MADV_VOLATILE/MADV_NONVOLATILE VMA handling
+Message-ID: <20261207183437.v5HtP4vE-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -80,207 +78,140 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "linux-review patch is more than 7 days old, verify it wasn't already superseded"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-CC: Bjorn Andersson <andersson@kernel.org>
+In-Reply-To: <20261130083407.2669584-2-hiro@pisnp.net>
+References: <20261130083407.2669584-2-hiro@pisnp.net>
+TO: Hirotaka Yamagata <hiro@pisnp.net>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux arm64-for-7.5
-head:   3aacab7e565ecdd591d174b67a33e07d5da23ed5
-commit: a22a0b50b191648cc24d63706d480d2121da4af9 [277/364] arm64: dts: qcom: glymur-crd: enable WCD9378 headset codec
-:::::: branch date: 29 hours ago
-:::::: commit date: 4 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207101157.cnqLWoFZ-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207101157.cnqLWoFZ-lkp@intel.com/reproduce)
+Hi Hirotaka,
+
+[This is a private test report for your RFC patch.]
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on cee9395acd8043be0644b25c34bfa86623f2b935]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Hirotaka-Yamagata/mm-introduce-VM_VOLATILE-and-MADV_VOLATILE-MADV_NONVOLATILE-VMA-handling/20261130-173404
+base:   cee9395acd8043be0644b25c34bfa86623f2b935
+patch link:    https://lore.kernel.org/r/20261130083407.2669584-2-hiro%40pisnp.net
+patch subject: [RFC PATCH v1 1/4] mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA handling
+:::::: branch date: 6 days ago
+:::::: commit date: 6 days ago
+config: alpha-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207183437.v5HtP4vE-lkp@intel.com/config)
+compiler: alpha-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207183437.v5HtP4vE-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261207101157.cnqLWoFZ-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261207183437.v5HtP4vE-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: codec@6a70000 (qcom,glymur-lpass-rx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro'] is too long
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,sc7280-lpass-rx-macro', 'qcom,sm6115-lpass-rx-macro', 'qcom,sm8250-lpass-rx-macro', 'qcom,sm8450-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro', 'qcom,sc8280xp-lpass-rx-macro']
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,eliza-lpass-rx-macro', 'qcom,kaanapali-lpass-rx-macro', 'qcom,sm8650-lpass-rx-macro', 'qcom,sm8750-lpass-rx-macro', 'qcom,x1e80100-lpass-rx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-rx-macro.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/codec@6a70000: failed to match any schema with compatible: ['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro']
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'oneOf' conditional failed, one must be fixed:
-   	'qcom,ports-sinterval-low' is a required property
-   	'qcom,ports-sinterval' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): '#sound-dai-cells' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset1' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset2' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'dependent\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xf6\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-tx-macro.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/codec@6a90000: failed to match any schema with compatible: ['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro']
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/clock-controller@6a94000: failed to match any schema with compatible: ['qcom,glymur-lpassaudiocc']
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'primary\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x01\x00\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/clock-controller@7680000: failed to match any schema with compatible: ['qcom,glymur-lpasscc']
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/misc/qcom,fastrpc.yaml
+All errors (new ones prefixed by >>):
+
+   mm/mvolatile.c: In function 'check_volatile_range':
+>> mm/mvolatile.c:27:42: error: 'MADV_VOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
+      27 |         bool make_volatile = behavior == MADV_VOLATILE;
+         |                                          ^~~~~~~~~~~~~
+         |                                          VMA_VOLATILE
+   mm/mvolatile.c:27:42: note: each undeclared identifier is reported only once for each function it appears in
+   mm/mvolatile.c: In function 'madvise_volatile':
+   mm/mvolatile.c:112:33: error: 'MADV_VOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
+     112 |                 if (behavior == MADV_VOLATILE) {
+         |                                 ^~~~~~~~~~~~~
+         |                                 VMA_VOLATILE
 --
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: codec@6a70000 (qcom,glymur-lpass-rx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro'] is too long
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,sc7280-lpass-rx-macro', 'qcom,sm6115-lpass-rx-macro', 'qcom,sm8250-lpass-rx-macro', 'qcom,sm8450-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro', 'qcom,sc8280xp-lpass-rx-macro']
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,eliza-lpass-rx-macro', 'qcom,kaanapali-lpass-rx-macro', 'qcom,sm8650-lpass-rx-macro', 'qcom,sm8750-lpass-rx-macro', 'qcom,x1e80100-lpass-rx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-rx-macro.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: /soc@0/codec@6a70000: failed to match any schema with compatible: ['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro']
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'oneOf' conditional failed, one must be fixed:
-   	'qcom,ports-sinterval-low' is a required property
-   	'qcom,ports-sinterval' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): '#sound-dai-cells' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset1' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset2' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'dependent\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xf6\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-tx-macro.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: /soc@0/codec@6a90000: failed to match any schema with compatible: ['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro']
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: /soc@0/clock-controller@6a94000: failed to match any schema with compatible: ['qcom,glymur-lpassaudiocc']
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'primary\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x01\x00\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: /soc@0/clock-controller@7680000: failed to match any schema with compatible: ['qcom,glymur-lpasscc']
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/misc/qcom,fastrpc.yaml
---
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: codec@6a70000 (qcom,glymur-lpass-rx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro'] is too long
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,sc7280-lpass-rx-macro', 'qcom,sm6115-lpass-rx-macro', 'qcom,sm8250-lpass-rx-macro', 'qcom,sm8450-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro', 'qcom,sc8280xp-lpass-rx-macro']
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,eliza-lpass-rx-macro', 'qcom,kaanapali-lpass-rx-macro', 'qcom,sm8650-lpass-rx-macro', 'qcom,sm8750-lpass-rx-macro', 'qcom,x1e80100-lpass-rx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-rx-macro.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/codec@6a70000: failed to match any schema with compatible: ['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro']
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'oneOf' conditional failed, one must be fixed:
-   	'qcom,ports-sinterval-low' is a required property
-   	'qcom,ports-sinterval' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): '#sound-dai-cells' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset1' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset2' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'dependent\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xd7\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-tx-macro.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/codec@6a90000: failed to match any schema with compatible: ['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro']
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/clock-controller@6a94000: failed to match any schema with compatible: ['qcom,glymur-lpassaudiocc']
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'primary\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xe1\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/clock-controller@7680000: failed to match any schema with compatible: ['qcom,glymur-lpasscc']
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/misc/qcom,fastrpc.yaml
---
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: codec@6a70000 (qcom,glymur-lpass-rx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro'] is too long
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,sc7280-lpass-rx-macro', 'qcom,sm6115-lpass-rx-macro', 'qcom,sm8250-lpass-rx-macro', 'qcom,sm8450-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro', 'qcom,sc8280xp-lpass-rx-macro']
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,eliza-lpass-rx-macro', 'qcom,kaanapali-lpass-rx-macro', 'qcom,sm8650-lpass-rx-macro', 'qcom,sm8750-lpass-rx-macro', 'qcom,x1e80100-lpass-rx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-rx-macro.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/codec@6a70000: failed to match any schema with compatible: ['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro']
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'oneOf' conditional failed, one must be fixed:
-   	'qcom,ports-sinterval-low' is a required property
-   	'qcom,ports-sinterval' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): '#sound-dai-cells' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset1' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset2' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'dependent\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xe5\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-tx-macro.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/codec@6a90000: failed to match any schema with compatible: ['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro']
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/clock-controller@6a94000: failed to match any schema with compatible: ['qcom,glymur-lpassaudiocc']
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'primary\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xef\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/clock-controller@7680000: failed to match any schema with compatible: ['qcom,glymur-lpasscc']
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/misc/qcom,fastrpc.yaml
+   mm/madvise.c: In function 'madvise_behavior_valid':
+>> mm/madvise.c:1552:14: error: 'MADV_VOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
+    1552 |         case MADV_VOLATILE:
+         |              ^~~~~~~~~~~~~
+         |              VMA_VOLATILE
+   mm/madvise.c:1552:14: note: each undeclared identifier is reported only once for each function it appears in
+>> mm/madvise.c:1553:14: error: 'MADV_NONVOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
+    1553 |         case MADV_NONVOLATILE:
+         |              ^~~~~~~~~~~~~~~~
+         |              VMA_VOLATILE
+   mm/madvise.c: In function 'do_madvise':
+   mm/madvise.c:2016:25: error: 'MADV_VOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
+    2016 |         if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE) {
+         |                         ^~~~~~~~~~~~~
+         |                         VMA_VOLATILE
+   mm/madvise.c:2016:54: error: 'MADV_NONVOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
+    2016 |         if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE) {
+         |                                                      ^~~~~~~~~~~~~~~~
+         |                                                      VMA_VOLATILE
+   mm/madvise.c: In function 'vector_madvise':
+   mm/madvise.c:2057:25: error: 'MADV_VOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
+    2057 |         if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE)
+         |                         ^~~~~~~~~~~~~
+         |                         VMA_VOLATILE
+   mm/madvise.c:2057:54: error: 'MADV_NONVOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
+    2057 |         if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE)
+         |                                                      ^~~~~~~~~~~~~~~~
+         |                                                      VMA_VOLATILE
+
+
+vim +27 mm/mvolatile.c
+
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  20  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  21  static int check_volatile_range(struct mm_struct *mm, unsigned long start,
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  22  				unsigned long end, int behavior)
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  23  {
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  24  	VMA_ITERATOR(vmi, mm, start);
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  25  	unsigned long prev_end = start;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  26  	struct vm_area_struct *vma;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30 @27  	bool make_volatile = behavior == MADV_VOLATILE;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  28  	int splits = 0;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  29  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  30  	for_each_vma_range(vmi, vma, end) {
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  31  		if (vma->vm_start > prev_end)
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  32  			return -ENOMEM;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  33  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  34  		if (vma_test_any_mask(vma, VMA_SPECIAL_FLAGS) ||
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  35  		    vma_test_any(vma, VMA_MIXEDMAP_BIT, VMA_HUGETLB_BIT))
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  36  			return -EINVAL;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  37  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  38  		if (vma->vm_file)
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  39  			return -EINVAL;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  40  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  41  		/*
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  42  		 * Mlocked memory is not purged and sealed memory must not be
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  43  		 * discarded, so neither may become volatile. MADV_NONVOLATILE
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  44  		 * stays allowed.
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  45  		 */
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  46  		if (make_volatile && vma_test(vma, VMA_LOCKED_BIT))
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  47  			return -EINVAL;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  48  		if (make_volatile && vma_is_sealed(vma))
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  49  			return -EPERM;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  50  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  51  		/* Only the first and last VMA can need a split. */
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  52  		if (vma_is_volatile(vma) != make_volatile)
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  53  			splits += (vma->vm_start < start) + (vma->vm_end > end);
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  54  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  55  		prev_end = vma->vm_end;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  56  	}
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  57  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  58  	if (prev_end < end)
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  59  		return -ENOMEM;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  60  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  61  	/*
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  62  	 * Fail before changing any VMA if the splits would exceed
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  63  	 * max_map_count, rather than in split_vma() after earlier VMAs have
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  64  	 * been changed.
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  65  	 */
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  66  	if (splits && mm->map_count + splits > get_sysctl_max_map_count())
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  67  		return -ENOMEM;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  68  
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  69  	return 0;
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  70  }
+1be515983aedbf2 Hirotaka Yamagata 2026-11-30  71  
 
 -- 
 0-DAY CI Kernel Test Service
