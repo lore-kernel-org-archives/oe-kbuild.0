@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657568;
-	b=VQnFjHjkPG9GEfe3AxkH6yFpHBvfI7kpu941OC3EqMS2lR/O3/WZZx3Cdm17EVL2vIst
-	 tQtdpnBa86n6BC0OAS1+FamlhQBU7/6HcdRR7qAJZe4se/RIEp+/LAE7JX1+OzLmuaHG+
-	 ir1zBkvSCBQytBeSOd86QVwfY6Y4AYVDfov8JjtGkJ7tYJBbCdXYwIsef5cHelAsUSvxQ
-	 M3ETIuZUioAqTytHJL98LhHzMwTHa/IT7Y0rjtgjtUI+K13JUypiaC1laYJwFb0Qr9Z2L
-	 Kav2nT3nj3sbvhZIKpPFkOMPmL9fZUBazHIcZt2kGoqafYTIXW6cpx3ydNABVAwpt0A==
+	t=1796657571;
+	b=R1JlWS7e+43la5sBmkXctoMyJXuSTNP4nCuUr3rimVnqDmLhFLkKEF/VQvImmmTYBcYN
+	 C1K844+qKRb7eXOUTk8H4LXgkA7VJwmiQMt/3rJFikmIjoFmJOu9Dx3CeB0Pnp0RskBUp
+	 zTfam24QeOupolysoAYeyi0L4pi1v4yi1zVq+UdX19Ibuk5eXnl7NcaMsKBGSgBh9oeqY
+	 KZiP4NThmevWmwbL9XeyVVnJ7EUFwu2SFWEtj0FwLlimbtHCD9b81DIaGxPrvewqORKV6
+	 367OGDzHZm/rYM0EvZ+6Z+5HfcWlFoLMYybd/acAagS4oXvSpkj1lFQgkoyHPbcgD2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657571;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=t99zdKSYKxPanl5M+RLkYZfvfhKQ4YRld2RIP6Bq8+E=;
-	b=HvSmk2DyAokXn/zL/Xx6AiRbbsw+95DCcb+985zLfg6JLzTL0b7lf4sCv2G7NdQWoBbQ
-	 iH0JHaBJ6cnD7dEynwSaIwuAsT69fr7E3uriEzw5mSJ6OqxFVInehwBxbsYB72cgcOxVo
-	 cXBaW6hPQSmDV37/crYLrWEFUScmMBWLdxrXnGalG/1umWwj5xl9o4/st1Bcr8s0Xjctg
-	 pmUnTf9FS83W0YROnFvewY9gQ9Vucp3K69tPzshtMDkPfSzQym2LAGyS/lnuv0u9XSuRl
-	 N03/PfvR/P3queIme3ujjBRvSN0ju0zXumcS41Fn9G+YQ1qhm4je8kKzX+VkTvRq3Kg==
+	bh=seN4rk5PRjD1gNvoTr774tGsIHvZzjtLkAfkK1GNCEs=;
+	b=DD2XyE+eOWtCcisBoIgsr2ndTwpP/WPzit1/63mvkwAy/oxUPIYsU7limlpPETO6BkeR
+	 oCu0Rbfi5fQ+TTgBzZ2ndmXyECFkdyV8rnw72/9MtgqisFrp476qDOLeqjFBxNjM+HazE
+	 FuZKzSFB8hQ8wpLSuYTY6Td+bkLMXUVYeW6fz82Mlsmn8nWPfAQerD+OBdQnhN3TpaKPL
+	 TYLfVvTUYw86yLa7B26G/yYsJ6C2+vCfgYwT0avCj8q0lY2t0PArwZMbUSSdt2WLPXSlh
+	 EpWHCJv4RcjB2Burl54wKwlQDMxEl4Z3xccpAhorAHBmaTdGUhga2fG56RMKuE2iMYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aHJ2NY+X;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PexmpP7c;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DBA606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87118606A684
 	for <oe-kbuild@lists.linux.dev>; Mon,  7 Dec 2026 15:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5DBA606A686
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87118606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aHJ2NY+X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PexmpP7c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796657567; x=1828193567;
   h=date:from:to:cc:subject:message-id;
-  bh=t99zdKSYKxPanl5M+RLkYZfvfhKQ4YRld2RIP6Bq8+E=;
-  b=aHJ2NY+XbJjf2j7ladcbpzkhSv8/a8gztfPTlKTTQnnVtgz4J2m+YE52
-   e6JQJh2l1dMlk/YvHZanTCKRzEbh+OedwIP7P58hBecU/n2VRMKqckmkY
-   wcfebTkB3BYS+SNt4E7vuxRw47x3YdTQ6d3W814kWM/Y8xT4Up7ESto7o
-   dhd+c89Fw0/+dRbUNSix7cHT4EEwEqG2DQrQsD4f4ApPmftL6+Bv6lBXh
-   XcIzgllA9VD47IBij4KfG6fgBZnbN/GwmXH7ZBCVj4XrAeuzVIXKBIMzy
-   z36Gusc8ZnxyUeCY/24qciw7zefd/Uhm0WMgZHcFCCj4wT/sJtGjE6F2Q
-   w==;
-X-CSE-ConnectionGUID: IiUBOn7hTjyxdkvkrytmJg==
-X-CSE-MsgGUID: u3FUk6G6RDW4DyvxWYzcjQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5550413"
+  bh=SA0S4uHTiwyznMNqEbI+qzryGNOhmc1gZCG7EPtkbTA=;
+  b=PexmpP7cKn6Nh1x8xXbVMfXmb4h+02ZfsbYqV2leXcs1r8+C29SgNn8h
+   bMB0T8kSOycdSpuqU/FEGqhBuQdbF3PIqbaHhJq+wtw/XbJnrV+PgJXYY
+   GwU72bk29hs4Wnlihp4ceaeRTsQeVpQXstyf979OHgP9ArPTtG77AghjV
+   0862DCxs+yR17aVONVSS/ly56ruWdaA46OU/2pjea18nbaymMIrg4h5Il
+   GbjUgnbBZf6B62oge/O8pmpesXhQLkJl8fJSu2s1S1R2HRZKjO6+Nq0zl
+   Dg4cIokP2oL+zLljynWQAQSs5Fp2d7lIPhGQ05owXOLFL3ZK4wMh7RkQ0
+   g==;
+X-CSE-ConnectionGUID: jxmHKgE3RsuDrTmiUDzCQQ==
+X-CSE-MsgGUID: WJcE/NldRke4135JD+ihdg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="325161"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5550413"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:32:46 -0800
-X-CSE-ConnectionGUID: 190+43RkQxyyPm8vZafH0Q==
-X-CSE-MsgGUID: 0l7A8eP4Q/OSwX85luZBbQ==
+   d="scan'208";a="325161"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:32:46 -0800
+X-CSE-ConnectionGUID: 6bUbjTmZRxycYQf47md0hA==
+X-CSE-MsgGUID: sKNFyLZhQmC4LDaQ8hBczQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14865089"
+   d="scan'208";a="14829470"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 07 Dec 2026 07:32:45 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 07 Dec 2026 07:32:45 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaahm-000000005Ya-2k7L;
+	id 1xaahm-000000005Yc-2u08;
 	Mon, 07 Dec 2026 15:32:42 +0000
-Date: Mon, 07 Dec 2026 16:32:39 +0100
+Date: Mon, 07 Dec 2026 16:32:38 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [sre-power-supply:for-next 72/92]
- drivers/power/supply/power_supply_hwmon.c:282 power_supply_hwmon_write()
- warn: impossible condition '(val < (-((~0 >> 1)) - 1)) => (s32min-s32max <
- s32min)'
-Message-ID: <20261207162754.1KvHMVuq-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: drivers/gpu/drm/amd/amdgpu/amdgpu_doorbell_mgr.c:42:24:
+ sparse: sparse: incorrect type in argument 1 (different address spaces)
+Message-ID: <20261207162611.ZS0hzJTZ-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,79 +80,156 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "too many reports for this commit"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Weidong Wang <weidongw@illinois.edu>
-CC: Sebastian Reichel <sebastian.reichel@collabora.com>
+CC: linux-kernel@vger.kernel.org
+TO: Alex Hung <alex.hung@amd.com>
+CC: Alex Deucher <alexander.deucher@amd.com>
+CC: Harry Wentland <harry.wentland@amd.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply.git for-next
-head:   7778cfebeb93187a47251df6ad3fbbb5709e6786
-commit: 96e000d752ce8deb85e99a93d56bc6307cde66c6 [72/92] power: supply: hwmon: reject writes that do not fit in an int
-:::::: branch date: 2 days ago
-:::::: commit date: 2 days ago
-config: openrisc-randconfig-2200-20261207 (https://download.01.org/0day-ci/archive/20261207/20261207162754.1KvHMVuq-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 16.2.0
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   292ac9b693fa0ccb541abb54c60a8507507ce364
+commit: 43c9f7cba9f9fcd09a5e23686ab4f0f67b62d888 drm/amdgpu: Pack nested ucode_info struct
+date:   4 months ago
+:::::: branch date: 17 hours ago
+:::::: commit date: 4 months ago
+config: sh-randconfig-r2308-20261207 (https://download.01.org/0day-ci/archive/20261207/20261207162611.ZS0hzJTZ-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 14.4.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207162611.ZS0hzJTZ-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 43c9f7cba9f9 ("drm/amdgpu: Pack nested ucode_info struct")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261207162754.1KvHMVuq-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261207162611.ZS0hzJTZ-lkp@intel.com/
 
-smatch warnings:
-drivers/power/supply/power_supply_hwmon.c:282 power_supply_hwmon_write() warn: impossible condition '(val < (-((~0 >> 1)) - 1)) => (s32min-s32max < s32min)'
-drivers/power/supply/power_supply_hwmon.c:282 power_supply_hwmon_write() warn: impossible condition '(val > ((~0 >> 1))) => (s32min-s32max > s32max)'
+sparse warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_doorbell_mgr.c:42:24: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got unsigned int [usertype] * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_doorbell_mgr.c:42:24: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_doorbell_mgr.c:42:24: sparse:     got unsigned int [usertype] *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_doorbell_mgr.c:65:17: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got unsigned int [usertype] * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_doorbell_mgr.c:65:17: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_doorbell_mgr.c:65:17: sparse:     got unsigned int [usertype] *
+--
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:50:12: sparse: sparse: symbol 'amdgpu_virt_dynamic_crit_table_name' was not declared. Should it be static?
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1452:18: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *vfi_cmd @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1452:18: sparse:     expected void *vfi_cmd
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1452:18: sparse:     got void [noderef] __iomem *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1453:18: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *vfi_stat @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1453:18: sparse:     expected void *vfi_stat
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1453:18: sparse:     got void [noderef] __iomem *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1454:18: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *vfi_addr @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1454:18: sparse:     expected void *vfi_addr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1454:18: sparse:     got void [noderef] __iomem *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1455:18: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *vfi_data @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1455:18: sparse:     expected void *vfi_data
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1455:18: sparse:     got void [noderef] __iomem *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1456:23: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *vfi_grbm_cntl @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1456:23: sparse:     expected void *vfi_grbm_cntl
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1456:23: sparse:     got void [noderef] __iomem *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1457:23: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *vfi_grbm_idx @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1457:23: sparse:     expected void *vfi_grbm_idx
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1457:23: sparse:     got void [noderef] __iomem *
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1491:9: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *vfi_addr @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1491:9: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1491:9: sparse:     got void *vfi_addr
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1492:9: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *vfi_data @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1492:9: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1492:9: sparse:     got void *vfi_data
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1493:9: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *vfi_grbm_cntl @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1493:9: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1493:9: sparse:     got void *vfi_grbm_cntl
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1494:9: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *vfi_grbm_idx @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1494:9: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1494:9: sparse:     got void *vfi_grbm_idx
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1496:9: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *vfi_stat @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1496:9: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1496:9: sparse:     got void *vfi_stat
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1497:9: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *vfi_cmd @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1497:9: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1497:9: sparse:     got void *vfi_cmd
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1500:24: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *vfi_stat @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1500:24: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1500:24: sparse:     got void *vfi_stat
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1510:32: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *vfi_data @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1510:32: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1510:32: sparse:     got void *vfi_data
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1574:22: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *scratch_reg0 @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1574:22: sparse:     expected void *scratch_reg0
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1574:22: sparse:     got void [noderef] __iomem *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1575:22: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *scratch_reg1 @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1575:22: sparse:     expected void *scratch_reg1
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1575:22: sparse:     got void [noderef] __iomem *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1576:22: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *scratch_reg2 @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1576:22: sparse:     expected void *scratch_reg2
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1576:22: sparse:     got void [noderef] __iomem *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1577:22: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *scratch_reg3 @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1577:22: sparse:     expected void *scratch_reg3
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1577:22: sparse:     got void [noderef] __iomem *
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1582:27: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *spare_int @@     got void [noderef] __iomem * @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1582:27: sparse:     expected void *spare_int
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1582:27: sparse:     got void [noderef] __iomem *
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1586:17: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *scratch_reg2 @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1586:17: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1586:17: sparse:     got void *scratch_reg2
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1591:17: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *scratch_reg3 @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1591:17: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1591:17: sparse:     got void *scratch_reg3
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1601:17: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *scratch_reg0 @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1601:17: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1601:17: sparse:     got void *scratch_reg0
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1602:17: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *scratch_reg1 @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1602:17: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1602:17: sparse:     got void *scratch_reg1
+>> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1604:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *spare_int @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1604:25: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1604:25: sparse:     got void *spare_int
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1607:31: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *scratch_reg1 @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1607:31: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1607:31: sparse:     got void *scratch_reg1
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1613:23: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *scratch_reg1 @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1613:23: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1613:23: sparse:     got void *scratch_reg1
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1636:15: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *ptr @@     got void *scratch_reg0 @@
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1636:15: sparse:     expected void const volatile [noderef] __iomem *ptr
+   drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1636:15: sparse:     got void *scratch_reg0
 
-vim +282 drivers/power/supply/power_supply_hwmon.c
+vim +42 drivers/gpu/drm/amd/amdgpu/amdgpu_doorbell_mgr.c
 
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  268  
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  269  static int
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  270  power_supply_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  271  			 u32 attr, int channel, long val)
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  272  {
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  273  	struct power_supply_hwmon *psyhw = dev_get_drvdata(dev);
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  274  	struct power_supply *psy = psyhw->psy;
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  275  	union power_supply_propval pspval;
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  276  	int prop;
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  277  
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  278  	prop = power_supply_hwmon_to_property(type, attr, channel);
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  279  	if (prop < 0)
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  280  		return prop;
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  281  
-96e000d752ce8d Weidong Wang   2026-11-28 @282  	if (val < INT_MIN || val > INT_MAX)
-96e000d752ce8d Weidong Wang   2026-11-28  283  		return -EOVERFLOW;
-96e000d752ce8d Weidong Wang   2026-11-28  284  
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  285  	pspval.intval = val;
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  286  
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  287  	switch (type) {
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  288  	/*
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  289  	 * Both voltage and current is reported in units of
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  290  	 * microvolts/microamps, so we need to adjust it to
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  291  	 * milliamps(volts)
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  292  	 */
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  293  	case hwmon_curr:
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  294  	case hwmon_in:
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  295  		if (check_mul_overflow(pspval.intval, 1000,
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  296  				       &pspval.intval))
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  297  			return -EOVERFLOW;
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  298  		break;
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  299  	/*
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  300  	 * Temp needs to be converted from 1/10 C to milli-C
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  301  	 */
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  302  	case hwmon_temp:
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  303  		pspval.intval = DIV_ROUND_CLOSEST(pspval.intval, 100);
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  304  		break;
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  305  	default:
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  306  		return -EINVAL;
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  307  	}
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  308  
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  309  	return power_supply_set_property(psy, prop, &pspval);
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  310  }
-e67d4dfc9ff19d Andrey Smirnov 2019-06-12  311  
+43c064db65e2bb Shashank Sharma 2023-07-14  26  
+43c064db65e2bb Shashank Sharma 2023-07-14  27  /**
+43c064db65e2bb Shashank Sharma 2023-07-14  28   * amdgpu_mm_rdoorbell - read a doorbell dword
+43c064db65e2bb Shashank Sharma 2023-07-14  29   *
+43c064db65e2bb Shashank Sharma 2023-07-14  30   * @adev: amdgpu_device pointer
+43c064db65e2bb Shashank Sharma 2023-07-14  31   * @index: doorbell index
+43c064db65e2bb Shashank Sharma 2023-07-14  32   *
+43c064db65e2bb Shashank Sharma 2023-07-14  33   * Returns the value in the doorbell aperture at the
+43c064db65e2bb Shashank Sharma 2023-07-14  34   * requested doorbell index (CIK).
+43c064db65e2bb Shashank Sharma 2023-07-14  35   */
+43c064db65e2bb Shashank Sharma 2023-07-14  36  u32 amdgpu_mm_rdoorbell(struct amdgpu_device *adev, u32 index)
+43c064db65e2bb Shashank Sharma 2023-07-14  37  {
+43c064db65e2bb Shashank Sharma 2023-07-14  38  	if (amdgpu_device_skip_hw_access(adev))
+43c064db65e2bb Shashank Sharma 2023-07-14  39  		return 0;
+43c064db65e2bb Shashank Sharma 2023-07-14  40  
+43c064db65e2bb Shashank Sharma 2023-07-14  41  	if (index < adev->doorbell.num_kernel_doorbells)
+54c30d2a8defee Shashank Sharma 2023-07-14 @42  		return readl(adev->doorbell.cpu_addr + index);
+43c064db65e2bb Shashank Sharma 2023-07-14  43  
+a3e510fd69c315 Lijo Lazar      2025-06-24  44  	dev_err(adev->dev, "reading beyond doorbell aperture: 0x%08x!\n",
+a3e510fd69c315 Lijo Lazar      2025-06-24  45  		index);
+43c064db65e2bb Shashank Sharma 2023-07-14  46  	return 0;
+43c064db65e2bb Shashank Sharma 2023-07-14  47  }
+43c064db65e2bb Shashank Sharma 2023-07-14  48  
+
+:::::: The code at line 42 was first introduced by commit
+:::::: 54c30d2a8defeef631d0111477218fe4ceecb3da drm/amdgpu: create kernel doorbell pages
+
+:::::: TO: Shashank Sharma <shashank.sharma@amd.com>
+:::::: CC: Alex Deucher <alexander.deucher@amd.com>
 
 -- 
 0-DAY CI Kernel Test Service
