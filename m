@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644807;
-	b=WkLEe7TCR2HemadqCXqRVU2QxPnjho/q2qbAIKTGzuO9xAk78Q3DDuhc5w63QRDwhD5P
-	 Ej8zButHQrG8UDqsImChLnrJ559Ln2x4s881RN06KKqlmYl9cL8FMJYimh2ybojVbbUdO
-	 tMa/6+f+3eM5J/pSx55Xm+dGyqqbAZvXmBjFZThj59H0KhN05RxjOCefBTuidHGOu29jg
-	 LOAb499VlplFdtVxSfNq0tCWGEWbv8qtmKmXU9ehvwaNKKDoH3gg2frolLt1E1hg5Zfi3
-	 mhNiK97NuWv5MyYLSl8h+O3MEir9ic524MIjgKNs3Lnie99qwUz3qtyZSHBjgBXO0AA==
+	t=1796647704;
+	b=vA17AKyRe6sfutFqNu4NxuBbOT8jCkrzXGZhN4qGJiCOUSauIIaGyteJOXYAXo/JEOI5
+	 1CerAHlxBi/mk8Zu1zrjtxUT78mfcyJDmAAJWvMIZsN3vDtmPdK+Fj87+xQWHmLx5N/Cm
+	 UX+rumMoKm3fNlhnBneH3pRxGZNHxP9n0o0zwkH2xVc3UBe0RvKLy+LQVJmQ3Fxic37NV
+	 uKiJ6hB0oG/HnVV3tUOVvQNLqM1BfftGesOCsNs1XZi6vJSbn+qZrNYfUbAcFS5OjBor9
+	 t+Wx+ylTQuycY7htqSqB8aNrFrRVnmd/eo5z7pXYdXa7/8nknwU/XjMNhmxbkTGCbdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647704;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=yWbvE6YkGh7k1HezMNlX8P+HKjJcQdNboKP9iqNhc7M=;
-	b=IUovbAAI44vSAWX9bP4gHbhyVv7kND1o9GyGLnf6XFuovNbFBgW3l6QIxkZz1idCIAnt
-	 LHp081ovKpqV1f2IaGaH7GkIh5nX17CqcWZrA6Iy8GkzTDWXzeYfJ8RsAQ4oVY1BygAVt
-	 qWnRhn18diCcL9AMufhLcUPrISfDRf5zj+7Bkhyrd/09G2/iiEE3jUKeDmI4/UDEy3hNS
-	 lVKWJ8A5/38/fFSNB1NEXCm89WMppNby1gWaicVdeC2ZBR9a4hFWX00yj+NKt4jwT3iU4
-	 iqMnhMOgMFohhuzteI5KbYr5E+01yPuaGGv5FaaXEdzgGcrhtmHRzs9KZGKqS25qrFA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=APgjXE6qaDFpOwYeoBPB+xFo4z51tPAPX055WDFAh0I=;
+	b=FSo2gVXZWrQ4HYZ2oSsDMvIi/jorEUzHhcMWX48g6hEcXUKac2p07e+r1i1LoNXrnGnK
+	 upGXDF//YQ0DI1k+j9fVMepGb9nFx39gax3uFcQ8Ce1oACW8Lxky5iPL7LKQ7MV25o/pO
+	 KiXyroP5hA3osfXO1/1Dkyy05rU14FSYJ9NlIokcT/4VVoJwpo+bogRFAU9n7mXMDyMq4
+	 yodZetm6reRkW6lQPNH5UnRA+vtUn51exJgepzcDkxVIrk5Fc93r8O2h9f3krSjNmWM0v
+	 C7CbS0+5N6gMcCk6koW75HZysVDyJh/DQlvfG5ES/ZaSoUM0GBcVEHxqmsg3bE378lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xa5kjQ8q;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LFEvs7p4;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830D1606D9A1
-	for <oe-kbuild@lists.linux.dev>; Mon,  7 Dec 2026 12:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 830D1606D9A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E276606A68A
+	for <oe-kbuild@lists.linux.dev>; Mon,  7 Dec 2026 12:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E276606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xa5kjQ8q
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LFEvs7p4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796644807; x=1828180807;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=yWbvE6YkGh7k1HezMNlX8P+HKjJcQdNboKP9iqNhc7M=;
-  b=Xa5kjQ8q+sIYNc/ICwMX+4v30pIIiWDWK3USBkJ45aJqJjKapjEwP1m2
-   y2RK3xvMsTJ3s9Bxy393eYG301nxesLIzE4Bnqz08nR6KqTZ3MUbrvun2
-   dSUd/P+7zHp7XIuSArNxQeLmsk0UqFHk3kM45Eh/p2KHWrGIjiKY/mtxG
-   xHAXlNiTHx0rHpz2AGF3yTgYLqp18IvSFDFe6WX1d7ux7mtS0HO5LiywY
-   6AK3qfOdGej4gBHAV1Y/pO5uvfQYJlrxxipZFL0t8CUkYtfUWfnzzHaw9
-   X3Ga4JDBW9ZFhCMjJc5H4JeCZr1qV1/TSBXSQw5VM2zkJ2JLWqygUWl+8
-   g==;
-X-CSE-ConnectionGUID: RAUbW7V1TdeJQkroLrIS0g==
-X-CSE-MsgGUID: EhCkervsTwi4Fj0wNuAsBg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5562565"
+  t=1796647704; x=1828183704;
+  h=date:from:to:cc:subject:message-id;
+  bh=APgjXE6qaDFpOwYeoBPB+xFo4z51tPAPX055WDFAh0I=;
+  b=LFEvs7p47Zg9cBrW4/h+BrqjuRNTOVxEciMT2OKeqAPIiTF0o4iM10QG
+   uWrvpIEcwOXqTuRJVTneyMGTOVIMkB86om4gdI7MrAbPaEo0eT+SfIxYl
+   xj2p5taGeCzkkm4UbNDkzkhreMYhDF7nMYvaQ8xLhZo04IRDW28dlztgS
+   AJFnmSGfDdc7SI3hwEQVaHqJRRpyEIKzcrugUxEz77VNF90UfwkBQ8hpZ
+   sHOYrkjnuj9SBegLmsx1UwuE3RBm642u0H2O09NePHcX8X6j25A55aXxf
+   +JMf5cX45uyzIq0WOAKkLD1Rgcd0GekMBHpUert6Ut1tRJuVSOUmAscYw
+   A==;
+X-CSE-ConnectionGUID: AHQ5/aq9RAC5kfo1e1xmRA==
+X-CSE-MsgGUID: /IGvtsSETnaV/jpUjxo1Rw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5411622"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5562565"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:58:20 -0800
-X-CSE-ConnectionGUID: mq6288QTRrC5GgOcUN5tCQ==
-X-CSE-MsgGUID: wVQ4FzZESK6WEOdHmEaf4w==
+   d="scan'208";a="5411622"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:48:23 -0800
+X-CSE-ConnectionGUID: nyWcnddzT4GHkJv/6j0BWQ==
+X-CSE-MsgGUID: cVTpSPRBTkurYXsXFljBJQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14948514"
+   d="scan'208";a="16700230"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 03:58:19 -0800
+  by fmviesa013.fm.intel.com with ESMTP; 07 Dec 2026 04:48:22 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaXMG-00000001pWf-33YX;
-	Mon, 07 Dec 2026 11:58:16 +0000
-Date: Mon, 7 Dec 2026 19:57:40 +0800
+	id 1xaY8i-00000001pbm-1oiP;
+	Mon, 07 Dec 2026 12:48:20 +0000
+Date: Mon, 07 Dec 2026 20:48:07 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [RFC PATCH v1 3/4] mm/volatile: purge volatile anonymous folios
- during reclaim
-Message-ID: <20261207195551.E5JbbMYe-lkp@intel.com>
+Subject: [mkp-scsi:for-next 40/61] include/scsi/scsi_dbg.h:34:14:
+ error: 'VARIABLE_LENGTH_CMD' undeclared
+Message-ID: <20261207204333.nQwxo8fE-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -78,148 +79,116 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "linux-review patch is more than 7 days old, verify it wasn't already superseded"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261130083407.2669584-4-hiro@pisnp.net>
-References: <20261130083407.2669584-4-hiro@pisnp.net>
-TO: Hirotaka Yamagata <hiro@pisnp.net>
+TO: Nayeon Kim <nayeoni.kim@samsung.com>
+CC: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+CC: Bean Huo <beanhuo@micron.com>
 
-Hi Hirotaka,
-
-[This is a private test report for your RFC patch.]
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on cee9395acd8043be0644b25c34bfa86623f2b935]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Hirotaka-Yamagata/mm-introduce-VM_VOLATILE-and-MADV_VOLATILE-MADV_NONVOLATILE-VMA-handling/20261130-173404
-base:   cee9395acd8043be0644b25c34bfa86623f2b935
-patch link:    https://lore.kernel.org/r/20261130083407.2669584-4-hiro%40pisnp.net
-patch subject: [RFC PATCH v1 3/4] mm/volatile: purge volatile anonymous folios during reclaim
-:::::: branch date: 6 days ago
-:::::: commit date: 6 days ago
-config: alpha-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207195551.E5JbbMYe-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207195551.E5JbbMYe-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mkp/scsi.git for-next
+head:   60a37fefc2cf68f68b03a02f3e49d0b4a08e5e8e
+commit: 8bcfd8f647348963f8fe5259a1a3d70e5671b997 [40/61] scsi: ufs: rpmb: Return -EIO instead of SCSI result on failure
+:::::: branch date: 32 hours ago
+:::::: commit date: 8 days ago
+config: csky-randconfig-1000-20261207 (https://download.01.org/0day-ci/archive/20261207/20261207204333.nQwxo8fE-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 15.3.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207204333.nQwxo8fE-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261207195551.E5JbbMYe-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261207204333.nQwxo8fE-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   mm/mvolatile.c: In function 'check_volatile_range':
-   mm/mvolatile.c:67:42: error: 'MADV_VOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
-      67 |         bool make_volatile = behavior == MADV_VOLATILE;
-         |                                          ^~~~~~~~~~~~~
-         |                                          VMA_VOLATILE
-   mm/mvolatile.c:67:42: note: each undeclared identifier is reported only once for each function it appears in
-   mm/mvolatile.c: In function 'madvise_volatile':
-   mm/mvolatile.c:156:33: error: 'MADV_VOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
-     156 |                 if (behavior == MADV_VOLATILE) {
-         |                                 ^~~~~~~~~~~~~
-         |                                 VMA_VOLATILE
->> mm/mvolatile.c:184:25: error: 'MADV_NONVOLATILE' undeclared (first use in this function); did you mean 'VMA_VOLATILE'?
-     184 |         if (behavior == MADV_NONVOLATILE)
-         |                         ^~~~~~~~~~~~~~~~
-         |                         VMA_VOLATILE
+   In file included from drivers/ufs/core/ufs-rpmb.c:22:
+   include/scsi/scsi_dbg.h: In function 'scsi_opcode_sa_name':
+>> include/scsi/scsi_dbg.h:34:14: error: 'VARIABLE_LENGTH_CMD' undeclared (first use in this function)
+      34 |         case VARIABLE_LENGTH_CMD:
+         |              ^~~~~~~~~~~~~~~~~~~
+   include/scsi/scsi_dbg.h:34:14: note: each undeclared identifier is reported only once for each function it appears in
+>> include/scsi/scsi_dbg.h:35:14: error: 'MAINTENANCE_IN' undeclared (first use in this function)
+      35 |         case MAINTENANCE_IN:
+         |              ^~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:36:14: error: 'MAINTENANCE_OUT' undeclared (first use in this function)
+      36 |         case MAINTENANCE_OUT:
+         |              ^~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:37:14: error: 'PERSISTENT_RESERVE_IN' undeclared (first use in this function)
+      37 |         case PERSISTENT_RESERVE_IN:
+         |              ^~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:38:14: error: 'PERSISTENT_RESERVE_OUT' undeclared (first use in this function)
+      38 |         case PERSISTENT_RESERVE_OUT:
+         |              ^~~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:39:14: error: 'SERVICE_ACTION_IN_12' undeclared (first use in this function)
+      39 |         case SERVICE_ACTION_IN_12:
+         |              ^~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:40:14: error: 'SERVICE_ACTION_OUT_12' undeclared (first use in this function)
+      40 |         case SERVICE_ACTION_OUT_12:
+         |              ^~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:41:14: error: 'SERVICE_ACTION_BIDIRECTIONAL' undeclared (first use in this function)
+      41 |         case SERVICE_ACTION_BIDIRECTIONAL:
+         |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:42:14: error: 'SERVICE_ACTION_IN_16' undeclared (first use in this function)
+      42 |         case SERVICE_ACTION_IN_16:
+         |              ^~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:43:14: error: 'SERVICE_ACTION_OUT_16' undeclared (first use in this function)
+      43 |         case SERVICE_ACTION_OUT_16:
+         |              ^~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:44:14: error: 'EXTENDED_COPY' undeclared (first use in this function)
+      44 |         case EXTENDED_COPY:
+         |              ^~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:45:14: error: 'RECEIVE_COPY_RESULTS' undeclared (first use in this function)
+      45 |         case RECEIVE_COPY_RESULTS:
+         |              ^~~~~~~~~~~~~~~~~~~~
 
 
-vim +184 mm/mvolatile.c
+vim +/VARIABLE_LENGTH_CMD +34 include/scsi/scsi_dbg.h
 
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  111  
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  112  /**
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  113   * madvise_volatile() - Mark or unmark the VMAs in [start, end) volatile
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  114   * @mm: target mm_struct
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  115   * @start: start address, page aligned
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  116   * @end: end address (exclusive), page aligned
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  117   * @behavior: %MADV_VOLATILE or %MADV_NONVOLATILE
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  118   *
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  119   * The whole range is checked before any VMA is changed, so unmapped holes,
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  120   * unsupported VMAs and VMA splits beyond max_map_count fail with nothing
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  121   * changed. Only an allocation failure while splitting or merging a VMA can
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  122   * leave a prefix of the range changed; %MADV_NONVOLATILE then returns the
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  123   * error without consuming purged pages, so that a retry reports them.
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  124   *
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  125   * Return: 0 on success, 1 if %MADV_NONVOLATILE found purged pages in the
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  126   * range, or a negative errno.
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  127   */
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  128  int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long end, int behavior)
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  129  {
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  130  	VMA_ITERATOR(vmi, mm, start);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  131  	struct vm_area_struct *vma, *prev;
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  132  	bool validated = false;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  133  	int ret = 0;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  134  
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  135  	if (start >= TASK_SIZE || end > TASK_SIZE)
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  136  		return -EINVAL;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  137  
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  138  	if (mmap_write_lock_killable(mm))
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  139  		return -EINTR;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  140  
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  141  	ret = check_volatile_range(mm, start, end, behavior);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  142  	if (ret)
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  143  		goto out;
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  144  	validated = true;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  145  
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  146  	vma = vma_iter_load(&vmi);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  147  	prev = vma_prev(&vmi);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  148  	if (start > vma->vm_start)
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  149  		prev = vma;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  150  
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  151  	for_each_vma_range(vmi, vma, end) {
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  152  		const unsigned long curr_start = max(vma->vm_start, start);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  153  		const unsigned long curr_end = min(vma->vm_end, end);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  154  		vma_flags_t vma_flags = vma->flags;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  155  
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  156  		if (behavior == MADV_VOLATILE) {
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  157  			if (!vma_is_volatile(vma)) {
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  158  				vma_flags_set(&vma_flags, VMA_VOLATILE_BIT);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  159  				vma = vma_modify_flags(&vmi, prev, vma, curr_start,
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  160  						       curr_end, &vma_flags);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  161  				if (IS_ERR(vma)) {
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  162  					ret = PTR_ERR(vma);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  163  					goto out;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  164  				}
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  165  				vma_start_write(vma);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  166  				vma_set_flags(vma, VMA_VOLATILE_BIT);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  167  			}
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  168  		} else { /* MADV_NONVOLATILE */
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  169  			if (vma_is_volatile(vma)) {
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  170  				vma_flags_clear(&vma_flags, VMA_VOLATILE_BIT);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  171  				vma = vma_modify_flags(&vmi, prev, vma, curr_start,
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  172  						       curr_end, &vma_flags);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  173  				if (IS_ERR(vma)) {
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  174  					ret = PTR_ERR(vma);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  175  					goto out;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  176  				}
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  177  				vma_start_write(vma);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  178  				vma_clear_flags(vma, VMA_VOLATILE_BIT);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  179  			}
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  180  		}
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  181  		prev = vma;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  182  	}
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  183  
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30 @184  	if (behavior == MADV_NONVOLATILE)
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  185  		ret = mvolatile_check_purged(mm, start, end);
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  186  
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  187  out:
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  188  	mmap_write_unlock(mm);
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  189  	/* Outside mmap_lock: static_branch_enable() takes cpus_read_lock(). */
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  190  	if (validated && behavior == MADV_VOLATILE &&
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  191  	    !static_key_enabled(&volatile_ranges_key))
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  192  		static_branch_enable(&volatile_ranges_key);
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  193  	return ret;
-1be515983aedbf2 Hirotaka Yamagata 2026-11-30  194  }
-b84d4965e847e3c Hirotaka Yamagata 2026-11-30  195  
+2dd951ecd511756 Hannes Reinecke 2015-01-08  19  
+2dd951ecd511756 Hannes Reinecke 2015-01-08  20  #ifdef CONFIG_SCSI_CONSTANTS
+2dd951ecd511756 Hannes Reinecke 2015-01-08  21  extern bool scsi_opcode_sa_name(int, int, const char **, const char **);
+^1da177e4c3f415 Linus Torvalds  2005-04-16  22  extern const char *scsi_sense_key_string(unsigned char);
+319c440e4e4599a Damien Le Moal  2026-09-08  23  extern const char *scsi_extd_sense_format(const struct scsi_sense_hdr *sshdr,
+319c440e4e4599a Damien Le Moal  2026-09-08  24  					  const char **fmt);
+2dd951ecd511756 Hannes Reinecke 2015-01-08  25  extern const char *scsi_mlreturn_string(int);
+2dd951ecd511756 Hannes Reinecke 2015-01-08  26  extern const char *scsi_hostbyte_string(int);
+2dd951ecd511756 Hannes Reinecke 2015-01-08  27  #else
+2dd951ecd511756 Hannes Reinecke 2015-01-08  28  static inline bool
+2dd951ecd511756 Hannes Reinecke 2015-01-08  29  scsi_opcode_sa_name(int cmd, int sa,
+2dd951ecd511756 Hannes Reinecke 2015-01-08  30  		    const char **cdb_name, const char **sa_name)
+2dd951ecd511756 Hannes Reinecke 2015-01-08  31  {
+2dd951ecd511756 Hannes Reinecke 2015-01-08  32  	*cdb_name = NULL;
+2dd951ecd511756 Hannes Reinecke 2015-01-08  33  	switch (cmd) {
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @34  	case VARIABLE_LENGTH_CMD:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @35  	case MAINTENANCE_IN:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @36  	case MAINTENANCE_OUT:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @37  	case PERSISTENT_RESERVE_IN:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @38  	case PERSISTENT_RESERVE_OUT:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @39  	case SERVICE_ACTION_IN_12:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @40  	case SERVICE_ACTION_OUT_12:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @41  	case SERVICE_ACTION_BIDIRECTIONAL:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @42  	case SERVICE_ACTION_IN_16:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @43  	case SERVICE_ACTION_OUT_16:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @44  	case EXTENDED_COPY:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @45  	case RECEIVE_COPY_RESULTS:
+2dd951ecd511756 Hannes Reinecke 2015-01-08  46  		*sa_name = NULL;
+2dd951ecd511756 Hannes Reinecke 2015-01-08  47  		return true;
+2dd951ecd511756 Hannes Reinecke 2015-01-08  48  	default:
+2dd951ecd511756 Hannes Reinecke 2015-01-08  49  		return false;
+2dd951ecd511756 Hannes Reinecke 2015-01-08  50  	}
+2dd951ecd511756 Hannes Reinecke 2015-01-08  51  }
+2dd951ecd511756 Hannes Reinecke 2015-01-08  52  
+
+:::::: The code at line 34 was first introduced by commit
+:::::: 2dd951ecd511756f405ae9324db87bb0159f6225 scsi: Conditionally compile in constants.c
+
+:::::: TO: Hannes Reinecke <hare@suse.de>
+:::::: CC: Christoph Hellwig <hch@lst.de>
 
 -- 
 0-DAY CI Kernel Test Service
