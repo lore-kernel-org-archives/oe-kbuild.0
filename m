@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738240;
-	b=ph5FrGdlZfSx8gpnvkkp/+H5h7sMv93azUulFoIZ6kMpcq8yulk9Y4Al+4ubyi9hUlVz
-	 FmMW2ynHeaoHqsbOzPXLI9/YtsSFq4EUrw7rAA6xlETjaZIJ698FVdT9loE7sI5uTq3dK
-	 NVMBhJ2QG2LEyIcbRJorhS7+/etvXA1HfToVepkRMhL16VF+mG4QAuNp3LjycICZ6cZN/
-	 cYmJhOKrdwBhzg9hgj9t1wzq2rZWeI3592pd/zE9ZJTlGOQW8YwhUA5p3WAssTyiCihAy
-	 w4CSWcHK/0ZaVa+0fuR9Vi3ZSBrh41trFhbknTlXDLr7iDpKM2OZJTBfaA0WKAc2thw==
+	t=1796738843;
+	b=WOb8iVmUSo8/48x75Q2KNztEGmlN0p5cwXZ4WF1FwapMhyBNY1Poe1uAuYVuP1z5pgmS
+	 KgEagxg+qPyNJ096nVQaNmJnZ4MXtoYvmLbmwm9UjYMoBSWu6pSTstnQsPuOiThI43m0E
+	 hZVdnAwl7GDCgkR2I62LlFquTA3ytPHnFP74y5jd0zZkr0Vq7y2tvQLUGKVDWwCRNVxgU
+	 zVV9ogLsOXP6Zo0TnRAG8vN02TRb19CtHfobsa+ae2P4nWMp8JGxJVHo2A3ldSfSW4qKY
+	 tS8humOYsxdqbtzEXY1hil4ncwjSdkOMRoPebZzGby4XfbNH8k6+RSjzykDW0i2Flfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738843;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=FwAGqBQT/EvSp1wLFD7CPYKTGc6FLDyMMrg467a9o68=;
-	b=cUwX52aDqVayT9GFcRhpz+PlZBaoeTD8briNEstBxasVqESFK6elmE1s7+oromBfKhNr
-	 T8ZkS/CfzDqgOGeFbAkMedpcDAwmiQy2BiBDqqbNUi0X6pu4NszmhQ9oTnxXic3h92e9O
-	 ME8T8LjFAgVsyVYW7yFa1Y6ZEaQTUBLY022QMnnvvv8S9sce1IwLKu71l/7TS3aQbho35
-	 PNlCw5jiK/exe5TgfycOCsdeJFmjQtqypl3IkVaA2FM1YIUgC7Z0VvP6IFcBMbgc16tiE
-	 L7JOdjQM7cFHAXNAsxbV+JjTVP0E7rSBvsygYnYGNmhUaQUYzQ0zjzrQeAEFi1VMCdQ==
+	bh=A1oUsHI3x2bkrI0N1SVkrUwn7CluErpwNJ/y0xedg8c=;
+	b=nzGnrCAJkUtWXR2AdwkYvSsrPvzFne2xQAP/0rbGKSOZXg8+voDCMkgUUKsLzYp7IB/Z
+	 kG95/a+62qZS1olHz92uSkfL/2WVvH2z7AfIsSJaxJEb+9wjD3/gfVt8MoCNPubK2pbg4
+	 hfwXl7d1cWOeFvl3LJ15MDc3rttDeXxjYv2wWWuENiPvzBxWdp70jpW4y4Z7x00IDnMVZ
+	 MMer7Q/TnIPYYlLK2NUqRHjFRl+n8NrRUShxAVz5VfHabeV35dz5IJqpoRgGmX5d21pt9
+	 BzU5brdC7CTYXK1f7JlVvUu+dgbfg9KI/ZdzThlOKjuTU1wKpkbH45ry2VNfRPmYdUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NW8QSf97;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=juqly4Sd;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE333606A689
-	for <oe-kbuild@lists.linux.dev>; Tue,  8 Dec 2026 13:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE333606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DB4606A68E
+	for <oe-kbuild@lists.linux.dev>; Tue,  8 Dec 2026 14:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01DB4606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NW8QSf97
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=juqly4Sd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796738240; x=1828274240;
+  t=1796738840; x=1828274840;
   h=date:from:to:cc:subject:message-id;
-  bh=FwAGqBQT/EvSp1wLFD7CPYKTGc6FLDyMMrg467a9o68=;
-  b=NW8QSf97eqldsSaAX0vUjl5O8MIsFftF83va+VZqmPR/LoPuXaEOjRbH
-   3wsEmCJIu9y4/JXDCAA8JXFmJVwQWaLvlXvnR1foL7wymYegxLamNyjcW
-   WpG76AbCiebv9a9LUW/O1NBHcWT+wuf3n+zgWpfkH0Vbhc0fZf8n2HunT
-   Y5/bLQa9AJAfS5Ig1k31wkebg6kg/s9/IWDKT1uB1fJs50HzUSlo12iaN
-   IY4k5bHKkPHEKoJYMOHM5VBHBonkMBpuzdEjrX43dgEJekaLhAtKLBVbu
-   576tpCQX4U7ae0i4QjKABy11jioZvboVEqvAY4gNXz6VKYXaULidEawGg
-   w==;
-X-CSE-ConnectionGUID: ++q9RKS6TlSsbLB984qtCA==
-X-CSE-MsgGUID: tzLV+c0/QuSmSFO+g/NQig==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5589121"
+  bh=aqqVHQBUj5ix9tQCmGXLVpMgAocCKqvPkxNNEu+hkUw=;
+  b=juqly4Sdvrl46b+HBKWOU9YIs5LGN6PaFjIlP8vxfhXp6ZftKcjgYzzC
+   mSyqnWWnkHsrvvbKd0oyXRCeyHQw9R1d2GH/nI5nJXh7aNAr/ulfR0x8B
+   cYyLByZG0oR3wf7sYvqm3DtctWgbEQDUUp3XzTEjhQCC7QDwktF3vSb31
+   YibQpy2zwhV8p/iNg8Nl9drMYLuHqmNBpBzf6Kp88Sya/uVPY8q4bUFve
+   E+1NfuAz8gM4SUE49wa0p8xxqLRrxVSwuPp9mJuG8Ek1D2izrrqo6ql/l
+   7n3+gu1j5+p59Wnoslxsa8sQjbe/PoU4EjwlhZglgrBU2XhZO9Iu3KxHG
+   A==;
+X-CSE-ConnectionGUID: Rp2Kn8JGR3uuUJ1g3fM1ew==
+X-CSE-MsgGUID: R2D7E4uyTvS+jsRlNfvvdQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="435344"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5589121"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 05:57:20 -0800
-X-CSE-ConnectionGUID: anqcLNsPR6qFhLIsKiYVSQ==
-X-CSE-MsgGUID: ZMSww94gTEi6geGPQzZHtg==
+   d="scan'208";a="435344"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 06:07:19 -0800
+X-CSE-ConnectionGUID: gnEqmk4TSROYF9JrXNrR7w==
+X-CSE-MsgGUID: lUjrWf0nTkKhh8EZBq0x5Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="6461313"
+   d="scan'208";a="15294285"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 08 Dec 2026 05:57:19 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 08 Dec 2026 06:07:18 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xavgy-0000000002d-0uj4;
-	Tue, 08 Dec 2026 13:57:16 +0000
-Date: Tue, 08 Dec 2026 14:56:16 +0100
+	id 1xavqe-0000000002p-1gdz;
+	Tue, 08 Dec 2026 14:07:16 +0000
+Date: Tue, 08 Dec 2026 15:06:38 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [qcom:arm64-for-7.5 278/386]
- arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb:
- soundwire@6a80000 (qcom,soundwire-v3.1.0): 'oneOf' conditional failed, one
- must be fixed:
-Message-ID: <20261208145420.QFDsyrcq-lkp@intel.com>
+Subject: [android-common:android-mainline-riscv64 1/1]
+ drivers/soc/fsl/qe/gpio.c:43:34: sparse: sparse: incorrect type in assignment
+ (different base types)
+Message-ID: <20261208145935.JIDwcIK7-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -83,73 +82,79 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-CC: Bjorn Andersson <andersson@kernel.org>
+TO: cros-kernel-buildreports@googlegroups.com
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux arm64-for-7.5
-head:   6c353dcfe604092f223c2b4f133925a1c4a9d07b
-commit: 066500bcc1f9d3e68896841d396fc10d8952add0 [278/386] arm64: dts: qcom: mahua-t14s: enable WCD9378 headset codec
-:::::: branch date: 15 hours ago
-:::::: commit date: 5 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261208/20261208145420.QFDsyrcq-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208145420.QFDsyrcq-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android-mainline-riscv64
+head:   3c4e2c4e6905fbf081c03a2c4de2bb4480057cda
+commit: 21d055109b2352542ac293872ca9113b42b6c55e [1/1] powerpc: Move CONFIG_QE_GPIO to SoC
+:::::: branch date: 14 hours ago
+:::::: commit date: 4 months ago
+config: arm-randconfig-r2309-20261208 (https://download.01.org/0day-ci/archive/20261208/20261208145935.JIDwcIK7-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208145935.JIDwcIK7-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 21d055109b23 ("powerpc: Move CONFIG_QE_GPIO to SoC")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261208145420.QFDsyrcq-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261208145935.JIDwcIK7-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: codec@6a70000 (qcom,glymur-lpass-rx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro'] is too long
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,sc7280-lpass-rx-macro', 'qcom,sm6115-lpass-rx-macro', 'qcom,sm8250-lpass-rx-macro', 'qcom,sm8450-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro', 'qcom,sc8280xp-lpass-rx-macro']
-   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,eliza-lpass-rx-macro', 'qcom,kaanapali-lpass-rx-macro', 'qcom,sm8650-lpass-rx-macro', 'qcom,sm8750-lpass-rx-macro', 'qcom,x1e80100-lpass-rx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-rx-macro.yaml
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: /soc@0/codec@6a70000: failed to match any schema with compatible: ['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro']
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'oneOf' conditional failed, one must be fixed:
-   	'qcom,ports-sinterval-low' is a required property
-   	'qcom,ports-sinterval' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): '#sound-dai-cells' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset1' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset2' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'dependent\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xe2\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-tx-macro.yaml
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: /soc@0/codec@6a90000: failed to match any schema with compatible: ['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro']
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: /soc@0/clock-controller@6a94000: failed to match any schema with compatible: ['qcom,glymur-lpassaudiocc']
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'primary\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xec\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: /soc@0/clock-controller@7680000: failed to match any schema with compatible: ['qcom,glymur-lpasscc']
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/misc/qcom,fastrpc.yaml
+sparse warnings: (new ones prefixed by >>)
+   drivers/soc/fsl/qe/gpio.c:42:34: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __be32 [usertype] cpdata @@     got unsigned int [usertype] cpdata @@
+   drivers/soc/fsl/qe/gpio.c:42:34: sparse:     expected restricted __be32 [usertype] cpdata
+   drivers/soc/fsl/qe/gpio.c:42:34: sparse:     got unsigned int [usertype] cpdata
+>> drivers/soc/fsl/qe/gpio.c:43:34: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __be32 [usertype] cpdir1 @@     got unsigned int [usertype] __v @@
+   drivers/soc/fsl/qe/gpio.c:43:34: sparse:     expected restricted __be32 [usertype] cpdir1
+   drivers/soc/fsl/qe/gpio.c:43:34: sparse:     got unsigned int [usertype] __v
+>> drivers/soc/fsl/qe/gpio.c:44:34: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __be32 [usertype] cpdir2 @@     got unsigned int [usertype] __v @@
+   drivers/soc/fsl/qe/gpio.c:44:34: sparse:     expected restricted __be32 [usertype] cpdir2
+   drivers/soc/fsl/qe/gpio.c:44:34: sparse:     got unsigned int [usertype] __v
+>> drivers/soc/fsl/qe/gpio.c:45:34: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __be32 [usertype] cppar1 @@     got unsigned int [usertype] __v @@
+   drivers/soc/fsl/qe/gpio.c:45:34: sparse:     expected restricted __be32 [usertype] cppar1
+   drivers/soc/fsl/qe/gpio.c:45:34: sparse:     got unsigned int [usertype] __v
+>> drivers/soc/fsl/qe/gpio.c:46:34: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __be32 [usertype] cppar2 @@     got unsigned int [usertype] __v @@
+   drivers/soc/fsl/qe/gpio.c:46:34: sparse:     expected restricted __be32 [usertype] cppar2
+   drivers/soc/fsl/qe/gpio.c:46:34: sparse:     got unsigned int [usertype] __v
+>> drivers/soc/fsl/qe/gpio.c:47:33: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __be32 [usertype] cpodr @@     got unsigned int [usertype] __v @@
+   drivers/soc/fsl/qe/gpio.c:47:33: sparse:     expected restricted __be32 [usertype] cpodr
+   drivers/soc/fsl/qe/gpio.c:47:33: sparse:     got unsigned int [usertype] __v
+   drivers/soc/fsl/qe/gpio.c:248:17: sparse: sparse: restricted __be32 degrades to integer
+   drivers/soc/fsl/qe/gpio.c:250:17: sparse: sparse: restricted __be32 degrades to integer
+   drivers/soc/fsl/qe/gpio.c:253:17: sparse: sparse: restricted __be32 degrades to integer
+   drivers/soc/fsl/qe/gpio.c:255:17: sparse: sparse: restricted __be32 degrades to integer
+   drivers/soc/fsl/qe/gpio.c:259:18: sparse: sparse: restricted __be32 degrades to integer
+   drivers/soc/fsl/qe/gpio.c:265:9: sparse: sparse: restricted __be32 degrades to integer
+   drivers/soc/fsl/qe/gpio.c:331:9: sparse: sparse: Initializer entry defined twice
+   drivers/soc/fsl/qe/gpio.c:334:9: sparse:   also defined here
+
+vim +43 drivers/soc/fsl/qe/gpio.c
+
+32def337aafee0 arch/powerpc/sysdev/qe_lib/gpio.c Anton Vorontsov  2008-05-19  36  
+e9713655b29a47 drivers/soc/fsl/qe/gpio.c         Christophe Leroy 2025-09-18  37  static void qe_gpio_save_regs(struct qe_gpio_chip *qe_gc)
+32def337aafee0 arch/powerpc/sysdev/qe_lib/gpio.c Anton Vorontsov  2008-05-19  38  {
+e9713655b29a47 drivers/soc/fsl/qe/gpio.c         Christophe Leroy 2025-09-18  39  	struct qe_pio_regs __iomem *regs = qe_gc->regs;
+32def337aafee0 arch/powerpc/sysdev/qe_lib/gpio.c Anton Vorontsov  2008-05-19  40  
+3f39f38ea91dc2 drivers/soc/fsl/qe/gpio.c         Christophe Leroy 2021-03-06  41  	qe_gc->cpdata = ioread32be(&regs->cpdata);
+1b9e89046c31fd arch/powerpc/sysdev/qe_lib/gpio.c Anton Vorontsov  2008-12-03  42  	qe_gc->saved_regs.cpdata = qe_gc->cpdata;
+3f39f38ea91dc2 drivers/soc/fsl/qe/gpio.c         Christophe Leroy 2021-03-06 @43  	qe_gc->saved_regs.cpdir1 = ioread32be(&regs->cpdir1);
+3f39f38ea91dc2 drivers/soc/fsl/qe/gpio.c         Christophe Leroy 2021-03-06 @44  	qe_gc->saved_regs.cpdir2 = ioread32be(&regs->cpdir2);
+3f39f38ea91dc2 drivers/soc/fsl/qe/gpio.c         Christophe Leroy 2021-03-06 @45  	qe_gc->saved_regs.cppar1 = ioread32be(&regs->cppar1);
+3f39f38ea91dc2 drivers/soc/fsl/qe/gpio.c         Christophe Leroy 2021-03-06 @46  	qe_gc->saved_regs.cppar2 = ioread32be(&regs->cppar2);
+3f39f38ea91dc2 drivers/soc/fsl/qe/gpio.c         Christophe Leroy 2021-03-06 @47  	qe_gc->saved_regs.cpodr = ioread32be(&regs->cpodr);
+32def337aafee0 arch/powerpc/sysdev/qe_lib/gpio.c Anton Vorontsov  2008-05-19  48  }
+32def337aafee0 arch/powerpc/sysdev/qe_lib/gpio.c Anton Vorontsov  2008-05-19  49  
+
+:::::: The code at line 43 was first introduced by commit
+:::::: 3f39f38ea91dc2603dcb7dc8a16ee3dbe10bd34b soc: fsl: qe: replace qe_io{read,write}* wrappers by generic io{read,write}*
+
+:::::: TO: Christophe Leroy <christophe.leroy@csgroup.eu>
+:::::: CC: Li Yang <leoyang.li@nxp.com>
 
 -- 
 0-DAY CI Kernel Test Service
