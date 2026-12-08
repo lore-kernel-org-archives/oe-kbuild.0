@@ -1,74 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725402;
-	b=4Ahnq+/4wdDyOgRwMX/9eeYksCBSBjD7U19ic0W4Y1yaZwUTqozqQ+CFkA67Az9GdDL5
-	 mEGIEINdGs8TsOLOeykNAoOc9qOyQZOcNhjZiQ0CvRNEXr8E7qEvEiI+G8KM9BPCTA0q7
-	 dAVULJ+xJYOWEdhs0aW5K19Ss5wTIJ7TxdWX7sFJVxtkGq2bhP+dPA0g2gyLqsy/o7cat
-	 ynMorgvVKZGVVkM7nCqP8Tg7Hj5z9sKtwhuFGI6/ZQKRjIFaHomnlwj/ajFAdabzIqHJj
-	 B6aa1c5QuGsp9lyLS7Iwzg/qatR1XFrQQjKOYi4EbSbRO4QQVcbBuKNPPMaEotz1uog==
+	t=1796729681;
+	b=qktSg9gkmKVVKOQIxnGLpmoqzxFgdkQgEQW+3XZPBpjQopsojCotQFBJIFBVUuTu4JcH
+	 QbColoe6bqX53hGgcmZVDETseKumjzUiVVlhk6hBpt80CMbYqMwYihGPENEkd5ZKSVIbc
+	 +E3tVZCJn25xCuX9d6pQBSzRFuTITGk0NVcjj+Jwhlk+NMYRliwDL0M6wQq5Orrj3upX/
+	 YxLciDg3TMJU0mM2arrV3t5G2XokxmDfHe9TF3w9eH+Cxh/6bNFnL1ei/tPss4aJ2kzQO
+	 OQ4+SP30kz06GX1iLY3oCPUPZbkzRUMGLV5hi1rWzfXHC5xOnfytCQ3PkuvfzLmkoPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729681;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=uPMfG14oXax5oB/MnAoEPwg2rM5RD4ntp/7A52eMJBw=;
-	b=UrZJUfaCtsEiZI+ZlBOyTaKMvjSagtN9AY4FKvN4gUqXdSBl0xigmJnLxhvEEH3FzeF+
-	 eLmkLud9lM39t9r0oEqE9b52i6WqGctjMg3T9o6kVq4lsxDxYBHtMxkgN8F6tePYtUYzh
-	 mCBdRHx4QxgEVOiwd5DP/RdFrTfA6SjJxuYqRkZ+K+pzr1w1kbtWVUhCzk2+8nRolwwfZ
-	 KQ72EVBHGGPxaEscOEELKGMSCDz1j7Vk1hEKJUsovZSB1PKnf8jQ4N04CKhfq5FFiP/u8
-	 0ly9UCjy8a3Dvcj3k57oAk3Wa9V6w9ZserUuoCJTh7K/u0VWEdLGMMKcZ6yyrcJVOFA==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=aAoUq/UC0w97JujkH5DTRvSJA8URogThn+ady77ChLE=;
+	b=x7OgINZ+mVouguq6hhzsUHj2z1YC1POc5fiv/n0T9AS+rmkxbhQTxHqUWZSMbajmI8C8
+	 PO3IsY8IUF4omcxlGE0cRyo7fwKFMFT8Y+I/UMhxAb2x7BF8UDJLrw8+WsbbABHMIvipW
+	 Ku3dPfzPJsQDa834NVEa9hSCjmL6HCjNQS04qWm5783KFy2jLW44qLXhmSqJP27rvK6wA
+	 lnQpkCDpqblW3y4hiht1ztZVdxzfDZ7O3Q10/t1Ddr8PzfrE9fJQc24kRQEubjCBM+3gU
+	 mtOJbgMADIedbYsGw/9RG3CBKsTDSY6SooL7w1C9dBWVna320EecueBnrTpG8Xcy1Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CYfiFr4g;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HUD059kq;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475BB606A31D
-	for <oe-kbuild@lists.linux.dev>; Tue,  8 Dec 2026 10:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 475BB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9D3606A32F
+	for <oe-kbuild@lists.linux.dev>; Tue,  8 Dec 2026 11:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B9D3606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CYfiFr4g
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HUD059kq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796725402; x=1828261402;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=uPMfG14oXax5oB/MnAoEPwg2rM5RD4ntp/7A52eMJBw=;
-  b=CYfiFr4gpPd3LrtsbFfv3Spij+kKu0e6BQfxCAP2oaKTux1lWX//iR7T
-   xZVKpMzLz/K69SXjA6cLeLdWgRkCDdp/QVJT06zHVCxhMj6JrZrVQi+d/
-   3J7b+FHt4EHl+g7qxafR8nJ13GmsocXM5aNpcWgLH+2mhp2uUZVnP/xqh
-   F+o0+Hkgu63nEi33J5nXwk9a+FldyLVuoSqJ5rPPzKaJ78J8B+7000JrD
-   1donsjdhUEFjX9wU0M9K311lhx/HaDm3D0VN921h0beNENTgdwRsNytJ2
-   MXbTOCBC6Grs70/v2vhnDzHQW1AI0dL65im89BTygB+YOMt/3Or/SCqvw
+  t=1796729680; x=1828265680;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=aAoUq/UC0w97JujkH5DTRvSJA8URogThn+ady77ChLE=;
+  b=HUD059kq4+sum0M2Twkx3jBac5An2zQVdLx6Gbevj02EeJIAs33Y8NTu
+   5cWMD4cJGf8szryTUsZ0BUT/EBt5Cqp+zQT4TlejiHaXJynTohEr2Jlb+
+   t6QFyg2pxs9eM/+1fKPe4zvYc27b3hkZ5eaiZvyyKVtRb9663VKVtOXQt
+   90/KTlPK3tMtimGXDxiMLV8LUPwz+X9fBCIUrBh+/ZqcsLOvtqlH3FOII
+   OV8cODJJjx3CweJ/cFUNzBa6IrMnLhmm0z7s8kiVjhKZM+5Rihj+Dkkkp
+   tCNUu5XRJvflImMIcusQgvMJOVvJIep1auUIDJASulbRlNbT7bsRudZy4
    w==;
-X-CSE-ConnectionGUID: 48oarfp9QKmWHQ2xLdlmMg==
-X-CSE-MsgGUID: 5NCCa50VQLSMWkSv8B5Ggg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5672285"
+X-CSE-ConnectionGUID: U96DZNKnSlG5iK30ZOLpTg==
+X-CSE-MsgGUID: MCe2ZMCuRI2MXBt6G3nPgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5715212"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5672285"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 02:23:21 -0800
-X-CSE-ConnectionGUID: FUFXOte+S269qF9QOvBZpA==
-X-CSE-MsgGUID: mOsjmwQhSwSXa7UuGmj5Uw==
+   d="scan'208";a="5715212"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 03:32:40 -0800
+X-CSE-ConnectionGUID: xOR7KLn/RO65FRdwXPRFdw==
+X-CSE-MsgGUID: Rvn7uxcgT8e6mzolkUiZfg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="16672712"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 08 Dec 2026 02:23:20 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="15077619"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 08 Dec 2026 03:32:38 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xasLt-000000005r4-1bF4;
-	Tue, 08 Dec 2026 10:23:17 +0000
-Date: Tue, 8 Dec 2026 11:23:05 +0100
+	id 1xatQx-0000000002L-273y;
+	Tue, 08 Dec 2026 11:32:35 +0000
+Date: Tue, 8 Dec 2026 19:31:41 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH v6 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
-Message-ID: <20261208111808.KjoDjHOr-lkp@intel.com>
+Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
+Message-ID: <20261208192647.M68nH65A-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -78,96 +80,77 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
+CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-3@gmail.com>
-References: <20261126-a733-cubie-a7s-dt-v6-3@gmail.com>
-TO: Enzo Adriano <enzo.adriano.code@gmail.com>
-TO: andre.przywara@arm.com
-TO: robh@kernel.org
-TO: krzk+dt@kernel.org
-TO: conor+dt@kernel.org
-TO: wens@kernel.org
-TO: jernej.skrabec@gmail.com
-TO: samuel@sholland.org
-CC: Maxime Ripard <mripard@kernel.org>
-CC: devicetree@vger.kernel.org
-CC: linux-arm-kernel@lists.infradead.org
-CC: linux-sunxi@lists.linux.dev
+In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+References: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+TO: Brian Masney <bmasney@redhat.com>
+TO: Ulf Hansson <ulfh@kernel.org>
+TO: "Rafael J. Wysocki" <rafael@kernel.org>
+TO: Georgi Djakov <djakov@kernel.org>
+TO: Stephen Boyd <sboyd@kernel.org>
+TO: Jerome Brunet <jbrunet+clk@baylibre.com>
+TO: Russell King <linux@armlinux.org.uk>
+TO: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+TO: Danilo Krummrich <dakr@kernel.org>
+TO: Johan Hovold <johan@kernel.org>
+TO: Bjorn Andersson <andersson@kernel.org>
+TO: Abel Vesa <abelvesa@kernel.org>
+TO: Frank Li <Frank.Li@nxp.com>
+TO: Sascha Hauer <s.hauer@pengutronix.de>
+TO: Pengutronix Kernel Team <kernel@pengutronix.de>
+TO: Fabio Estevam <festevam@gmail.com>
+TO: Matthias Brugger <matthias.bgg@gmail.com>
+TO: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+TO: Sylwester Nawrocki <s.nawrocki@samsung.com>
+TO: "Artur Świgoń" <a.swigon@samsung.com>
+TO: Krzysztof Kozlowski <krzk@kernel.org>
+TO: Peter Griffin <peter.griffin@linaro.org>
+TO: Alim Akhtar <alim.akhtar@samsung.com>
+TO: Hans de Goede <johannes.goede@oss.qualcomm.com>
+TO: Maxime Ripard <mripard@kernel.org>
+TO: Saravana Kannan <saravanak@kernel.org>
+CC: linux-pm@vger.kernel.org
 CC: linux-kernel@vger.kernel.org
-CC: Junhui Liu <junhui.liu@pigmoral.tech>
-CC: Jerome Brunet <jbrunet@baylibre.com>
-CC: Pablo Mazzini <pmazzini@gmail.com>
-CC: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-CC: Alexander Sverdlin <alex@sverdlin.org>
-CC: Jun Yan <jerrysteve1101@gmail.com>
-CC: Lukas Schmid <lukas.schmid@netcube.li>
-CC: Cristian Filipescu <filipescu.cristian@gmail.com>
-CC: Norman Herms <dockseed@proton.me>
+CC: linux-clk@vger.kernel.org
+CC: driver-core@lists.linux.dev
+CC: linux-arm-msm@vger.kernel.org
 
-Hi Enzo,
+Hi Brian,
 
-kernel test robot noticed the following build warnings:
+kernel test robot noticed the following build errors:
 
-[auto build test WARNING on abcb290978fbfddb56fc77171918dd8b8ef3e81b]
+[auto build test ERROR on 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Enzo-Adriano/dt-bindings-arm-sunxi-document-Radxa-Cubie-A7A-A7S-and-A7Z/20261126-153533
-base:   abcb290978fbfddb56fc77171918dd8b8ef3e81b
-patch link:    https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-3%40gmail.com
-patch subject: [PATCH v6 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
-:::::: branch date: 12 days ago
-:::::: commit date: 12 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261208/20261208111808.KjoDjHOr-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208111808.KjoDjHOr-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Brian-Masney/clk-implement-sync_state-support/20261206-204934
+base:   6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+patch link:    https://lore.kernel.org/r/20261206-clk-sync-state-v4-4-5990a685ecc6%40redhat.com
+patch subject: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
+:::::: branch date: 34 hours ago
+:::::: commit date: 34 hours ago
+config: x86_64-buildonly-randconfig-1002-20261207 (https://download.01.org/0day-ci/archive/20261208/20261208192647.M68nH65A-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208192647.M68nH65A-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261208111808.KjoDjHOr-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261208192647.M68nH65A-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
->> arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: pinctrl@2000000 (allwinner,sun60i-a733-pinctrl): interrupts: [[0, 69, 4, 0], [0, 71, 4, 0], [0, 73, 4, 0], [0, 75, 4, 0], [0, 77, 4, 0], [0, 79, 4, 0], [0, 81, 4, 0], [0, 83, 4, 0], [0, 85, 4, 0], [0, 87, 4, 0]] is too short
-   	from schema $id: http://devicetree.org/schemas/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
->> arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: serial@2500000 (allwinner,sun60i-a733-uart): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too short
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too long
-   	'renesas,r9a06g032-uart' was expected
-   	'allwinner,sun60i-a733-uart' is not one of ['anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
-   	'snps,dw-apb-uart' was expected
-   	'renesas,rzn1-uart' was expected
-   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
->> arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/serial@2500000: failed to match any schema with compatible: ['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart']
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: serial@2501000 (allwinner,sun60i-a733-uart): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too short
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too long
-   	'renesas,r9a06g032-uart' was expected
-   	'allwinner,sun60i-a733-uart' is not one of ['anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
-   	'snps,dw-apb-uart' was expected
-   	'renesas,rzn1-uart' was expected
-   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/serial@2501000: failed to match any schema with compatible: ['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart']
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: serial@2502000 (allwinner,sun60i-a733-uart): compatible: 'oneOf' conditional failed, one must be fixed:
---
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/serial@7080000: failed to match any schema with compatible: ['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart']
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: serial@7081000 (allwinner,sun60i-a733-uart): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too short
-   	['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart'] is too long
-   	'renesas,r9a06g032-uart' was expected
-   	'allwinner,sun60i-a733-uart' is not one of ['anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
-   	'snps,dw-apb-uart' was expected
-   	'renesas,rzn1-uart' was expected
-   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
-   arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/serial@7081000: failed to match any schema with compatible: ['allwinner,sun60i-a733-uart', 'snps,dw-apb-uart']
->> arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dtb: /soc@0/i2c@7083000/pmic@36: failed to match any schema with compatible: ['x-powers,axp318w']
+All errors (new ones prefixed by >>):
+
+>> ld.lld: error: undefined symbol: genpd_sync_state
+   >>> referenced by core.c:3279 (drivers/base/core.c:3279)
+   >>>               drivers/base/core.o:(dev_shared_sync_state) in archive vmlinux.a
 
 -- 
 0-DAY CI Kernel Test Service
