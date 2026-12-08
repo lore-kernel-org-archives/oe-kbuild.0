@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796707876;
-	b=PARwkcCnujlsBP8M007IlmgSlsMeFPBea/fx1Los6SbbrnUs1hl+7LR8BmVKEr0Z/Svk
-	 LReolugK+N8ohKFxrtD0DMhDH4zJkSAv+mxGb3JtPFbo4dmO2F0V1myQXgQ9v69CtrAMv
-	 N49WSo8vNlFj0LfzM4Wi9A0O6VfuCbZnr5E2fhI1rpUsaO1XH2kfPk3eOJMLyWTtVMgZG
-	 lZY8ah68bSggUu5Z58g/R7jhBleWIqcsEfVfap90dwXOx0jzX3lDe2xsPJnFC4jHcPNx/
-	 dohn8jHeIwKCO2+mKtv1u9JTk5uvjY7WSECAiq6wCSJkpxItwYgAOS155uwD6+FeQgQ==
+	t=1796710275;
+	b=id8Sb0AJAKOB29Tw/FyRwoQbc6Mww1pP48hxqX2EGm/dYjVZYerAMcpZV921sfFwsPPZ
+	 AH/Uh1nGpE4zF6Nn2KFzudk8KqbZ2ohjSVvEZJEf6gqBvk+fwNG68rGTj9XY9lEr9rFWk
+	 abmx9kX9IyeNLWJucZ2fdE9ZJGN/aIJXSQs7WvVnwCwgH9hyT9WApaV5ILz9gzvXQ53fk
+	 /sRDmTPYMKVxs209kcS7Z//4Es2sC5RoIZL07eFAPs0Rd8ob3EGj8t4FdErNignvWZoL1
+	 w8eii1L+48T7L/OPHmBjQ7a2myeOfC0A0x+0lhShFkoPPUMclYpfVvJraxN30XgAJwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796707876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710275;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=w36GyqvnxlVvT/neTC5wU7SwK6fB7+3gqda4eT3fbPE=;
-	b=B/S2r0SepYp2eif+AqXhbR1HJjqyu1GL+IN0fC1/NFq9FuVov7bi/gMV5KVy9A+OZ3e6
-	 iAkjvFGYQBuElitkBHPXDV43fpxeL0SQ0YQFo5tVSxnD8fbmcrC7GFEQwWZe2yRIdYs9g
-	 a1S+PS+jr7156t7gTONY5kP6xB4YY+Vh/Mx+yP/PgmO4tvxG5c/rojai8K44LtCWAk1bd
-	 yA3vFnW0vzGgxK9nMUpFL8DExo12bRrSoYcYo4Xykb/2t+42U7JPDT9f/9qL8eDnnqUHK
-	 i+WTVXE1zHIGMGcjIJZdDbLph8zjImNknoZshVmNMLl/Jg8M7OO3ZHb1hw3GRIO4GkQ==
+	bh=tofIA15KmFHEWLiZTLRY9RKN4muIMPd92U2F9AwNzAE=;
+	b=qbvQ4Y57FDFUtcJ5P/xERHNCvep9ulbN026gsw5I+USgjO6XWMvYhqpKwZek46tGpl/B
+	 pDBKG/AmaqG/uHsEqMPSDizYKirhaOR208V0qihfWvooGdi0TugNfI5qkMTgrn+MR0F0z
+	 4ab8v1JPL6YgNC7ebBZD47PwPCkOlnS3FmvF+1S1MEVF8w35suZJpKEJXQHyJqdOa+9eH
+	 UaJLQxCz7JPvYXRRkVmgM9b8gQq+rTe87qrxBN0wVZdJE5ZJ8az7lgNk4m2IqhgNA6h9C
+	 RYw9CNq49KOtWXuzyvhCmJyyVkaPr0tej6XJ6blD1025MT//tgqfM0rSBF8qOTIOKpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iEhSAeWE;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l+ks0UW9;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F45606A31D
-	for <oe-kbuild@lists.linux.dev>; Tue,  8 Dec 2026 05:31:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43F45606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F14606A31D
+	for <oe-kbuild@lists.linux.dev>; Tue,  8 Dec 2026 06:11:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F14606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iEhSAeWE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l+ks0UW9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796707875; x=1828243875;
+  t=1796710274; x=1828246274;
   h=date:from:to:cc:subject:message-id;
-  bh=w36GyqvnxlVvT/neTC5wU7SwK6fB7+3gqda4eT3fbPE=;
-  b=iEhSAeWECjBPIoHgpEX6D6nBTmOJ4cp40WEKVLDe++iaBSsIC8EMAk/n
-   YvRPWbOxJN7u3sefn2ppHA1gr0RVm9l7qpuxA1eDYtig5YNhdnVDtVoei
-   Gt0VeCshZ3cBFfw7YkrbpSeR5xRL91TEeg1jiTskI27QHmLbGyjLB5A8s
-   JVnVTqJdVvNnEvcJQ6vtOMwA+vOBfLcshzVMNTf3UCHunggC429G59vJK
-   6m2xiJJbtsXt7gTf2cEXIL+zl3mfJSq3iK8Y2EvSH6L4jZaaUNfruCeO3
-   RFy6jZkmUIXvjcgBJBgc4f/b5JUDUuTPSVe8YJ2ELZV3nZVjjVXGQqBCu
-   Q==;
-X-CSE-ConnectionGUID: 1zDBANSlR+SMiJG+a6yEyA==
-X-CSE-MsgGUID: Y2EXvNmbTYeJEWjT9AeCUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5619740"
+  bh=tofIA15KmFHEWLiZTLRY9RKN4muIMPd92U2F9AwNzAE=;
+  b=l+ks0UW9vT2VIMsmpdLd4tVFHkQZIKT35d0FU04YzAYfLCm54Vc3g5+k
+   FKLYPooBuTMyXbWDTn7OnKuXQ8xSoJuOgx9KKBV30wYAhq05kjF6BHULl
+   i4THKSylEFBytqMsSpD0p4xnOYRypK/9tcRVNok3u2RViFDtm49zGMNHx
+   oUpfd0YDqvFseOCAWBpSEhOWqgOXDFsjur9uMxZ9MxpMWUNY18GJKOVS3
+   3YV6sjl6tpIdF6N4AuU7kDrpN5N346WJsy4m/4OmR2SzkXyY1K6Te7JJf
+   Xu2ze+ejjHgrX9UOB3XRZmtwJX29AZlNoS9sEs30sk57DdPTSsOQhVYZI
+   A==;
+X-CSE-ConnectionGUID: oPpRUtC7QUmRIb0ARQLdJA==
+X-CSE-MsgGUID: PX4Pl3sYTdC7QeJy/GSYFg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5749356"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5619740"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 21:31:13 -0800
-X-CSE-ConnectionGUID: mjwP3pQ8SKiXgdBBHsm12A==
-X-CSE-MsgGUID: e6HMYrGGRdKPxnJNzM4zgw==
+   d="scan'208";a="5749356"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:11:14 -0800
+X-CSE-ConnectionGUID: 4K/GXW2BRxGD+FVE7X4EcQ==
+X-CSE-MsgGUID: 2ShOOFM7QOCWuXld01nF3g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15481628"
+   d="scan'208";a="15361019"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 07 Dec 2026 21:31:11 -0800
+  by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 22:11:13 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xannB-000000005nF-2wA7;
-	Tue, 08 Dec 2026 05:31:09 +0000
-Date: Tue, 08 Dec 2026 06:30:20 +0100
+	id 1xaoPu-000000005ny-2c60;
+	Tue, 08 Dec 2026 06:11:10 +0000
+Date: Tue, 08 Dec 2026 07:10:42 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: sound/soc/sof/amd/acp_asp_mailbox.c:399
- acp7x_load_firmware_carveout() error: we previously assumed 'sdev->basefw.fw'
- could be null (see line 386)
-Message-ID: <20261208062618.Kpzdzjxf-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [qcom:arm64-for-7.5 160/386]
+ arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a14-ux3407na.dtb:
+ /soc@0/clock-controller@15220000: failed to match any schema with compatible:
+ ['qcom,glymur-av1ecc']
+Message-ID: <20261208070701.XYqQ4N2H-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,99 +82,50 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-CC: Mark Brown <broonie@kernel.org>
+TO: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+CC: Bjorn Andersson <andersson@kernel.org>
+CC: Abel Vesa <abel.vesa@oss.qualcomm.com>
+CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   36727e33dc6a7655d52370afb22696a0b418d70c
-commit: cec3598305a6df306fc4eb0c49a72e0f9949c06f ASoC: SOF: amd: add ASP carveout firmware loading for ACP7.B/7.F
-date:   8 weeks ago
-:::::: branch date: 9 hours ago
-:::::: commit date: 8 weeks ago
-config: i386-randconfig-2200-20261208 (https://download.01.org/0day-ci/archive/20261208/20261208062618.Kpzdzjxf-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux arm64-for-7.5
+head:   6c353dcfe604092f223c2b4f133925a1c4a9d07b
+commit: 317a30a3e423c411c3a5d80584e056704d6eb649 [160/386] arm64: dts: qcom: glymur: Add support for AV1E clock controller
+:::::: branch date: 7 hours ago
+:::::: commit date: 4 weeks ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261208/20261208070701.XYqQ4N2H-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208070701.XYqQ4N2H-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: cec3598305a6 ("ASoC: SOF: amd: add ASP carveout firmware loading for ACP7.B/7.F")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261208062618.Kpzdzjxf-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261208070701.XYqQ4N2H-lkp@intel.com/
 
-smatch warnings:
-sound/soc/sof/amd/acp_asp_mailbox.c:399 acp7x_load_firmware_carveout() error: we previously assumed 'sdev->basefw.fw' could be null (see line 386)
-
-vim +399 sound/soc/sof/amd/acp_asp_mailbox.c
-
-cec3598305a6df Vijendar Mukunda 2026-10-13  338  
-cec3598305a6df Vijendar Mukunda 2026-10-13  339  int acp7x_load_firmware_carveout(struct snd_sof_dev *sdev)
-cec3598305a6df Vijendar Mukunda 2026-10-13  340  {
-cec3598305a6df Vijendar Mukunda 2026-10-13  341  	struct snd_sof_pdata *plat_data = sdev->pdata;
-cec3598305a6df Vijendar Mukunda 2026-10-13  342  	struct acp_dev_data *adata = plat_data->hw_pdata;
-cec3598305a6df Vijendar Mukunda 2026-10-13  343  	struct asp_validate_image_payload *vi_payload;
-cec3598305a6df Vijendar Mukunda 2026-10-13  344  	const char *fw_filename;
-cec3598305a6df Vijendar Mukunda 2026-10-13  345  	struct page *fw_page;
-cec3598305a6df Vijendar Mukunda 2026-10-13  346  	phys_addr_t vi_phys;
-cec3598305a6df Vijendar Mukunda 2026-10-13  347  	u64 dest;
-cec3598305a6df Vijendar Mukunda 2026-10-13  348  	u32 page_count, dma_size;
-cec3598305a6df Vijendar Mukunda 2026-10-13  349  	u32 size_fw_signed;
-cec3598305a6df Vijendar Mukunda 2026-10-13  350  	unsigned int order;
-cec3598305a6df Vijendar Mukunda 2026-10-13  351  	int ret;
-cec3598305a6df Vijendar Mukunda 2026-10-13  352  
-cec3598305a6df Vijendar Mukunda 2026-10-13  353  	/*
-cec3598305a6df Vijendar Mukunda 2026-10-13  354  	 * Carveout query was already done in amd_sof_acp7x_probe() via
-cec3598305a6df Vijendar Mukunda 2026-10-13  355  	 * acp7x_query_asp_carveout(). If ASP did not return a valid carveout
-cec3598305a6df Vijendar Mukunda 2026-10-13  356  	 * address, fail immediately - no fallback to legacy path.
-cec3598305a6df Vijendar Mukunda 2026-10-13  357  	 */
-cec3598305a6df Vijendar Mukunda 2026-10-13  358  
-cec3598305a6df Vijendar Mukunda 2026-10-13  359  	/* Program PTEs for the entire carveout region before any DMA into it.
-cec3598305a6df Vijendar Mukunda 2026-10-13  360  	 * acp_init() in resume clears the scratch SRAM so PTEs must be reprogrammed
-cec3598305a6df Vijendar Mukunda 2026-10-13  361  	 * on every boot including D3->D0 resume.
-cec3598305a6df Vijendar Mukunda 2026-10-13  362  	 */
-cec3598305a6df Vijendar Mukunda 2026-10-13  363  	ret = acp7x_configure_carveout_pte(sdev);
-cec3598305a6df Vijendar Mukunda 2026-10-13  364  	if (ret)
-cec3598305a6df Vijendar Mukunda 2026-10-13  365  		return ret;
-cec3598305a6df Vijendar Mukunda 2026-10-13  366  
-cec3598305a6df Vijendar Mukunda 2026-10-13  367  	/*
-cec3598305a6df Vijendar Mukunda 2026-10-13  368  	 * On D3->D0 resume the raw binary is already in the carveout region
-cec3598305a6df Vijendar Mukunda 2026-10-13  369  	 * (placed by ASP during the previous VALIDATE_IMAGE call). Skip the
-cec3598305a6df Vijendar Mukunda 2026-10-13  370  	 * filesystem load and VALIDATE_IMAGE - go directly to the data binary
-cec3598305a6df Vijendar Mukunda 2026-10-13  371  	 * path. acp_dsp_pre_fw_run() will SHA-DMA from the preserved carveout
-cec3598305a6df Vijendar Mukunda 2026-10-13  372  	 * address into DSP IRAM.
-cec3598305a6df Vijendar Mukunda 2026-10-13  373  	 *
-cec3598305a6df Vijendar Mukunda 2026-10-13  374  	 * On first boot fw_code_carveout_addr is 0 so the condition below is
-cec3598305a6df Vijendar Mukunda 2026-10-13  375  	 * false and the full firmware load path executes.
-cec3598305a6df Vijendar Mukunda 2026-10-13  376  	 */
-cec3598305a6df Vijendar Mukunda 2026-10-13  377  	if (adata->fw_code_carveout_addr)
-cec3598305a6df Vijendar Mukunda 2026-10-13  378  		goto load_data_binary;
-cec3598305a6df Vijendar Mukunda 2026-10-13  379  
-cec3598305a6df Vijendar Mukunda 2026-10-13  380  	fw_filename = kasprintf(GFP_KERNEL, "%s/%s",
-cec3598305a6df Vijendar Mukunda 2026-10-13  381  				plat_data->fw_filename_prefix, adata->fw_code_bin);
-cec3598305a6df Vijendar Mukunda 2026-10-13  382  	if (!fw_filename)
-cec3598305a6df Vijendar Mukunda 2026-10-13  383  		return -ENOMEM;
-cec3598305a6df Vijendar Mukunda 2026-10-13  384  
-cec3598305a6df Vijendar Mukunda 2026-10-13  385  	/* Release any previously loaded firmware before requesting again */
-cec3598305a6df Vijendar Mukunda 2026-10-13 @386  	if (sdev->basefw.fw) {
-cec3598305a6df Vijendar Mukunda 2026-10-13  387  		release_firmware(sdev->basefw.fw);
-cec3598305a6df Vijendar Mukunda 2026-10-13  388  		sdev->basefw.fw = NULL;
-cec3598305a6df Vijendar Mukunda 2026-10-13  389  	}
-cec3598305a6df Vijendar Mukunda 2026-10-13  390  
-cec3598305a6df Vijendar Mukunda 2026-10-13  391  	ret = request_firmware(&sdev->basefw.fw, fw_filename, sdev->dev);
-cec3598305a6df Vijendar Mukunda 2026-10-13  392  	kfree(fw_filename);
-cec3598305a6df Vijendar Mukunda 2026-10-13  393  	if (ret < 0) {
-cec3598305a6df Vijendar Mukunda 2026-10-13  394  		dev_err(sdev->dev, "request_firmware %s failed: %d\n",
-cec3598305a6df Vijendar Mukunda 2026-10-13  395  			adata->fw_code_bin, ret);
-cec3598305a6df Vijendar Mukunda 2026-10-13  396  		return ret;
-cec3598305a6df Vijendar Mukunda 2026-10-13  397  	}
-cec3598305a6df Vijendar Mukunda 2026-10-13  398  
-cec3598305a6df Vijendar Mukunda 2026-10-13 @399  	page_count = PAGE_ALIGN(sdev->basefw.fw->size) >> PAGE_SHIFT;
+dtcheck warnings: (new ones prefixed by >>)
+>> arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a14-ux3407na.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
+--
+>> arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
+--
+>> arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
+--
+>> arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
+--
+>> arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
+--
+>> arch/arm64/boot/dts/qcom/glymur-qcb.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
+--
+>> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
+--
+>> arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
+--
+>> arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
 
 -- 
 0-DAY CI Kernel Test Service
