@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838058;
-	b=xPLXJfNDCYI/caFrRJEQgkHzZMRHTMXoYuy3ElphGSfXeaBhg3ld4jOXx9tdFnnJVph4
-	 uYsjpT2cPh2j8DliW5ps9nMObgGpYtjLWlXZAOhYx4WCCMeMAOQBmxTVEOBu7CMsYpVMz
-	 HqNCm0IKl5nl51wpZI5qD1M8YeDTh13KZ412UYo3v6OhwwXDGJr26Zo4d30Ru4yIYiZt4
-	 ZBMypLwkkC238kYctvIba3e+pG74ODnmKAUuSwZD5M4qtwpNqJCROpdHD6kWE60CWjOFT
-	 mauy1ewaqdZYVG7wFzBDRhOV6TYWtYSdfbWi4mdhZsQUEH8dUZO9BJZiStIcSSu++NA==
+	t=1796845439;
+	b=ld9NNCvVAaYWQkLK0RuUnUdvSUGhOBOG4IO8GxO819hIyRP2xOk/cAjMtzBa1bKzPeQU
+	 51lbwYWqj8H5xj/7NqwjEAdwT5M96KXMIvtSQQU1KCszHobT17IqDswpr/O+Pxv6gzJNY
+	 +H3hljJf9wrCqLwr6xlAtUor6y1K5AworWfpbwJyzQepgRX9ry0Ef9IcYtHr2ZYHkR2G3
+	 /LRLERAuAEYsr1g5oH1xu1jOlCNcFK79ZlOZlKVBMoHGzo9YAgZZ6ZpBAu5+1nQc0ehxR
+	 8L0gjI1AZz86wXAFyoy8BqUAkedesxer4K9wzJ+3/gjrtQfu8CBF1L1YH4eIuo5fVkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845439;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=Chc5wX6u7Y+T7kFvbqa1zWd5GItO4THVdXuiMw/16/A=;
-	b=QE5Nh6d66KFDWkDg2Y4V3rinXnKLxLROJtsYlsXQv8k8kUnR6yXtcWn1bbtDDlwsKSx3
-	 hvhNLkwhjNJqOqL6wiPs3tbaHxAy1R3OlSakDxqcXICBPco0Nact7dBwFjcxON89VXG/n
-	 ZwGOSnCElYc9837VSurUp9bSzIhLqMsXxlElSQaKJyYCmHYYkliwZ5J5wlBD5nqDluYVv
-	 pDKb8KYa7lv68URw3Xy94u9jTkC+38yM5GuvqStgBifCusRtH3tt7gR628DetIC5Z1uUs
-	 KFsHcZbtZEpaaZ//VMjeL/NZdBCyTNtog2/vppvNp8TIvtpjm/XtOSahV/JBjmI9SrA==
+	bh=19svqh0ZpuKSmnAnHsuye1YJI5bXG+MBB1bfwTRuVcI=;
+	b=RmssEqOSiGwruVDbJJdDCsrDp1Up48R38gtn34E9Q5w36FJii9Avw20JUVYhmFAwd6TM
+	 9/vUwIn5TVg/IFWMur7zangEutUXMwPAj6QjEAw+iCC/xz5vOPxRs/MkGuaOLsGv6osrT
+	 RPJV0DwJLSdsIWvUu1Sc8pNKV5cX5wg8AqxeuNLpbpUByG/Gnx4M+ibGNTzQPLdQa+PpB
+	 w+JDvqjc8yi/U3XD0aWHNpdo+xdKHhq+S7SS/6f8PNflGwBXhL3xxETBwNJh4wt+14HWx
+	 csp5gCytk5UIoO/YvAzHMMG5s3KpVAUf4BPlfeD8LWINtiaOc9SM8aOE3p9CiBIrMjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E18xD5BT;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nSYoIzfv;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0DE606A31D
-	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 17:40:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F0DE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B00606A31A
+	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 19:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B00606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E18xD5BT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nSYoIzfv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796838058; x=1828374058;
+  t=1796845440; x=1828381440;
   h=date:from:to:cc:subject:message-id;
-  bh=Chc5wX6u7Y+T7kFvbqa1zWd5GItO4THVdXuiMw/16/A=;
-  b=E18xD5BTa1DpmFquvNF7rxxB1BLGyadHvW5Ql41WmyBmKPytT3Gfsh7J
-   1ZE4zU8rfNu/+CSrL/BW+nz0CNfzpmNLLoNUVW+Iv4RYvsuSZmM01Nn+/
-   ZQK0sWZ0i/EdY2xUBlx+VBqUDjIShw4idkCXcgXsP7NQU408PvKyP+85r
-   2xq8tkjv1YOOs6plxCqICr2lhMLJBXtPdnQ8v63WJ9mIKu9tTw5L8FhYG
-   9yzF1gAXEDy6i+aMeD2paJZTtiLHqL7dk2c1c3XE3B4K97AJi7YxvOo3M
-   0HA0kVd5nsl0eg/7640HarZpSbl5rj+h5AKb04x1WVrvN6ZGxSKKUxl7l
+  bh=19svqh0ZpuKSmnAnHsuye1YJI5bXG+MBB1bfwTRuVcI=;
+  b=nSYoIzfvlECw+QP7uwimO0MihFfXsMeXIo8g2NuZttVSyzEkvs26nXgq
+   Z3DkZdyP3fKCmmVfKAnCv1darvf+qSBRoy/wd8r5v1H2eYL1PvuwDMk6j
+   kd6/vwBNTtx8Y57tIy1DfPn0p4EwaQ2EsTU+YIObzR1J19s/kFL9cWG6/
+   mvG+PCJ8wiMXXU3AskePYT183F6gtih2fZ69Bl0RxzSOKz71OlyZlLxne
+   pywKKAZ35aX1RMIIGezAQpCu7T+5/Nd18tRKg1xnxXbkHUxCUzTtU25dO
+   LSCdBYx4T8hVMBIiGYcF1bXJ2b02ufz+YIy4oW5hRQczf6Yu+Vv/AAfJK
    A==;
-X-CSE-ConnectionGUID: W3QDfDijQbWu/qlrTlpvzw==
-X-CSE-MsgGUID: EhGffsbWQk6JP02addmXRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5831474"
+X-CSE-ConnectionGUID: t1XZKd2TSdmmcfpiQ0euDA==
+X-CSE-MsgGUID: 20yXm0jfQXyKvh9xZwvzZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5832802"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5831474"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 09:40:56 -0800
-X-CSE-ConnectionGUID: wsCL99KiRU6P+v9w8+J+0A==
-X-CSE-MsgGUID: Wd3cZwFXTnaNJGy+kQscbg==
+   d="scan'208";a="5832802"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 11:43:59 -0800
+X-CSE-ConnectionGUID: bK5wEPBDR26FbHQFhcODyA==
+X-CSE-MsgGUID: gVx+8IizQsSJCVQpfFQnSg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15352710"
+   d="scan'208";a="15151424"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 09 Dec 2026 09:40:54 -0800
+  by orviesa008.jf.intel.com with ESMTP; 09 Dec 2026 11:43:57 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbLeu-000000001Il-1QOS;
-	Wed, 09 Dec 2026 17:40:52 +0000
-Date: Wed, 09 Dec 2026 18:40:23 +0100
+	id 1xbNZy-000000001K3-41Hb;
+	Wed, 09 Dec 2026 19:43:54 +0000
+Date: Wed, 09 Dec 2026 20:43:19 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [jirislaby:next_master 117/240] drivers/hid/hid-steam.c:557
- steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__794'
-Message-ID: <20261209183150.8zkOSzY5-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [akpm-mm:mm-unstable 531/607] ERROR: modpost:
+ __ex_table+0x14ac references non-executable section '.bss.lp8755_probe._key'
+Message-ID: <20261209204152.TUumyym7-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -80,99 +80,242 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "riscv arch toolchain issue"
+:::::: 
 
 BCC: lkp@intel.com
+CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-TO: Alexei Starovoitov <ast@kernel.org>
-CC: Mark Brown <broonie@kernel.org>
+CC: David Hildenbrand <david@kernel.org>
+CC: Andrew Morton <akpm@linux-foundation.org>
+CC: Linux Memory Management List <linux-mm@kvack.org>
+CC: mm-commits@vger.kernel.org
+TO: Andrew Morton <akpm@linux-foundation.org>
+CC: Linux Memory Management List <linux-mm@kvack.org>
+CC: Chris Down <chris@chrisdown.name>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/jirislaby/linux.git next_master
-head:   065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-commit: 0a10b1ff1f3b1c78f55cc26bd830382138af9cf9 [117/240] Merge branch 'for-next' of https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git
-:::::: branch date: 2 days ago
-:::::: commit date: 2 days ago
-config: x86_64-randconfig-2200-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209183150.8zkOSzY5-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
+head:   5b558f18661619f4dd9642bfbfedc8a587154260
+commit: 30f7410ac330f6b42226dc3fc0c7c7d7096462be [531/607] mm/vmscan: scope freeze writeback skip to the reclaim target
+:::::: branch date: 2 hours ago
+:::::: commit date: 15 hours ago
+config: riscv-randconfig-2003-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209204152.TUumyym7-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project c12de2b7f3394fb82adc38a205b5530419883f82)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209204152.TUumyym7-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261209183150.8zkOSzY5-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261209204152.TUumyym7-lkp@intel.com/
 
-smatch warnings:
-drivers/hid/hid-steam.c:557 steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__794'
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-vim +/__UNIQUE_ID_x__794 +557 drivers/hid/hid-steam.c
-
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  516  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  517  static int steam_send_report_id(struct steam_device *steam,
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  518  		u8 *cmd, int size, u8 report_id)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  519  {
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  520  	struct hid_report *r;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  521  	u8 *buf;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  522  	unsigned int retries = 50;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  523  	int ret;
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  524  	u32 len;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  525  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  526  	r = steam->hdev->report_enum[HID_FEATURE_REPORT].report_id_hash[report_id];
-cd11d1a6114bd4 Lee Jones           2022-07-08  527  	if (!r) {
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  528  		hid_err(steam->hdev, "No HID_FEATURE_REPORT present for ID %u\n", report_id);
-cd11d1a6114bd4 Lee Jones           2022-07-08  529  		return -EINVAL;
-cd11d1a6114bd4 Lee Jones           2022-07-08  530  	}
-cd11d1a6114bd4 Lee Jones           2022-07-08  531  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  532  	len = hid_report_len(r);
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  533  	if (len < 64)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  534  		return -EINVAL;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  535  
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  536  	buf = hid_alloc_report_buf(r, GFP_KERNEL);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  537  	if (!buf)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  538  		return -ENOMEM;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  539  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  540  	/* The report ID is always consistent */
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  541  	buf[0] = report_id;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  542  	memcpy(buf + 1, cmd, size);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  543  
-de435b770cd949 Vicki Pfau          2026-07-29  544  	hid_dbg(steam->hdev, "Sending report %*ph\n", size, cmd);
-de435b770cd949 Vicki Pfau          2026-07-29  545  
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  546  	if (!(steam->quirks & STEAM_QUIRK_IBEX))
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  547  		len += 1;
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  548  
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  549  	/*
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  550  	 * Sometimes the wireless controller fails with EPIPE
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  551  	 * when sending a feature report.
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  552  	 * Doing a HID_REQ_SET_REPORT and waiting for a while
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  553  	 * seems to fix that.
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  554  	 */
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  555  	do {
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11  556  		ret = hid_hw_raw_request(steam->hdev, report_id,
-0a80b4e8ec6a6e Vicki Pfau          2026-08-11 @557  				buf, max(size + 1, len),
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  558  				HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  559  		if (ret != -EPIPE)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  560  			break;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  561  		msleep(20);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  562  	} while (--retries);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  563  
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  564  	kfree(buf);
-cfa66cba6d02ff Vicki Pfau          2026-08-11  565  	/*
-cfa66cba6d02ff Vicki Pfau          2026-08-11  566  	 * Don't log if the failure is -ENODEV, as this
-cfa66cba6d02ff Vicki Pfau          2026-08-11  567  	 * can happen normally on disconnect.
-cfa66cba6d02ff Vicki Pfau          2026-08-11  568  	 */
-cfa66cba6d02ff Vicki Pfau          2026-08-11  569  	if (ret < 0 && ret != -ENODEV)
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  570  		hid_err(steam->hdev, "%s: error %d (%*ph)\n", __func__,
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  571  				ret, size, cmd);
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  572  	return ret;
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  573  }
-c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  574  
-
-:::::: The code at line 557 was first introduced by commit
-:::::: 0a80b4e8ec6a6e40937c7abdf8fb2ebe6cc7c1e5 HID: steam: Initial 2026 Steam Controller support
-
-:::::: TO: Vicki Pfau <vi@endrift.com>
-:::::: CC: Jiri Kosina <jkosina@suse.com>
+ERROR: modpost: __ex_table+0x1354 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x135c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x135c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1360 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1360 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1368 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1368 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x136c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x136c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1374 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1374 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1378 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1378 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1380 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1380 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1384 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1384 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x138c (section: __ex_table) -> rz_dmac_prep_dma_memcpy.__UNIQUE_ID_ddebug_415 (section: __dyndbg)
+ERROR: modpost: __ex_table+0x138c references non-executable section '__dyndbg'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13a4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13a4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13a8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13a8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13b0 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13b0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13b4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13b4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13bc (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13bc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13c0 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13c0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13c8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13c8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13cc (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13cc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13d4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13d4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13d8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13d8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13e0 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13e0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13e4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13e4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13ec (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13ec references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13f0 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13f0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13f8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13f8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x13fc (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x13fc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1404 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1404 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1408 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1408 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1410 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1410 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1414 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1414 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x141c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x141c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1420 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1420 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1428 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1428 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x142c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x142c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1434 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1434 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1438 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1438 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1440 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1440 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1444 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1444 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x144c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x144c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1450 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1450 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1458 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1458 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x145c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x145c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1464 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1464 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1468 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1468 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1470 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1470 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1474 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1474 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x147c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x147c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1480 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1480 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14a0 (section: __ex_table) -> .L.str.4 (section: .rodata.str1.1)
+ERROR: modpost: __ex_table+0x14a0 references non-executable section '.rodata.str1.1'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14a4 (section: __ex_table) -> lp8755_probe._entry_ptr (section: .printk_index)
+ERROR: modpost: __ex_table+0x14a4 references non-executable section '.printk_index'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14ac (section: __ex_table) -> lp8755_probe._key (section: .bss.lp8755_probe._key)
+>> ERROR: modpost: __ex_table+0x14ac references non-executable section '.bss.lp8755_probe._key'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14b0 (section: __ex_table) -> lp8755_probe._entry_ptr.10 (section: .printk_index)
+ERROR: modpost: __ex_table+0x14b0 references non-executable section '.printk_index'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14b8 (section: __ex_table) -> lp8755_probe._entry.11 (section: .rodata.lp8755_probe._entry.11)
+>> ERROR: modpost: __ex_table+0x14b8 references non-executable section '.rodata.lp8755_probe._entry.11'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14bc (section: __ex_table) -> lp8755_probe._entry.14 (section: .rodata.lp8755_probe._entry.14)
+ERROR: modpost: __ex_table+0x14bc references non-executable section '.rodata.lp8755_probe._entry.14'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14c4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14c4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14c8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14c8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14d0 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14d0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14d4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14d4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14dc (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14dc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14e0 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14e0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14e8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14e8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14ec (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14ec references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14f4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14f4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x14f8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x14f8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1500 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1500 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1504 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1504 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x150c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x150c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1510 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1510 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1518 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1518 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x151c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x151c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1524 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1524 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1528 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1528 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1530 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1530 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1534 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1534 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x153c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x153c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1540 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1540 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1548 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1548 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x154c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x154c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1554 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1554 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1558 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1558 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1560 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1560 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1564 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1564 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x156c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x156c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1570 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1570 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1578 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1578 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x157c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x157c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1584 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1584 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1588 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1588 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1590 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1590 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1594 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x1594 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x159c (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x159c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15a0 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15a0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15a8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15a8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15ac (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15ac references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15b4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15b4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15b8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15b8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15c0 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15c0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15c4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15c4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15cc (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15cc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15d0 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15d0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15d8 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15d8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15dc (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15dc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x15e4 (section: __ex_table) -> .L0  (section: .debug_str)
+ERROR: modpost: __ex_table+0x15e4 references non-executable section '.debug_str'
 
 -- 
 0-DAY CI Kernel Test Service
