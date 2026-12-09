@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796776995;
-	b=rqXdn5IIL9L+YUHfhqJm4U0lWDk6jHPZ3QTN6mYQKFzBx40S6BxXpZufLR+B0UK6w8HQ
-	 4rfjMuzd789tYi+Urc81n20OCXjxAuoxZBefASC9ria7LGPmwBdNfXmh6T3Nmg1s95fnH
-	 P44CTXCJkct05HDPDaVLq5HEztF8858gJT9XS6vaeL7+jLg9IOISjVrcIKEQJ6A9F24Ma
-	 YhDGj/Zf0MC0+Q3XsgsXSlfq5GN4glIOkK3EbX3b7mO2PiYHMJO/V1s0I0hPHiYZmPT9B
-	 4kWgnO4wFr5NnbaUsx/OHGlRU4oDQlBoTJYuqz2pi51tiVYoz/WiCiYI/0+57ISzoGw==
+	t=1796778347;
+	b=qN4v+/FZvuOcztwhjxZChE9euYGyrlO+svrRb6rznunXEJEquYnDwDNLgI4LozTVl0ji
+	 W0PrSnMuIQfCqojg1KvS7q9HxI1ZTF0uv8Nt6hwb1FhB7gBkFRmoI2uNsenvVnwyfHgIZ
+	 2Nof5JruQeL/NLUL/OeROvJSZDM8GTIQoay82hsrtfzfn6UL6lXpsKJ4gFPZCnZNQ3KjI
+	 SKVJNBmZSggD5r27QVSn1ZfHaHQu/8w60nRUKvwe7+CjmKBAiaechBQ3/xELfkiKlopmK
+	 eIbopmssc0GmSHeVp34j+HGNTHSJJXDNhI2XNdhGCZLZWxtOA0JMUdqN3foUUUBgvpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778347;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zH+oRoWeE37gvzUff4mZvgtm9MGsmLn+1SQTH/QDH9k=;
-	b=uvNLuaQJNjYfPxJ2xyNvdPC9bUYpzSQtPQL/OCmpZXnmE4hvD1pHiMdNaoOztDFToaRo
-	 aI4MNdkacBMFgazSYGGts7mMuSBxSiFeWapyiw1BvqRnz6O4gFj8esidvHlB7D7tjgBg2
-	 ZlVA5JXaA9b88bp4ChhtNEQ24cv07Mp8jvLKRzi1TAZRWPTw+KHvKcROrjNT7vch3b0ag
-	 g8RoV58743RO+P+fNoKynQGfSLrL2t8eYKAXHqxix5uhfcJr+K2Ana4Mwlom8QZ3NebeO
-	 /4enuKiy0gL5GE4zuE7JmDi7kRizYjas54Ode9f85RsDdtu/rr8CZuYfMEYQYRK989A==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=Rgj3kLPn9s9lLT1i8BgJVxyVvPCpNRafQYGq9s14bEw=;
+	b=nYAlHtwe31aRjqO3kwMUCT3ewBBcc2LbhfAK+UbbSNrGrrvByiPZGxy9KfUkWmJIXKCe
+	 eCJynUxC+U7dhRBEHVdUigLMeROvi/0SBFxZdH5opc/GpHS67zELT9GnNLifVN7H17Ztp
+	 zZ0EyVxH7xicfLlXEfI7Zk5vdfUzEa7t0p3Gvugl3JMJPTC84KdY02bnKyumnUw0k8dhK
+	 sktVyubF2EW28Of/cXq7cQcabnxH4kH9iOee4tUdDA1Td6Jbm3wSGS9l0acHB1CCBsvFt
+	 CV2+hq3tljy+rYfQJSOHjQHyZmMPCgUiH7hnhgAZ163Hd7lvRMiamMklV8GfeLfDOiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qrea06+L;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FcchIor4;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A79D606A31D
-	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 00:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A79D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F3F8606A320
+	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 01:05:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F3F8606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qrea06+L
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FcchIor4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796776997; x=1828312997;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=zH+oRoWeE37gvzUff4mZvgtm9MGsmLn+1SQTH/QDH9k=;
-  b=Qrea06+LHh8vG4CLyQtReDvVdLQOBaq4lkcjOHspYp71S/2XihLnGDJe
-   aqqQWaPTdfpRuBu3PHtKS3n2ixJIwOgneWwddNke0mw/GOzStkzZvBDiB
-   jgz2J7Z6m3r89ytTg+9s9ejJ9WUh2aDr0ikycg+Nt4kwgLfXVqqgKFDY5
-   MeqUe6ewgGo+sao+XAbhs/0i7xgzEbaBRi/RuGFlxmtjPp23ukH86fgbM
-   Lh+XbID8JbcjpMryCEL39eiE4ZCGR9ZRBIsGLEXsAzDX1mOqnwSL8yRvd
-   K6RZMuEvT6K54K2iS7YpvGpFutWdsfU/CxTjeTyY0NdlDTf5iqXg6VV5p
-   A==;
-X-CSE-ConnectionGUID: RJgaljvHRaaPV2ZfR3wNXw==
-X-CSE-MsgGUID: FqUgLcaIQ/etSVdHiIIsZg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5589760"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5589760"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 16:43:16 -0800
-X-CSE-ConnectionGUID: vSEqQvj/TFael8liiM8Ilw==
-X-CSE-MsgGUID: Lu1qIJbSTWK8BmgqvhQgCw==
+  t=1796778345; x=1828314345;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=Rgj3kLPn9s9lLT1i8BgJVxyVvPCpNRafQYGq9s14bEw=;
+  b=FcchIor4vAxgLTrZqoqnlM5DvYJADtjutIu2pCWJFANilfOy9td+78Bu
+   5vGOdI3il9jhLpaUWOCj55C/H2/awc1rFi9NF33COE/ixHKE4eoikwEMV
+   tN7OluS20hQ4z1YsYf1bRFUZo/3iEjPk9rhdl7076/vUdUYiIA3D08T7e
+   vMy+CyEBriuGJPWeduXRHg8teL5SP7JjcG1y9E7aesIMWU00F4z/ybk5u
+   pL0iqFD0tsJmOxnOf8ca6lJqvl2PnHOVh/G6FVlaJX8DzRDuhUx6tddzt
+   dimsdJfRCFVp7zzTLi6+Vh+SgYQtZk+YsKRlUbP3HGO0gXtt52SLib6HI
+   w==;
+X-CSE-ConnectionGUID: U6eEfzLXTJK/dyR3byZBzQ==
+X-CSE-MsgGUID: TyhHhEfPTvC+WtSCtIFN/g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5644006"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5644006"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 17:05:45 -0800
+X-CSE-ConnectionGUID: vNOLzR9UTjCyjd1wmPk2cA==
+X-CSE-MsgGUID: 5aBojQlgSQmwwheD6Y3HkA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="16867163"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 08 Dec 2026 16:43:12 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15158924"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa005.fm.intel.com with ESMTP; 08 Dec 2026 17:05:43 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xb5m2-000000000tb-3fHe;
-	Wed, 09 Dec 2026 00:43:10 +0000
-Date: Wed, 09 Dec 2026 01:42:36 +0100
+	id 1xb67o-000000001WZ-47G4;
+	Wed, 09 Dec 2026 01:05:40 +0000
+Date: Wed, 9 Dec 2026 09:05:06 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [thomas-weissschuh:b4/auxclock-nanosleep 15/39]
- kernel/time/aux_clock_test.c:113:(.text+0xf4): dangerous relocation:
- unsupported relocation
-Message-ID: <20261209013542.QGLSMnw6-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
+ v2.02a controller
+Message-ID: <20261209085845.0Uj6kva0-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -83,218 +79,192 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-::::::=20
+:::::: 
 :::::: Manual check reason: "too many reports for this commit"
-::::::=20
+:::::: 
 
 BCC: lkp@intel.com
+CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-TO: "Thomas Wei=C3=9Fschuh (Schneider Electric)" <thomas.weissschuh@linutro=
-nix.de>
+In-Reply-To: <20261207085728.190151-3-prakriti@synopsys.com>
+References: <20261207085728.190151-3-prakriti@synopsys.com>
+TO: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+TO: Mark Brown <broonie@kernel.org>
+CC: Rob Herring <robh@kernel.org>
+CC: Krzysztof Kozlowski <krzk@kernel.org>
+CC: Conor Dooley <conor+dt@kernel.org>
+CC: Philipp Zabel <p.zabel@pengutronix.de>
+CC: linux-spi@vger.kernel.org
+CC: devicetree@vger.kernel.org
+CC: linux-kernel@vger.kernel.org
+CC: Siddhant Kumar <Siddhant.Kumar@synopsys.com>
+CC: Nelson.Costa@synopsys.com
+CC: Jose.Abreu@synopsys.com
+CC: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/thomas.weissschuh/l=
-inux.git b4/auxclock-nanosleep
-head:   589895d109b49cfdbab51f7b43557859bb5ba0d0
-commit: 933dd3b92d5ba040a0a1efbea9ce72ce8bb0453b [15/39] timekeeping: Add a=
- test for auxiliary to monotonic clock conversions
-:::::: branch date: 12 hours ago
-:::::: commit date: 12 hours ago
-config: arm-randconfig-2001-20261208 (https://download.01.org/0day-ci/archi=
-ve/20261209/20261209013542.QGLSMnw6-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 15.3.0
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261209/20261209013542.QGLSMnw6-lkp@intel.com/reproduce)
+Hi Prakriti,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on 6ac2371c7e3134613584b34e439fd3e8f6185a6f]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Prakriti-Sharma/spi-dt-bindings-snps-dwc-ssi-2-02a-Add-DWC-SSI-v2-02a-controller/20261207-142724
+base:   6ac2371c7e3134613584b34e439fd3e8f6185a6f
+patch link:    https://lore.kernel.org/r/20261207085728.190151-3-prakriti%40synopsys.com
+patch subject: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+:::::: branch date: 2 days ago
+:::::: commit date: 2 days ago
+config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261209/20261209085845.0Uj6kva0-lkp@intel.com/config)
+compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209085845.0Uj6kva0-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261209013542.QGLSMnw6-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261209085845.0Uj6kva0-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   arm-linux-gnueabi-ld: kernel/time/aux_clock_test.o: in function `setup_a=
-ux_mono_conv':
-   kernel/time/aux_clock_test.c:113:(.text+0xf4): undefined reference to `t=
-k_aux_capture_mono_conv'
-   arm-linux-gnueabi-ld: (tk_aux_capture_mono_conv): Unknown destination ty=
-pe (ARM/Thumb) in kernel/time/aux_clock_test.o
->> kernel/time/aux_clock_test.c:113:(.text+0xf4): dangerous relocation: uns=
-upported relocation
-   arm-linux-gnueabi-ld: kernel/time/aux_clock_test.o: in function `mono_co=
-nv':
-   kernel/time/aux_clock_test.c:159:(.text+0x24e): undefined reference to `=
-ktime_mono_to_aux'
-   arm-linux-gnueabi-ld: (ktime_mono_to_aux): Unknown destination type (ARM=
-/Thumb) in kernel/time/aux_clock_test.o
-   kernel/time/aux_clock_test.c:159:(.text+0x24e): dangerous relocation: un=
-supported relocation
->> arm-linux-gnueabi-ld: kernel/time/aux_clock_test.c:165:(.text+0x2ba): un=
-defined reference to `ktime_aux_to_mono'
-   arm-linux-gnueabi-ld: (ktime_aux_to_mono): Unknown destination type (ARM=
-/Thumb) in kernel/time/aux_clock_test.o
-   kernel/time/aux_clock_test.c:165:(.text+0x2ba): dangerous relocation: un=
-supported relocation
+>> drivers/spi/spi-dw-g2-mmio.c:120:10: error: call to undeclared function 'devm_request_irq'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     120 |                         ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+         |                               ^
+   drivers/spi/spi-dw-g2-mmio.c:133:9: error: call to undeclared function 'devm_request_irq'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     133 |                 ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+         |                       ^
+   2 errors generated.
 
 
-vim +113 kernel/time/aux_clock_test.c
+vim +/devm_request_irq +120 drivers/spi/spi-dw-g2-mmio.c
 
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  104)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  105) =
-static void setup_aux_mono_conv(struct tk_aux_mono_conv *conv, s8 speed_dif=
-ference_percentage,
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  106) =
-				ktime_t mono_base, ktime_t aux_base)
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  107) {
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  108) =
-	u32 mono_mult, aux_mult, shift;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  109)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  110) =
-	clocks_calc_mult_shift(&mono_mult, &shift, 1, 1, 200);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  111) =
-	aux_mult =3D div_u64((u64)mono_mult * (100 + speed_difference_percentage),=
- 100);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  112)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07 @113) =
-	tk_aux_capture_mono_conv(conv, mono_base, mono_mult, aux_base, aux_mult);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  114) }
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  115)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  116) =
-#define AUX_MONO_CONV_EXPECT_CLOSE(_test, _actual, _expected)			\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  117) =
-({										\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  118) =
-	ktime_t actual, expected, lower_bound, upper_bound, error;		\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  119) =
-										\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  120) =
-	actual =3D (_actual);							\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  121) =
-	expected =3D (_expected);							\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  122) =
-	error =3D tk_aux_mono_conv_error(expected);				\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  123) =
-	lower_bound =3D expected - error - 1;					\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  124) =
-	upper_bound =3D expected + error;						\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  125) =
-										\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  126) =
-	KUNIT_EXPECT_TRUE_MSG((_test),						\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  127) =
-			      actual >=3D lower_bound && actual <=3D upper_bound,	\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  128) =
-			      "where\n"						\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  129) =
-				"\tlower_bound =3D %lld\n"			\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  130) =
-				"\tactual      =3D %lld\n"			\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  131) =
-				"\tupper_bound =3D %lld",				\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  132) =
-				lower_bound, actual, upper_bound);		\
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  133) =
-})
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  134)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  135) =
-static void mono_conv(struct kunit *test)
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  136) {
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  137) =
-	const struct mono_conv_test_case *params =3D test->param_value;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  138) =
-	struct tk_aux_mono_conv conv =3D {};
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  139)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  140) =
-	setup_aux_mono_conv(&conv, params->speed_difference_percentage,
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  141) =
-			    params->mono_base, params->aux_base);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  142)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  143) =
-	for (size_t i =3D 0; i < ARRAY_SIZE(params->timestamps); i++) {
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  144) =
-		ktime_t mono, aux, expected_mono, expected_aux, converted_mono, converted=
-_aux;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  145)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  146) =
-		mono =3D params->timestamps[i].mono;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  147) =
-		aux =3D params->timestamps[i].aux;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  148) =
-		kunit_info(test, "timestamp mono=3D%lld aux=3D%lld\n", mono, aux);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  149)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  150) =
-		/* Sanity check against explicit divisions. */
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  151) =
-		expected_aux =3D mono - conv.mono_base;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  152) =
-		expected_aux *=3D 100 + params->speed_difference_percentage;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  153) =
-		expected_aux =3D div_s64(expected_aux, 100);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  154) =
-		expected_aux +=3D conv.aux_base;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  155)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  156) =
-		KUNIT_ASSERT_EQ(test, aux, expected_aux);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  157)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  158) =
-		if (abs(mono - conv.mono_base) <=3D TK_AUX_MONO_CONV_MAX_DELTA_NS) {
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  159) =
-			converted_aux =3D ktime_mono_to_aux(&conv, mono);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  160) =
-			AUX_MONO_CONV_EXPECT_CLOSE(test, converted_aux, aux);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  161) =
-		} else {
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  162) =
-			/* Larger values are illegal to pass. */
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  163) =
-		}
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  164)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07 @165) =
-		converted_mono =3D ktime_aux_to_mono(&conv, aux);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  166) =
-		if (abs(aux - conv.aux_base) <=3D TK_AUX_MONO_CONV_MAX_DELTA_NS) {
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  167) =
-			AUX_MONO_CONV_EXPECT_CLOSE(test, converted_mono, mono);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  168) =
-		} else {
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  169) =
-			/* Large values are clamped. */
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  170) =
-			expected_mono =3D TK_AUX_MONO_CONV_MAX_DELTA_NS;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  171) =
-			expected_mono *=3D 100;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  172) =
-			expected_mono =3D div_s64(expected_mono,
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  173) =
-						100 + params->speed_difference_percentage);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  174) =
-			expected_mono +=3D conv.mono_base;
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  175)=
-=20
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  176) =
-			AUX_MONO_CONV_EXPECT_CLOSE(test, converted_mono, expected_mono);
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  177) =
-		}
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  178) =
-	}
-933dd3b92d5ba0 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-08-07  179)=
-=20
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   18  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   19  static int dw_spi_g2_mmio_probe(struct platform_device *pdev)
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   20  {
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   21  	struct device *dev = &pdev->dev;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   22  	struct dw_spi_g2_mmio *dwsmmio;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   23  	struct dw_spi_g2 *dws;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   24  	struct resource *mem;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   25  	struct spi_controller *ctlr;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   26  	u32 num_cs = DW_SPI_G2_MAX_CS;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   27  	int irq, i;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   28  	int ret;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   29  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   30  	ctlr = devm_spi_alloc_host(dev, sizeof(*dwsmmio));
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   31  	if (!ctlr)
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   32  		return -ENOMEM;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   33  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   34  	platform_set_drvdata(pdev, ctlr);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   35  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   36  	dwsmmio = spi_controller_get_devdata(ctlr);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   37  	dws = &dwsmmio->dws;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   38  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   39  	dws->dev = dev;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   40  	dws->ctlr = ctlr;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   41  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   42  	/* MMIO */
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   43  	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   44  	dws->regs = devm_ioremap_resource(dev, mem);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   45  	if (IS_ERR(dws->regs))
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   46  		return PTR_ERR(dws->regs);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   47  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   48  	/* clocks */
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   49  	dwsmmio->clk = devm_clk_get_enabled(dev, NULL);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   50  	if (IS_ERR(dwsmmio->clk))
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   51  		return PTR_ERR(dwsmmio->clk);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   52  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   53  	dwsmmio->pclk = devm_clk_get_optional_enabled(dev, "pclk");
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   54  	if (IS_ERR(dwsmmio->pclk))
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   55  		return PTR_ERR(dwsmmio->pclk);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   56  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   57  	dws->clk_rate = clk_get_rate(dwsmmio->clk);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   58  	dev_dbg(dev, "SSI clock rate = %u Hz\n", dws->clk_rate);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   59  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   60  	/* Reset control (shared: multiple IPs may use same reset line) */
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   61  	dwsmmio->rstc = devm_reset_control_get_optional_shared_deasserted(dev, NULL);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   62  	if (IS_ERR(dwsmmio->rstc))
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   63  		return PTR_ERR(dwsmmio->rstc);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   64  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   65  	device_property_read_u32(dev, "num-cs", &num_cs);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   66  	if (num_cs < 1 || num_cs > DW_SPI_G2_MAX_CS)
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   67  		return dev_err_probe(dev, -EINVAL, "invalid num-cs %u (1..%u)\n",
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   68  				     num_cs, DW_SPI_G2_MAX_CS);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   69  	ctlr->num_chipselect = num_cs;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   70  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   71  	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, 0);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   72  	dw_spi_g2_writel(dws->regs, DW_SPI_G2_DEDICATED_CS_EN,
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   73  			 GENMASK(ctlr->num_chipselect - 1, 0));
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   74  	dw_spi_g2_enable(dws, false);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   75  	dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   76  	/* Clear all interrupts by writing 1s to defined ICR bits */
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   77  	dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   78  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   79  	/*
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   80  	 * Latch the static controller identity once. VERSION_ID and
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   81  	 * HW_CAPABILITIES are read-only and never change at runtime.
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   82  	 */
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   83  	dws->version_id = dw_spi_g2_readl(dws->regs, DW_SPI_G2_VERSION_ID);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   84  	dws->hw_caps = dw_spi_g2_readl(dws->regs, DW_SPI_G2_HW_CAPABILITIES);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   85  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   86  	dev_dbg(dws->dev, "VERSION_ID = 0x%08x\n", dws->version_id);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   87  	dev_dbg(dws->dev, "HW_CAPS = 0x%08x\n", dws->hw_caps);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   88  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   89  	dws->max_freq = clk_get_rate(dwsmmio->clk);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   90  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   91  	/* SPI Controller Setup */
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   92  	ctlr->dev.of_node = pdev->dev.of_node;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   93  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   94  	spi_controller_set_devdata(ctlr, dws);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   95  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   96  	/* core init */
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   97  	ret = dw_spi_g2_init(dws);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   98  	if (ret)
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07   99  		return ret;
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  100  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  101  	/*
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  102  	 * The IP has a combined interrupt output and four per-source
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  103  	 * outputs (ssi_rxf_intr, ssi_txe_intr, ssi_txaf_intr,
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  104  	 * spi_wr_status_fail_intr). DT either omits interrupt-names for
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  105  	 * the combined line, or lists all four names in that fixed order.
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  106  	 * The handler always decodes ISR centrally.
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  107  	 */
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  108  	if (device_property_present(dev, "interrupt-names")) {
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  109  		static const char * const irq_names[] = {
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  110  			"rxf", "txe", "txaf", "wsf",
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  111  		};
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  112  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  113  		for (i = 0; i < ARRAY_SIZE(irq_names); i++) {
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  114  			irq = platform_get_irq_byname(pdev, irq_names[i]);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  115  			if (irq < 0)
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  116  				return dev_err_probe(dev, irq,
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  117  						     "failed to get IRQ %s\n",
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  118  						     irq_names[i]);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  119  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07 @120  			ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  121  					       dev_name(dev), dws);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  122  			if (ret)
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  123  				return dev_err_probe(dev, ret,
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  124  						     "failed to request IRQ %s\n",
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  125  						     irq_names[i]);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  126  		}
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  127  	} else {
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  128  		irq = platform_get_irq(pdev, 0);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  129  		if (irq < 0)
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  130  			return dev_err_probe(dev, irq,
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  131  					     "no interrupt specified\n");
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  132  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  133  		ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  134  				       dev_name(dev), dws);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  135  		if (ret)
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  136  			return dev_err_probe(dev, ret,
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  137  					     "failed to request IRQ 0\n");
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  138  	}
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  139  
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  140  	return devm_spi_register_controller(dev, ctlr);
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  141  }
+7f7e954ee2ce710 Prakriti Sharma 2026-12-07  142  
 
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
