@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834335;
-	b=fwQT57Rev7Wjs14Dei944EIXqcNMURtdoVUSqMUWAYj/oJn4aPeQ9FGUvMn35MTaW5Tm
-	 YG21yq8pSxPlBrjpeyyLGHhhoRGPKgm5OKiRi4SRgEXkacQrhytMHt005tL4NF4aWm1eR
-	 GtofREc2uByhKy2L5ZtpDmuR6QkOPbvnEpwsvZhqKVM7UNxDAlq5TuDAif/S5SzMfsNwn
-	 RV1ynFemlFJnZppmem2cp462WgjUqRK4vvRt1bvC4RnxM/KS1/3DhvOXBG2A4Nry5wwri
-	 /xTlsm5tE5480wQA6il0p6Xdd5mdwVz/aqj5kr22pJO1GPLxdKJUdoWsIzft9B8hXaQ==
+	t=1796838058;
+	b=xPLXJfNDCYI/caFrRJEQgkHzZMRHTMXoYuy3ElphGSfXeaBhg3ld4jOXx9tdFnnJVph4
+	 uYsjpT2cPh2j8DliW5ps9nMObgGpYtjLWlXZAOhYx4WCCMeMAOQBmxTVEOBu7CMsYpVMz
+	 HqNCm0IKl5nl51wpZI5qD1M8YeDTh13KZ412UYo3v6OhwwXDGJr26Zo4d30Ru4yIYiZt4
+	 ZBMypLwkkC238kYctvIba3e+pG74ODnmKAUuSwZD5M4qtwpNqJCROpdHD6kWE60CWjOFT
+	 mauy1ewaqdZYVG7wFzBDRhOV6TYWtYSdfbWi4mdhZsQUEH8dUZO9BJZiStIcSSu++NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838058;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=hU4A9N/s26pYCZVzlhCl7zhnOg6GMHBPueK79COiPNc=;
-	b=AqTpKmqOmNKduHhT16pwuggIhG9315tN+JHtEDEBtAuuzP0GmtNcT6E/8Il73SVodTHs
-	 4N6I75m+2iAYF+HqEPBw0u4YLINASGXu2ZJmgQIXcqcKvnYCYxRYJamBuoYX3luN/nhwR
-	 wWohDc1Be+kD6jwlDTrFaAi7IzD5dCmteihEdBByCmVkTNQYa58fWDwZgS97rvcuM7NKB
-	 ew5Z5DAS0Tj+wEDz/v001PGpKOK8H+gMpsnmO7U6pCe4xVdbPP0OpsWBbcc44MpDKYzwP
-	 h7rFNWbXAb3HU8JH38VvjTSw+uSTvLPqX9FR9prdgBq+0FTxQtZs0QFnteC7O212q8Q==
+	bh=Chc5wX6u7Y+T7kFvbqa1zWd5GItO4THVdXuiMw/16/A=;
+	b=QE5Nh6d66KFDWkDg2Y4V3rinXnKLxLROJtsYlsXQv8k8kUnR6yXtcWn1bbtDDlwsKSx3
+	 hvhNLkwhjNJqOqL6wiPs3tbaHxAy1R3OlSakDxqcXICBPco0Nact7dBwFjcxON89VXG/n
+	 ZwGOSnCElYc9837VSurUp9bSzIhLqMsXxlElSQaKJyYCmHYYkliwZ5J5wlBD5nqDluYVv
+	 pDKb8KYa7lv68URw3Xy94u9jTkC+38yM5GuvqStgBifCusRtH3tt7gR628DetIC5Z1uUs
+	 KFsHcZbtZEpaaZ//VMjeL/NZdBCyTNtog2/vppvNp8TIvtpjm/XtOSahV/JBjmI9SrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fdAO7iEW;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E18xD5BT;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C742606A6BB
-	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 16:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C742606A6BB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0DE606A31D
+	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 17:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F0DE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fdAO7iEW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E18xD5BT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796834335; x=1828370335;
+  t=1796838058; x=1828374058;
   h=date:from:to:cc:subject:message-id;
-  bh=hU4A9N/s26pYCZVzlhCl7zhnOg6GMHBPueK79COiPNc=;
-  b=fdAO7iEWfGmZHExm+NIXFfRLwOX1Kce6uVI7GraKi2U4hN/7cgiEET4O
-   0OJWcqy5sV76810SMhx6qfWcrXhGmwtHkZj9H/3qr1RrwFcU+RpBxbqxR
-   3tW+r78lFTORDDhi/SAUX3Wqgf59YIOprv52XQS0m8YLDA9m9SxTmjaGR
-   Sn7Vwnpl3L5yOgwGoJfAk3lJolVlc/8ZB3YmNeJ2XtvRMla4Jy7g0UGT7
-   0DCIKopVYoKD12hyKRBVITO//f1SH0s0X4Ir1E/h61zElWAiHD/SwDSjl
-   tJeAXzee9DYJy5uDJetYYL3TKmufkvXWxK/qC+0XiFhQL4V3mmym3HO/h
-   w==;
-X-CSE-ConnectionGUID: iw1crzwwQOGGkUgZq23BIQ==
-X-CSE-MsgGUID: 5HF+0lw8SfCsFWRTLr3wZw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5830551"
+  bh=Chc5wX6u7Y+T7kFvbqa1zWd5GItO4THVdXuiMw/16/A=;
+  b=E18xD5BTa1DpmFquvNF7rxxB1BLGyadHvW5Ql41WmyBmKPytT3Gfsh7J
+   1ZE4zU8rfNu/+CSrL/BW+nz0CNfzpmNLLoNUVW+Iv4RYvsuSZmM01Nn+/
+   ZQK0sWZ0i/EdY2xUBlx+VBqUDjIShw4idkCXcgXsP7NQU408PvKyP+85r
+   2xq8tkjv1YOOs6plxCqICr2lhMLJBXtPdnQ8v63WJ9mIKu9tTw5L8FhYG
+   9yzF1gAXEDy6i+aMeD2paJZTtiLHqL7dk2c1c3XE3B4K97AJi7YxvOo3M
+   0HA0kVd5nsl0eg/7640HarZpSbl5rj+h5AKb04x1WVrvN6ZGxSKKUxl7l
+   A==;
+X-CSE-ConnectionGUID: W3QDfDijQbWu/qlrTlpvzw==
+X-CSE-MsgGUID: EhGffsbWQk6JP02addmXRA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5831474"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5830551"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 08:38:55 -0800
-X-CSE-ConnectionGUID: g6cQj3zoSCyNoIFTjKIcmA==
-X-CSE-MsgGUID: 3kR3Nv5nS9GGY9Wpg6bZAQ==
+   d="scan'208";a="5831474"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 09:40:56 -0800
+X-CSE-ConnectionGUID: wsCL99KiRU6P+v9w8+J+0A==
+X-CSE-MsgGUID: Wd3cZwFXTnaNJGy+kQscbg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15205882"
+   d="scan'208";a="15352710"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 09 Dec 2026 08:38:53 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 09 Dec 2026 09:40:54 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbKgt-000000001HX-0VGa;
-	Wed, 09 Dec 2026 16:38:51 +0000
-Date: Wed, 09 Dec 2026 17:38:39 +0100
+	id 1xbLeu-000000001Il-1QOS;
+	Wed, 09 Dec 2026 17:40:52 +0000
+Date: Wed, 09 Dec 2026 18:40:23 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [android-common:android13-5.10 19/19]
- mm/damon/core.c:973:5-33: opportunity for str_high_low(metric > scheme ->
- wmarks . high)
-Message-ID: <20261209173246.L3WjzyRj-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: [jirislaby:next_master 117/240] drivers/hid/hid-steam.c:557
+ steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__794'
+Message-ID: <20261209183150.8zkOSzY5-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,64 +80,99 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
+
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: cros-kernel-buildreports@googlegroups.com
+TO: Alexei Starovoitov <ast@kernel.org>
+CC: Mark Brown <broonie@kernel.org>
 
-tree:   https://android.googlesource.com/kernel/common android13-5.10
-head:   58f4c30edef95aad1bff97b91c8d9a1e4f6ffdfa
-commit: 62bd89b42a99fc89a121d5f508b680e4b822ee5e [19/19] UPSTREAM: mm/damon/schemes: activate schemes based on a watermarks mechanism
-:::::: branch date: 30 hours ago
-:::::: commit date: 4 years, 8 months ago
-config: arm-randconfig-r2100-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209173246.L3WjzyRj-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 3cb38473490d04b67dbc30c247b6a0836bb0682a)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/jirislaby/linux.git next_master
+head:   065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+commit: 0a10b1ff1f3b1c78f55cc26bd830382138af9cf9 [117/240] Merge branch 'for-next' of https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git
+:::::: branch date: 2 days ago
+:::::: commit date: 2 days ago
+config: x86_64-randconfig-2200-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209183150.8zkOSzY5-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261209173246.L3WjzyRj-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261209183150.8zkOSzY5-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> mm/damon/core.c:973:5-33: opportunity for str_high_low(metric > scheme -> wmarks . high)
+smatch warnings:
+drivers/hid/hid-steam.c:557 steam_send_report_id() warn: check sign expansion for '__UNIQUE_ID_x__794'
 
-vim +973 mm/damon/core.c
+vim +/__UNIQUE_ID_x__794 +557 drivers/hid/hid-steam.c
 
-62bd89b42a99fc89 SeongJae Park 2021-11-05  955  
-62bd89b42a99fc89 SeongJae Park 2021-11-05  956  /*
-62bd89b42a99fc89 SeongJae Park 2021-11-05  957   * Returns zero if the scheme is active.  Else, returns time to wait for next
-62bd89b42a99fc89 SeongJae Park 2021-11-05  958   * watermark check in micro-seconds.
-62bd89b42a99fc89 SeongJae Park 2021-11-05  959   */
-62bd89b42a99fc89 SeongJae Park 2021-11-05  960  static unsigned long damos_wmark_wait_us(struct damos *scheme)
-62bd89b42a99fc89 SeongJae Park 2021-11-05  961  {
-62bd89b42a99fc89 SeongJae Park 2021-11-05  962  	unsigned long metric;
-62bd89b42a99fc89 SeongJae Park 2021-11-05  963  
-62bd89b42a99fc89 SeongJae Park 2021-11-05  964  	if (scheme->wmarks.metric == DAMOS_WMARK_NONE)
-62bd89b42a99fc89 SeongJae Park 2021-11-05  965  		return 0;
-62bd89b42a99fc89 SeongJae Park 2021-11-05  966  
-62bd89b42a99fc89 SeongJae Park 2021-11-05  967  	metric = damos_wmark_metric_value(scheme->wmarks.metric);
-62bd89b42a99fc89 SeongJae Park 2021-11-05  968  	/* higher than high watermark or lower than low watermark */
-62bd89b42a99fc89 SeongJae Park 2021-11-05  969  	if (metric > scheme->wmarks.high || scheme->wmarks.low > metric) {
-62bd89b42a99fc89 SeongJae Park 2021-11-05  970  		if (scheme->wmarks.activated)
-62bd89b42a99fc89 SeongJae Park 2021-11-05  971  			pr_debug("inactivate a scheme (%d) for %s wmark\n",
-62bd89b42a99fc89 SeongJae Park 2021-11-05  972  					scheme->action,
-62bd89b42a99fc89 SeongJae Park 2021-11-05 @973  					metric > scheme->wmarks.high ?
-62bd89b42a99fc89 SeongJae Park 2021-11-05  974  					"high" : "low");
-62bd89b42a99fc89 SeongJae Park 2021-11-05  975  		scheme->wmarks.activated = false;
-62bd89b42a99fc89 SeongJae Park 2021-11-05  976  		return scheme->wmarks.interval;
-62bd89b42a99fc89 SeongJae Park 2021-11-05  977  	}
-62bd89b42a99fc89 SeongJae Park 2021-11-05  978  
-62bd89b42a99fc89 SeongJae Park 2021-11-05  979  	/* inactive and higher than middle watermark */
-62bd89b42a99fc89 SeongJae Park 2021-11-05  980  	if ((scheme->wmarks.high >= metric && metric >= scheme->wmarks.mid) &&
-62bd89b42a99fc89 SeongJae Park 2021-11-05  981  			!scheme->wmarks.activated)
-62bd89b42a99fc89 SeongJae Park 2021-11-05  982  		return scheme->wmarks.interval;
-62bd89b42a99fc89 SeongJae Park 2021-11-05  983  
-62bd89b42a99fc89 SeongJae Park 2021-11-05  984  	if (!scheme->wmarks.activated)
-62bd89b42a99fc89 SeongJae Park 2021-11-05  985  		pr_debug("activate a scheme (%d)\n", scheme->action);
-62bd89b42a99fc89 SeongJae Park 2021-11-05  986  	scheme->wmarks.activated = true;
-62bd89b42a99fc89 SeongJae Park 2021-11-05  987  	return 0;
-62bd89b42a99fc89 SeongJae Park 2021-11-05  988  }
-62bd89b42a99fc89 SeongJae Park 2021-11-05  989  
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  516  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  517  static int steam_send_report_id(struct steam_device *steam,
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  518  		u8 *cmd, int size, u8 report_id)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  519  {
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  520  	struct hid_report *r;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  521  	u8 *buf;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  522  	unsigned int retries = 50;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  523  	int ret;
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  524  	u32 len;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  525  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  526  	r = steam->hdev->report_enum[HID_FEATURE_REPORT].report_id_hash[report_id];
+cd11d1a6114bd4 Lee Jones           2022-07-08  527  	if (!r) {
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  528  		hid_err(steam->hdev, "No HID_FEATURE_REPORT present for ID %u\n", report_id);
+cd11d1a6114bd4 Lee Jones           2022-07-08  529  		return -EINVAL;
+cd11d1a6114bd4 Lee Jones           2022-07-08  530  	}
+cd11d1a6114bd4 Lee Jones           2022-07-08  531  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  532  	len = hid_report_len(r);
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  533  	if (len < 64)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  534  		return -EINVAL;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  535  
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  536  	buf = hid_alloc_report_buf(r, GFP_KERNEL);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  537  	if (!buf)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  538  		return -ENOMEM;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  539  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  540  	/* The report ID is always consistent */
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  541  	buf[0] = report_id;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  542  	memcpy(buf + 1, cmd, size);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  543  
+de435b770cd949 Vicki Pfau          2026-07-29  544  	hid_dbg(steam->hdev, "Sending report %*ph\n", size, cmd);
+de435b770cd949 Vicki Pfau          2026-07-29  545  
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  546  	if (!(steam->quirks & STEAM_QUIRK_IBEX))
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  547  		len += 1;
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  548  
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  549  	/*
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  550  	 * Sometimes the wireless controller fails with EPIPE
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  551  	 * when sending a feature report.
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  552  	 * Doing a HID_REQ_SET_REPORT and waiting for a while
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  553  	 * seems to fix that.
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  554  	 */
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  555  	do {
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11  556  		ret = hid_hw_raw_request(steam->hdev, report_id,
+0a80b4e8ec6a6e Vicki Pfau          2026-08-11 @557  				buf, max(size + 1, len),
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  558  				HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  559  		if (ret != -EPIPE)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  560  			break;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  561  		msleep(20);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  562  	} while (--retries);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  563  
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  564  	kfree(buf);
+cfa66cba6d02ff Vicki Pfau          2026-08-11  565  	/*
+cfa66cba6d02ff Vicki Pfau          2026-08-11  566  	 * Don't log if the failure is -ENODEV, as this
+cfa66cba6d02ff Vicki Pfau          2026-08-11  567  	 * can happen normally on disconnect.
+cfa66cba6d02ff Vicki Pfau          2026-08-11  568  	 */
+cfa66cba6d02ff Vicki Pfau          2026-08-11  569  	if (ret < 0 && ret != -ENODEV)
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  570  		hid_err(steam->hdev, "%s: error %d (%*ph)\n", __func__,
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  571  				ret, size, cmd);
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  572  	return ret;
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  573  }
+c164d6abf3841f Rodrigo Rivas Costa 2018-04-16  574  
+
+:::::: The code at line 557 was first introduced by commit
+:::::: 0a80b4e8ec6a6e40937c7abdf8fb2ebe6cc7c1e5 HID: steam: Initial 2026 Steam Controller support
+
+:::::: TO: Vicki Pfau <vi@endrift.com>
+:::::: CC: Jiri Kosina <jkosina@suse.com>
 
 -- 
 0-DAY CI Kernel Test Service
