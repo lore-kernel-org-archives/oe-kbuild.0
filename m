@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784932;
-	b=vf6brpcHFAhaMLs6pgxQSmAwvU70ciYILCgoXNWw56QEimnA0pZzBTqNz8f4G1tfquBk
-	 mWIePw5S0kmp21bfYjkHs9XfH3+bZXj0xeLrsdRzZsnWUFW5eFhhwBRvzCNtPX2s1kAi7
-	 U6nloCEhLlEjHTLpQ6p1bljLdCednN03xZM6wKJl/z+NLNfrSeaUMkfZCztjFZ+pYweSA
-	 jCH8UlK3Jp/k8uCRmmAZI11B9zQ55D3gv7u1XOLWcBBEDKRmr0j6getW12JAKW1EQ3rK1
-	 u5ohSPC9y3Qb5QO40U/48tcoDWacZFbKTVFlJHuNN7vHTgev8KhEiq8HOyYHKLL604A==
+	t=1796791655;
+	b=VgzUuN9YRRfJQ40wJLJrYEr7jsrERCRDASANSaBKAoGJ+HzKe46WVplJw0yswunycMyT
+	 oAhDkAW/OGwgQmUBA+qsLbb/yVlByv/jK5biEj7DdONChLI29dTrq2YrmLzbIVN1VuJin
+	 0nQ9J/3lun8eqlLhP2s0D6Av8+pVevCoRACXOdwgRC4RfB7HcY1xkCJUno3WrAKWWj8Ct
+	 H3Rf32TAKDVerLXxGeWZ1D+ZxXskzujut4gv0XqKI0OXQYGk9d4q7wc6t23O0C8vYBHE4
+	 5YkTe5K4+FUvGOJXC1UUgRNjj2+L8j4DQdKNcgJ6EX9l9XYywFWlUps2msGgnlImzVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791655;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=ByFMDKn/aN6XuS1xyPVR5LX7Gs5WD4iDEKWIF1mC1eo=;
-	b=ebc8DwW12TErvpTmG3k7/B7Jqkue88gsCLP78ySHh+S0Rr0t/PFtLSEpILRi79ALbNXT
-	 bS9UPRuw8Vz59licR0vkm3KCdo36vJ3TNbxYsjzQwEgrlNL8kaZph2JmuMRaccWTQAIzy
-	 dGu2HCaZ8ekTr6HJ6lYg5Xh+d/UnAk6JqvCPqLELfHJNJqGRSUNM44oZWL2aehLLSVB98
-	 6XatpvDDMC5QnACnUWnGKiDGmistQHK+ZV4xmrPvVSy0+iiIYYscmwPmVcmPPgdm0E1KU
-	 MdfepTVbd7++Ci0+k022wR7fYyCVsUE3inJKzI31M3h1mzznHHdl5YHfmxtaTQTx1Ww==
+	bh=2gWNNkOo7ivUwMGm0ZvBYS2GD5br6TyJcCpxTPQ0GlE=;
+	b=OlyVbkFk523YhgGZvn/DATyxoy6ioxyXpKDrBoqT8xPRBo2XI89rnazPGSCI8cxDarY3
+	 tAJN3IA4eHzhyS9xs1QjqNeXNR0AQ1E6jIrA9b/B4lqSvPPUAfm4BJJtIgrS+aGubJZD8
+	 uwGnzhKCKAh7EQzDNR0Yyt14hCGzUvaGEFbllREx9QvQPXg4YLmTyoCr1JLEDQDW+lCQQ
+	 SGQTaK+UH5+dG26gxzAmd1ZM2MExGCmce0U34Lv/KIJo5WtmnfPMY+35XckF9YwopurKr
+	 pwJMxUTg4/8bGxhYwZuvLllgvKs3rIckcNNmiFrl4NyEDpdjG2oDSRsdF/2r76YbcXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NYeTOHYV;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NIDI2Q3G;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D89606A320
-	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 02:55:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D89606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4D9606A31D
+	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 04:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD4D9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NYeTOHYV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NIDI2Q3G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796784934; x=1828320934;
+  t=1796791654; x=1828327654;
   h=date:from:to:cc:subject:message-id;
-  bh=ByFMDKn/aN6XuS1xyPVR5LX7Gs5WD4iDEKWIF1mC1eo=;
-  b=NYeTOHYVQx5fnGfcFKtFm1N8sEaeDeVxvrpT5knBrqS5UuOpCOWpVukK
-   hdx0q+ackcDigxl/33l4T71fno/7HVIc3WbrdxTj9yHeBWRIGrBlX0YuL
-   kE3pMgcg0OD5+hb6CbJSEdQU8VvGrsS6+QJ6Y8675TTCoq8tVaOaLEax8
-   FxbeemBJ8pblwbeA+QwboULfNO0V70xW0ZY7h+IK/eN0o7Y3SA/evy2NN
-   2f0RG4FL93zqc0Tx/gUuaFlGBjX+bEURX7Vlv2xCRUXm/V8iptEEn/ja5
-   76OwWF/zAJkZOCJuWlgE5n3EsQdx5+29mheV+StGCo8A2t9oqJPmAVb53
-   Q==;
-X-CSE-ConnectionGUID: 9OwQG7oLTCC+ajmKJLUjYw==
-X-CSE-MsgGUID: kFUZkTHaT3SEP/pWKnGTBg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5634311"
+  bh=2gWNNkOo7ivUwMGm0ZvBYS2GD5br6TyJcCpxTPQ0GlE=;
+  b=NIDI2Q3GmoJE+MkmQKOZ5xWL2GRRYwl/vFp/81hyc/yTQR56QBUmvaZh
+   wHnnGwNkLRW2jD/BC+s1pYNv/Gfe6LTWc/1TsMdCQRYOP6OJUN7NgyHmb
+   f1hstaWqJQrhu+jm/iooOXrrqAEt3ZanOaxkkL2YhJBUzkMI1GxzlCw4b
+   oaIf2vdxL9Tq9rHUh5qBK8vOY+YcfeJXLAQPoE8T7+S1HkpRnv+sVTzgh
+   5nY3RaTWYr+1CQU9sJaz5gZ/v3tIc9QfNwBm6dukMnLyohGkAfU8fT78c
+   lUOf2OpA1jsdjYRiaW/sUPFSXDs5PLrCpt+Ki5Wda0s1h4fRAvf9v8cq6
+   A==;
+X-CSE-ConnectionGUID: 2IQgi0JtSsOY9gQgcWhPFg==
+X-CSE-MsgGUID: xg6upBzWSTGHyCyIDauTFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5730661"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5634311"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 18:55:34 -0800
-X-CSE-ConnectionGUID: 0K4iLe84SgePHZgMtKPN+w==
-X-CSE-MsgGUID: sBUggx+wTdqf4s5G2VAWxQ==
+   d="scan'208";a="5730661"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:47:34 -0800
+X-CSE-ConnectionGUID: sgr3Of3DTsqoL+XoW/1Crg==
+X-CSE-MsgGUID: Mk8+Ws6wSR+twSUBCSOoGA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15267991"
+   d="scan'208";a="15669557"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 08 Dec 2026 18:55:31 -0800
+  by orviesa009.jf.intel.com with ESMTP; 08 Dec 2026 20:47:33 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xb7q4-0000000019T-28cD;
-	Wed, 09 Dec 2026 02:55:28 +0000
-Date: Wed, 09 Dec 2026 03:55:14 +0100
+	id 1xb9aV-000000001BD-1vDu;
+	Wed, 09 Dec 2026 04:47:31 +0000
+Date: Wed, 09 Dec 2026 05:47:23 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [rockchip:v7.5-armsoc/dts64 128/138]
- arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dtb:
- /soc/i2c@2ac90000/fuel-gauge@64: failed to match any schema with compatible:
- ['cellwise,cw2217']
-Message-ID: <20261209035146.LLybDJJ9-lkp@intel.com>
+Subject: [chrome-os:chromeos-5.4 37/37] make[3]: *** No rule to make
+ target 'libbpf.a'.  Stop.
+Message-ID: <20261209054522.6vLLQ89z-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -83,34 +81,63 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "low confidence bisect report"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-arm-kernel@lists.infradead.org
-CC: linux-rockchip@lists.infradead.org
-TO: Chris Morgan <macromorgan@hotmail.com>
-CC: Heiko Stuebner <heiko@sntech.de>
+TO: cros-kernel-buildreports@googlegroups.com
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git v7.5-armsoc/dts64
-head:   3130811628a9e030116ea98c9802da48f3a0ba19
-commit: 89e4c72e8bb2074b71d030320aeb9c24705453b3 [128/138] arm64: dts: rockchip: Add Battery Gauge to Anbernic Vita-Pro
-:::::: branch date: 5 hours ago
-:::::: commit date: 15 hours ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261209/20261209035146.LLybDJJ9-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209035146.LLybDJJ9-lkp@intel.com/reproduce)
+tree:   https://chromium.googlesource.com/chromiumos/third_party/kernel chromeos-5.4
+head:   f153eb0ad2b2d52b911a72f49ca62c56a72dddad
+commit: e9c809ddbf9b90cdd5631b0014146ba77e965056 [37/37] BACKPORT: tools build: Correct bpf fixdep dependencies
+:::::: branch date: 10 hours ago
+:::::: commit date: 10 hours ago
+config: x86_64-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261209/20261209054522.6vLLQ89z-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209054522.6vLLQ89z-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261209035146.LLybDJJ9-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261209054522.6vLLQ89z-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dtb: /soc/dfi@2a000000: failed to match any schema with compatible: ['rockchip,rk3576-dfi']
->> arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dtb: /soc/i2c@2ac90000/fuel-gauge@64: failed to match any schema with compatible: ['cellwise,cw2217']
+All errors (new ones prefixed by >>):
+
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/const.h' differs from latest version at 'include/uapi/linux/const.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/drm/drm.h' differs from latest version at 'include/uapi/drm/drm.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/drm/i915_drm.h' differs from latest version at 'include/uapi/drm/i915_drm.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/fcntl.h' differs from latest version at 'include/uapi/linux/fcntl.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/fscrypt.h' differs from latest version at 'include/uapi/linux/fscrypt.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/kvm.h' differs from latest version at 'include/uapi/linux/kvm.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/in.h' differs from latest version at 'include/uapi/linux/in.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/mount.h' differs from latest version at 'include/uapi/linux/mount.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/perf_event.h' differs from latest version at 'include/uapi/linux/perf_event.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/prctl.h' differs from latest version at 'include/uapi/linux/prctl.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/sched.h' differs from latest version at 'include/uapi/linux/sched.h'
+   Warning: Kernel ABI header at 'tools/include/uapi/sound/asound.h' differs from latest version at 'include/uapi/sound/asound.h'
+   Warning: Kernel ABI header at 'tools/include/linux/bits.h' differs from latest version at 'include/linux/bits.h'
+   Warning: Kernel ABI header at 'tools/include/linux/const.h' differs from latest version at 'include/linux/const.h'
+   Warning: Kernel ABI header at 'tools/arch/x86/include/asm/disabled-features.h' differs from latest version at 'arch/x86/include/asm/disabled-features.h'
+   Warning: Kernel ABI header at 'tools/arch/x86/include/asm/required-features.h' differs from latest version at 'arch/x86/include/asm/required-features.h'
+   Warning: Kernel ABI header at 'tools/arch/x86/include/asm/cpufeatures.h' differs from latest version at 'arch/x86/include/asm/cpufeatures.h'
+   Warning: Kernel ABI header at 'tools/arch/x86/include/uapi/asm/unistd.h' differs from latest version at 'arch/x86/include/uapi/asm/unistd.h'
+   Warning: Kernel ABI header at 'tools/arch/arm/include/uapi/asm/kvm.h' differs from latest version at 'arch/arm/include/uapi/asm/kvm.h'
+   Warning: Kernel ABI header at 'tools/arch/arm64/include/uapi/asm/kvm.h' differs from latest version at 'arch/arm64/include/uapi/asm/kvm.h'
+   Warning: Kernel ABI header at 'tools/arch/powerpc/include/uapi/asm/errno.h' differs from latest version at 'arch/powerpc/include/uapi/asm/errno.h'
+   Warning: Kernel ABI header at 'tools/include/linux/coresight-pmu.h' differs from latest version at 'include/linux/coresight-pmu.h'
+   Warning: Kernel ABI header at 'tools/arch/x86/lib/memcpy_64.S' differs from latest version at 'arch/x86/lib/memcpy_64.S'
+   Warning: Kernel ABI header at 'tools/arch/x86/lib/memset_64.S' differs from latest version at 'arch/x86/lib/memset_64.S'
+   Warning: Kernel ABI header at 'tools/include/uapi/linux/mman.h' differs from latest version at 'include/uapi/linux/mman.h'
+   sh: 1: command: Illegal option -c
+   Makefile.config:552: No libunwind found. Please install libunwind-dev[el] >= 1.1 and/or set LIBUNWIND_DIR
+   Makefile.config:677: GTK2 not found, disables GTK2 support. Please install gtk2-devel or libgtk2.0-dev
+   Makefile.config:734: No python interpreter was found: disables Python support - please install python-devel/python-dev
+>> make[3]: *** No rule to make target 'libbpf.a'.  Stop.
+   make[2]: *** [Makefile.perf:753: tools/lib/bpf/libbpf.a] Error 2
+   make[2]: *** Waiting for unfinished jobs....
+     PERF_VERSION = 5.4.302.ge9c809ddbf9b
+   make[1]: *** [Makefile.perf:217: sub-make] Error 2
 
 -- 
 0-DAY CI Kernel Test Service
