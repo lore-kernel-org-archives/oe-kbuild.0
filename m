@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845439;
-	b=ld9NNCvVAaYWQkLK0RuUnUdvSUGhOBOG4IO8GxO819hIyRP2xOk/cAjMtzBa1bKzPeQU
-	 51lbwYWqj8H5xj/7NqwjEAdwT5M96KXMIvtSQQU1KCszHobT17IqDswpr/O+Pxv6gzJNY
-	 +H3hljJf9wrCqLwr6xlAtUor6y1K5AworWfpbwJyzQepgRX9ry0Ef9IcYtHr2ZYHkR2G3
-	 /LRLERAuAEYsr1g5oH1xu1jOlCNcFK79ZlOZlKVBMoHGzo9YAgZZ6ZpBAu5+1nQc0ehxR
-	 8L0gjI1AZz86wXAFyoy8BqUAkedesxer4K9wzJ+3/gjrtQfu8CBF1L1YH4eIuo5fVkA==
+	t=1796848207;
+	b=ielHx5z3jSv+dDhQGnTZWcQNJwH6A/U0Rq5aYeCMwzSVKo5y9TS/Ao4Nx59D4Y6nO7Uz
+	 8/gdRuntPk1mC/DLoH7KwHaEqKtDUCHJDTnMAtGRW5gfoQG427Oq4IcuxqT4ugXziIMqf
+	 A3x7tY7RmdZts6jt4PFRSOXzifnFDkkNbl2V9k31vtLZ+ZYFUOUSZEl8xR1RKHQdrzdX9
+	 y3YesLovXV46is4vOZWixuWU6n2JpjpmLgobbZkoU2y00F8Dm4c6YMKjEpf94mfllU5xR
+	 CFYiwPXo2x7i83Phdl4dW2/LJm67pDaOU6pH26q/XWrwipxe3EnJbVsrl6AAlVCfYvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848207;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=19svqh0ZpuKSmnAnHsuye1YJI5bXG+MBB1bfwTRuVcI=;
-	b=RmssEqOSiGwruVDbJJdDCsrDp1Up48R38gtn34E9Q5w36FJii9Avw20JUVYhmFAwd6TM
-	 9/vUwIn5TVg/IFWMur7zangEutUXMwPAj6QjEAw+iCC/xz5vOPxRs/MkGuaOLsGv6osrT
-	 RPJV0DwJLSdsIWvUu1Sc8pNKV5cX5wg8AqxeuNLpbpUByG/Gnx4M+ibGNTzQPLdQa+PpB
-	 w+JDvqjc8yi/U3XD0aWHNpdo+xdKHhq+S7SS/6f8PNflGwBXhL3xxETBwNJh4wt+14HWx
-	 csp5gCytk5UIoO/YvAzHMMG5s3KpVAUf4BPlfeD8LWINtiaOc9SM8aOE3p9CiBIrMjA==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=SN9LCySluuY7kgX+d1wgAavPcx5JUmSYUNneloPrgI0=;
+	b=jozsTQg1xjMtNEB/MzXxIgVGLAz0Wh/piDx+mluw1jjTOTALaWMzGA40Si85ARXWKnR3
+	 3TFk8fdsJwvJ9+AtgqPrxYi5ztiP23CgPNakQ0dU3z6duYw7PKNBfc4U9VahA2mVDX+KT
+	 ZqVQQYoV6YbxrqO3WiSWIRsc47pou3sR6cyuiX0+L5OD0oDGwVwkRuFhnPAetZC9R81FP
+	 RIrMa861rMlz3AdQTLEykNB/cEn4y5uGN4QWP1swDmvajAbE6WDZrYz1i5hWPAD8LhiC/
+	 YmWMFD9xVQ5Ew2V8+1Kk5GbF72fnHejhAyGTNqE19su+7la6ybn4qxb4ONVmIPm+23Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nSYoIzfv;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BkTnr3T0;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B00606A31A
-	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 19:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B00606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05EA6606A31A
+	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 20:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05EA6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nSYoIzfv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BkTnr3T0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796845440; x=1828381440;
-  h=date:from:to:cc:subject:message-id;
-  bh=19svqh0ZpuKSmnAnHsuye1YJI5bXG+MBB1bfwTRuVcI=;
-  b=nSYoIzfvlECw+QP7uwimO0MihFfXsMeXIo8g2NuZttVSyzEkvs26nXgq
-   Z3DkZdyP3fKCmmVfKAnCv1darvf+qSBRoy/wd8r5v1H2eYL1PvuwDMk6j
-   kd6/vwBNTtx8Y57tIy1DfPn0p4EwaQ2EsTU+YIObzR1J19s/kFL9cWG6/
-   mvG+PCJ8wiMXXU3AskePYT183F6gtih2fZ69Bl0RxzSOKz71OlyZlLxne
-   pywKKAZ35aX1RMIIGezAQpCu7T+5/Nd18tRKg1xnxXbkHUxCUzTtU25dO
-   LSCdBYx4T8hVMBIiGYcF1bXJ2b02ufz+YIy4oW5hRQczf6Yu+Vv/AAfJK
-   A==;
-X-CSE-ConnectionGUID: t1XZKd2TSdmmcfpiQ0euDA==
-X-CSE-MsgGUID: 20yXm0jfQXyKvh9xZwvzZA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5832802"
+  t=1796848206; x=1828384206;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=sH/6P0lxWsIXLb7O/fHPMcPTOeIsuswFp37TCITubDw=;
+  b=BkTnr3T0yhozXobXyBfRNBca1gCW4A9EbNMmepXjppTPSzBgM6qnboyv
+   MPmDEiBrnY9i4BeU85OeGbSXp3sn35XBWYN4kodAISCjGZSS7LaQJdb+s
+   HYTE+/FipqeN60DgsXI0puqJxSN/sVMlOLShNd/epAMRVEqoWGpR0zX+M
+   Lkr1yLgDFzvrmaxIUOK440XwsXSlgMd8NTul+Ez0IsCNHDBNpz5MWziCW
+   mlVQ4uY1JuhCd2Lc/rBSZd5ITdBL15FuBr3uw4HfW0xDhLjR/7AR9ota7
+   suS4PwlYnuVjdI/MA2oJYpd2dWgIwgTB2ZtiepNqYM3fjkkH3VW2HAi2a
+   w==;
+X-CSE-ConnectionGUID: oMezt/VuQwK2cGQll/OUsQ==
+X-CSE-MsgGUID: kSVjEfSTRWKHZ8YNDUrcGQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="590890"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5832802"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 11:43:59 -0800
-X-CSE-ConnectionGUID: bK5wEPBDR26FbHQFhcODyA==
-X-CSE-MsgGUID: gVx+8IizQsSJCVQpfFQnSg==
+   d="scan'208";a="590890"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 12:30:06 -0800
+X-CSE-ConnectionGUID: tN1/SaiBT5qsccc3KgKOzQ==
+X-CSE-MsgGUID: fNeIolpgR9ueL7/ggumtUA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15151424"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 09 Dec 2026 11:43:57 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="15200689"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 09 Dec 2026 12:30:04 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbNZy-000000001K3-41Hb;
-	Wed, 09 Dec 2026 19:43:54 +0000
-Date: Wed, 09 Dec 2026 20:43:19 +0100
+	id 1xbOIc-000000003sp-0bbJ;
+	Wed, 09 Dec 2026 20:30:02 +0000
+Date: Thu, 10 Dec 2026 04:29:59 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [akpm-mm:mm-unstable 531/607] ERROR: modpost:
- __ex_table+0x14ac references non-executable section '.bss.lp8755_probe._key'
-Message-ID: <20261209204152.TUumyym7-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH] shmem: avoid materializing holes in private shmem
+ mappings
+Message-ID: <20261210042344.6tadtkhu-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,243 +78,160 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "riscv arch toolchain issue"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-CC: David Hildenbrand <david@kernel.org>
-CC: Andrew Morton <akpm@linux-foundation.org>
-CC: Linux Memory Management List <linux-mm@kvack.org>
-CC: mm-commits@vger.kernel.org
+In-Reply-To: <20261209081555.763924-1-luochunsheng@ustc.edu>
+References: <20261209081555.763924-1-luochunsheng@ustc.edu>
+TO: Chunsheng Luo <luochunsheng@ustc.edu>
+TO: Hugh Dickins <hughd@google.com>
 TO: Andrew Morton <akpm@linux-foundation.org>
 CC: Linux Memory Management List <linux-mm@kvack.org>
-CC: Chris Down <chris@chrisdown.name>
+CC: Baolin Wang <baolin.wang@linux.alibaba.com>
+CC: linux-kernel@vger.kernel.org
+CC: Chunsheng Luo <luffyluo@tencent.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
-head:   5b558f18661619f4dd9642bfbfedc8a587154260
-commit: 30f7410ac330f6b42226dc3fc0c7c7d7096462be [531/607] mm/vmscan: scope freeze writeback skip to the reclaim target
-:::::: branch date: 2 hours ago
-:::::: commit date: 15 hours ago
-config: riscv-randconfig-2003-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209204152.TUumyym7-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project c12de2b7f3394fb82adc38a205b5530419883f82)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209204152.TUumyym7-lkp@intel.com/reproduce)
+Hi Chunsheng,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on mm-core/for-next]
+[also build test ERROR on akpm-mm/mm-everything linus/master v7.4-rc6 next-20261209]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Chunsheng-Luo/shmem-avoid-materializing-holes-in-private-shmem-mappings/20261209-161555
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
+patch link:    https://lore.kernel.org/r/20261209081555.763924-1-luochunsheng%40ustc.edu
+patch subject: [PATCH] shmem: avoid materializing holes in private shmem mappings
+:::::: branch date: 12 hours ago
+:::::: commit date: 12 hours ago
+config: s390-allnoconfig (https://download.01.org/0day-ci/archive/20261210/20261210042344.6tadtkhu-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 0523313935e4b381b0fe9b4243c204f002073083)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210042344.6tadtkhu-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261209204152.TUumyym7-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261210042344.6tadtkhu-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
-ERROR: modpost: __ex_table+0x1354 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x135c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x135c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1360 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1360 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1368 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1368 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x136c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x136c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1374 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1374 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1378 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1378 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1380 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1380 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1384 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1384 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x138c (section: __ex_table) -> rz_dmac_prep_dma_memcpy.__UNIQUE_ID_ddebug_415 (section: __dyndbg)
-ERROR: modpost: __ex_table+0x138c references non-executable section '__dyndbg'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13a4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13a4 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13a8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13a8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13b0 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13b0 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13b4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13b4 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13bc (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13bc references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13c0 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13c0 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13c8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13c8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13cc (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13cc references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13d4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13d4 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13d8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13d8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13e0 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13e0 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13e4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13e4 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13ec (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13ec references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13f0 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13f0 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13f8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13f8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x13fc (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x13fc references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1404 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1404 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1408 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1408 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1410 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1410 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1414 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1414 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x141c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x141c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1420 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1420 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1428 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1428 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x142c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x142c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1434 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1434 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1438 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1438 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1440 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1440 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1444 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1444 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x144c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x144c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1450 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1450 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1458 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1458 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x145c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x145c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1464 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1464 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1468 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1468 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1470 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1470 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1474 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1474 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x147c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x147c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1480 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1480 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14a0 (section: __ex_table) -> .L.str.4 (section: .rodata.str1.1)
-ERROR: modpost: __ex_table+0x14a0 references non-executable section '.rodata.str1.1'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14a4 (section: __ex_table) -> lp8755_probe._entry_ptr (section: .printk_index)
-ERROR: modpost: __ex_table+0x14a4 references non-executable section '.printk_index'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14ac (section: __ex_table) -> lp8755_probe._key (section: .bss.lp8755_probe._key)
->> ERROR: modpost: __ex_table+0x14ac references non-executable section '.bss.lp8755_probe._key'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14b0 (section: __ex_table) -> lp8755_probe._entry_ptr.10 (section: .printk_index)
-ERROR: modpost: __ex_table+0x14b0 references non-executable section '.printk_index'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14b8 (section: __ex_table) -> lp8755_probe._entry.11 (section: .rodata.lp8755_probe._entry.11)
->> ERROR: modpost: __ex_table+0x14b8 references non-executable section '.rodata.lp8755_probe._entry.11'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14bc (section: __ex_table) -> lp8755_probe._entry.14 (section: .rodata.lp8755_probe._entry.14)
-ERROR: modpost: __ex_table+0x14bc references non-executable section '.rodata.lp8755_probe._entry.14'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14c4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14c4 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14c8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14c8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14d0 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14d0 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14d4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14d4 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14dc (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14dc references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14e0 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14e0 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14e8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14e8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14ec (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14ec references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14f4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14f4 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x14f8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x14f8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1500 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1500 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1504 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1504 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x150c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x150c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1510 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1510 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1518 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1518 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x151c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x151c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1524 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1524 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1528 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1528 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1530 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1530 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1534 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1534 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x153c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x153c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1540 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1540 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1548 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1548 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x154c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x154c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1554 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1554 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1558 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1558 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1560 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1560 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1564 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1564 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x156c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x156c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1570 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1570 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1578 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1578 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x157c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x157c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1584 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1584 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1588 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1588 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1590 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1590 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x1594 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x1594 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x159c (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x159c references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15a0 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15a0 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15a8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15a8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15ac (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15ac references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15b4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15b4 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15b8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15b8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15c0 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15c0 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15c4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15c4 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15cc (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15cc references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15d0 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15d0 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15d8 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15d8 references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15dc (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15dc references non-executable section '.debug_str'
-WARNING: modpost: vmlinux: section mismatch in reference: 0x15e4 (section: __ex_table) -> .L0  (section: .debug_str)
-ERROR: modpost: __ex_table+0x15e4 references non-executable section '.debug_str'
+>> mm/shmem.c:3082:32: error: call to undeclared function 'my_zero_pfn'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    3082 |         entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
+         |                                       ^
+   mm/shmem.c:3082:32: note: did you mean 'is_zero_pfn'?
+   include/linux/pgtable.h:2069:19: note: 'is_zero_pfn' declared here
+    2069 | static inline int is_zero_pfn(unsigned long pfn)
+         |                   ^
+>> mm/shmem.c:3095:38: error: incompatible pointer types passing 'mm_flags_t *' to parameter of type 'const volatile unsigned long *' [-Wincompatible-pointer-types]
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                                             ^~~~~~~~~~
+   include/linux/bitops.h:60:50: note: expanded from macro 'test_bit'
+      60 | #define test_bit(nr, addr)              bitop(_test_bit, nr, addr)
+         |                                                              ^~~~
+   include/linux/bitops.h:47:17: note: expanded from macro 'bitop'
+      47 |          const##op(nr, addr) : op(nr, addr))
+         |                        ^~~~
+   include/linux/compiler.h:77:42: note: expanded from macro 'unlikely'
+      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+         |                                             ^
+   include/asm-generic/bitops/generic-non-atomic.h:166:64: note: passing argument to parameter 'addr' here
+     166 | const_test_bit(unsigned long nr, const volatile unsigned long *addr)
+         |                                                                ^
+>> mm/shmem.c:3095:38: error: incompatible pointer types passing 'mm_flags_t *' to parameter of type 'const volatile unsigned long *' [-Wincompatible-pointer-types]
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                                             ^~~~~~~~~~
+   include/linux/bitops.h:60:50: note: expanded from macro 'test_bit'
+      60 | #define test_bit(nr, addr)              bitop(_test_bit, nr, addr)
+         |                                                              ^~~~
+   include/linux/bitops.h:47:32: note: expanded from macro 'bitop'
+      47 |          const##op(nr, addr) : op(nr, addr))
+         |                                       ^~~~
+   include/linux/compiler.h:77:42: note: expanded from macro 'unlikely'
+      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+         |                                             ^
+   arch/s390/include/asm/bitops.h:49:91: note: passing argument to parameter 'ptr' here
+      49 | static __always_inline bool arch_test_bit(unsigned long nr, const volatile unsigned long *ptr)
+         |                                                                                           ^
+>> mm/shmem.c:3107:6: error: call to undeclared function 'pte_marker_uffd_wp'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    3107 |             pte_marker_uffd_wp(vmf->orig_pte))
+         |             ^
+>> mm/shmem.c:3108:11: error: call to undeclared function 'pte_mkuffd_wp'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    3108 |                 entry = pte_mkuffd_wp(entry);
+         |                         ^
+   mm/shmem.c:3108:11: note: did you mean 'pte_mkuffd'?
+   include/asm-generic/pgtable_uffd.h:32:30: note: 'pte_mkuffd' declared here
+      32 | static __always_inline pte_t pte_mkuffd(pte_t pte)
+         |                              ^
+   5 errors generated.
+
+
+vim +/my_zero_pfn +3082 mm/shmem.c
+
+f0a9ad1d4d9ba3c Hugh Dickins  2023-09-29  3064  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3065  /*
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3066   * Map the shared zero page read-only for a private read fault on a hole.
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3067   * This mirrors the zero-page path in do_anonymous_page(): a hole in a
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3068   * private mapping is logically all-zeroes and must not be materialized
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3069   * into the page cache.
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3070   */
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3071  static vm_fault_t shmem_fault_zeropage(struct vm_fault *vmf)
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3072  {
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3073  	struct vm_area_struct *vma = vmf->vma;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3074  	struct mm_struct *mm = vma->vm_mm;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3075  	unsigned long addr = vmf->address;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3076  	pte_t entry;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3077  	vm_fault_t ret = 0;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3078  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3079  	if (pte_alloc(mm, vmf->pmd))
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3080  		return VM_FAULT_OOM;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3081  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09 @3082  	entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3083  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3084  	vmf->pte = pte_offset_map_lock(mm, vmf->pmd, addr, &vmf->ptl);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3085  	if (!vmf->pte)
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3086  		return VM_FAULT_NOPAGE;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3087  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3088  	if ((vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) ?
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3089  	    !pte_same(ptep_get(vmf->pte), vmf->orig_pte) :
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3090  	    !pte_none(ptep_get(vmf->pte))) {
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3091  		update_mmu_tlb(vma, addr, vmf->pte);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3092  		goto unlock;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3093  	}
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3094  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09 @3095  	if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3096  		ret = VM_FAULT_SIGBUS;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3097  	if (ret)
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3098  		goto unlock;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3099  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3100  	if (userfaultfd_missing(vma)) {
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3101  		pte_unmap_unlock(vmf->pte, vmf->ptl);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3102  		return handle_userfault(vmf, VM_UFFD_MISSING);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3103  	}
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3104  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3105  	if (userfaultfd_wp(vma) &&
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3106  	    (vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) &&
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09 @3107  	    pte_marker_uffd_wp(vmf->orig_pte))
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09 @3108  		entry = pte_mkuffd_wp(entry);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3109  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3110  	set_ptes(mm, addr, vmf->pte, entry, 1);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3111  	update_mmu_cache_range(vmf, vma, addr, vmf->pte, 1);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3112  	ret = VM_FAULT_NOPAGE;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3113  unlock:
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3114  	pte_unmap_unlock(vmf->pte, vmf->ptl);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3115  	return ret;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3116  }
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3117  
 
 -- 
 0-DAY CI Kernel Test Service
