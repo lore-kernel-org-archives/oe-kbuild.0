@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831275;
-	b=FCZyghEiGKhCkzs9X6B5tQ/ocNNoqyU8lxEWxg9cvoMwmFE5KZTpcbS+f0S8wPymB0I8
-	 fM2B6J0Jd6/yqI7nFD8Hsog16Pq2YKMgJe57TES/LyM+WwzXaWceVynQMSYmHIjdBcvmG
-	 KBfvjanNhVkqtBHq8P8Uhko2Tl3K5mlrPUak25yTNwfOGOqipMIpdvVmVW62N71bFhE9a
-	 ts4zJj5ZAnjH0CAIL2PR7Af7sQnvlfY0HFc4pPjZhEP0OvvI5KozZI9yAL49VULIJLLvV
-	 1JLOzloXjsxONDAba+uclAaM8ffKQbfwIDs4kOd5/UBmXhSmuEnza+5KFziyy+iOtSw==
+	t=1796833139;
+	b=Eqe5eQT9b6p7Ckcjb1/FKf9Cr9jZP+JppwYiqtDP9EPMu8okpNqnJx6u1Lb8dWBQhR9Q
+	 Dj0V5V70VHg5x6WS1KnCOYe5oK7wWyXQAaPtvVeJd9aq5EXT6fdCKxIIF02LydMnE8oVM
+	 xWlpfrw4hDdDtTr5YTmn4v+EvqQEzlYSSdzk517Oey2jijfmEjDP05JNdvhuK4Z8TF3l4
+	 112a1KDFW+ZucpCQdOc6YqV6YA8xuVOWWpAdWTP4+K839+soffHUCC5jg2woX5qCyr6GK
+	 GBJ06FkUQP1Ly2TGvDkpnrkguRwt1wIwK4dfKWkdTMOa2Zdowj7pw9qB+cv7qiZw9Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833139;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=ztJ+lnanqVuQmOBsyJJeSE63hIBLgfn09Cu4rKWq+ak=;
-	b=bTxciERwRz1sP4NjD9K9jen4CN1AkOLoOwpX0T1APKfA5cGBT4/lSZsWJ5NsduVVjeAH
-	 FH2YBzq7kfghGwT3nfQypXnq2XGpVxvsWr0cVnnF7eZAGV51H4yB9VGYFa9S9n0NwvC/5
-	 FqhnevZ6bsSYj+mWXwUmUDYomi4c1IQyGHJv9ryhNtR0iCc/qOwQDBTgMRmPAIkOKHl2O
-	 QidwHe27/KP3kYQpL+aG5aG4LWCrEp0rsiISvEOqt8gMGNmyZYxNz4zqY1LaHkRx4Zr3L
-	 zAM1v/LclKSFx5OPY5z2BHqTuXvd0Tql9CyGA7OBuoXd9NA5/QmgN6nWGHGArZiH0BQ==
+	bh=h9be7QUlZuWXMXAU4R3PXqc+vb6Q+sBTNSA1RruPtc4=;
+	b=F26q4J1pjg5TKw1SJlK5fPel9S2/61RDzaDennQqzZVsLFc7UF+TYloJ88dhi2x216qN
+	 SNJ/6IuPSGyZfsY4o3nRvhoGSXrfkkUqsYXJtXSqoxa6n+CiRDOOP7IjKFQcoy3k8Ukhc
+	 Yb5iy7zLbg0qSbgQmHlxRvCRnukGfNLIAKVaERI0beoM+YSg1sALky3CXxhu0nsTeyj+T
+	 7/2I6do2RcC4SnGsAB9XLm78Xfrx6wNcBAAXpE2erbxGPCfDMAwYpeQyiVdAF11Zw0/gm
+	 0idb5EYw8sF5dHr6fhcIGmSG1t/tVeR0QU8Yj4nk1vaQmSyAfhtHxWML4OCeg5pPOVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcFXyJFH;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Ng0Z/oTe";
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A1D606A32F
-	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 15:47:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12A1D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5077606A31D
+	for <oe-kbuild@lists.linux.dev>; Wed,  9 Dec 2026 16:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5077606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcFXyJFH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ng0Z/oTe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796831275; x=1828367275;
+  t=1796833140; x=1828369140;
   h=date:from:to:cc:subject:message-id;
-  bh=ztJ+lnanqVuQmOBsyJJeSE63hIBLgfn09Cu4rKWq+ak=;
-  b=YcFXyJFHs5duFpolYdraO5XtShlB7DlbxoyTebsypQPCWdDvJX0sItYB
-   j+cxljBUoj6jfK9mcv9SVjK9trCdlai7htaIxHmuD3aRJZsEO5BM+yVnO
-   ca31v6/7P3oYIerlt1VMLF0XMfcl7vfsh8M+GKjeK5YY7ut86mrMIDN8g
-   23CxX60nHdalZEjoyaHLSZvboMtZX9fp41bjN62TsLSOy7F65wtJkwczQ
-   ZMBtB7i7ykgeZrbLXFWqDDu7A8e58iDJuhowQ/spTk8fdBMJEMBE7HCDu
-   Xbpu1kEoW33VNn0ctkNasuIy5TAG9qBCz5ZOLFiZtLrRiIwAgRyMaGIID
+  bh=h9be7QUlZuWXMXAU4R3PXqc+vb6Q+sBTNSA1RruPtc4=;
+  b=Ng0Z/oTeZ8oYdcKe2/kkZ1BbJG9UlJaUBEUYg04OalPKqoVU09vzgVg2
+   7N1I7dN3VJ2PeWyu69jKwfqyeVbjSV5tzO3gwhsIyzbTgoLyVz3bhsBeR
+   zh+0kv8LMgC2IQ0Wb7w1f4el9DQOBIwyBkeiExHqLA7OVSaHrOlIUqCHq
+   pIaw8BUQ3u6qUOxXQ1zejC8WKHQQg+wzSTVaWI4Su++Omt1AZjxs3MVl2
+   /hg0LsJw3El3d9QOIBdvUS39DARmAsXJeR5FiB4SxdVRIzA0Fpg+zkq00
+   e6MGJneAaVyCHtKUJ6VYQ2i4pML1Tlb+c5GRb01XkJaI2nI1VoYkyYdMn
    g==;
-X-CSE-ConnectionGUID: y09tO2OHRvCg6GFT+sj/oA==
-X-CSE-MsgGUID: WzO7Bc0xQY6eeNH77/LfXQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5730136"
+X-CSE-ConnectionGUID: NFduey4VQVGXyqNLdwck4Q==
+X-CSE-MsgGUID: boLNzIS+QqKpNcl5GoOtkg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5851206"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5730136"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:47:54 -0800
-X-CSE-ConnectionGUID: XF8X6BV/SPKnn7IP3L+scg==
-X-CSE-MsgGUID: iacu5Fl4S/+s2UaXm87M/A==
+   d="scan'208";a="5851206"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 08:18:55 -0800
+X-CSE-ConnectionGUID: NapJzM1IRSezVGwksCwkBg==
+X-CSE-MsgGUID: u1Js77CDQuG2oQSc0jvjfg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15449516"
+   d="scan'208";a="15114288"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 09 Dec 2026 07:47:53 -0800
+  by orviesa004.jf.intel.com with ESMTP; 09 Dec 2026 08:18:53 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbJtW-000000001HL-3m6z;
-	Wed, 09 Dec 2026 15:47:50 +0000
-Date: Wed, 09 Dec 2026 16:47:20 +0100
+	id 1xbKNX-000000001HP-05S7;
+	Wed, 09 Dec 2026 16:18:51 +0000
+Date: Wed, 09 Dec 2026 17:18:03 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [rockchip:v7.5-armsoc/dts64 112/138]
- arch/arm64/boot/dts/rockchip/rk3308-bpi-p2-pro.dtb: /tsadc@ff1f0000: failed
- to match any schema with compatible: ['rockchip,rk3308-tsadc']
-Message-ID: <20261209163806.cbGOLcKp-lkp@intel.com>
+Subject: ld.lld: error: section size decrease is too large:
+ 296356047024
+Message-ID: <20261209170814.D2m0OD2S-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,45 +81,36 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
+CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-arm-kernel@lists.infradead.org
-CC: linux-rockchip@lists.infradead.org
-TO: Christopher Hoover <ch@murgatroid.com>
-CC: Heiko Stuebner <heiko@sntech.de>
+CC: linux-kernel@vger.kernel.org
+TO: Rong Xu <xur@google.com>
+CC: Nathan Chancellor <nathan@kernel.org>
+CC: Masahiro Yamada <masahiroy@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git v7.5-armsoc/dts64
-head:   3130811628a9e030116ea98c9802da48f3a0ba19
-commit: 4d773982cf9916686988660cefbceb8dd36f6b02 [112/138] arm64: dts: rockchip: Add TSADC and thermal zones to rk3308
-:::::: branch date: 18 hours ago
-:::::: commit date: 2 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261209/20261209163806.cbGOLcKp-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209163806.cbGOLcKp-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   b83b037f934ea2bca81cc159e11e6814bb435ac7
+commit: 9f2aee8f7d1842be08da860e45265d30dba0d1f7 kbuild: distributed build support for Clang ThinLTO
+date:   6 months ago
+:::::: branch date: 22 hours ago
+:::::: commit date: 6 months ago
+config: riscv-randconfig-2007-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209170814.D2m0OD2S-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209170814.D2m0OD2S-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 9f2aee8f7d18 ("kbuild: distributed build support for Clang ThinLTO")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261209163806.cbGOLcKp-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261209170814.D2m0OD2S-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
->> arch/arm64/boot/dts/rockchip/rk3308-bpi-p2-pro.dtb: /tsadc@ff1f0000: failed to match any schema with compatible: ['rockchip,rk3308-tsadc']
---
->> arch/arm64/boot/dts/rockchip/rk3308-evb.dtb: /tsadc@ff1f0000: failed to match any schema with compatible: ['rockchip,rk3308-tsadc']
---
->> arch/arm64/boot/dts/rockchip/rk3308-roc-cc.dtb: /tsadc@ff1f0000: failed to match any schema with compatible: ['rockchip,rk3308-tsadc']
---
->> arch/arm64/boot/dts/rockchip/rk3308-rock-pi-s.dtb: /tsadc@ff1f0000: failed to match any schema with compatible: ['rockchip,rk3308-tsadc']
---
->> arch/arm64/boot/dts/rockchip/rk3308-rock-s0.dtb: /tsadc@ff1f0000: failed to match any schema with compatible: ['rockchip,rk3308-tsadc']
---
->> arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dtb: /tsadc@ff1f0000: failed to match any schema with compatible: ['rockchip,rk3308-tsadc']
---
->> arch/arm64/boot/dts/rockchip/rk3308-unihiker-m10-v1.2.dtb: /tsadc@ff1f0000: failed to match any schema with compatible: ['rockchip,rk3308-tsadc']
+All errors (new ones prefixed by >>):
+
+>> ld.lld: error: section size decrease is too large: 296356047024
 
 -- 
 0-DAY CI Kernel Test Service
