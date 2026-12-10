@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875520;
-	b=ZnXvbHbE32kGuTibEKEKnIHnEmP7dAmeFV81syPJ9BHJbGP23Ou4x5eodNLiYQNDaAgt
-	 Dokl9tEl0fj+F7KX5SMNW4cy/Eu2GCz8YG4raHPrACFwjHCVxDP0EDmOm+VpDvrdTGIYU
-	 PFB1Gj2JiuyL7KN7Yxdemv8WSctvqFl4KY7JVVJRUzAx2pV7BgTNy0okoF+z+A1zJdUXI
-	 lL/MRMZtEMaV5DbEgJCPZnoS69idTMJZUd8H8I9CllqCg22d98FWGwRHYgzBZCni31zYq
-	 iV3+A0pua+shHlD/6ErAXFZ6jwzyM02vWRBnk7noyKsToepd3cgnRPpVCp46HatQgWg==
+	t=1796877981;
+	b=BxRBQZ6ZQir6vDorXPv7G3uYo+yjeO7HmNxawGD/UlOjiKx6nqxPsY6dgqBen2FNEtIq
+	 h5HGZjvjA7RsJ0QEuy4rtxMORUmsCpcHvvOT4HcZCzw5qAUw4qqyMtz7AwCZtyqlbUxNR
+	 h1CHY8vpJzGtR7LiwAH7GyEjLWUSILq/lkPh1WUL8bNDJiXhqvMcjaypHnIqkKhaWrMRY
+	 cN5Yflpl6y60PodWXaTXV8ULqxfDPG37neO07wBxLveo5ScwzNozjXOm9uprILc1R3iom
+	 7CfZaVW5x9CIfJT2NoHpH8oGANpKkIhIpU7jfm0iebOqoU7Q/i/frGyQVP6EiQOkBhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796877981;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=tmtJ9m7qem3wgNrGzgnseBdtU7WvGPYlcHwYeTlrlsQ=;
-	b=XcRPOO6LQs9V3PV8Nc6BHX4ZS3dcB54FrHOY8i1plsaMvlbm4c6QoHfS85aXkwdMZpkK
-	 IxfHSXsFO7GBk7ZGt3QXuYYCP0C20N6AItgQNmiHRV1f8dyXvFURmpk6UsC/IEzorkBqy
-	 r9xt0FdV+/figPdV2aDlCDFZtpvO9ARtAwiKiN+FEHl5oITc5nb61og46IMworM4O6Fn9
-	 91nHAwZa6NthBmt9H5j72DOtTKCJdlseyWVZgzdn87sLpxWp05F8gPLkSaZxwMkg+Vr4l
-	 vEvDN6DRWjzAit5DmhLNBRha4f7ST7oZ5Y0aRlX84tUQwNMZQB5lFX8mTGi61OVGbPA==
+	bh=BmvrJTfgM1pt1O9hzoMkUV50H5lNtb0I0zM+YOJN9Ws=;
+	b=hcUGQQd+z3sbqAN7FWZITnHZF01aMpXM/VsKsAGmY7bP6KmACZWpJQBkGN/DlmbScC7Y
+	 q91GT34jyYEEErobDOyqTRFQiDXxX949h7Vh8Zkr3fDRpRA3qZIAacwpjitXrClRJoZR7
+	 a+wgh25YBuDf1BAysbNbWgkieXUnkO0if8YpOZsgv3HeMSeDl7ez5MAhyiEHq6EsrpDN6
+	 LFaBfRaTM+v0EaZTsjq/sVt+EXMW6pjSuIwsSt/Ycwb89/kju5jufOG6kQpgIpILrp2NM
+	 pw4k6qv9qHd5acsW8iEliQ1s1FcnsVuV6XIlp7dTX/Q+ogAHHwND6L2D/m5HSb2dHVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ipI2VMY7;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eNeVxaJH;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07F0606A31D
-	for <oe-kbuild@lists.linux.dev>; Thu, 10 Dec 2026 04:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07F0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D818606A681
+	for <oe-kbuild@lists.linux.dev>; Thu, 10 Dec 2026 04:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D818606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ipI2VMY7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eNeVxaJH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796875520; x=1828411520;
+  t=1796877980; x=1828413980;
   h=date:from:to:cc:subject:message-id;
-  bh=bzI3uALk3nhQ/B8ZsiN/LoAdD8CuBL0PJNUK9X2Rw0g=;
-  b=ipI2VMY78Pd17FPt394dBzxI/GWboG6SdWKGNitdSiZGdqx85SjXPcV8
-   y3qwX9Y0f7O3MZkV8tm7oQPwJPqFA9TDGZhEDVCFD4tjMoCpB1iH59iTB
-   E3xOTx1kI8fgowaMbr+qE9rAE4Wqz9XArqzdmaiRa//MNwL32gwMRqb+m
-   0sADQ6fvAVTrtAmdue8SWnajPVq05ad18p0jg13/j+dGw9gOeyMODGsJ/
-   3YDwjZc7CIXipzBFoOb+X86YEVvlEFsMQ3w9dS60MWsni/7QsU0Qf5aLz
-   Wog/VV315Th6Wfw6/OqQKmiL//5iWwY+QHr2XHDBkoE39L17tYDhzqUic
+  bh=BmvrJTfgM1pt1O9hzoMkUV50H5lNtb0I0zM+YOJN9Ws=;
+  b=eNeVxaJH5olhum9JluGDyBgmpxDFkur7Mz07vHikxVC9MfyJjQDyLj/M
+   JA5Zk/2irhbLiQ2X+YCa09Eqx6bd3ThNfphCgeOkf7+s/ZSGdU5zsQ6zJ
+   VoQRgpqAlVMIJukqs1+kDVZh36429b6fSJayoyStXZ6ZuuZfPeS4aFHW5
+   hDLa5QVVmdaKXW1NwS20AohwQ7CQrFn404RAoroJHmVRP4ZNdj1XGbmWQ
+   wo2iUZAQKuIE5La9bre5gnor3iqS4DKLeT7gJj5i2+dvOMg6xBoVruOg7
+   3lMeL0p7MndG8n6RQnXMB/PfS5hahI31LvGxg+5yz3rYXmzmFLPUflnly
    Q==;
-X-CSE-ConnectionGUID: rMw4ZvTEQbuRZsnjJpL9bQ==
-X-CSE-MsgGUID: nkO6WdtGQqiBR7xaKbRs/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="90533"
+X-CSE-ConnectionGUID: h3BG/0Z/RVaDqAg6j1cFvQ==
+X-CSE-MsgGUID: O/dZgje2Q+ucR0GC0blThg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5767742"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="90533"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:05:20 -0800
-X-CSE-ConnectionGUID: ksJ7oXC7SE6LaS0AbLCXxQ==
-X-CSE-MsgGUID: /AFLWLJcRuqSklXdy8I1ZA==
+   d="scan'208";a="5767742"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:46:20 -0800
+X-CSE-ConnectionGUID: jZXUjVqAQZGsdoJhpiQ8mQ==
+X-CSE-MsgGUID: t2tRKpqNQf6G6W8bQDz1VQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="6971331"
+   d="scan'208";a="15438446"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 09 Dec 2026 20:05:18 -0800
+  by fmviesa002.fm.intel.com with ESMTP; 09 Dec 2026 20:46:18 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbVP9-000000001RX-3Ivv;
-	Thu, 10 Dec 2026 04:05:15 +0000
-Date: Thu, 10 Dec 2026 05:04:31 +0100
+	id 1xbW2q-000000001Rf-081A;
+	Thu, 10 Dec 2026 04:46:16 +0000
+Date: Thu, 10 Dec 2026 05:45:20 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [broonie-ci:asoc-7.5 369/409] sound/soc/fsl/fsl_easrc.c:1945
- fsl_easrc_get_firmware() error: we previously assumed 'easrc_priv->fw' could
- be null (see line 1936)
-Message-ID: <20261210050330.ceag4fSB-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [broonie-ci:i2c-agi 4/5]
+ drivers/i2c/busses/i2c-dwc-adv.c:1299:13: error: incompatible pointer types
+ passing 'char[34]' to parameter of type 'const struct device *'
+Message-ID: <20261210053643.3PdddqzE-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,80 +81,192 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "too many reports for this commit"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Shengjiu Wang <shengjiu.wang@nxp.com>
-CC: Mark Brown <broonie@kernel.org>
+TO: Mark Brown <broonie@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/ci.git asoc-7.5
-head:   0c5408aee439f4037bd317ccefff1962f1e5f9b6
-commit: 47a98dada1b7d6be61d079bca402e98cb6d1e3d8 [369/409] ASoC: fsl_easrc: retain and release the firmware image
-:::::: branch date: 4 hours ago
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/ci.git i2c-agi
+head:   5e999178f7b09d07e75499bef82be65c7c4a74c9
+commit: b600d117e9c288b5b0e4bac318179bcf7165d586 [4/5] i2c: dwc-adv: Allow clock rate to be specified in match data
+:::::: branch date: 10 hours ago
 :::::: commit date: 10 hours ago
-config: s390-randconfig-2200-20261210 (https://download.01.org/0day-ci/archive/20261210/20261210050330.ceag4fSB-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-smatch: v0.5.0-9187-g5189e3fb
+config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261210/20261210053643.3PdddqzE-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210053643.3PdddqzE-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261210050330.ceag4fSB-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261210053643.3PdddqzE-lkp@intel.com/
 
-smatch warnings:
-sound/soc/fsl/fsl_easrc.c:1945 fsl_easrc_get_firmware() error: we previously assumed 'easrc_priv->fw' could be null (see line 1936)
+All errors (new ones prefixed by >>):
 
-vim +1945 sound/soc/fsl/fsl_easrc.c
+   drivers/i2c/busses/i2c-dwc-adv.c:1299:4: warning: pointer/integer type mismatch in conditional expression ('u32' (aka 'unsigned int') and 'void *') [-Wconditional-type-mismatch]
+    1299 |                         dev_warn("Failed to set clock to %ukHz: %d\n",
+         |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    1300 |                                  match_data->clk_khz, ret);
+         |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/dev_printk.h:156:2: note: expanded from macro 'dev_warn'
+     156 |         dev_printk_index_wrap(_dev_warn, KERN_WARNING, dev, dev_fmt(fmt), ##__VA_ARGS__)
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/dev_printk.h:109:3: note: expanded from macro 'dev_printk_index_wrap'
+     109 |                 dev_printk_index_emit(level, fmt);                      \
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/dev_printk.h:105:2: note: expanded from macro 'dev_printk_index_emit'
+     105 |         printk_index_subsys_emit("%s %s: ", level, fmt)
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/printk.h:478:2: note: expanded from macro 'printk_index_subsys_emit'
+     478 |         __printk_index_emit(fmt, level, subsys_fmt_prefix)
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/printk.h:444:39: note: expanded from macro '__printk_index_emit'
+     444 |                                 .fmt = __builtin_constant_p(_fmt) ? (_fmt) : NULL, \
+         |                                                                   ^ ~~~~~~   ~~~~
+>> drivers/i2c/busses/i2c-dwc-adv.c:1299:13: error: incompatible pointer types passing 'char[34]' to parameter of type 'const struct device *' [-Wincompatible-pointer-types]
+    1299 |                         dev_warn("Failed to set clock to %ukHz: %d\n",
+         |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/dev_printk.h:52:37: note: passing argument to parameter 'dev' here
+      52 | void _dev_warn(const struct device *dev, const char *fmt, ...);
+         |                                     ^
+>> drivers/i2c/busses/i2c-dwc-adv.c:1300:6: error: incompatible integer to pointer conversion passing 'const u32' (aka 'const unsigned int') to parameter of type 'const char *' [-Wint-conversion]
+    1300 |                                  match_data->clk_khz, ret);
+         |                                  ^~~~~~~~~~~~~~~~~~~
+   include/linux/dev_printk.h:156:62: note: expanded from macro 'dev_warn'
+     156 |         dev_printk_index_wrap(_dev_warn, KERN_WARNING, dev, dev_fmt(fmt), ##__VA_ARGS__)
+         |                                                                     ^~~
+   include/linux/dev_printk.h:19:22: note: expanded from macro 'dev_fmt'
+      19 | #define dev_fmt(fmt) fmt
+         |                      ^~~
+   include/linux/dev_printk.h:110:16: note: expanded from macro 'dev_printk_index_wrap'
+     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+         |                              ^~~
+   include/linux/dev_printk.h:52:54: note: passing argument to parameter 'fmt' here
+      52 | void _dev_warn(const struct device *dev, const char *fmt, ...);
+         |                                                      ^
+   1 warning and 2 errors generated.
 
-47a98dada1b7d6be Shengjiu Wang 2026-12-09  1923  
-955ac624058f9117 Shengjiu Wang 2020-04-16  1924  static int fsl_easrc_get_firmware(struct fsl_asrc *easrc)
-955ac624058f9117 Shengjiu Wang 2020-04-16  1925  {
-955ac624058f9117 Shengjiu Wang 2020-04-16  1926  	struct fsl_easrc_priv *easrc_priv;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1927  	const struct firmware **fw_p;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1928  	u32 pnum, inum, offset;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1929  	const u8 *data;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1930  	int ret;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1931  
-955ac624058f9117 Shengjiu Wang 2020-04-16  1932  	if (!easrc)
-955ac624058f9117 Shengjiu Wang 2020-04-16  1933  		return -EINVAL;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1934  
-955ac624058f9117 Shengjiu Wang 2020-04-16  1935  	easrc_priv = easrc->private;
-47a98dada1b7d6be Shengjiu Wang 2026-12-09 @1936  	if (easrc_priv->fw)
-47a98dada1b7d6be Shengjiu Wang 2026-12-09  1937  		return 0;
-47a98dada1b7d6be Shengjiu Wang 2026-12-09  1938  
-955ac624058f9117 Shengjiu Wang 2020-04-16  1939  	fw_p = &easrc_priv->fw;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1940  
-955ac624058f9117 Shengjiu Wang 2020-04-16  1941  	ret = request_firmware(fw_p, easrc_priv->fw_name, &easrc->pdev->dev);
-955ac624058f9117 Shengjiu Wang 2020-04-16  1942  	if (ret)
-955ac624058f9117 Shengjiu Wang 2020-04-16  1943  		return ret;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1944  
-955ac624058f9117 Shengjiu Wang 2020-04-16 @1945  	data = easrc_priv->fw->data;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1946  
-955ac624058f9117 Shengjiu Wang 2020-04-16  1947  	easrc_priv->firmware_hdr = (struct asrc_firmware_hdr *)data;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1948  	pnum = easrc_priv->firmware_hdr->prefil_scen;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1949  	inum = easrc_priv->firmware_hdr->interp_scen;
-955ac624058f9117 Shengjiu Wang 2020-04-16  1950  
-955ac624058f9117 Shengjiu Wang 2020-04-16  1951  	if (inum) {
-955ac624058f9117 Shengjiu Wang 2020-04-16  1952  		offset = sizeof(struct asrc_firmware_hdr);
-955ac624058f9117 Shengjiu Wang 2020-04-16  1953  		easrc_priv->interp = (struct interp_params *)(data + offset);
-955ac624058f9117 Shengjiu Wang 2020-04-16  1954  	}
-955ac624058f9117 Shengjiu Wang 2020-04-16  1955  
-955ac624058f9117 Shengjiu Wang 2020-04-16  1956  	if (pnum) {
-955ac624058f9117 Shengjiu Wang 2020-04-16  1957  		offset = sizeof(struct asrc_firmware_hdr) +
-955ac624058f9117 Shengjiu Wang 2020-04-16  1958  				inum * sizeof(struct interp_params);
-955ac624058f9117 Shengjiu Wang 2020-04-16  1959  		easrc_priv->prefil = (struct prefil_params *)(data + offset);
-955ac624058f9117 Shengjiu Wang 2020-04-16  1960  	}
-955ac624058f9117 Shengjiu Wang 2020-04-16  1961  
 
-:::::: The code at line 1945 was first introduced by commit
-:::::: 955ac624058f91172b3b8820280556e699e1e0ff ASoC: fsl_easrc: Add EASRC ASoC CPU DAI drivers
+vim +1299 drivers/i2c/busses/i2c-dwc-adv.c
 
-:::::: TO: Shengjiu Wang <shengjiu.wang@nxp.com>
-:::::: CC: Mark Brown <broonie@kernel.org>
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1242  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1243  static int dwc_adv_i2c_probe(struct platform_device *pdev)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1244  {
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1245  	struct device *device = &pdev->dev;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1246  	const struct dwc_adv_i2c_match_data *match_data;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1247  	struct dwc_adv_i2c_dev *dev;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1248  	int irq, ret;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1249  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1250  	match_data = device_get_match_data(device);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1251  	if (!match_data)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1252  		return -ENODEV;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1253  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1254  	dev = devm_kzalloc(device, sizeof(*dev), GFP_KERNEL);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1255  	if (!dev)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1256  		return -ENOMEM;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1257  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1258  	dev->dev = device;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1259  	dev->tx_fifo_depth = match_data->tx_fifo_depth;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1260  	dev->rx_fifo_depth = match_data->rx_fifo_depth;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1261  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1262  	dev->base = devm_platform_ioremap_resource(pdev, 0);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1263  	if (IS_ERR(dev->base))
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1264  		return PTR_ERR(dev->base);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1265  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1266  	irq = platform_get_irq(pdev, 0);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1267  	if (irq < 0)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1268  		return irq;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1269  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1270  	dev->rst = devm_reset_control_get_optional_exclusive_deasserted(device, NULL);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1271  	if (IS_ERR(dev->rst))
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1272  		return dev_err_probe(device, PTR_ERR(dev->rst), "failed to get reset\n");
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1273  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1274  	ret = dwc_adv_i2c_parse_fw(dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1275  	if (ret)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1276  		return ret;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1277  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1278  	dwc_adv_i2c_configure_controller(dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1279  
+b600d117e9c288 Mark Brown    2026-12-02  1280  	dev->pclk = devm_clk_get_optional_enabled(device, "pclk");
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1281  	if (IS_ERR(dev->pclk))
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1282  		return dev_err_probe(device, PTR_ERR(dev->pclk), "failed to get pclk\n");
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1283  
+b600d117e9c288 Mark Brown    2026-12-02  1284  	dev->clk = devm_clk_get_optional_enabled(device, "ref");
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1285  	if (IS_ERR(dev->clk))
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1286  		return dev_err_probe(device, PTR_ERR(dev->clk), "failed to get ref clock\n");
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1287  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1288  	ret = dwc_adv_i2c_discover_regs(dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1289  	if (ret)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1290  		return ret;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1291  
+b600d117e9c288 Mark Brown    2026-12-02  1292  	/*
+b600d117e9c288 Mark Brown    2026-12-02  1293  	 * If we have match data and a controllable clock assuem
+b600d117e9c288 Mark Brown    2026-12-02  1294  	 * there's a reason for that and try to set the rate.
+b600d117e9c288 Mark Brown    2026-12-02  1295  	 */
+b600d117e9c288 Mark Brown    2026-12-02  1296  	if (dev->clk && match_data->clk_khz) {
+b600d117e9c288 Mark Brown    2026-12-02  1297  		ret = clk_set_rate(dev->clk, match_data->clk_khz * 1000);
+b600d117e9c288 Mark Brown    2026-12-02  1298  		if (ret != 0)
+b600d117e9c288 Mark Brown    2026-12-02 @1299  			dev_warn("Failed to set clock to %ukHz: %d\n",
+b600d117e9c288 Mark Brown    2026-12-02 @1300  				 match_data->clk_khz, ret);
+b600d117e9c288 Mark Brown    2026-12-02  1301  	}
+b600d117e9c288 Mark Brown    2026-12-02  1302  
+b600d117e9c288 Mark Brown    2026-12-02  1303  	if (dev->clk)
+b600d117e9c288 Mark Brown    2026-12-02  1304  		dev->clk_khz = clk_get_rate(dev->clk) / 1000;
+b600d117e9c288 Mark Brown    2026-12-02  1305  	else
+b600d117e9c288 Mark Brown    2026-12-02  1306  		dev->clk_khz = match_data->clk_khz;
+b600d117e9c288 Mark Brown    2026-12-02  1307  	if (!dev->clk_khz)
+b600d117e9c288 Mark Brown    2026-12-02  1308  		return dev_err_probe(device, -EINVAL, "unknown reference clock rate\n");
+b600d117e9c288 Mark Brown    2026-12-02  1309  
+b600d117e9c288 Mark Brown    2026-12-02  1310  	if (dev->timings.sda_hold_ns) {
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1311  		dev->sda_hold_time =
+b600d117e9c288 Mark Brown    2026-12-02  1312  			DIV_S64_ROUND_CLOSEST((s64)dev->clk_khz *
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1313  					      dev->timings.sda_hold_ns, MICRO);
+b600d117e9c288 Mark Brown    2026-12-02  1314  	}
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1315  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1316  	dwc_adv_i2c_set_timings(dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1317  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1318  	init_completion(&dev->cmd_complete);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1319  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1320  	platform_set_drvdata(pdev, dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1321  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1322  	dwc_adv_i2c_init(dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1323  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1324  	ret = devm_request_irq(device, irq, dwc_adv_i2c_isr, 0, dev_name(device), dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1325  	if (ret)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1326  		return dev_err_probe(device, ret, "failed to request irq %d\n", irq);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1327  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1328  	ret = dwc_adv_i2c_init_recovery_info(dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1329  	if (ret)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1330  		return dev_err_probe(device, ret, "failed to init bus recovery\n");
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1331  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1332  	i2c_set_adapdata(&dev->adap, dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1333  	dev->adap.owner = THIS_MODULE;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1334  	strscpy(dev->adap.name, "Synopsys Advanced I2C adapter",
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1335  		sizeof(dev->adap.name));
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1336  	dev->adap.algo = &dwc_adv_i2c_algo;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1337  	dev->adap.quirks = &dwc_adv_i2c_quirks;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1338  	dev->adap.dev.parent = device;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1339  	dev->adap.timeout = msecs_to_jiffies(DWC_ADV_I2C_XFER_TIMEOUT_MS);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1340  	dev->adap.retries = 3;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1341  	device_set_node(&dev->adap.dev, dev_fwnode(device));
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1342  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1343  	pm_runtime_set_autosuspend_delay(device, DWC_ADV_I2C_AUTOSUSPEND_DELAY_MS);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1344  	pm_runtime_use_autosuspend(device);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1345  	ret = pm_runtime_set_active(device);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1346  	if (ret)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1347  		return dev_err_probe(device, ret, "failed to set runtime PM active\n");
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1348  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1349  	pm_runtime_enable(device);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1350  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1351  	ret = devm_add_action_or_reset(device, dwc_adv_i2c_pm_teardown, dev);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1352  	if (ret)
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1353  		return ret;
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1354  
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1355  	return devm_i2c_add_adapter(device, &dev->adap);
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1356  }
+b4a7911deb0bb4 Aniket Limaye 2026-11-11  1357  
 
 -- 
 0-DAY CI Kernel Test Service
