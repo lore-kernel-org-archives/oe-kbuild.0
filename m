@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930073;
-	b=T1A3ua3alUlvwxii5GIRrH9mnY/NSCnHTSkpaVJqm8MIaSaNkCLjE8jICIrAIjxAF/tv
-	 zyxsxHT2MYjYJIrazb688vxQI/WRDO3IlICLcBQ/yFvGB1QJaOpoysTB5/jh+L+0TfYmW
-	 GT1kfHsQvaJM1q2Fn3PJxkGSIcEaKOFaNAGFKOgkVHt2X0XD4JfKUzffBlMNtfTYnDClh
-	 HYYWJPraJlblrdIr62BbVuWGlMUHkmtSqDdkakc/A+hMDLZaKkJme1NQqe4bW6HMSxW/I
-	 zH1kDl+d6LXSD7bthW7j3B8ooIvwYXOv/uNsopahYqPishOp84AtlYOKawJWdgfUrkg==
+	t=1796932535;
+	b=Ca6xaIPv/zN7IMnKIQ2EstTyrexMLx+VQjZVb25XwHgSTT14CyzUZoiP8gSMQBEcion4
+	 lgi9FYsRwJrwliYPGC9z06NQ9Cnh7xEp1DciUpXdZNlANX57khPVdBfq7fI7/BoDl5nW9
+	 Fl7qjGa3EsudqJBdSHYfvWiGeyrJZPRXfUldY/bI1qieMOxczghKUt62Uud38nlPe9jSn
+	 RDeJa2YCK+I2BF82haZpZl/5YzyRqPGK9UdNB/O8AUcPW2OvDuiY2h89fwH+UNA8YjwR2
+	 tO+25R41yYPR0HupDfpX2PkxzfGpDjyPN9p+YregEDOrLsWY8W5+HkZvSZX+RFt2PWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932535;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=O21SFRmoBZINP2FW1/rtVW/kWDYrBBq2yS/dUc63qyk=;
-	b=o4QSKLYP+dNKJko7vBj+f3HrQ4iNhWuWSFTLVrQVCa+yiNyiNNzTnF1RYB21awpa9h8j
-	 UMqzTCSsEXqzcp8/NxZzFws3ux+PBssZJuTXckLKK9LK31SJ6ZaP1BlTBRSriW7JGR2OT
-	 XIY2nQVX2Xg21HRAmVrqUC5ul0J9HCZi4MIQbmvv5c4vjaGuqAel6f6QHgiC7vjHJ1juK
-	 FzOX756VucbGi3cWcZ4gdQMc5i/5Yr7Q3a1+bcdkrAJzlB7jgL6M+tj++HRDXFBfnBs1g
-	 lDRRUcK+a1pByH1NWjBEtw9cuRqRXWpUEkZJ26/a8d1QMkzFczqjvcWN9NVQbiWUxCg==
+	bh=rXtf+kHPatUnBQ42sJiwsGrTrU8YWV2dp6THEjaLVU4=;
+	b=N+dYx3IXNy/+Dk5Y7M94jnPGUlM9pv3czGAweN3YLwk+DJAPtcbvjR5Dlaj2wrUNpXHj
+	 RZxo51lMeI9qfLtXOSQ07lqVqdjhwLbmlh0BHiDClVzM58ysMZ0QkKCaLOL+f5WIKgmxf
+	 6cpDclycpDyAOiTdgGtlxRYXi8JmdWkL8ltHsrAf0lX+hzsImZziconuEVKiGL7s+GkKH
+	 f36Ou3pjghj+F9mTT0Yh4cen/+oAHXUHOosmtc4qtY2IRonFeUW+p0M0jGyqTWBZnuXx+
+	 ENtoM28TStldWsOyMZp3nNtAllPkW2ROW04sMKPLPI+W0VIkMmj71DbYHQdhX1HmO/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n0ZBLOwl;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nl0xXQJs;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B24606A31A
-	for <oe-kbuild@lists.linux.dev>; Thu, 10 Dec 2026 19:14:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B24606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B2FE606A33A
+	for <oe-kbuild@lists.linux.dev>; Thu, 10 Dec 2026 19:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B2FE606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n0ZBLOwl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nl0xXQJs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796930073; x=1828466073;
+  t=1796932536; x=1828468536;
   h=date:from:to:cc:subject:message-id;
-  bh=O21SFRmoBZINP2FW1/rtVW/kWDYrBBq2yS/dUc63qyk=;
-  b=n0ZBLOwlDpuLwEmv+i2z9iWs0kf+GZI17y/Do5+ee2c0NJHxF5wYkQwa
-   aQm8fa/gY+mJF8bn20rpE01P27R3bjwUBCX3jk70Squ9NDWNJuZlPTa4I
-   nYz5wlg80oVykX2AjbWPzOoi+8L9qqs+CdG37rfDzjEoJf1r6bPiEx2DG
-   e2KQIurXsA2qB+VrBtLO+5xX62YlXc1HTjHDsnw6yvTf6f7UAGusx2YDh
-   WnXcxIHl+Owqt9g4NqA8SXrzi4/yH4hOw/AxXJG/mS433RT6PqGs4TtCP
-   72BMLaWRpA2/v6Kp4GM78TOZlL9whmothpLVfaWRyKvif1odOaCiPzKl/
-   g==;
-X-CSE-ConnectionGUID: tkg5kdxySuyHAD++kthUcg==
-X-CSE-MsgGUID: 4Pp3LgqcQlWd2F+uc5HP3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5924484"
+  bh=K5NHB3q/O39rzhODVIW86Nh4pnL4VVl3ERT4IuHCHoY=;
+  b=nl0xXQJs331IIHJ+MJi/kajuvTZ+ZWvYwH4C5L34Yg3wQ0I79OB/ksKa
+   G4gYVG+0GyMPcnh8wgJfhP4nVeaQOMl8fWUPQ+/Gp2jW3ZN7Hg4x/2c/g
+   HyHjA0NrCEV/wo9hdezNQzR7j+TzcZ6ITStUVMMk5l45EUlgu8+AQzB3X
+   HrjU75zXgFwGQRim0O/E/w6p6VoleILurBzeA7Kwrty9R07f0bAs+A0dX
+   h/aUyrzVCKXoLdVVDQ4TtqFvCsAtGS1Y9Kb9KnprN66HDpgKxoQ3xemxK
+   N2Dn6sHvt1Iv5Bf2GB97mwD4p0bNEANcxmGfuW/I8YNwwVQAWWf6vYIdm
+   w==;
+X-CSE-ConnectionGUID: v+TWJRNZTNKPBqp1TsiJlA==
+X-CSE-MsgGUID: wFIy2ztsSquPryBSVfNjag==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="98324"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5924484"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 11:14:32 -0800
-X-CSE-ConnectionGUID: fXe9HSIlT8+xC87zJN6gEA==
-X-CSE-MsgGUID: na9DgNovRiGBPbw3MaI9Qg==
+   d="scan'208";a="98324"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 11:55:34 -0800
+X-CSE-ConnectionGUID: /4TbAjlcR5e0uCudUqZdIg==
+X-CSE-MsgGUID: Kb1JAocKSQOPAC9Tp6wBbQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17624975"
+   d="scan'208";a="15558569"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 10 Dec 2026 11:14:31 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 11:55:32 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbjb2-000000001bf-48yA;
-	Thu, 10 Dec 2026 19:14:29 +0000
-Date: Thu, 10 Dec 2026 20:13:55 +0100
+	id 1xbkEj-000000001bv-16vd;
+	Thu, 10 Dec 2026 19:55:29 +0000
+Date: Thu, 10 Dec 2026 20:54:42 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [gourryinverse:b4/private-numa-nodes 43/67]
- mm/page_alloc.c:4811 check_retry_cpuset_zonelist() warn: bitwise AND
- condition is false here
-Message-ID: <20261210200847.jaT3IOFk-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [bmc:aspeed/arm/dt 11/34]
+ arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dtb:
+ /ahb/apb/lpc@1e789000/lhc@a0: failed to match any schema with compatible:
+ ['aspeed,ast2600-lhc']
+Message-ID: <20261210204550.vuvdU2Nu-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,64 +82,35 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: Gregory Price <gourry@gourry.net>
-TO: "Gregory Price (Meta)" <gourry@gourry.net>
+TO: Dawid Glazik <dawid.glazik@linux.intel.com>
+CC: Andrew Jeffery <andrew@codeconstruct.com.au>
+CC: Andrew Lunn <andrew@lunn.ch>
 
-tree:   https://github.com/gourryinverse/linux b4/private-numa-nodes
-head:   073f7bb43f961e6f5f27a6110365e3286a6981bc
-commit: 44a83ba3078fe61284c2271dfce0825edb1bfccb [43/67] mm/page_alloc: relax a private request whose node becomes ineligible
-:::::: branch date: 7 hours ago
-:::::: commit date: 7 hours ago
-config: sparc64-randconfig-2200-20261210 (https://download.01.org/0day-ci/archive/20261210/20261210200847.jaT3IOFk-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 406979eec14a856841b2ce5209d444744c77c601)
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git aspeed/arm/dt
+head:   5b5aef54019395591f2dd98b2fd60c947b8840b1
+commit: ce5f31b375c1471070a046b8c90ed702da6aa2e0 [11/34] ARM: dts: aspeed: Add Intel JNCRP BMC
+:::::: branch date: 19 hours ago
+:::::: commit date: 4 days ago
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261210/20261210204550.vuvdU2Nu-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210204550.vuvdU2Nu-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261210200847.jaT3IOFk-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261210204550.vuvdU2Nu-lkp@intel.com/
 
-smatch warnings:
-mm/page_alloc.c:4811 check_retry_cpuset_zonelist() warn: bitwise AND condition is false here
-
-vim +4811 mm/page_alloc.c
-
-902b62810a57ba Vlastimil Babka      2017-07-06  4788  
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4789) static bool check_retry_cpuset_zonelist(gfp_t gfp, struct alloc_context *ac,
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4790) 					unsigned int cpuset_mems_cookie,
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4791) 					unsigned int zonelist_iter_cookie)
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4792) {
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4793) 	bool unreachable = alloc_constraints_unreachable(gfp, ac);
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4794) 
-902b62810a57ba Vlastimil Babka      2017-07-06  4795  	/*
-902b62810a57ba Vlastimil Babka      2017-07-06  4796  	 * When updating a task's mems_allowed or mempolicy nodemask, it is
-902b62810a57ba Vlastimil Babka      2017-07-06  4797  	 * possible to race with parallel threads in such a way that our
-902b62810a57ba Vlastimil Babka      2017-07-06  4798  	 * allocation can fail while the mask is being updated. If we are about
-902b62810a57ba Vlastimil Babka      2017-07-06  4799  	 * to fail, check if the cpuset changed during allocation and if so,
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4800) 	 * retry. A zonelist rebuild is handled the same way. Use the cookies
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4801) 	 * from the start of the attempt, so that a change racing with the
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4802) 	 * reachability check above also retries with the constraints intact.
-902b62810a57ba Vlastimil Babka      2017-07-06  4803  	 */
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4804) 	if (read_mems_allowed_retry(cpuset_mems_cookie) ||
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4805) 	    check_retry_zonelist(zonelist_iter_cookie))
-902b62810a57ba Vlastimil Babka      2017-07-06  4806  		return true;
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4807) 	if (!unreachable)
-902b62810a57ba Vlastimil Babka      2017-07-06  4808  		return false;
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4809) 
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4810) 	ac->nodemask = NULL;
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20 @4811) 	if (ac->alloc_flags & ALLOC_ZONELIST_PRIVATE) {
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4812) 		ac->alloc_flags &= ~ALLOC_ZONELIST_PRIVATE;
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4813) 		ac->zonelist = node_zonelist(ac->preferred_nid, gfp);
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4814) 	}
-44a83ba3078fe6 Gregory Price (Meta  2026-11-20  4815) 	return true;
-902b62810a57ba Vlastimil Babka      2017-07-06  4816  }
-902b62810a57ba Vlastimil Babka      2017-07-06  4817  
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm/boot/dts/aspeed/aspeed-g6.dtsi:640.36-644.7: Warning (unique_unit_address_if_enabled): /ahb/apb/lpc@1e789000/reset-controller@98: duplicate unit-address (also used in node /ahb/apb/lpc@1e789000/uart-routing@98)
+>> arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dtb: /ahb/apb/lpc@1e789000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast2600-lhc']
+>> arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dtb: /ahb/apb/bus@1e7a0000/syscon@0: failed to match any schema with compatible: ['aspeed,ast2600-i3c-global', 'syscon']
 
 -- 
 0-DAY CI Kernel Test Service
