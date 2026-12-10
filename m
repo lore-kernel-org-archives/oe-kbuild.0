@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932535;
-	b=Ca6xaIPv/zN7IMnKIQ2EstTyrexMLx+VQjZVb25XwHgSTT14CyzUZoiP8gSMQBEcion4
-	 lgi9FYsRwJrwliYPGC9z06NQ9Cnh7xEp1DciUpXdZNlANX57khPVdBfq7fI7/BoDl5nW9
-	 Fl7qjGa3EsudqJBdSHYfvWiGeyrJZPRXfUldY/bI1qieMOxczghKUt62Uud38nlPe9jSn
-	 RDeJa2YCK+I2BF82haZpZl/5YzyRqPGK9UdNB/O8AUcPW2OvDuiY2h89fwH+UNA8YjwR2
-	 tO+25R41yYPR0HupDfpX2PkxzfGpDjyPN9p+YregEDOrLsWY8W5+HkZvSZX+RFt2PWA==
+	t=1796945261;
+	b=0sS/5t1qfKW4v++FpMSI5S/errTavZ6OCvL/tVvfsNtSVR6AwI4nrEvVHR2TEzB6j6Qy
+	 5wdR4iYd/gd/c7GiknJ5hdBoUltbBHn6+cBtaAsywepWXXJJWGFLAk6xA8yV7SmC+XDTD
+	 8nQDnTPKw8SeAWBKeQ9qRRPcNHLnECA7J7Bf2wTk5AATVPR3VJcy3ImXmk9wOqYcZ5OZr
+	 E9IBGEQA03tPCxaMlIfaO0gACeXkHW+2kRNJnLsvch3Hnzz2JkDNDLMlTOJ3zj7FuNOWl
+	 QtKS8oIWWPRP0oY+O122bfijqiznkNBAY7ufg5DlUwGGljbC/SbTurNwrici5Vu5jHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945261;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=rXtf+kHPatUnBQ42sJiwsGrTrU8YWV2dp6THEjaLVU4=;
-	b=N+dYx3IXNy/+Dk5Y7M94jnPGUlM9pv3czGAweN3YLwk+DJAPtcbvjR5Dlaj2wrUNpXHj
-	 RZxo51lMeI9qfLtXOSQ07lqVqdjhwLbmlh0BHiDClVzM58ysMZ0QkKCaLOL+f5WIKgmxf
-	 6cpDclycpDyAOiTdgGtlxRYXi8JmdWkL8ltHsrAf0lX+hzsImZziconuEVKiGL7s+GkKH
-	 f36Ou3pjghj+F9mTT0Yh4cen/+oAHXUHOosmtc4qtY2IRonFeUW+p0M0jGyqTWBZnuXx+
-	 ENtoM28TStldWsOyMZp3nNtAllPkW2ROW04sMKPLPI+W0VIkMmj71DbYHQdhX1HmO/w==
+	bh=ISbdhiBVjbAAcL98TvL1HbrubGhuUov3GHT3GxSBFJM=;
+	b=rN0RrFC6GkepkZDvl27TB/tUpOLxGyovedk5KT5coKXoxd2Ab23cM8AbA6uNIE+eMm5Q
+	 lBxLzF1XPD6Gf0ya2BG6pT7fyAz0OMYPG9gvvLB1D+k/47qrR3bi3t2XwvQbo6+KNgLLy
+	 13gJVJe2oKrfdDzukQsF3LQATqtMbfEoELgzLBYQ32NJGsD+1TWhGZuUXUuT4TBXpAMGY
+	 hwh0Z5hvgqHYNLHgLSDsxK2u7I+4QOVLLnMaGI1ljgIbdtbBdC7xmVQuOu0809VncEWfM
+	 0ihswq9b/lspccSfB1ZDk4OIaVaiiRg81exFoajyD+BetcQNCgj6s/Y94XkmLzBt+zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nl0xXQJs;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XleiQXL4;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B2FE606A33A
-	for <oe-kbuild@lists.linux.dev>; Thu, 10 Dec 2026 19:55:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B2FE606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC3B606A31A
+	for <oe-kbuild@lists.linux.dev>; Thu, 10 Dec 2026 23:27:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC3B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nl0xXQJs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XleiQXL4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796932536; x=1828468536;
+  t=1796945260; x=1828481260;
   h=date:from:to:cc:subject:message-id;
-  bh=K5NHB3q/O39rzhODVIW86Nh4pnL4VVl3ERT4IuHCHoY=;
-  b=nl0xXQJs331IIHJ+MJi/kajuvTZ+ZWvYwH4C5L34Yg3wQ0I79OB/ksKa
-   G4gYVG+0GyMPcnh8wgJfhP4nVeaQOMl8fWUPQ+/Gp2jW3ZN7Hg4x/2c/g
-   HyHjA0NrCEV/wo9hdezNQzR7j+TzcZ6ITStUVMMk5l45EUlgu8+AQzB3X
-   HrjU75zXgFwGQRim0O/E/w6p6VoleILurBzeA7Kwrty9R07f0bAs+A0dX
-   h/aUyrzVCKXoLdVVDQ4TtqFvCsAtGS1Y9Kb9KnprN66HDpgKxoQ3xemxK
-   N2Dn6sHvt1Iv5Bf2GB97mwD4p0bNEANcxmGfuW/I8YNwwVQAWWf6vYIdm
-   w==;
-X-CSE-ConnectionGUID: v+TWJRNZTNKPBqp1TsiJlA==
-X-CSE-MsgGUID: wFIy2ztsSquPryBSVfNjag==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="98324"
+  bh=ISbdhiBVjbAAcL98TvL1HbrubGhuUov3GHT3GxSBFJM=;
+  b=XleiQXL4/T16ElxHUoIKIplskY+2gccThkCLFcceDvekOuNxDXcJ0oK1
+   IJqMji2FlV3ZMcVCs3PKnp6EfnFwG6dBS/Of8gCpKrWMoiO9COP/j83im
+   ZTxbqK1QW89F575t3RX7/LXCkZ3EuJModXnmjWbkiKkVxCbXnNyKOjt77
+   9PglePnwNBGIq1JQIohcLkw4G0zN2Uo3P+fO4nflRcMAbRJihbF4oPYdi
+   lyE7uhVzZURQ0PHW1WInMQ7OY+imDoZecs7aDlIjw9kYRQzNTiL22z+hU
+   IWdwE9qJsCeIKrKlXHHJpU2oUpdcvIHHazq0nDKC9ZI8Wt7+7ELVVPzJQ
+   g==;
+X-CSE-ConnectionGUID: sOBOCIwCT5yWPpv+9ns9Fg==
+X-CSE-MsgGUID: 3WmVfDEkTdCMdoHu4XfqvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5882609"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="98324"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 11:55:34 -0800
-X-CSE-ConnectionGUID: /4TbAjlcR5e0uCudUqZdIg==
-X-CSE-MsgGUID: Kb1JAocKSQOPAC9Tp6wBbQ==
+   d="scan'208";a="5882609"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 15:27:40 -0800
+X-CSE-ConnectionGUID: aA7Q5D3JRoO3UPqAWHJVcQ==
+X-CSE-MsgGUID: qCisKh8oQY+6S8fCC1puZg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15558569"
+   d="scan'208";a="15490534"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 11:55:32 -0800
+  by orviesa008.jf.intel.com with ESMTP; 10 Dec 2026 15:27:39 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbkEj-000000001bv-16vd;
-	Thu, 10 Dec 2026 19:55:29 +0000
-Date: Thu, 10 Dec 2026 20:54:42 +0100
+	id 1xbnY0-000000001ex-2rOQ;
+	Thu, 10 Dec 2026 23:27:36 +0000
+Date: Fri, 11 Dec 2026 00:27:33 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: [bmc:aspeed/arm/dt 11/34]
- arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dtb:
- /ahb/apb/lpc@1e789000/lhc@a0: failed to match any schema with compatible:
- ['aspeed,ast2600-lhc']
-Message-ID: <20261210204550.vuvdU2Nu-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: [android-common:android14-kiwi-6.1 586/586]
+ drivers/dma-buf/heaps/page_pool.c:116 dmabuf_page_pool_create() warn: use
+ 'gfp_mask' here instead of GFP_KERNEL?
+Message-ID: <20261211001423.WJ5FKpI1-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,35 +81,64 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-:::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
-:::::: 
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Dawid Glazik <dawid.glazik@linux.intel.com>
-CC: Andrew Jeffery <andrew@codeconstruct.com.au>
-CC: Andrew Lunn <andrew@lunn.ch>
+TO: cros-kernel-buildreports@googlegroups.com
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git aspeed/arm/dt
-head:   5b5aef54019395591f2dd98b2fd60c947b8840b1
-commit: ce5f31b375c1471070a046b8c90ed702da6aa2e0 [11/34] ARM: dts: aspeed: Add Intel JNCRP BMC
-:::::: branch date: 19 hours ago
-:::::: commit date: 4 days ago
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261210/20261210204550.vuvdU2Nu-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210204550.vuvdU2Nu-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android14-kiwi-6.1
+head:   dc191196249b9ec0c5fe9867891c26b6055a7457
+commit: 70ad75e771d15cdf21f43548ee47bb38b4c2f564 [586/586] ANDROID: dma-heap: Make the page-pool library built-in
+:::::: branch date: 4 hours ago
+:::::: commit date: 3 years, 8 months ago
+config: i386-randconfig-2200-20261210 (https://download.01.org/0day-ci/archive/20261211/20261211001423.WJ5FKpI1-lkp@intel.com/config)
+compiler: gcc-12 (Debian 12.4.0-5) 12.4.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261210204550.vuvdU2Nu-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261211001423.WJ5FKpI1-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm/boot/dts/aspeed/aspeed-g6.dtsi:640.36-644.7: Warning (unique_unit_address_if_enabled): /ahb/apb/lpc@1e789000/reset-controller@98: duplicate unit-address (also used in node /ahb/apb/lpc@1e789000/uart-routing@98)
->> arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dtb: /ahb/apb/lpc@1e789000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast2600-lhc']
->> arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dtb: /ahb/apb/bus@1e7a0000/syscon@0: failed to match any schema with compatible: ['aspeed,ast2600-i3c-global', 'syscon']
+smatch warnings:
+drivers/dma-buf/heaps/page_pool.c:116 dmabuf_page_pool_create() warn: use 'gfp_mask' here instead of GFP_KERNEL?
+
+vim +/gfp_mask +116 drivers/dma-buf/heaps/page_pool.c
+
+d3b59a75e86384 John Stultz 2020-10-02  113  
+d3b59a75e86384 John Stultz 2020-10-02  114  struct dmabuf_page_pool *dmabuf_page_pool_create(gfp_t gfp_mask, unsigned int order)
+d3b59a75e86384 John Stultz 2020-10-02  115  {
+d3b59a75e86384 John Stultz 2020-10-02 @116  	struct dmabuf_page_pool *pool = kmalloc(sizeof(*pool), GFP_KERNEL);
+d3b59a75e86384 John Stultz 2020-10-02  117  	int i;
+d3b59a75e86384 John Stultz 2020-10-02  118  
+d3b59a75e86384 John Stultz 2020-10-02  119  	if (!pool)
+d3b59a75e86384 John Stultz 2020-10-02  120  		return NULL;
+d3b59a75e86384 John Stultz 2020-10-02  121  
+d3b59a75e86384 John Stultz 2020-10-02  122  	for (i = 0; i < POOL_TYPE_SIZE; i++) {
+d3b59a75e86384 John Stultz 2020-10-02  123  		pool->count[i] = 0;
+d3b59a75e86384 John Stultz 2020-10-02  124  		INIT_LIST_HEAD(&pool->items[i]);
+d3b59a75e86384 John Stultz 2020-10-02  125  	}
+d3b59a75e86384 John Stultz 2020-10-02  126  	pool->gfp_mask = gfp_mask | __GFP_COMP;
+d3b59a75e86384 John Stultz 2020-10-02  127  	pool->order = order;
+d3b59a75e86384 John Stultz 2020-10-02  128  	mutex_init(&pool->mutex);
+d3b59a75e86384 John Stultz 2020-10-02  129  
+d3b59a75e86384 John Stultz 2020-10-02  130  	mutex_lock(&pool_list_lock);
+d3b59a75e86384 John Stultz 2020-10-02  131  	list_add(&pool->list, &pool_list);
+d3b59a75e86384 John Stultz 2020-10-02  132  	mutex_unlock(&pool_list_lock);
+d3b59a75e86384 John Stultz 2020-10-02  133  
+d3b59a75e86384 John Stultz 2020-10-02  134  	return pool;
+d3b59a75e86384 John Stultz 2020-10-02  135  }
+d3b59a75e86384 John Stultz 2020-10-02  136  EXPORT_SYMBOL_GPL(dmabuf_page_pool_create);
+d3b59a75e86384 John Stultz 2020-10-02  137  
+
+:::::: The code at line 116 was first introduced by commit
+:::::: d3b59a75e86384b6d5302159fa89446ead81e71e ANDROID: dma-buf: heaps: Add a shrinker controlled page pool
+
+:::::: TO: John Stultz <john.stultz@linaro.org>
+:::::: CC: Greg Kroah-Hartman <gregkh@google.com>
 
 -- 
 0-DAY CI Kernel Test Service
