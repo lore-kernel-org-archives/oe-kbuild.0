@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113794;
-	b=mzhsHmWZIbX4a7sTHlJqu9od0ar3QlFljR5tKPoeDNSzjDhptflCj4TKDLmaDYy0o+fA
-	 daSaV0IhGuGiZTbEifnxZ8Ve63B5E4/EzlbC4zJ9HP1nMHwmhin5GcZYAghtuqcFr/tcP
-	 NgAXXnAnzdtoHKx67PhuCgP9wJpbP85wXTUovT+WGbz+SY02FGMKjZJBI/Dq/giOYfFln
-	 Dy/SNP6clvEQPlL3j2cZf0T6DfNOrUWLEqGfRpCcDY/GWeaTgP4DI593crACQa7va5RAs
-	 N9LekGzXP1l95ss2ADg5iFD8Ie62OKHQIYLZ9vGinp2g8VwESBDhCRcEbuk/GN5awoA==
+	t=1797117070;
+	b=uaQp4wKb5/DkqIH1eQkruPlJ8tBppHW1qT1oyiNhRj11E4soM9VpjgigAUApZNWrmZWq
+	 feY1L8+Nx6VDVFsjLUVS4Z/ho77wxz+zhIUbfJl/coe1mMheKXLsKxGzKzMft2O+0CvKX
+	 MBAX7/ENPOmRIT3gUgDjxkwc+zsVaHWYZDzAMKCD9uPyJZOpGAFHzm8sVKdWKZZYTutD6
+	 wCU8/e56FgBwRRSepZQFTXT2dDadLoc3HEk9WnCO3BIU/KJb+AoERlKsP4+kcIngPGGYP
+	 maac/VQgCuWGZksKAcnpIx8bTu0VQrtIwzgGCRhZOdunHYXLOdELDo28S4Fa14OUxMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117070;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=8xrt7hT1r/KEsICv/vgLQf6KWzUAPQYP0fzPmDVOPJ8=;
-	b=Rjrm7r/rmgAO+VkwfihM4eKSoWr4Pxgkj4q31iklxGiIIKA4vA7PS21odFpY1s7TWhQT
-	 j4Z6lhLQwR3IevykzizBBx/0gGCftCn2Jg2viMO0kplF0jjXwPj6S9Au2wmlurxKTNV3g
-	 yfqbS1EhgxQ3RQt6AZC4weDr1jnGRXnHDzBSMe3gtYLn2AWL4hhbfpoZ73JUzp4cCViY4
-	 JZJ4+I8faUACjGI9eR4HSije0kHv419yWJM0ERsokzry0m2B5hTJp0wlODCgbvF1vXjQj
-	 LIpMuapvDhGn9sCnuXmdDuAfiyrM/xcXRxk3N/QO+0HjoF+BrHL5j9TRgyLbc+gdAWQ==
+	bh=WCk9Ia2c5RV2ABsVvDoNv0n57TxpCppibxlhiZkNDyY=;
+	b=tmd2q6kfQnF9TQ53AVEHKfMKA4VUUPQ8d/1uTfAVAhoznBpg/BDv4XLeOV0n5JoAC1BL
+	 hBYKBA/tO4VX596vUdXbplGdPY/4oSAYiprNFUETP1gEuPozlqcOjjY3NodcGhmvXHya8
+	 gbPtkigR+/aX/JoXCu12+dkueDCHUpE+UkrjE5KvCgVgn+nP9SR20YDJ57nG5KYqCFMws
+	 sw+OKyFcBNVkPV0H6wL5YpECexpxdwSZrDyp+BmlgW5SyaqLuK48+x2lOqFRbPnRBWJ2V
+	 P31+qwfgLZkkD52iCB33adK+xunbVbdyKMKtTygUzNesj8kX4oAXrDspzuMmWKh70fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kvk0bD1D;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PbGtOX86;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830D0606A31D
-	for <oe-kbuild@lists.linux.dev>; Sat, 12 Dec 2026 22:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 830D0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C42606A31A
+	for <oe-kbuild@lists.linux.dev>; Sat, 12 Dec 2026 23:11:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C42606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kvk0bD1D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PbGtOX86
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797113794; x=1828649794;
+  t=1797117070; x=1828653070;
   h=date:from:to:cc:subject:message-id;
-  bh=crocCKm6T7OcrmjQ6an595LCAwloKaSFbAlLmbebUCs=;
-  b=Kvk0bD1DpATo3TdUEYiSQzojz8IY5XpgSKihTjRO0nJdHqRvLJ+TrOD2
-   9IvyZ83gZrJyuuV/Ho4dsNdLZzidTllEqSlE1s88+/JVilZu2YV1H6W5C
-   PImbuzNy9WlKvN7FIJEIrqBxXqAOf2iVxqIJTudpi0QG2V5j/UNAiiQuo
-   nT3sFguspPVUCxAyH45XWPfeaIFasgI5qdY4mPbPCpWG1JizrWCh+CBmg
-   uQI4NuC/+Os4HK+gzrLTTbb7KGycMv2EPIgKnaDvbi7FwFB+602AIuYYO
-   b1BBJd/10Ubu2gPQM+BmEF8+SGKSKikYMrCj4uvuRsJsAC1zYCzHkvFR3
-   A==;
-X-CSE-ConnectionGUID: /EjTIizjSlqwhBDvsnlUUw==
-X-CSE-MsgGUID: JwpRAWdoTymL123u1bL5Vg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="524089"
+  bh=WCk9Ia2c5RV2ABsVvDoNv0n57TxpCppibxlhiZkNDyY=;
+  b=PbGtOX86k5r3gLPQ8PPjx/ihgpTvKc7e3MIbqTsZ1cxZvvXJDcmGNCTm
+   nyu8s+eeOWa3vybDEcAcA0iylGKyij0f8Pa5I5PzpEgbfiOcBtqVif3Mg
+   TX7CBp8BnSlL7g/3RrdeAl5QWr1UQUmGfisE8W6rcxj5BnmSVfwblAX5x
+   IkW8hTADGos0WbkYtSpzGV/C3AMKGTk1OzyNlCrrWMDB7MkBss+gcI5Hr
+   nvTPuZmiCtQedlyjDuX1wSLLLNlG+aAJg2Y2z5EkYThvS+RIe1u5IbA+o
+   064rtEOaf0cz1dJdvb7KOxblDO7CB0faeV7ELw9D+eQzw9KAizU7web/e
+   g==;
+X-CSE-ConnectionGUID: E8uQd34zS6qc5pT/WKgyeQ==
+X-CSE-MsgGUID: dC7Ecb6WRdy3UUNf21eBPA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6186517"
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="524089"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 14:16:33 -0800
-X-CSE-ConnectionGUID: FNPQISJxTJOwauc2xfBWZg==
-X-CSE-MsgGUID: HDfjnsRySIWsAHazMZrPqw==
+   d="scan'208";a="6186517"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 15:11:09 -0800
+X-CSE-ConnectionGUID: 4A4hkDddThOxo3KmRQVUTQ==
+X-CSE-MsgGUID: CLqHaR5zRba4msQ1Z7uYJg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="17861810"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 12 Dec 2026 14:16:32 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="16422025"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa001.jf.intel.com with ESMTP; 12 Dec 2026 15:11:08 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcVOH-00000000Djv-277D;
-	Sat, 12 Dec 2026 22:16:29 +0000
-Date: Sun, 13 Dec 2026 06:16:25 +0800
+	id 1xcWF7-000000002Fz-35QN;
+	Sat, 12 Dec 2026 23:11:05 +0000
+Date: Sun, 13 Dec 2026 00:10:57 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [linux-next:master 20/20321]
- include/asm-generic/pgtable-nop4d.h:9:18: error: unknown type name 'pgd_t';
- did you mean 'pid_t'?
-Message-ID: <20261213061053.ZrBTcbSQ-lkp@intel.com>
+Subject: [linuxppc:next-test 62/94]
+ arch/powerpc/boot/dts/mvme5100.dtb: isa (isa): Unevaluated properties are not
+ allowed ('#address-cells', '#size-cells', 'device_type',
+ 'interrupt-controller@20', 'interrupt-parent', 'ranges' were unexpected)
+Message-ID: <20261213000227.Z2aYPqkQ-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,335 +83,43 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: "Matthew Wilcox (Oracle)" <willy@infradead.org>
+TO: Thorsten Blum <blum@kernel.org>
+CC: Madhavan Srinivasan <maddy@linux.ibm.com>
 
-Hi Matthew,
-
-FYI, the error/warning still remains.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-commit: 2854902575ac6d6cfa97e1bf0f134b718d65b16b [20/20321] drm: Remove pagemap from ttm_tt.h header
-:::::: branch date: 30 hours ago
-:::::: commit date: 4 months ago
-config: openrisc-allmodconfig (https://download.01.org/0day-ci/archive/20261213/20261213061053.ZrBTcbSQ-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213061053.ZrBTcbSQ-lkp@intel.com/reproduce)
+tree:   https://github.com/linuxppc/linux next-test
+head:   315f9a1cfc2b526fd48209ca7d1bea4cdc8e2398
+commit: 3ff27c9f16e0ba105b1bff554abb58c30dd2c875 [62/94] powerpc: dts: mvme5100: Drop #interrupt-cells from ISA node
+:::::: branch date: 13 hours ago
+:::::: commit date: 13 hours ago
+config: powerpc-allnoconfig (https://download.01.org/0day-ci/archive/20261213/20261213000227.Z2aYPqkQ-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213000227.Z2aYPqkQ-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261213061053.ZrBTcbSQ-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261213000227.Z2aYPqkQ-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
-
-   In file included from include/asm-generic/pgtable-nopud.h:7,
-                    from include/asm-generic/pgtable-nopmd.h:7,
-                    from arch/openrisc/include/asm/pgtable.h:24,
-                    from include/linux/pgtable.h:6,
-                    from include/drm/ttm/ttm_caching.h:28,
-                    from include/drm/ttm/ttm_tt.h:31,
-                    from drivers/gpu/drm/ttm/tests/ttm_kunit_helpers.c:8:
->> include/asm-generic/pgtable-nop4d.h:9:18: error: unknown type name 'pgd_t'; did you mean 'pid_t'?
-       9 | typedef struct { pgd_t pgd; } p4d_t;
-         |                  ^~~~~
-         |                  pid_t
-   include/asm-generic/pgtable-nop4d.h:21:28: error: unknown type name 'pgd_t'; did you mean 'p4d_t'?
-      21 | static inline int pgd_none(pgd_t pgd)           { return 0; }
-         |                            ^~~~~
-         |                            p4d_t
-   include/asm-generic/pgtable-nop4d.h:22:27: error: unknown type name 'pgd_t'; did you mean 'p4d_t'?
-      22 | static inline int pgd_bad(pgd_t pgd)            { return 0; }
-         |                           ^~~~~
-         |                           p4d_t
-   include/asm-generic/pgtable-nop4d.h:23:31: error: unknown type name 'pgd_t'; did you mean 'p4d_t'?
-      23 | static inline int pgd_present(pgd_t pgd)        { return 1; }
-         |                               ^~~~~
-         |                               p4d_t
-   include/asm-generic/pgtable-nop4d.h:24:30: error: unknown type name 'pgd_t'; did you mean 'p4d_t'?
-      24 | static inline void pgd_clear(pgd_t *pgd)        { }
-         |                              ^~~~~
-         |                              p4d_t
-   include/asm-generic/pgtable-nop4d.h:35:33: error: unknown type name 'pgd_t'; did you mean 'p4d_t'?
-      35 | static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
-         |                                 ^~~~~
-         |                                 p4d_t
-   In file included from arch/openrisc/include/asm/fixmap.h:27,
-                    from arch/openrisc/include/asm/pgtable.h:28:
-   arch/openrisc/include/asm/pgtable.h: In function 'pmd_set':
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopmd.h:52:50: note: in expansion of macro 'pud_val'
-      52 | #define pmd_val(x)                              (pud_val((x).pud))
-         |                                                  ^~~~~~~
-   arch/openrisc/include/asm/pgtable.h:323:9: note: in expansion of macro 'pmd_val'
-     323 |         pmd_val(*pmdp) = _KERNPG_TABLE | (unsigned long) ptep;
-         |         ^~~~~~~
-   arch/openrisc/include/asm/pgtable.h: In function 'pmd_page_vaddr':
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   arch/openrisc/include/asm/page.h:62:43: note: in definition of macro '__va'
-      62 | #define __va(x) ((void *)((unsigned long)(x) + PAGE_OFFSET))
-         |                                           ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopmd.h:52:50: note: in expansion of macro 'pud_val'
-      52 | #define pmd_val(x)                              (pud_val((x).pud))
-         |                                                  ^~~~~~~
-   arch/openrisc/include/asm/pgtable.h:331:38: note: in expansion of macro 'pmd_val'
-     331 |         return ((unsigned long) __va(pmd_val(pmd) & PAGE_MASK));
-         |                                      ^~~~~~~
-   arch/openrisc/include/asm/pgtable.h:329:50: warning: parameter 'pmd' set but not used [-Wunused-but-set-parameter=]
-     329 | static inline unsigned long pmd_page_vaddr(pmd_t pmd)
-         |                                            ~~~~~~^~~
-   include/linux/pgtable.h: In function 'pmd_off':
-   include/linux/pgtable.h:167:38: error: implicit declaration of function 'p4d_offset'; did you mean 'pmd_offset'? [-Wimplicit-function-declaration]
-     167 |         return pmd_offset(pud_offset(p4d_offset(pgd_offset(mm, va), va), va), va);
-         |                                      ^~~~~~~~~~
-         |                                      pmd_offset
-   include/linux/pgtable.h:167:38: error: passing argument 1 of 'pud_offset' makes pointer from integer without a cast [-Wint-conversion]
-     167 |         return pmd_offset(pud_offset(p4d_offset(pgd_offset(mm, va), va), va), va);
-         |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-         |                                      |
-         |                                      int
-   include/asm-generic/pgtable-nopud.h:42:40: note: expected 'p4d_t *' but argument is of type 'int'
-      42 | static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
-         |                                 ~~~~~~~^~~
-   include/linux/pgtable.h: In function 'pmd_off_k':
-   include/linux/pgtable.h:172:38: error: passing argument 1 of 'pud_offset' makes pointer from integer without a cast [-Wint-conversion]
-     172 |         return pmd_offset(pud_offset(p4d_offset(pgd_offset_k(va), va), va), va);
-         |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-         |                                      |
-         |                                      int
-   include/asm-generic/pgtable-nopud.h:42:40: note: expected 'p4d_t *' but argument is of type 'int'
-      42 | static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
-         |                                 ~~~~~~~^~~
-   include/linux/pgtable.h: In function 'virt_to_kpte':
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopmd.h:52:50: note: in expansion of macro 'pud_val'
-      52 | #define pmd_val(x)                              (pud_val((x).pud))
-         |                                                  ^~~~~~~
-   arch/openrisc/include/asm/pgtable.h:186:27: note: in expansion of macro 'pmd_val'
-     186 | #define pmd_none(x)     (!pmd_val(x))
-         |                           ^~~~~~~
-   include/linux/pgtable.h:179:16: note: in expansion of macro 'pmd_none'
-     179 |         return pmd_none(*pmd) ? NULL : pte_offset_kernel(pmd, vaddr);
-         |                ^~~~~~~~
-   include/linux/pgtable.h: In function 'pmd_same':
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopmd.h:52:50: note: in expansion of macro 'pud_val'
-      52 | #define pmd_val(x)                              (pud_val((x).pud))
-         |                                                  ^~~~~~~
-   include/linux/pgtable.h:1369:16: note: in expansion of macro 'pmd_val'
-    1369 |         return pmd_val(pmd_a) == pmd_val(pmd_b);
-         |                ^~~~~~~
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopmd.h:52:50: note: in expansion of macro 'pud_val'
-      52 | #define pmd_val(x)                              (pud_val((x).pud))
-         |                                                  ^~~~~~~
-   include/linux/pgtable.h:1369:34: note: in expansion of macro 'pmd_val'
-    1369 |         return pmd_val(pmd_a) == pmd_val(pmd_b);
-         |                                  ^~~~~~~
-   include/linux/pgtable.h:1367:34: warning: parameter 'pmd_a' set but not used [-Wunused-but-set-parameter=]
-    1367 | static inline int pmd_same(pmd_t pmd_a, pmd_t pmd_b)
-         |                            ~~~~~~^~~~~
-   include/linux/pgtable.h:1367:47: warning: parameter 'pmd_b' set but not used [-Wunused-but-set-parameter=]
-    1367 | static inline int pmd_same(pmd_t pmd_a, pmd_t pmd_b)
-         |                                         ~~~~~~^~~~~
-   include/linux/pgtable.h: In function 'pud_same':
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/linux/pgtable.h:1376:16: note: in expansion of macro 'pud_val'
-    1376 |         return pud_val(pud_a) == pud_val(pud_b);
-         |                ^~~~~~~
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/linux/pgtable.h:1376:34: note: in expansion of macro 'pud_val'
-    1376 |         return pud_val(pud_a) == pud_val(pud_b);
-         |                                  ^~~~~~~
-   include/linux/pgtable.h:1374:34: warning: parameter 'pud_a' set but not used [-Wunused-but-set-parameter=]
-    1374 | static inline int pud_same(pud_t pud_a, pud_t pud_b)
-         |                            ~~~~~~^~~~~
-   include/linux/pgtable.h:1374:47: warning: parameter 'pud_b' set but not used [-Wunused-but-set-parameter=]
-    1374 | static inline int pud_same(pud_t pud_a, pud_t pud_b)
-         |                                         ~~~~~~^~~~~
-   include/linux/pgtable.h: In function 'p4d_same':
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/linux/pgtable.h:1384:16: note: in expansion of macro 'p4d_val'
-    1384 |         return p4d_val(p4d_a) == p4d_val(p4d_b);
-         |                ^~~~~~~
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/linux/pgtable.h:1384:34: note: in expansion of macro 'p4d_val'
-    1384 |         return p4d_val(p4d_a) == p4d_val(p4d_b);
-         |                                  ^~~~~~~
-   include/linux/pgtable.h:1382:34: warning: parameter 'p4d_a' set but not used [-Wunused-but-set-parameter=]
-    1382 | static inline int p4d_same(p4d_t p4d_a, p4d_t p4d_b)
-         |                            ~~~~~~^~~~~
-   include/linux/pgtable.h:1382:47: warning: parameter 'p4d_b' set but not used [-Wunused-but-set-parameter=]
-    1382 | static inline int p4d_same(p4d_t p4d_a, p4d_t p4d_b)
-         |                                         ~~~~~~^~~~~
-   include/linux/pgtable.h: In function 'pgd_none_or_clear_bad':
->> include/linux/pgtable.h:1544:13: error: implicit declaration of function 'pgd_none'; did you mean 'pud_none'? [-Wimplicit-function-declaration]
-    1544 |         if (pgd_none(*pgd))
-         |             ^~~~~~~~
-         |             pud_none
-   In file included from include/linux/export.h:5,
-                    from drivers/gpu/drm/ttm/tests/ttm_kunit_helpers.c:6:
->> include/linux/pgtable.h:1546:22: error: implicit declaration of function 'pgd_bad'; did you mean 'pud_bad'? [-Wimplicit-function-declaration]
-    1546 |         if (unlikely(pgd_bad(*pgd))) {
-         |                      ^~~~~~~
-   include/linux/compiler.h:77:45: note: in definition of macro 'unlikely'
-      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
-         |                                             ^
-   include/linux/pgtable.h: In function 'pmd_none_or_clear_bad':
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopmd.h:52:50: note: in expansion of macro 'pud_val'
-      52 | #define pmd_val(x)                              (pud_val((x).pud))
-         |                                                  ^~~~~~~
-   arch/openrisc/include/asm/pgtable.h:186:27: note: in expansion of macro 'pmd_val'
-     186 | #define pmd_none(x)     (!pmd_val(x))
-         |                           ^~~~~~~
-   include/linux/pgtable.h:1577:13: note: in expansion of macro 'pmd_none'
-    1577 |         if (pmd_none(*pmd))
-         |             ^~~~~~~~
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/linux/compiler.h:77:45: note: in definition of macro 'unlikely'
-      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
-         |                                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopmd.h:52:50: note: in expansion of macro 'pud_val'
-      52 | #define pmd_val(x)                              (pud_val((x).pud))
-         |                                                  ^~~~~~~
-   arch/openrisc/include/asm/pgtable.h:187:27: note: in expansion of macro 'pmd_val'
-     187 | #define pmd_bad(x)      ((pmd_val(x) & (~PAGE_MASK)) != _KERNPG_TABLE)
-         |                           ^~~~~~~
-   include/linux/pgtable.h:1579:22: note: in expansion of macro 'pmd_bad'
-    1579 |         if (unlikely(pmd_bad(*pmd))) {
-         |                      ^~~~~~~
-   In file included from arch/openrisc/include/asm/pgalloc.h:20,
-                    from arch/openrisc/include/asm/io.h:18,
-                    from include/linux/io.h:12,
-                    from include/linux/iosys-map.h:10,
-                    from include/drm/ttm/ttm_resource.h:31,
-                    from include/drm/ttm/ttm_device.h:31,
-                    from drivers/gpu/drm/ttm/tests/ttm_kunit_helpers.h:9,
-                    from drivers/gpu/drm/ttm/tests/ttm_kunit_helpers.c:10:
-   include/linux/mm.h: In function 'p4d_alloc':
->> include/linux/mm.h:3639:22: error: pointer/integer type mismatch in conditional expression [-Wint-conversion]
-    3639 |                 NULL : p4d_offset(pgd, address);
-         |                      ^
-   arch/openrisc/include/asm/pgalloc.h: In function 'pmd_populate':
-   arch/openrisc/include/asm/page.h:54:25: error: incompatible types when initializing type 'int' using type 'pgd_t'
-      54 | #define __pgd(x)        ((pgd_t) { (x) })
-         |                         ^
-   arch/openrisc/include/asm/pgalloc.h:34:9: note: in expansion of macro 'set_pmd'
-      34 |         set_pmd(pmd, __pmd(_KERNPG_TABLE +
-         |         ^~~~~~~
-   include/asm-generic/pgtable-nop4d.h:41:60: note: in expansion of macro '__pgd'
-      41 | #define __p4d(x)                                ((p4d_t) { __pgd(x) })
-         |                                                            ^~~~~
-   include/asm-generic/pgtable-nopud.h:49:60: note: in expansion of macro '__p4d'
-      49 | #define __pud(x)                                ((pud_t) { __p4d(x) })
-         |                                                            ^~~~~
-   include/asm-generic/pgtable-nopmd.h:53:60: note: in expansion of macro '__pud'
-      53 | #define __pmd(x)                                ((pmd_t) { __pud(x) } )
-         |                                                            ^~~~~
-   arch/openrisc/include/asm/pgalloc.h:34:22: note: in expansion of macro '__pmd'
-      34 |         set_pmd(pmd, __pmd(_KERNPG_TABLE +
-         |                      ^~~~~
-
-
-vim +9 include/asm-generic/pgtable-nop4d.h
-
-048456dcf2c56ad Kiryl Shutsemau 2017-03-09   8  
-048456dcf2c56ad Kiryl Shutsemau 2017-03-09  @9  typedef struct { pgd_t pgd; } p4d_t;
-048456dcf2c56ad Kiryl Shutsemau 2017-03-09  10  
-
-:::::: The code at line 9 was first introduced by commit
-:::::: 048456dcf2c56ad6f6248e2899dda92fb6a613f6 asm-generic: introduce <asm-generic/pgtable-nop4d.h>
-
-:::::: TO: Kirill A. Shutemov <kirill.shutemov@linux.intel.com>
-:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+dtcheck warnings: (new ones prefixed by >>)
+   arch/powerpc/boot/dts/mvme5100.dtb: serial@8200 (ns16550): reg-shift: 4 is not one of [0, 1, 2, 3]
+   	from schema $id: http://devicetree.org/schemas/reg.yaml
+   arch/powerpc/boot/dts/mvme5100.dtb: pci@feff0000 (hawk-pci): '#address-cells', '#interrupt-cells', '#size-cells', '8259-interrupt-acknowledge', 'bus-range', 'clock-frequency', 'device_type', 'interrupt-map', 'interrupt-map-mask', 'interrupt-parent', 'isa', 'ranges', 'reg' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/incomplete-devices.yaml
+   arch/powerpc/boot/dts/mvme5100.dtb: pci@feff0000 (hawk-pci): 'broken-usage-of-incorrect-compatible' is a required property
+   	from schema $id: http://devicetree.org/schemas/incomplete-devices.yaml
+   arch/powerpc/boot/dts/mvme5100.dtb: pci@feff0000 (hawk-pci): 8259-interrupt-acknowledge: b'\xfe\xff\x000' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/powerpc/boot/dts/mvme5100.dtb: isa (isa): $nodename:0: 'isa' does not match '^isa@'
+   	from schema $id: http://devicetree.org/schemas/isa/isa-bridge.yaml
+>> arch/powerpc/boot/dts/mvme5100.dtb: isa (isa): Unevaluated properties are not allowed ('#address-cells', '#size-cells', 'device_type', 'interrupt-controller@20', 'interrupt-parent', 'ranges' were unexpected)
+   	from schema $id: http://devicetree.org/schemas/isa/isa-bridge.yaml
+   arch/powerpc/boot/dts/mvme5100.dtb: /pci@feff0000/isa/interrupt-controller@20: failed to match any schema with compatible: ['chrp,iic']
 
 -- 
 0-DAY CI Kernel Test Service
