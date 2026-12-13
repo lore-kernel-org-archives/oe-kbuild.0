@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135619;
-	b=fDbNOKXB8psN2SDUi0wUpxqPd67JtwPt2q651mdhg/unxcZMtvcyhbBlFlkTnZnfkx0I
-	 PwvP/ac953FkR3eRu14MyCnFSsRqUPpITtflRaOWh1hRtpoJxk2hRpTr6X8ngQ4vgROMl
-	 Mk1L9QtMi6t0PkEAKZyRIo/kIVp5JyO/h6QN2MYhDykMdWuJ4b5iWzgQ4IHn3PLfBe84u
-	 J4hBbeNYJBbyMfSP4DnB3Tx0c4TcmSJVQe4GMkorTSHTEQCM/DmkM6aeJK1KRXHhmgU4l
-	 M3xMRoV7FN32KOUNo1eV5giHkVAdK5zDT0ETCcg9Vl1hxUBYABCCjKgRWEdbKS6VXdQ==
+	t=1797141147;
+	b=vPRigVTdVk//EZU82Up7FhDruRAY73C5XKehqwFFw6bWKHTHwMxUqupsgPjWDgFEBYKO
+	 YH1Pu7YIHgF4Awvyv9fN9LEwr8GjJBcWfnZJj7zqd+wKVZCwlIAClgKSlGXmRTVSfI2Hz
+	 C3aII+w6psYhCUaCIzUJ/QIg+Y76YBzpIhyGQOGFcvantz3G7N+T7opCyi96+5SnP1QZU
+	 PGicfhWKn7RXRaOGQ6FAmTU7j/lfn2K5n0EElwFpifvJIJIeEnLhCD05LKCEK693+rXLY
+	 GFQzHMGEThwlf+7qx9gHc7fCi0YJUmzUZ3eIVnQpE0zPG3NLArdGN0RLPFFNVEHYtCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141147;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=0m2UZXwRGvlAkoUZM5ftCo8WSBqRVg9csfnot+VrfWo=;
-	b=ih2ChvrZcVZ6fygZ4LJqf85K1LvDHlzSgcNOGP/9u7Slzlq6DHstO5Ez7kglFWQljUvC
-	 RqG5trminMTl23kQdz70hjK1m75gXQDHkyLyLcOsSkdJGmspf5lCL0LKOo4yd5VIen6I3
-	 sHnpuODVUgOtbnwyIqynrSdZ0QOMK36WtDFkvE5LARChBLb/R+/01xJpDND+bVHa7CeiS
-	 UOnlTwzyvl8iq245W1/x/vlqGEnOq6d5TWxe5LTOCAsolySXdZIR9j8lTxTRaOd8WYYpv
-	 xNeS4WQFn98o0djVrP2puZW3wCP/4YrU5g4zUbbxrvqwIc7xV5NZGhS4g0/eXXLDdoA==
+	bh=bh0/XzeUEK8J2bgcemmjv9OEDsVdOftsJ4KioZgKo6k=;
+	b=YI5pi+J/FfJLB/TXZtAh7g6MZr+zIWrX1MZY+1dU9ZJlIznUOMQgIEdVepcRvL14dw8w
+	 njtJXyaHUL/Y+tHDdfm5t85WQ2iGEwgxwAq8Mxtbc3GFVeB78UR1ZlKLwAgzJBlP/sfV+
+	 qj3O/48em5e4FkM4ZgMlYGpvOyYClI6mBT3p3GpPJ6OEIyIKGBF0sY6h0995hENPjXNCk
+	 OG/y6OvzIZH3sj08zdOfKnEzeEfc1jh5Xkg9GeHO/9cvnmAZU/vlLF6H8mJSz2x4V7vrM
+	 U5hH8vRApRwI744Gx2OgaVnIp/vJ7kPuz9HGVq4bnTMLfmChiIF4ReYnWOnZpp8CvGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="KNC6Hs/G";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HhvPgZMs;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B6A606A32F
-	for <oe-kbuild@lists.linux.dev>; Sun, 13 Dec 2026 04:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B6A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CA8606A334
+	for <oe-kbuild@lists.linux.dev>; Sun, 13 Dec 2026 05:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CA8606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KNC6Hs/G
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HhvPgZMs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797135619; x=1828671619;
+  t=1797141147; x=1828677147;
   h=date:from:to:cc:subject:message-id;
-  bh=0m2UZXwRGvlAkoUZM5ftCo8WSBqRVg9csfnot+VrfWo=;
-  b=KNC6Hs/GD1Q2fWHVOAjXJQk5nLfppZSuiDWWmEuBqQxCMLtUVMYOg1BX
-   ZD13YCOKbOQo+sNcEgHu4FEmCQ/3mP23YjHJM+jB5MA3XrV3Sj/jRv9rN
-   gpcysbIHYsIK1KuvKlwa5BYI40gi6bAkGrAUQQhyjkkVpLZNFkQ8ULl+Y
-   w77AVDxR7VaGmm4W3IIUlcCrS2JZwIGO+ObItA1ZoaS461cDBRi0O3P0k
-   tHkka/LIGIHRMew1YhcYDEuFC00Y0pcqkxiglpwoLtmbQoY5wbjwayV2h
-   C5v/W2ERsW/azwhWx0D/oeHGCzoJy+nz+nJpr/ucilE9V1KgFvZAoFCiy
+  bh=bh0/XzeUEK8J2bgcemmjv9OEDsVdOftsJ4KioZgKo6k=;
+  b=HhvPgZMs7wereK4qDkzONeJhCvXsnyLoOYhTaYS2hytsUVeTZlLuLMv2
+   09jnjvpoN6Zsld16ne6nGZ6axNtyy7fX4KAkzA/xgtCA5Q8HrKH/tVdU8
+   UDwEjlCw2pDQxnmGXtDAGPdxWljWSrMOWTS/IXfUC167jIwvFStUxRzVG
+   eX/4tsB4uEWgZnxinmWAEGaF/QNLc6FuJsC01TcuGLiKo9WagwBQ/IgJd
+   XQHA/WSW0nEEC0gw3zILBNrCxI8isut9rNFcCYIpHGcBrNAEDc66ho2ka
+   WvzukUn2ppbQgIr9ora1BX1PhemRiycsJZPI2Oa6IzvzQZV197rkmCgpV
    A==;
-X-CSE-ConnectionGUID: xgD4UqzGRq6YIHHbIe3cbg==
-X-CSE-MsgGUID: i+p6ty1XQtGggCXWeuvzKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6073091"
+X-CSE-ConnectionGUID: xdS4sbIDRI+Y2dz9S5AqaA==
+X-CSE-MsgGUID: zgwaJsZvQcOK/fFgY91oKw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6161026"
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6073091"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 20:20:19 -0800
-X-CSE-ConnectionGUID: OB6J/MO4SxKcr4DViU52cA==
-X-CSE-MsgGUID: jZlIQ3nNQLumxjsqXZ5eZQ==
+   d="scan'208";a="6161026"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 21:52:26 -0800
+X-CSE-ConnectionGUID: C8YdJ5JJT5SYKjrc0hQWhA==
+X-CSE-MsgGUID: y4Sie6CLQwWgh1aEZmDEFQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16193796"
+   d="scan'208";a="16189554"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 12 Dec 2026 20:20:17 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 12 Dec 2026 21:52:25 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcb4J-000000002KJ-1EI6;
-	Sun, 13 Dec 2026 04:20:15 +0000
-Date: Sun, 13 Dec 2026 05:19:21 +0100
+	id 1xccVT-000000002Kz-0MJ0;
+	Sun, 13 Dec 2026 05:52:23 +0000
+Date: Sun, 13 Dec 2026 06:51:29 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [kkdwivedi:typed-arena 2/16]
- drivers/net/ethernet/pensando/ionic/ionic_txrx.c:204 ionic_rx_build_skb()
- warn: '(((((((1) << 16)) < ((-1))) ?(((1) << 16)):((-1))) - (18 + 256 +
- ((((320)) + ((((1 << 6))) - 1)) & ~((((1 << 6))) - 1)))) + 18)'
- 18446744073709551039 can't fit into 65535 '__...
-Message-ID: <20261213051532.xLyfAadz-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [qcom:arm64-for-7.5 393/406]
+ arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dtb:
+ /soc@0/geniqup@ac0000/i2c@a84000/embedded-controller@70: failed to match any
+ schema with compatible: ['lenovo,yoga-slim7x-gen11-ec']
+Message-ID: <20261213064421.uBxZbg3b-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -83,95 +82,44 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+TO: Oleg Keri <okerixx@gmail.com>
+CC: Bjorn Andersson <andersson@kernel.org>
+CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+CC: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
-tree:   https://github.com/kkdwivedi/linux typed-arena
-head:   d1c1d9f490cbad527052c0f63a883ce1e5651198
-commit: e72bcf28b2a02b3c54dcc3aa0359e984c29bd42b [2/16] mm: Add lockless kernel PMD populate, clear and range-flush helpers
-:::::: branch date: 6 hours ago
-:::::: commit date: 23 hours ago
-config: loongarch-randconfig-2200-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213051532.xLyfAadz-lkp@intel.com/config)
-compiler: loongarch64-linux-gcc (GCC) 16.2.0
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux arm64-for-7.5
+head:   90a44fb36062b767370792952417b1bf5ba729dd
+commit: b58098d4bf1f69d40452113c1c4743d7b23676e6 [393/406] arm64: dts: qcom: glymur-lenovo-yoga-slim7x: add the embedded controller
+:::::: branch date: 2 days ago
+:::::: commit date: 2 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261213/20261213064421.uBxZbg3b-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213064421.uBxZbg3b-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261213051532.xLyfAadz-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261213064421.uBxZbg3b-lkp@intel.com/
 
-smatch warnings:
-drivers/net/ethernet/pensando/ionic/ionic_txrx.c:204 ionic_rx_build_skb() warn: '(((((((1) << 16)) < ((-1))) ?(((1) << 16)):((-1))) - (18 + 256 + ((((320)) + ((((1 << 6))) - 1)) & ~((((1 << 6))) - 1)))) + 18)' 18446744073709551039 can't fit into 65535 '__UNIQUE_ID_y__1074'
-drivers/net/ethernet/pensando/ionic/ionic_txrx.c:204 ionic_rx_build_skb() warn: assigning 18446744073709551039 to unsigned variable '__UNIQUE_ID_y__1074'
-drivers/net/ethernet/pensando/ionic/ionic_txrx.c:488 ionic_run_xdp() warn: '(((((((1) << 16)) < ((-1))) ?(((1) << 16)):((-1))) - (18 + 256 + ((((320)) + ((((1 << 6))) - 1)) & ~((((1 << 6))) - 1)))) + 18)' 18446744073709551039 can't fit into 65535 '__UNIQUE_ID_y__1088'
-drivers/net/ethernet/pensando/ionic/ionic_txrx.c:488 ionic_run_xdp() warn: assigning 18446744073709551039 to unsigned variable '__UNIQUE_ID_y__1088'
-drivers/net/ethernet/pensando/ionic/ionic_txrx.c:812 ionic_rx_fill() warn: 'first_buf_len' 4294966975 can't fit into 65535 '__UNIQUE_ID_y__1094'
-
-vim +204 drivers/net/ethernet/pensando/ionic/ionic_txrx.c
-
-36a47c906b2324 Shannon Nelson 2024-03-06  178  
-36a47c906b2324 Shannon Nelson 2024-03-06  179  static struct sk_buff *ionic_rx_build_skb(struct ionic_queue *q,
-4dcd4575bfb17d Shannon Nelson 2024-03-06  180  					  struct ionic_rx_desc_info *desc_info,
-f81da39bf4c0a5 Shannon Nelson 2024-02-14  181  					  unsigned int headroom,
-f81da39bf4c0a5 Shannon Nelson 2024-02-14  182  					  unsigned int len,
-f81da39bf4c0a5 Shannon Nelson 2024-02-14  183  					  unsigned int num_sg_elems,
-180e35cdf035d1 Shannon Nelson 2024-02-14  184  					  bool synced)
-0f3154e6bcb354 Shannon Nelson 2019-09-03  185  {
-4b0a7539a3728f Shannon Nelson 2021-03-10  186  	struct ionic_buf_info *buf_info;
-08f2e4b2b2008c Shannon Nelson 2019-10-23  187  	struct sk_buff *skb;
-08f2e4b2b2008c Shannon Nelson 2019-10-23  188  	unsigned int i;
-08f2e4b2b2008c Shannon Nelson 2019-10-23  189  	u16 frag_len;
-08f2e4b2b2008c Shannon Nelson 2019-10-23  190  
-4b0a7539a3728f Shannon Nelson 2021-03-10  191  	buf_info = &desc_info->bufs[0];
-e75ccac1d0644c Shannon Nelson 2021-07-27  192  	prefetchw(buf_info->page);
-08f2e4b2b2008c Shannon Nelson 2019-10-23  193  
-89e572e7369fd9 Shannon Nelson 2021-03-10  194  	skb = napi_get_frags(&q_to_qcq(q)->napi);
-89e572e7369fd9 Shannon Nelson 2021-03-10  195  	if (unlikely(!skb)) {
-89e572e7369fd9 Shannon Nelson 2021-03-10  196  		net_warn_ratelimited("%s: SKB alloc failed on %s!\n",
-36a47c906b2324 Shannon Nelson 2024-03-06  197  				     dev_name(q->dev), q->name);
-2854242d23a7b3 Shannon Nelson 2024-03-06  198  		q_to_rx_stats(q)->alloc_err++;
-08f2e4b2b2008c Shannon Nelson 2019-10-23  199  		return NULL;
-89e572e7369fd9 Shannon Nelson 2021-03-10  200  	}
-ac8813c0ab7d28 Shannon Nelson 2024-09-06  201  	skb_mark_for_recycle(skb);
-08f2e4b2b2008c Shannon Nelson 2019-10-23  202  
-f81da39bf4c0a5 Shannon Nelson 2024-02-14  203  	if (headroom)
-36a47c906b2324 Shannon Nelson 2024-03-06 @204  		frag_len = min_t(u16, len,
-36a47c906b2324 Shannon Nelson 2024-03-06  205  				 IONIC_XDP_MAX_LINEAR_MTU + VLAN_ETH_HLEN);
-f81da39bf4c0a5 Shannon Nelson 2024-02-14  206  	else
-ac8813c0ab7d28 Shannon Nelson 2024-09-06  207  		frag_len = min_t(u16, len, IONIC_PAGE_SIZE);
-f81da39bf4c0a5 Shannon Nelson 2024-02-14  208  
-36a47c906b2324 Shannon Nelson 2024-03-06  209  	if (unlikely(!buf_info->page))
-36a47c906b2324 Shannon Nelson 2024-03-06  210  		goto err_bad_buf_page;
-36a47c906b2324 Shannon Nelson 2024-03-06  211  	ionic_rx_add_skb_frag(q, skb, buf_info, headroom, frag_len, synced);
-36a47c906b2324 Shannon Nelson 2024-03-06  212  	len -= frag_len;
-4b0a7539a3728f Shannon Nelson 2021-03-10  213  	buf_info++;
-4b0a7539a3728f Shannon Nelson 2021-03-10  214  
-36a47c906b2324 Shannon Nelson 2024-03-06  215  	for (i = 0; i < num_sg_elems; i++, buf_info++) {
-36a47c906b2324 Shannon Nelson 2024-03-06  216  		if (unlikely(!buf_info->page))
-36a47c906b2324 Shannon Nelson 2024-03-06  217  			goto err_bad_buf_page;
-ac8813c0ab7d28 Shannon Nelson 2024-09-06  218  		frag_len = min_t(u16, len, buf_info->len);
-36a47c906b2324 Shannon Nelson 2024-03-06  219  		ionic_rx_add_skb_frag(q, skb, buf_info, 0, frag_len, synced);
-36a47c906b2324 Shannon Nelson 2024-03-06  220  		len -= frag_len;
-36a47c906b2324 Shannon Nelson 2024-03-06  221  	}
-08f2e4b2b2008c Shannon Nelson 2019-10-23  222  
-08f2e4b2b2008c Shannon Nelson 2019-10-23  223  	return skb;
-36a47c906b2324 Shannon Nelson 2024-03-06  224  
-36a47c906b2324 Shannon Nelson 2024-03-06  225  err_bad_buf_page:
-36a47c906b2324 Shannon Nelson 2024-03-06  226  	dev_kfree_skb(skb);
-36a47c906b2324 Shannon Nelson 2024-03-06  227  	return NULL;
-0f3154e6bcb354 Shannon Nelson 2019-09-03  228  }
-0f3154e6bcb354 Shannon Nelson 2019-09-03  229  
-
-:::::: The code at line 204 was first introduced by commit
-:::::: 36a47c906b23240b3d7fd0cc3f36d511d5b36700 ionic: refactor skb building
-
-:::::: TO: Shannon Nelson <shannon.nelson@amd.com>
-:::::: CC: David S. Miller <davem@davemloft.net>
+dtcheck warnings: (new ones prefixed by >>)
+>> arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dtb: /soc@0/geniqup@ac0000/i2c@a84000/embedded-controller@70: failed to match any schema with compatible: ['lenovo,yoga-slim7x-gen11-ec']
+   arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dtb: codec@6a70000 (qcom,glymur-lpass-rx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro'] is too long
+   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,sc7280-lpass-rx-macro', 'qcom,sm6115-lpass-rx-macro', 'qcom,sm8250-lpass-rx-macro', 'qcom,sm8450-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro', 'qcom,sc8280xp-lpass-rx-macro']
+   	'qcom,glymur-lpass-rx-macro' is not one of ['qcom,eliza-lpass-rx-macro', 'qcom,kaanapali-lpass-rx-macro', 'qcom,sm8650-lpass-rx-macro', 'qcom,sm8750-lpass-rx-macro', 'qcom,x1e80100-lpass-rx-macro']
+   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-rx-macro.yaml
+   arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dtb: /soc@0/codec@6a70000: failed to match any schema with compatible: ['qcom,glymur-lpass-rx-macro', 'qcom,sm8550-lpass-rx-macro']
+   arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
+   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
+   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
 
 -- 
 0-DAY CI Kernel Test Service
