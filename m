@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168088;
-	b=QdVtIWabP6e9fUS7OVjvJMIXFRblgW2v1SbgooibqfE28UhsaDK35sjRhJrfbFzyC1Rp
-	 Avhb9kwF/zSX0IzZTOlYFvZHTUXFM8qZoKXFACacDs1Oy8pZcuXJ2M9qMIMIMyOKYn+n/
-	 eSFDE97l+BUnkG4d29JeK4XYNGzQftXgSN/N2/GRWEh7AH0ZKMDY2pisCgDliuEhej0vZ
-	 I0rfpnYkgNqz3ix/J9LxEge9vae+ktJbUHxXStYaV+latNQ0KkSxwCpUgtP0yT9vEL+AV
-	 efW8eW5N82Nz/z+rcrZcEqp23P5mJCuIJWKWSZ2vvQohwW0YoNTt0VX47scMM96P5RA==
+	t=1797170729;
+	b=JcIFR3Ze1vHIPaD0GKu8YTmnEIjPsmbXAtlyLUZUYwbmlESeWLxRgYtv8s9Mvc9o7HW3
+	 iNbqJIrG45Wo1BSJmGy9JwbjUDd9aQUhdQ+BuFRVrZT1n1sj+KsFOjobnXgMvS5uypYY9
+	 Am2c0plqREjyJxcZmMHUGVNus6EeMMJ/u/brFlv8mF2kB+kcqMA4btbfcE9RlDoCpNGWB
+	 FbW+8FQd8JbWHhMTy1z1ds7Vyj2zsk2PJuAfZ8TeyOw/QwFwDvR5A5GRfAMj4neYNiJZO
+	 9Tpkbg1i/PBIwNLW+ZMMVWKSVmZeSH4aY3zZ5Or77zC7SoqeGe+zEGqHKU+NDl5Vibw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797170729;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=8/lg8mrmRVUGNxyhwfQgi1bm+DJYkIQizRWsGG9GFd0=;
-	b=s9Gm2PmduBEEkl2LVkzdY0bjnUbYk3cg4eiOrJvzH5d698Y64D0HXNNxFd6PkBuP1OO6
-	 1rXAzCTj62/FzkfzBGulIGlSSF+OZe+9NJrcuGH6NMcpRtQE48ecB7plhhOYtshRae11c
-	 6DqHFqf9mUkwTWdP0zRrVMN4Nk70dutdd+4zQC/zJ3LooRpr+vqKLV3oBDXMcIM50LvAm
-	 LmzGSZwIgQE3yKItVtcchBASVKLKMiS9arLkmXhnzJLViuEMefjWuELbCJXde2dwkNPZW
-	 v4NCKD8HWaM2hbY+vY2yv93YJJgI4wndr9dvhCw5+wJ+BWlLOJVmqJmzVd0CW3U+46A==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=gwsKcKuAdaMZ5Zhh+zma74+nyJz9BP4m/ikFUQxnvVc=;
+	b=PHHzyagtwcVOJVK97Uvl0ARXTLUpgMZI1A/E31hBkCr8sTIL/Nk/Nvp39AzC7dPNwAUt
+	 /r8ELm/YJbAgGbjudF+6w0xPTvSFK6FKG3BxWbcdy3Q/ahs2ReL9rAh0uojIclP9OR4aA
+	 T6De3AtnhRiB8zW8DOWCOaOMKMSX3+sePZS2kSI6Ld+NK5nH1+ynr+j8XG9qlvwD+KUsk
+	 SeP5orm3zbCZJTZQpYecl9rbU3hLzbCwPyUAxmtiB+vWJ/DBhVOVIIvVCjYZd1LJ5WC0z
+	 RosIHSbQCwSqaQNedILYoYuiLQc/Ps/6TBrG0qLSsnDXsmSa4qeFIHVDGkOGLDO8pWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="k080/KTV";
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q+NtH71E;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AA1606A329
-	for <oe-kbuild@lists.linux.dev>; Sun, 13 Dec 2026 13:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02AA1606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F2F606A31D
+	for <oe-kbuild@lists.linux.dev>; Sun, 13 Dec 2026 14:05:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F2F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k080/KTV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q+NtH71E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797168087; x=1828704087;
-  h=date:from:to:cc:subject:message-id;
-  bh=8/lg8mrmRVUGNxyhwfQgi1bm+DJYkIQizRWsGG9GFd0=;
-  b=k080/KTVoiiWbohCWhNDfLJSZxhLKIstuXV4Ty8yXtszIVCkib5xHaXa
-   HKO0I/BN4htepDeYV/GGfveV3hBU8/3IVrJW8qdS1nvOAcpD2qj+g0NXn
-   TDnC68C0lILUYMA1bdSeP97gXCgASTlTJAq4UwCmC6va1b9ezLg3XzSfF
-   LR8E+LPxZShzbOZUUpsk02t4KXK3QDR20GIPXjNZ9wUOY0Z8yuhUBFH3W
-   LNOpTfOf/eRRpTFZtp/wpDdiWNeydQijesh2qQZ19NopGjBLIgw+lkFub
-   bmSr/rouEIS7gT99CCsZKKA8Tu7ehqciyjfDBy8QU913zspO1USLY/Hdd
-   g==;
-X-CSE-ConnectionGUID: LHnaEZIpRwqXqWEJDl0nWQ==
-X-CSE-MsgGUID: yNMvec3sQV+96Xbk6jlYmQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6098767"
+  t=1797170730; x=1828706730;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=gwsKcKuAdaMZ5Zhh+zma74+nyJz9BP4m/ikFUQxnvVc=;
+  b=Q+NtH71EYDpTamIMrVveyVusOyZfKh5x3PmY207KrHcpqYjPmMb4tQ/0
+   +rhWLQkCCHDkLnHaPekW3gD58lA84AQ0ftzUMreykyPMps0BmEkt73Bur
+   OlRScaxHdHhuLa+u3fjN1ySREBQE1U1Hf8E3JMFqvpMqXuqetp14YN/mq
+   Ry+h4140aq+hu/YZLaTcsXip2vsafwDsJcwNIB5kYFkRAxkH4+WE/3C8+
+   N9Ehjn69pl9qcD7jPLcK/0Ivqj9bre1nVMZsQ4X/7dja5cQNmNV3gDAjP
+   xUhOtWKJg8mF/Ww175OxPnce4Gd0jrXgMw3Ir9whjNRGo63bxUFJ+7b/z
+   A==;
+X-CSE-ConnectionGUID: 879Q29kpQH2CYVwlaXUD9Q==
+X-CSE-MsgGUID: mcXayKbyRp2mH32Vtx2kwg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6127043"
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6098767"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:21:26 -0800
-X-CSE-ConnectionGUID: IPCWiKhgSYCOOzsnRGmhkg==
-X-CSE-MsgGUID: 6Pt5YOCxREmHl6kyYx5f5w==
+   d="scan'208";a="6127043"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:05:29 -0800
+X-CSE-ConnectionGUID: Xs0DO5JjQ1qq1M/GS3BHnw==
+X-CSE-MsgGUID: ZwRbXB4sTWG6z3/7xEgeZw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16562408"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 13 Dec 2026 05:21:25 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="16391683"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 13 Dec 2026 06:05:28 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcjVz-000000002YF-0MXQ;
-	Sun, 13 Dec 2026 13:21:23 +0000
-Date: Sun, 13 Dec 2026 14:20:49 +0100
+	id 1xckCb-00000000Ejb-30WX;
+	Sun, 13 Dec 2026 14:05:25 +0000
+Date: Sun, 13 Dec 2026 22:04:40 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: include/linux/spinlock.h:631:1: sparse: sparse: initializer
- for incomplete type
-Message-ID: <20261213141812.UGwwPX2b-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH] shmem: avoid materializing holes in private shmem
+ mappings
+Message-ID: <20261213215412.Q5vXl1zT-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,568 +78,178 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 :::::: 
 :::::: Manual check reason: "too many reports for this commit"
-:::::: Manual check reason: "low confidence static check first_new_problem: include/linux/spinlock.h:631:1: sparse: sparse: initializer for incomplete type"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Christoph Hellwig <hch@lst.de>
-CC: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261209081555.763924-1-luochunsheng@ustc.edu>
+References: <20261209081555.763924-1-luochunsheng@ustc.edu>
+TO: Chunsheng Luo <luochunsheng@ustc.edu>
+TO: Hugh Dickins <hughd@google.com>
+TO: Andrew Morton <akpm@linux-foundation.org>
 CC: Linux Memory Management List <linux-mm@kvack.org>
+CC: Baolin Wang <baolin.wang@linux.alibaba.com>
+CC: linux-kernel@vger.kernel.org
+CC: Chunsheng Luo <luffyluo@tencent.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   09a36f3815fa2b8b490d085bd52abe1817fe9b25
-commit: 769d603fc44f896e7f61de7f0cdb8b78d46bc8c8 raid6: hide internals
-date:   7 months ago
-:::::: branch date: 11 hours ago
-:::::: commit date: 7 months ago
-config: powerpc64-randconfig-r2301-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213141812.UGwwPX2b-lkp@intel.com/config)
-compiler: powerpc64-linux-gcc (GCC) 16.2.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213141812.UGwwPX2b-lkp@intel.com/reproduce)
+Hi Chunsheng,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on mm-core/for-next]
+[also build test ERROR on akpm-mm/mm-everything linus/master v7.4-rc6 next-20261211]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Chunsheng-Luo/shmem-avoid-materializing-holes-in-private-shmem-mappings/20261209-161555
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
+patch link:    https://lore.kernel.org/r/20261209081555.763924-1-luochunsheng%40ustc.edu
+patch subject: [PATCH] shmem: avoid materializing holes in private shmem mappings
+:::::: branch date: 4 days ago
+:::::: commit date: 4 days ago
+config: i386-allnoconfig (https://download.01.org/0day-ci/archive/20261213/20261213215412.Q5vXl1zT-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213215412.Q5vXl1zT-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 769d603fc44f ("raid6: hide internals")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261213141812.UGwwPX2b-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261213215412.Q5vXl1zT-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/mutex_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/osq_lock.h:28:8: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/osq_lock.h:28:8: sparse:    int extern static [toplevel] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/mutex_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/osq_lock.h:31:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/osq_lock.h:31:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:209:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:209:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:226:17: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:226:17: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:238:17: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:238:17: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:345:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:345:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:370:21: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:370:21: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:402:8: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:402:8: sparse:    int extern static [toplevel] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/bottom_half.h:39:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/bottom_half.h:39:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/list.h:73:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/list.h:73:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/list.h:114:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/list.h:114:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, ...):
-   include/linux/bitmap.h:329:1: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/bitmap.h:329:1: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/numa.h, include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, ...):
-   include/linux/nodemask.h:153:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/nodemask.h:153:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, ...):
-   include/linux/numa.h:10:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/numa.h:10:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/cpumask.h:647:1: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/cpumask.h:647:1: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/cpumask.h:1229:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/cpumask.h:1229:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/spinlock.h:557:1: sparse: sparse: strange non-value function or array
-   include/linux/spinlock.h:578:1: sparse: sparse: strange non-value function or array
-   include/linux/spinlock.h:626:1: sparse: sparse: strange non-value function or array
->> include/linux/spinlock.h:631:1: sparse: sparse: initializer for incomplete type
-   lib/raid/raid6/powerpc/altivec8.c:176:9: sparse: sparse: symbol 'enable_kernel_altivec' redeclared with different type (different base types):
-   lib/raid/raid6/powerpc/altivec8.c:176:9: sparse:    int extern [addressable] [signed] [toplevel] enable_kernel_altivec( ... )
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file:
-   arch/powerpc/include/asm/switch_to.h:58:13: sparse: note: previously declared as:
-   arch/powerpc/include/asm/switch_to.h:58:13: sparse:    void extern [addressable] [toplevel] enable_kernel_altivec( ... )
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through arch/powerpc/include/asm/switch_to.h):
-   include/linux/sched.h:1228:41: sparse: sparse: storage size of 'alloc_lock' isn't known
-   include/linux/sched.h:1615:41: sparse: sparse: storage size of 'kretprobe_instances' isn't known
-   include/linux/sched.h:1618:41: sparse: sparse: storage size of 'rethooks' isn't known
---
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/mutex_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/osq_lock.h:28:8: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/osq_lock.h:28:8: sparse:    int extern static [toplevel] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/mutex_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/osq_lock.h:31:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/osq_lock.h:31:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:209:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:209:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:226:17: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:226:17: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:238:17: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:238:17: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:345:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:345:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:370:21: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:370:21: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:402:8: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:402:8: sparse:    int extern static [toplevel] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/bottom_half.h:39:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/bottom_half.h:39:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/list.h:73:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/list.h:73:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/list.h:114:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/list.h:114:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, ...):
-   include/linux/bitmap.h:329:1: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/bitmap.h:329:1: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/numa.h, include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, ...):
-   include/linux/nodemask.h:153:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/nodemask.h:153:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, ...):
-   include/linux/numa.h:10:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/numa.h:10:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/cpumask.h:647:1: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/cpumask.h:647:1: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/cpumask.h:1229:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/cpumask.h:1229:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/spinlock.h:557:1: sparse: sparse: strange non-value function or array
-   include/linux/spinlock.h:578:1: sparse: sparse: strange non-value function or array
-   include/linux/spinlock.h:626:1: sparse: sparse: strange non-value function or array
->> include/linux/spinlock.h:631:1: sparse: sparse: initializer for incomplete type
-   lib/raid/raid6/powerpc/altivec1.c:99:9: sparse: sparse: symbol 'enable_kernel_altivec' redeclared with different type (different base types):
-   lib/raid/raid6/powerpc/altivec1.c:99:9: sparse:    int extern [addressable] [signed] [toplevel] enable_kernel_altivec( ... )
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file:
-   arch/powerpc/include/asm/switch_to.h:58:13: sparse: note: previously declared as:
-   arch/powerpc/include/asm/switch_to.h:58:13: sparse:    void extern [addressable] [toplevel] enable_kernel_altivec( ... )
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through arch/powerpc/include/asm/switch_to.h):
-   include/linux/sched.h:1228:41: sparse: sparse: storage size of 'alloc_lock' isn't known
-   include/linux/sched.h:1615:41: sparse: sparse: storage size of 'kretprobe_instances' isn't known
-   include/linux/sched.h:1618:41: sparse: sparse: storage size of 'rethooks' isn't known
---
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/mutex_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/osq_lock.h:28:8: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/osq_lock.h:28:8: sparse:    int extern static [toplevel] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/mutex_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/osq_lock.h:31:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/osq_lock.h:31:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:209:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:209:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:226:17: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:226:17: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:238:17: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:238:17: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:345:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:345:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:370:21: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:370:21: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:402:8: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:402:8: sparse:    int extern static [toplevel] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/bottom_half.h:39:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/bottom_half.h:39:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/list.h:73:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/list.h:73:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/list.h:114:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/list.h:114:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, ...):
-   include/linux/bitmap.h:329:1: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/bitmap.h:329:1: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/numa.h, include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, ...):
-   include/linux/nodemask.h:153:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/nodemask.h:153:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, ...):
-   include/linux/numa.h:10:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/numa.h:10:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/cpumask.h:647:1: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/cpumask.h:647:1: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/cpumask.h:1229:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/cpumask.h:1229:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/spinlock.h:557:1: sparse: sparse: strange non-value function or array
-   include/linux/spinlock.h:578:1: sparse: sparse: strange non-value function or array
-   include/linux/spinlock.h:626:1: sparse: sparse: strange non-value function or array
->> include/linux/spinlock.h:631:1: sparse: sparse: initializer for incomplete type
-   lib/raid/raid6/powerpc/altivec2.c:110:9: sparse: sparse: symbol 'enable_kernel_altivec' redeclared with different type (different base types):
-   lib/raid/raid6/powerpc/altivec2.c:110:9: sparse:    int extern [addressable] [signed] [toplevel] enable_kernel_altivec( ... )
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file:
-   arch/powerpc/include/asm/switch_to.h:58:13: sparse: note: previously declared as:
-   arch/powerpc/include/asm/switch_to.h:58:13: sparse:    void extern [addressable] [toplevel] enable_kernel_altivec( ... )
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through arch/powerpc/include/asm/switch_to.h):
-   include/linux/sched.h:1228:41: sparse: sparse: storage size of 'alloc_lock' isn't known
-   include/linux/sched.h:1615:41: sparse: sparse: storage size of 'kretprobe_instances' isn't known
-   include/linux/sched.h:1618:41: sparse: sparse: storage size of 'rethooks' isn't known
---
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/mutex_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/osq_lock.h:28:8: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/osq_lock.h:28:8: sparse:    int extern static [toplevel] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/mutex_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/osq_lock.h:31:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/osq_lock.h:31:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:209:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:209:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:226:17: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:226:17: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:238:17: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:238:17: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:345:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:345:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:370:21: sparse: sparse: symbol '__builtin_expect' redeclared with different type (different argument counts):
-   arch/powerpc/include/asm/hw_irq.h:370:21: sparse:    int extern [addressable] [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file:
-   builtin:0:0: sparse: note: previously declared as:
-   builtin:0:0: sparse:    long [signed] [toplevel] __builtin_expect( ... )
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through arch/powerpc/include/asm/irqflags.h, include/linux/irqflags.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   arch/powerpc/include/asm/hw_irq.h:402:8: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   arch/powerpc/include/asm/hw_irq.h:402:8: sparse:    int extern static [toplevel] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/preempt.h:469:1: sparse: note: previously declared as:
-   include/linux/preempt.h:469:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/bottom_half.h:39:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/bottom_half.h:39:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/list.h:73:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/list.h:73:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/list.h:114:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/list.h:114:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, ...):
-   include/linux/bitmap.h:329:1: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/bitmap.h:329:1: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/numa.h, include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, ...):
-   include/linux/nodemask.h:153:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/nodemask.h:153:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/cpumask.h, include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, ...):
-   include/linux/numa.h:10:15: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/numa.h:10:15: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/cpumask.h:647:1: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/cpumask.h:647:1: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/smp.h, include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, ...):
-   include/linux/cpumask.h:1229:24: sparse: sparse: symbol '__bool' redeclared with different type (different modifiers):
-   include/linux/cpumask.h:1229:24: sparse:    int static inline [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/irqflags.h:266:1: sparse: note: previously declared as:
-   include/linux/irqflags.h:266:1: sparse:    int static const [toplevel] [unused] __bool
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/spinlock.h:557:1: sparse: sparse: strange non-value function or array
-   include/linux/spinlock.h:578:1: sparse: sparse: strange non-value function or array
-   include/linux/spinlock.h:626:1: sparse: sparse: strange non-value function or array
->> include/linux/spinlock.h:631:1: sparse: sparse: initializer for incomplete type
-   lib/raid/raid6/powerpc/altivec4.c:132:9: sparse: sparse: symbol 'enable_kernel_altivec' redeclared with different type (different base types):
-   lib/raid/raid6/powerpc/altivec4.c:132:9: sparse:    int extern [addressable] [signed] [toplevel] enable_kernel_altivec( ... )
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file:
-   arch/powerpc/include/asm/switch_to.h:58:13: sparse: note: previously declared as:
-   arch/powerpc/include/asm/switch_to.h:58:13: sparse:    void extern [addressable] [toplevel] enable_kernel_altivec( ... )
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through arch/powerpc/include/asm/switch_to.h):
-   include/linux/sched.h:1228:41: sparse: sparse: storage size of 'alloc_lock' isn't known
-   include/linux/sched.h:1615:41: sparse: sparse: storage size of 'kretprobe_instances' isn't known
-   include/linux/sched.h:1618:41: sparse: sparse: storage size of 'rethooks' isn't known
+All errors (new ones prefixed by >>):
 
-vim +631 include/linux/spinlock.h
+   mm/shmem.c: In function 'shmem_fault_zeropage':
+   mm/shmem.c:3082:39: error: implicit declaration of function 'my_zero_pfn'; did you mean 'is_zero_pfn'? [-Wimplicit-function-declaration]
+    3082 |         entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
+         |                                       ^~~~~~~~~~~
+         |                                       is_zero_pfn
+   In file included from include/linux/export.h:5,
+                    from include/linux/linkage.h:7,
+                    from arch/x86/include/asm/cache.h:5,
+                    from include/vdso/cache.h:5,
+                    from include/linux/cache.h:6,
+                    from include/linux/time.h:5,
+                    from include/linux/stat.h:19,
+                    from include/linux/fs_dirent.h:5,
+                    from include/linux/fs/super_types.h:5,
+                    from include/linux/fs/super.h:5,
+                    from include/linux/fs.h:5,
+                    from mm/shmem.c:23:
+   mm/shmem.c:3095:45: error: passing argument 2 of 'const_test_bit' from incompatible pointer type [-Wincompatible-pointer-types]
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                                             ^~~~~~~~~~
+         |                                             |
+         |                                             mm_flags_t *
+   include/linux/compiler.h:77:45: note: in definition of macro 'unlikely'
+      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+         |                                             ^
+   include/linux/bitops.h:60:41: note: in expansion of macro 'bitop'
+      60 | #define test_bit(nr, addr)              bitop(_test_bit, nr, addr)
+         |                                         ^~~~~
+   mm/shmem.c:3095:22: note: in expansion of macro 'test_bit'
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                      ^~~~~~~~
+   In file included from include/linux/bitops.h:28,
+                    from include/linux/log2.h:12,
+                    from arch/x86/include/asm/div64.h:8,
+                    from include/linux/math.h:6,
+                    from include/linux/math64.h:6,
+                    from include/linux/time.h:6:
+   include/asm-generic/bitops/generic-non-atomic.h:166:64: note: expected 'const volatile long unsigned int *' but argument is of type 'mm_flags_t *'
+     166 | const_test_bit(unsigned long nr, const volatile unsigned long *addr)
+         |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+>> mm/shmem.c:3095:45: error: passing argument 2 of '_test_bit' from incompatible pointer type [-Wincompatible-pointer-types]
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                                             ^~~~~~~~~~
+         |                                             |
+         |                                             mm_flags_t *
+   include/linux/compiler.h:77:45: note: in definition of macro 'unlikely'
+      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+         |                                             ^
+   include/linux/bitops.h:60:41: note: in expansion of macro 'bitop'
+      60 | #define test_bit(nr, addr)              bitop(_test_bit, nr, addr)
+         |                                         ^~~~~
+   mm/shmem.c:3095:22: note: in expansion of macro 'test_bit'
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                      ^~~~~~~~
+   In file included from arch/x86/include/asm/bitops.h:424,
+                    from include/linux/bitops.h:67:
+   include/asm-generic/bitops/instrumented-non-atomic.h:139:59: note: expected 'const volatile long unsigned int *' but argument is of type 'mm_flags_t *'
+     139 | _test_bit(unsigned long nr, const volatile unsigned long *addr)
+         |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+   mm/shmem.c:3107:13: error: implicit declaration of function 'pte_marker_uffd_wp' [-Wimplicit-function-declaration]
+    3107 |             pte_marker_uffd_wp(vmf->orig_pte))
+         |             ^~~~~~~~~~~~~~~~~~
+   mm/shmem.c:3108:25: error: implicit declaration of function 'pte_mkuffd_wp'; did you mean 'pte_mkuffd'? [-Wimplicit-function-declaration]
+    3108 |                 entry = pte_mkuffd_wp(entry);
+         |                         ^~~~~~~~~~~~~
+         |                         pte_mkuffd
+   mm/shmem.c:3108:25: error: incompatible types when assigning to type 'pte_t' from type 'int'
 
-54da6a0924311c7c Peter Zijlstra    2023-05-26  556  
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17 @557  DEFINE_LOCK_GUARD_1_COND(raw_spinlock_irq, _try, raw_spin_trylock_irq(_T->lock))
-f16a802d402d735a Marco Elver       2025-12-19  558  DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_irq_try, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  559  #define class_raw_spinlock_irq_try_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(raw_spinlock_irq_try, _T)
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  560  
-d6104733178293b4 Christian Marangi 2025-01-14  561  DEFINE_LOCK_GUARD_1(raw_spinlock_bh, raw_spinlock_t,
-d6104733178293b4 Christian Marangi 2025-01-14  562  		    raw_spin_lock_bh(_T->lock),
-d6104733178293b4 Christian Marangi 2025-01-14  563  		    raw_spin_unlock_bh(_T->lock))
-f16a802d402d735a Marco Elver       2025-12-19  564  DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_bh, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  565  #define class_raw_spinlock_bh_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(raw_spinlock_bh, _T)
-d6104733178293b4 Christian Marangi 2025-01-14  566  
-d6104733178293b4 Christian Marangi 2025-01-14  567  DEFINE_LOCK_GUARD_1_COND(raw_spinlock_bh, _try, raw_spin_trylock_bh(_T->lock))
-f16a802d402d735a Marco Elver       2025-12-19  568  DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_bh_try, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  569  #define class_raw_spinlock_bh_try_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(raw_spinlock_bh_try, _T)
-d6104733178293b4 Christian Marangi 2025-01-14  570  
-54da6a0924311c7c Peter Zijlstra    2023-05-26  571  DEFINE_LOCK_GUARD_1(raw_spinlock_irqsave, raw_spinlock_t,
-54da6a0924311c7c Peter Zijlstra    2023-05-26  572  		    raw_spin_lock_irqsave(_T->lock, _T->flags),
-54da6a0924311c7c Peter Zijlstra    2023-05-26  573  		    raw_spin_unlock_irqrestore(_T->lock, _T->flags),
-54da6a0924311c7c Peter Zijlstra    2023-05-26  574  		    unsigned long flags)
-f16a802d402d735a Marco Elver       2025-12-19  575  DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_irqsave, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  576  #define class_raw_spinlock_irqsave_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(raw_spinlock_irqsave, _T)
-54da6a0924311c7c Peter Zijlstra    2023-05-26  577  
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  578  DEFINE_LOCK_GUARD_1_COND(raw_spinlock_irqsave, _try,
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  579  			 raw_spin_trylock_irqsave(_T->lock, _T->flags))
-f16a802d402d735a Marco Elver       2025-12-19  580  DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_irqsave_try, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  581  #define class_raw_spinlock_irqsave_try_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(raw_spinlock_irqsave_try, _T)
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  582  
-d084a73714f818ce Marco Elver       2026-01-19  583  DEFINE_LOCK_GUARD_1(raw_spinlock_init, raw_spinlock_t, raw_spin_lock_init(_T->lock), /* */)
-d084a73714f818ce Marco Elver       2026-01-19  584  DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_init, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
-d084a73714f818ce Marco Elver       2026-01-19  585  #define class_raw_spinlock_init_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(raw_spinlock_init, _T)
-d084a73714f818ce Marco Elver       2026-01-19  586  
-54da6a0924311c7c Peter Zijlstra    2023-05-26  587  DEFINE_LOCK_GUARD_1(spinlock, spinlock_t,
-54da6a0924311c7c Peter Zijlstra    2023-05-26  588  		    spin_lock(_T->lock),
-54da6a0924311c7c Peter Zijlstra    2023-05-26  589  		    spin_unlock(_T->lock))
-f16a802d402d735a Marco Elver       2025-12-19  590  DECLARE_LOCK_GUARD_1_ATTRS(spinlock, __acquires(_T), __releases(*(spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  591  #define class_spinlock_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(spinlock, _T)
-54da6a0924311c7c Peter Zijlstra    2023-05-26  592  
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  593  DEFINE_LOCK_GUARD_1_COND(spinlock, _try, spin_trylock(_T->lock))
-f16a802d402d735a Marco Elver       2025-12-19  594  DECLARE_LOCK_GUARD_1_ATTRS(spinlock_try, __acquires(_T), __releases(*(spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  595  #define class_spinlock_try_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(spinlock_try, _T)
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  596  
-54da6a0924311c7c Peter Zijlstra    2023-05-26  597  DEFINE_LOCK_GUARD_1(spinlock_irq, spinlock_t,
-54da6a0924311c7c Peter Zijlstra    2023-05-26  598  		    spin_lock_irq(_T->lock),
-54da6a0924311c7c Peter Zijlstra    2023-05-26  599  		    spin_unlock_irq(_T->lock))
-f16a802d402d735a Marco Elver       2025-12-19  600  DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irq, __acquires(_T), __releases(*(spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  601  #define class_spinlock_irq_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(spinlock_irq, _T)
-54da6a0924311c7c Peter Zijlstra    2023-05-26  602  
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  603  DEFINE_LOCK_GUARD_1_COND(spinlock_irq, _try,
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  604  			 spin_trylock_irq(_T->lock))
-f16a802d402d735a Marco Elver       2025-12-19  605  DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irq_try, __acquires(_T), __releases(*(spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  606  #define class_spinlock_irq_try_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(spinlock_irq_try, _T)
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  607  
-d6104733178293b4 Christian Marangi 2025-01-14  608  DEFINE_LOCK_GUARD_1(spinlock_bh, spinlock_t,
-d6104733178293b4 Christian Marangi 2025-01-14  609  		    spin_lock_bh(_T->lock),
-d6104733178293b4 Christian Marangi 2025-01-14  610  		    spin_unlock_bh(_T->lock))
-f16a802d402d735a Marco Elver       2025-12-19  611  DECLARE_LOCK_GUARD_1_ATTRS(spinlock_bh, __acquires(_T), __releases(*(spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  612  #define class_spinlock_bh_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(spinlock_bh, _T)
-d6104733178293b4 Christian Marangi 2025-01-14  613  
-d6104733178293b4 Christian Marangi 2025-01-14  614  DEFINE_LOCK_GUARD_1_COND(spinlock_bh, _try,
-d6104733178293b4 Christian Marangi 2025-01-14  615  			 spin_trylock_bh(_T->lock))
-f16a802d402d735a Marco Elver       2025-12-19  616  DECLARE_LOCK_GUARD_1_ATTRS(spinlock_bh_try, __acquires(_T), __releases(*(spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  617  #define class_spinlock_bh_try_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(spinlock_bh_try, _T)
-d6104733178293b4 Christian Marangi 2025-01-14  618  
-54da6a0924311c7c Peter Zijlstra    2023-05-26  619  DEFINE_LOCK_GUARD_1(spinlock_irqsave, spinlock_t,
-54da6a0924311c7c Peter Zijlstra    2023-05-26  620  		    spin_lock_irqsave(_T->lock, _T->flags),
-54da6a0924311c7c Peter Zijlstra    2023-05-26  621  		    spin_unlock_irqrestore(_T->lock, _T->flags),
-54da6a0924311c7c Peter Zijlstra    2023-05-26  622  		    unsigned long flags)
-f16a802d402d735a Marco Elver       2025-12-19  623  DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irqsave, __acquires(_T), __releases(*(spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  624  #define class_spinlock_irqsave_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(spinlock_irqsave, _T)
-54da6a0924311c7c Peter Zijlstra    2023-05-26  625  
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  626  DEFINE_LOCK_GUARD_1_COND(spinlock_irqsave, _try,
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  627  			 spin_trylock_irqsave(_T->lock, _T->flags))
-f16a802d402d735a Marco Elver       2025-12-19  628  DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irqsave_try, __acquires(_T), __releases(*(spinlock_t **)_T))
-f16a802d402d735a Marco Elver       2025-12-19  629  #define class_spinlock_irqsave_try_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(spinlock_irqsave_try, _T)
-e4ab322fbaaaf84b Peter Zijlstra    2023-09-17  630  
-d084a73714f818ce Marco Elver       2026-01-19 @631  DEFINE_LOCK_GUARD_1(spinlock_init, spinlock_t, spin_lock_init(_T->lock), /* */)
-d084a73714f818ce Marco Elver       2026-01-19  632  DECLARE_LOCK_GUARD_1_ATTRS(spinlock_init, __acquires(_T), __releases(*(spinlock_t **)_T))
-d084a73714f818ce Marco Elver       2026-01-19  633  #define class_spinlock_init_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(spinlock_init, _T)
-d084a73714f818ce Marco Elver       2026-01-19  634  
 
-:::::: The code at line 631 was first introduced by commit
-:::::: d084a73714f818ce509022e1aa9483cabf797c16 compiler-context-analysis: Introduce scoped init guards
+vim +/_test_bit +3095 mm/shmem.c
 
-:::::: TO: Marco Elver <elver@google.com>
-:::::: CC: Peter Zijlstra <peterz@infradead.org>
+f0a9ad1d4d9ba3c Hugh Dickins  2023-09-29  3064  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3065  /*
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3066   * Map the shared zero page read-only for a private read fault on a hole.
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3067   * This mirrors the zero-page path in do_anonymous_page(): a hole in a
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3068   * private mapping is logically all-zeroes and must not be materialized
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3069   * into the page cache.
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3070   */
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3071  static vm_fault_t shmem_fault_zeropage(struct vm_fault *vmf)
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3072  {
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3073  	struct vm_area_struct *vma = vmf->vma;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3074  	struct mm_struct *mm = vma->vm_mm;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3075  	unsigned long addr = vmf->address;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3076  	pte_t entry;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3077  	vm_fault_t ret = 0;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3078  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3079  	if (pte_alloc(mm, vmf->pmd))
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3080  		return VM_FAULT_OOM;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3081  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3082  	entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3083  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3084  	vmf->pte = pte_offset_map_lock(mm, vmf->pmd, addr, &vmf->ptl);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3085  	if (!vmf->pte)
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3086  		return VM_FAULT_NOPAGE;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3087  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3088  	if ((vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) ?
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3089  	    !pte_same(ptep_get(vmf->pte), vmf->orig_pte) :
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3090  	    !pte_none(ptep_get(vmf->pte))) {
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3091  		update_mmu_tlb(vma, addr, vmf->pte);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3092  		goto unlock;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3093  	}
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3094  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09 @3095  	if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3096  		ret = VM_FAULT_SIGBUS;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3097  	if (ret)
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3098  		goto unlock;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3099  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3100  	if (userfaultfd_missing(vma)) {
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3101  		pte_unmap_unlock(vmf->pte, vmf->ptl);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3102  		return handle_userfault(vmf, VM_UFFD_MISSING);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3103  	}
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3104  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3105  	if (userfaultfd_wp(vma) &&
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3106  	    (vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) &&
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3107  	    pte_marker_uffd_wp(vmf->orig_pte))
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3108  		entry = pte_mkuffd_wp(entry);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3109  
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3110  	set_ptes(mm, addr, vmf->pte, entry, 1);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3111  	update_mmu_cache_range(vmf, vma, addr, vmf->pte, 1);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3112  	ret = VM_FAULT_NOPAGE;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3113  unlock:
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3114  	pte_unmap_unlock(vmf->pte, vmf->ptl);
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3115  	return ret;
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3116  }
+a24567bbe8e91e9 Chunsheng Luo 2026-12-09  3117  
 
 -- 
 0-DAY CI Kernel Test Service
