@@ -1,76 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191871;
-	b=MO6lWudEFqtZWuImKWTuu9BCraKwmjpwdRc3fhadN/og23ERY0HrhhomVdAFrV9RkAzv
-	 SSsppXpIrXhV9sQ5vxs2OAn+QfaEyx8fT0WYPSdFN6aQFLQYhFG49oF/NWRXHk8dY3bl4
-	 gNTv0RzcuVnzXCh7hHpw58rfA8zunWSyFimyHg5V+0sVxyyvDn6XeMQjn9k6l9cbXrQ00
-	 g+FzAx1BclpRp3EPnI9YTwi2jqV+yWL3XrSbzzG3uNwJMITyn5GM4ezVpfUrxEIQ7/FcS
-	 rIkkHW/Yudyli8+bx34KLxxOVgK9cRaT4B5M+Vgv9NIIBWn1QKXnHS/KFGGGv1b8RrA==
+	t=1797193788;
+	b=1aTGjc9meGSJy6CBieaXSYyCXvyF2IGDdr6ZaDpJnXu3iD1WZs1RoRvMHEVbGBuu0lsw
+	 NEaN17GVlUdwRfIC3qcwsYX7/m+2tkqlGXyFDjJ9z7T7Q92Pfi4iem37BsmrehlESLB6B
+	 ddzAyNTjEpmocJ5v7ck0Gg0zrVZPOTfXqf67U+c57QKhf/qYCFk7XJOv4fDyCei04GGNZ
+	 5xA/2cW5rNObAjwsUKpu+ziCphCFQpcqWxv4x70ZUsiE+NH6ALB6h0LykVNL91TckGvH1
+	 /87mjLLZJkAGuJnOiCq4feixba16Y0fxs8YGGhIHrXFtTUGWCePFJw8Spzwg8OWUo5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193788;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=q2gTWHuHaX35ciYxppjG46cDmqaOUZkDH6aVBlOVegs=;
-	b=Lc0a7IRAQEUvLZ8RtPKHcbAwFcKKWEgoxzojllBVhqy0+IIGvIpJ6yyb+/vruY8FDfSm
-	 Kepe9kKnoG5lbjWO6TABg4QqlfN64KqmVM3iwjIMr/YwUKDq2ylsPqw1iqq4il9M6MRB5
-	 y0sC865B1wWhnCxXvuEA9q7AhkNcafS7aFghY8/IgmI/wcDxnzOJgjsbSS1SI2IzzAujw
-	 ++KghI9XkFt6JNzMarFCqb6uXw7Ngx6tEd0TeNGxsNpSIdtjbLcnyHwsEq+gJxQ0klwx2
-	 xZ/Kxf3JlcMrwW8m5gzMOGz2hpXOkN2kZN1cqNOi1ioI/JCEUmE0XION3ucbTsy1mXg==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=D1JovW2So8zb19jIdE4OKxbnvBY2IcooVeSFB1W25kU=;
+	b=1Oz3pL7Naqd0EphY3i3GEmypGFJq8/lhFP7Z8sJNn5NenLlnrAQ6AP95NFQVB8BeleYe
+	 VJc+ENFCylDF2ejPgVLp7E7YBSpfec9nrppiupY/dMUUrVVGxYIWXIS6W9YEVWSbOd2bR
+	 OytbviBNI9cxDHZHWw/59GuQc1dyLqnOt+WJFD9UGP4JRYzoaoZ2SXDPMEMCrCbUEiN2i
+	 TzLF2zSmiCaL3z7TOOFdgsyf/R1etqzA74bX2+Wzr/cgCCVsGG0amrwgA2FxB/ey2Rbf5
+	 u5xxpsG1ekQRWZMkQ+uf+IR+r0DEhqjjFGU0xkh4dZY8cyd6NZejeav1b8BSYJHaFcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Cr/Uz6p8";
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UwGHdkdv;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD61606A31D
-	for <oe-kbuild@lists.linux.dev>; Sun, 13 Dec 2026 19:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CD61606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E191E606A327
+	for <oe-kbuild@lists.linux.dev>; Sun, 13 Dec 2026 20:29:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E191E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cr/Uz6p8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UwGHdkdv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797191870; x=1828727870;
-  h=date:from:to:cc:subject:message-id;
-  bh=q2gTWHuHaX35ciYxppjG46cDmqaOUZkDH6aVBlOVegs=;
-  b=Cr/Uz6p8yfE3ktO2ClfM8HGiJqxb6kDI/Fj0ZMwSjOW7p7//8piITTgs
-   gPRBgbbj17i9aueYyOjF5HTi5GNjZ/ioi/qsNAR8vJN/Ielfdat7BkPxR
-   1qocALVmlrFTpFr3atIcIm8tjcpvUxPokcjmhUdbiPKNHQNH1z14MHtPr
-   W7nLRCB3kk51k3lD48gWY+k6UTd5IOUcTjO4pCmylaLEF3dtAGQuP3aod
-   f4iUH/2gJ+K0i9cTVm/mKcUy/G3pd4/Y6z8GCfCK0qnRoDsQcsjcEDlw4
-   BouxU5zenZ1Lp7m+HgrfKEzUUMZ7B6IH4oC95Uat0jnH4q55xDoBhsxUr
-   A==;
-X-CSE-ConnectionGUID: 5rJsYD6AQfKDOLBDX+NvDQ==
-X-CSE-MsgGUID: ikzj7MFtRT6RTbpbZGV1qA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6230396"
+  t=1797193787; x=1828729787;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=D1JovW2So8zb19jIdE4OKxbnvBY2IcooVeSFB1W25kU=;
+  b=UwGHdkdvD2eLVOFRWfo8FFYQv+tAOPiRttGpHpwG7//Bj1zoL9HRlpXj
+   j5/3sFtIKY3cNVdDFAAG3Wwz8cotCghbJoM8IXpZab2s4t2+CenM33LdO
+   Ngn/G1hXH1SnnUdXw3evgCK4YA8xbrAUwVrRrrXEZ/ycWq4C9SYUWFt+/
+   fqkRspJAmaMloTnsoGMXvKraGefSA9blHYr2++Ukuq5SnITl5SwDa8rLz
+   dtng5FFJWwKWdc/rfAgTmqdffI0pylYvkjIvRUSt2Guu5nD+0Rhl1KG7G
+   AFzsiLLYtNUnTTIE8TTUMqz7kRf061RLnvG4tqe5yNrpgnoL9oBQXJDSn
+   w==;
+X-CSE-ConnectionGUID: SrsStK+8QB6bzzUwdxz/zw==
+X-CSE-MsgGUID: TYGiDsIuQ/O4srzESdnLiw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6238378"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6230396"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 11:57:50 -0800
-X-CSE-ConnectionGUID: abG4WCm5SgO+HK3AHRjH1w==
-X-CSE-MsgGUID: 8vpL/GlSRaW8gBVEXU4RuQ==
+   d="scan'208";a="6238378"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 12:29:46 -0800
+X-CSE-ConnectionGUID: rX7/WcGyS4aT53tfKcrrpg==
+X-CSE-MsgGUID: BzMvYSOgSEWQcn2ytLllkQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16623316"
+   d="scan'208";a="16354014"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 13 Dec 2026 11:57:49 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 13 Dec 2026 12:29:45 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcphW-000000002dd-2Vsk;
-	Sun, 13 Dec 2026 19:57:42 +0000
-Date: Sun, 13 Dec 2026 20:57:20 +0100
+	id 1xcqCV-000000002e7-0J6c;
+	Sun, 13 Dec 2026 20:29:43 +0000
+Date: Sun, 13 Dec 2026 21:29:38 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [linux-next:master 5852/20321]
- drivers/spi/spi-cadence-xspi.c:468:51-55: opportunity for
- str_read_write(read)
-Message-ID: <20261213205308.Awsi3jdy-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [jimc:dyndbg-maple-clean 54/57] lib/dynamic_debug.c:120:2:
+ error: call to '__compiletime_assert_746' declared with 'error' attribute:
+ BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
+Message-ID: <20261213212700.VgNdTOtq-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -80,92 +82,1098 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+::::::=20
+:::::: Manual check reason: "__compiletime_assert_NNN"
+::::::=20
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Jisheng Zhang <jszhang@kernel.org>
-CC: Mark Brown <broonie@kernel.org>
+TO: Jim Cromie <jim.cromie@gmail.com>
+TO: "=C5=81ukasz Bartosik" <ukaszb@chromium.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-commit: b7d724ff0f4ab6b5d3392938076f5914ecec12fd [5852/20321] spi: cadence-xspi: Support dmaengine for sdma io copy
-:::::: branch date: 2 days ago
-:::::: commit date: 4 weeks ago
-config: hexagon-randconfig-r2109-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213205308.Awsi3jdy-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 46df0d77dc500b16a9688600632595f2523acea4)
+tree:   https://github.com/jimc/linux.git dyndbg-maple-clean
+head:   c294f8ff57a11396c71c89929cb3093420d938aa
+commit: 0a0a623e99bb925d4a19c07025d93f0e7167882a [54/57] dyndbg: Save _ddeb=
+ug_site fields into a maple-tree
+:::::: branch date: 4 hours ago
+:::::: commit date: 4 days ago
+config: hexagon-randconfig-2200-20261213 (https://download.01.org/0day-ci/a=
+rchive/20261213/20261213212700.VgNdTOtq-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 202=
+6b46b7de9262c76a75cc97c8daf3af7bc261e)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
+/20261213/20261213212700.VgNdTOtq-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261213205308.Awsi3jdy-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261213212700.VgNdTOtq-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/spi/spi-cadence-xspi.c:468:51-55: opportunity for str_read_write(read)
+All errors (new ones prefixed by >>):
 
-vim +468 drivers/spi/spi-cadence-xspi.c
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:302:1: note: inlined by function 'desc_modname'
+     302 | DEFINE_DYNDBG_SITE_ACCESSOR(modname, DD_TAG_MOD)
+         | ^
+   lib/dynamic_debug.c:291:22: note: expanded from macro 'DEFINE_DYNDBG_SIT=
+E_ACCESSOR'
+     291 |         unsigned long key =3D ddebug_site_tag_key((unsigned long=
+)dp, tag); \
+         |                             ^
+   lib/dynamic_debug.c:1035:5: note: inlined by function '__dynamic_emit_pr=
+efix'
+    1035 |                                 desc_modname(desc));
+         |                                 ^
+   lib/dynamic_debug.c:1056:10: note: inlined by function 'dynamic_emit_pre=
+fix'
+    1056 |                 return __dynamic_emit_prefix(desc, buf);
+         |                        ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:300:1: note: inlined by function 'desc_function'
+     300 | DEFINE_DYNDBG_SITE_ACCESSOR(function, DD_TAG_FUNC)
+         | ^
+   lib/dynamic_debug.c:291:22: note: expanded from macro 'DEFINE_DYNDBG_SIT=
+E_ACCESSOR'
+     291 |         unsigned long key =3D ddebug_site_tag_key((unsigned long=
+)dp, tag); \
+         |                             ^
+   lib/dynamic_debug.c:1038:5: note: inlined by function '__dynamic_emit_pr=
+efix'
+    1038 |                                 desc_function(desc));
+         |                                 ^
+   lib/dynamic_debug.c:1056:10: note: inlined by function 'dynamic_emit_pre=
+fix'
+    1056 |                 return __dynamic_emit_prefix(desc, buf);
+         |                        ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:301:1: note: inlined by function 'desc_filename'
+     301 | DEFINE_DYNDBG_SITE_ACCESSOR(filename, DD_TAG_FILE)
+         | ^
+   lib/dynamic_debug.c:291:22: note: expanded from macro 'DEFINE_DYNDBG_SIT=
+E_ACCESSOR'
+     291 |         unsigned long key =3D ddebug_site_tag_key((unsigned long=
+)dp, tag); \
+         |                             ^
+   lib/dynamic_debug.c:1041:17: note: inlined by function '__dynamic_emit_p=
+refix'
+    1041 |                                 trim_prefix(desc_filename(desc))=
+);
+         |                                             ^
+   lib/dynamic_debug.c:1056:10: note: inlined by function 'dynamic_emit_pre=
+fix'
+    1056 |                 return __dynamic_emit_prefix(desc, buf);
+         |                        ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:313:26: note: inlined by function 'ddebug_resolve_si=
+te'
+     313 |                 *file =3D mtree_load(mt, ddebug_site_tag_key(add=
+r, DD_TAG_FILE)) ?: "unknown";
+         |                                        ^
+   lib/dynamic_debug.c:327:2: note: inlined by function 'ddebug_match_desc'
+     327 |         ddebug_resolve_site(&dd_site_map, dp, NULL,
+         |         ^
+   lib/dynamic_debug.c:436:9: note: inlined by function 'ddebug_change'
+     436 |                         if (!ddebug_match_desc(query, dp, di, se=
+lected_class))
+         |                              ^
+   lib/dynamic_debug.c:757:11: note: inlined by function 'ddebug_exec_query'
+     757 |         nfound =3D ddebug_change(&query, &modifiers);
+         |                  ^
+   lib/dynamic_debug.c:817:8: note: inlined by function 'ddebug_exec_querie=
+s'
+     817 |                 rc =3D ddebug_exec_query(query, modname);
+         |                      ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:315:26: note: inlined by function 'ddebug_resolve_si=
+te'
+     315 |                 *func =3D mtree_load(mt, ddebug_site_tag_key(add=
+r, DD_TAG_FUNC)) ?: "unknown";
+         |                                        ^
+   lib/dynamic_debug.c:327:2: note: inlined by function 'ddebug_match_desc'
+     327 |         ddebug_resolve_site(&dd_site_map, dp, NULL,
+         |         ^
+   lib/dynamic_debug.c:436:9: note: inlined by function 'ddebug_change'
+     436 |                         if (!ddebug_match_desc(query, dp, di, se=
+lected_class))
+         |                              ^
+   lib/dynamic_debug.c:757:11: note: inlined by function 'ddebug_exec_query'
+     757 |         nfound =3D ddebug_change(&query, &modifiers);
+         |                  ^
+   lib/dynamic_debug.c:817:8: note: inlined by function 'ddebug_exec_querie=
+s'
+     817 |                 rc =3D ddebug_exec_query(query, modname);
+         |                      ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:301:1: note: inlined by function 'desc_filename'
+     301 | DEFINE_DYNDBG_SITE_ACCESSOR(filename, DD_TAG_FILE)
+         | ^
+   lib/dynamic_debug.c:291:22: note: expanded from macro 'DEFINE_DYNDBG_SIT=
+E_ACCESSOR'
+     291 |         unsigned long key =3D ddebug_site_tag_key((unsigned long=
+)dp, tag); \
+         |                             ^
+   lib/dynamic_debug.c:453:19: note: inlined by function 'ddebug_change'
+     453 |                                   trim_prefix(desc_filename(dp))=
+, dp->lineno,
+         |                                               ^
+   lib/dynamic_debug.c:757:11: note: inlined by function 'ddebug_exec_query'
+     757 |         nfound =3D ddebug_change(&query, &modifiers);
+         |                  ^
+   lib/dynamic_debug.c:817:8: note: inlined by function 'ddebug_exec_querie=
+s'
+     817 |                 rc =3D ddebug_exec_query(query, modname);
+         |                      ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:301:1: note: inlined by function 'desc_filename'
+     301 | DEFINE_DYNDBG_SITE_ACCESSOR(filename, DD_TAG_FILE)
+         | ^
+   lib/dynamic_debug.c:291:22: note: expanded from macro 'DEFINE_DYNDBG_SIT=
+E_ACCESSOR'
+     291 |         unsigned long key =3D ddebug_site_tag_key((unsigned long=
+)dp, tag); \
+         |                             ^
+   lib/dynamic_debug.c:333:8: note: inlined by function 'ddebug_match_desc'
+     333 |                                    desc_filename(dp) ?: "?",
+         |                                    ^
+   lib/dynamic_debug.c:436:9: note: inlined by function 'ddebug_change'
+     436 |                         if (!ddebug_match_desc(query, dp, di, se=
+lected_class))
+         |                              ^
+   lib/dynamic_debug.c:757:11: note: inlined by function 'ddebug_exec_query'
+     757 |         nfound =3D ddebug_change(&query, &modifiers);
+         |                  ^
+   lib/dynamic_debug.c:817:8: note: inlined by function 'ddebug_exec_querie=
+s'
+     817 |                 rc =3D ddebug_exec_query(query, modname);
+         |                      ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:1730:24: note: inlined by function 'ddebug_store_tag=
+ged_range'
+    1730 |         unsigned long first =3D ddebug_site_tag_key((unsigned lo=
+ng)start, tag);
+         |                               ^
+   lib/dynamic_debug.c:1800:4: note: inlined by function 'ddebug_grow_tree'
+    1800 |                         ddebug_store_tagged_range(mt, range_star=
+t, p, kind,
+         |                         ^
+   lib/dynamic_debug.c:1825:10: note: inlined by function 'ddebug_condense_=
+sites'
+    1825 |         funcs =3D ddebug_grow_tree(di, &dd_site_map,
+         |                 ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:1730:24: note: inlined by function 'ddebug_store_tag=
+ged_range'
+    1730 |         unsigned long first =3D ddebug_site_tag_key((unsigned lo=
+ng)start, tag);
+         |                               ^
+   lib/dynamic_debug.c:1808:2: note: inlined by function 'ddebug_grow_tree'
+    1808 |         ddebug_store_tagged_range(mt, range_start, p, kind,
+         |         ^
+   lib/dynamic_debug.c:1825:10: note: inlined by function 'ddebug_condense_=
+sites'
+    1825 |         funcs =3D ddebug_grow_tree(di, &dd_site_map,
+         |                 ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+>> lib/dynamic_debug.c:120:2: error: call to '__compiletime_assert_746' dec=
+lared with 'error' attribute: BUILD_BUG_ON failed: sizeof(struct _ddebug) <=
+ 16
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:120:2: note: called by function 'ddebug_site_tag_key'
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   lib/dynamic_debug.c:313:26: note: inlined by function 'ddebug_resolve_si=
+te'
+     313 |                 *file =3D mtree_load(mt, ddebug_site_tag_key(add=
+r, DD_TAG_FILE)) ?: "unknown";
+         |                                        ^
+   lib/dynamic_debug.c:1391:2: note: inlined by function 'ddebug_proc_show'
+    1391 |         ddebug_resolve_site(&dd_site_map, dp, NULL, &filename, &=
+function);
+         |         ^
+   lib/dynamic_debug.c:120:2: note: use '-gline-directives-only' (implied b=
+y '-g1') or higher for more accurate inlining chain locations
+     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+         |         ^
+   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
+      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #con=
+dition)
+         |         ^
+   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON=
+_MSG'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), =
+msg)
+         |                                     ^
+   include/linux/compiler_types.h:702:2: note: expanded from macro 'compile=
+time_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert=
+_, __COUNTER__)
+         |         ^
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compil=
+etime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compi=
+letime_assert'
+     683 |                         prefix ## suffix();                     =
+        \
+         |                         ^
+   <scratch space>:39:1: note: expanded from here
+      39 | __compiletime_assert_746
+         | ^
+   10 errors generated.
 
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  422  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  423  /* -EAGAIN means no DMA was issued, so the caller can use the CPU path. */
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  424  static int cdns_xspi_dma_transfer(struct cdns_xspi_dev *cdns_xspi,
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  425  				  size_t len, bool read)
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  426  {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  427  	struct dma_chan *chan = cdns_xspi->dma_chan;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  428  	dma_addr_t port_addr = cdns_xspi->dma_addr;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  429  	enum dma_data_direction dir = read ? DMA_FROM_DEVICE : DMA_TO_DEVICE;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  430  	void *buf = read ? cdns_xspi->in_buffer : (void *)cdns_xspi->out_buffer;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  431  	struct dma_async_tx_descriptor *desc;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  432  	struct device *dma_dev;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  433  	dma_addr_t buf_addr;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  434  	dma_cookie_t cookie;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  435  	int ret = -EAGAIN;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  436  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  437  	if (!chan || len < cdns_xspi->dma_data_width ||
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  438  	    len > cdns_xspi->sdmasize || !virt_addr_valid(buf))
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  439  		return -EAGAIN;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  440  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  441  	dma_dev = dmaengine_get_dma_device(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  442  	buf_addr = dma_map_single(dma_dev, buf, len, dir);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  443  	if (dma_mapping_error(dma_dev, buf_addr))
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  444  		return -EAGAIN;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  445  	if (!is_dma_copy_aligned(chan->device, port_addr, buf_addr, len))
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  446  		goto unmap;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  447  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  448  	desc = dmaengine_prep_dma_memcpy(chan, read ? buf_addr : port_addr,
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  449  					 read ? port_addr : buf_addr, len,
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  450  					 DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  451  	if (!desc)
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  452  		goto unmap;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  453  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  454  	reinit_completion(&cdns_xspi->dma_complete);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  455  	cdns_xspi->dma_error = false;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  456  	desc->callback_result = cdns_xspi_dma_callback;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  457  	desc->callback_param = cdns_xspi;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  458  	cookie = dmaengine_submit(desc);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  459  	if (dma_submit_error(cookie)) {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  460  		dmaengine_terminate_sync(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  461  		goto unmap;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  462  	}
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  463  	dma_async_issue_pending(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  464  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  465  	if (!wait_for_completion_timeout(&cdns_xspi->dma_complete,
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  466  					msecs_to_jiffies(CDNS_XSPI_DMA_TIMEOUT_MS))) {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  467  		dmaengine_terminate_sync(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07 @468  		dev_err(cdns_xspi->dev, "SDMA %s DMA timeout\n", read ? "read" : "write");
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  469  		ret = -ETIMEDOUT;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  470  	} else if (cdns_xspi->dma_error) {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  471  		dmaengine_terminate_sync(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  472  		ret = -EIO;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  473  	} else {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  474  		ret = 0;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  475  	}
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  476  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  477  unmap:
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  478  	dma_unmap_single(dma_dev, buf_addr, len, dir);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  479  	return ret;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  480  }
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  481  
 
--- 
+vim +120 lib/dynamic_debug.c
+
+0a0a623e99bb92 Jim Cromie 2026-09-06  117 =20
+0a0a623e99bb92 Jim Cromie 2026-09-06  118  static inline unsigned long ddeb=
+ug_site_tag_key(unsigned long addr, unsigned long tag)
+0a0a623e99bb92 Jim Cromie 2026-09-06  119  {
+0a0a623e99bb92 Jim Cromie 2026-09-06 @120  	BUILD_BUG_ON(sizeof(struct _dde=
+bug) < 16);
+0a0a623e99bb92 Jim Cromie 2026-09-06  121  	return tag | (addr >> 4);
+0a0a623e99bb92 Jim Cromie 2026-09-06  122  }
+0a0a623e99bb92 Jim Cromie 2026-09-06  123 =20
+
+--=20
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
