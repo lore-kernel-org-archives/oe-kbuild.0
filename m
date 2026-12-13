@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797127037;
-	b=F+sGaq1v/Ek9jZ/GKhIfw4OLMFa58cAmzmvrhzRNVdX0cKMhDRGd79j3xWQZKCGI8SBw
-	 hSOyNQq6RdQXBloUe6lenuTThMBR6PY6Vkm2ki0vgEY4uJ/j6SKHaEfL/s3RfH7kmQ6wg
-	 iaxtQJtQy/hw7aRaKsbaoQ2ipXQHzG1kM1BSq39CmoVXIHbxK35uOZE+clqSOeIhWEsAK
-	 JHI77PeSj0o8scc/Ck93N7QC48x7yFEd77HOyNS96yv4s9082qD3DJb0ygHDiqqJemaN5
-	 +oztFfr7/j2YDZFln8ZrhshFiE5+Sq9o31gg22oDUv0cV7u8nIypZ0Frmc/z+3uVpxw==
+	t=1797127638;
+	b=FhT01GTXis69tHFTe0KjFFptbAm2YDWxUYzAbMS5g8sosKSvBCVZjaUkYFa18ynvuZG+
+	 N6mvkoa8RP1qvHdzpdDVmnQ7XANctWQ2DTNE3PpYOH0ZsThTrD+bcduntNbapDawIi8pW
+	 Z20gLNeYf34XAYktKdYavsv3PnDYx9cX0NmmrlFLUvBeUXXssDH0ozhEsy0vwNWAUOx0R
+	 aJn9d+oEfH1P7NBp91jh8J9A/4xQJueLvElnxRyX/hlgtS5864uv+D8Higs8gXXvpj7Ep
+	 qj/xHQ11qvT0QD8tzTjbWTTzwua26B0oL4qPhlTbcZFnCjrFg4Yaed8eeRMw82CtfOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797127037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797127638;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=D0thUIX/QcD9uYw1AKA/G5MoMuBOb7+FovRd8C1Zz1I=;
-	b=Lp4bbWFw2OZZFYjzZNx/oqyyNbzxnUQMDS/e5B/fs3kogTLGdt3ZlWStaxP989CQNaJl
-	 TbNN0u9GEq2aHEz0JUqY9AOcSgO1X34VKLL3+313J8Dssah5hC7VFWOr8OssUKUJaACje
-	 cDFLkEv/j/GxP0eEe/4JUT66Ilwq58HjVekGoJ43vDWi4FwNsq21NLl8YGqq4+I/AkEsc
-	 L2ITDasjKSaTUpKQbnQZlohkYCjkyVhbEBfLseoM+c2hMk6k4rfplKPZcwyQzcTbLMzWp
-	 1ZczVFgCWRKpJVQhdA+srv/RTuVto5xAlQG8vFohmJgHwZVcv6cDqidVu8WwzHDR3NQ==
+	bh=klKLN3i2GNPqZuUGN+vd3pWae1Ow1947hjactV1c4dg=;
+	b=yFHIEK/ofJOsINITvOI/3JjXlS66y5EFSqbgn9c76sNBPhtH+iqbLjvareWb5c46z5RA
+	 8MDeBmqSPzfzhqwPY1RkzWlTCqlDXH9d3zghiyZADP0tP0z8viTPSPCBHcI7Yew+rns/3
+	 9C51Y6xu90vcPozCMkiDhpzNPkjYsRQeKVmBMJFPtm4gqndoUxdI6XfAZAgc5WWkmjzjP
+	 e7seBpUV0iZXJhEuirE0P4Kv+LrLbXeoRbw/AaxHXk10DX8XXQFPfp1+rY6tsYxtN9wdR
+	 S3jsEKPhcOBqItdoEIDUwG4XhJV+ZUvtmQqLkhxmtyB31Jz3u6AHPJT2lW9xjzBG4hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RvCmCJ9z;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l+jBMEX4;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE15E606A31A
-	for <oe-kbuild@lists.linux.dev>; Sun, 13 Dec 2026 01:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE15E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89573606A31A
+	for <oe-kbuild@lists.linux.dev>; Sun, 13 Dec 2026 02:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89573606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RvCmCJ9z
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l+jBMEX4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797127037; x=1828663037;
+  t=1797127638; x=1828663638;
   h=date:from:to:cc:subject:message-id;
-  bh=D0thUIX/QcD9uYw1AKA/G5MoMuBOb7+FovRd8C1Zz1I=;
-  b=RvCmCJ9zyoxyH2zLNRr2cwS06gGhlp36uehlFK99dF7shRJ26VyW05K0
-   UBJkPqvsswN6g2CsuRWP9V4O+e3R+BVV+FhZshcHDj5hMbgp/yz8T8Rou
-   go9+FR6ssLDyQmEOFrkBOezyIh0oNL4zVe9F5MArOZrjfWsHLaPWRxmEK
-   Ne83kRIB3gjVVJ+2wCJcCfGdL3WqV8kUmTVKwAmdDHRcArZmzaNdqwAJ5
-   iZVY6sF9uZYJUpsmkiTiy3mXeibmdHdvofegvjWxP3eD4OaKl33Xy3n7A
-   wVW6Bscnrj8DRq2a6GdCwY8HkhuGNuZi8025rvGubNrqS+X+v21jM5V8I
-   w==;
-X-CSE-ConnectionGUID: 1y6DryY8QHeH62xJpAKftw==
-X-CSE-MsgGUID: yeI3H05IS8SoCElztQbNQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6106078"
+  bh=klKLN3i2GNPqZuUGN+vd3pWae1Ow1947hjactV1c4dg=;
+  b=l+jBMEX4CAsz5Kr78bp2taU18sVNCR3zuftjD/SfIFba/2R5XzHA1N6b
+   Kl9W7QrGyASsWGDlqWY9F98oMce0WEVQT4iwSbTIWeAS+TQKDHyhb6DVg
+   kdT+7FviTmpz3berNr+ZqSuLdHsEpPrnAyltd18wS5eOlhC663QdzyTOb
+   IH8dl5M9szb2YJMUgWIUQQ0CSkNgJGtZoKTD1qBQ+KFrF6Ihk2Dl8CNh3
+   5Y0t2rM8/etK1hLgV3TNZuxk2kRfFITFDZ7RPeoWrpjWBXAg9GEAHmbcf
+   8n5+7vIcYJQ9dZM2FpYbWb+z4RVTslw6/IdlS88PYIAKv71vt4X5N3B1T
+   g==;
+X-CSE-ConnectionGUID: 3cIQQR7hTu+OS1K6RbjPeg==
+X-CSE-MsgGUID: PoCEUXxSTam1ENVNhLVhHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6070503"
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6106078"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 17:57:17 -0800
-X-CSE-ConnectionGUID: wqf4qVayTMeXt4Qid2WYFQ==
-X-CSE-MsgGUID: 5MyBFGycTtGmZiWmevHM9A==
+   d="scan'208";a="6070503"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 18:07:17 -0800
+X-CSE-ConnectionGUID: j1lho8vHQNW0zN68aAZhWQ==
+X-CSE-MsgGUID: Eqn60iXvSrugjniiYi1o4g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16454235"
+   d="scan'208";a="17972566"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 12 Dec 2026 17:57:15 -0800
+  by fmviesa011.fm.intel.com with ESMTP; 12 Dec 2026 18:07:16 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcYpt-000000002JF-0bfa;
-	Sun, 13 Dec 2026 01:57:13 +0000
-Date: Sun, 13 Dec 2026 02:56:21 +0100
+	id 1xcYzZ-000000002JV-3Bv0;
+	Sun, 13 Dec 2026 02:07:13 +0000
+Date: Sun, 13 Dec 2026 03:07:03 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [linux-next:master 5852/20321]
- drivers/spi/spi-cadence-xspi.c:468:51-55: opportunity for
- str_read_write(read)
-Message-ID: <20261213025420.TJGft234-lkp@intel.com>
+Subject: [kkdwivedi:typed-arena 8/16] kernel/bpf/arena.c:1192:25-26:
+ WARNING: Use struct_size
+Message-ID: <20261213030050.U7fnTWH3-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -83,88 +82,74 @@ Precedence: list
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Jisheng Zhang <jszhang@kernel.org>
-CC: Mark Brown <broonie@kernel.org>
+TO: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-commit: b7d724ff0f4ab6b5d3392938076f5914ecec12fd [5852/20321] spi: cadence-xspi: Support dmaengine for sdma io copy
-:::::: branch date: 34 hours ago
-:::::: commit date: 4 weeks ago
-config: hexagon-randconfig-r2109-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213025420.TJGft234-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 46df0d77dc500b16a9688600632595f2523acea4)
+tree:   https://github.com/kkdwivedi/linux typed-arena
+head:   d1c1d9f490cbad527052c0f63a883ce1e5651198
+commit: edb74e63210800b96b89930267c1f8f92f5436bb [8/16] bpf: Back typed arenas with kernel-only regions and scratch mappings
+:::::: branch date: 4 hours ago
+:::::: commit date: 21 hours ago
+config: alpha-randconfig-r2109-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213030050.U7fnTWH3-lkp@intel.com/config)
+compiler: alpha-linux-gcc (GCC) 11.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261213025420.TJGft234-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261213030050.U7fnTWH3-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/spi/spi-cadence-xspi.c:468:51-55: opportunity for str_read_write(read)
+>> kernel/bpf/arena.c:1192:25-26: WARNING: Use struct_size
 
-vim +468 drivers/spi/spi-cadence-xspi.c
+vim +1192 kernel/bpf/arena.c
 
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  422  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  423  /* -EAGAIN means no DMA was issued, so the caller can use the CPU path. */
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  424  static int cdns_xspi_dma_transfer(struct cdns_xspi_dev *cdns_xspi,
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  425  				  size_t len, bool read)
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  426  {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  427  	struct dma_chan *chan = cdns_xspi->dma_chan;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  428  	dma_addr_t port_addr = cdns_xspi->dma_addr;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  429  	enum dma_data_direction dir = read ? DMA_FROM_DEVICE : DMA_TO_DEVICE;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  430  	void *buf = read ? cdns_xspi->in_buffer : (void *)cdns_xspi->out_buffer;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  431  	struct dma_async_tx_descriptor *desc;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  432  	struct device *dma_dev;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  433  	dma_addr_t buf_addr;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  434  	dma_cookie_t cookie;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  435  	int ret = -EAGAIN;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  436  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  437  	if (!chan || len < cdns_xspi->dma_data_width ||
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  438  	    len > cdns_xspi->sdmasize || !virt_addr_valid(buf))
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  439  		return -EAGAIN;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  440  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  441  	dma_dev = dmaengine_get_dma_device(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  442  	buf_addr = dma_map_single(dma_dev, buf, len, dir);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  443  	if (dma_mapping_error(dma_dev, buf_addr))
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  444  		return -EAGAIN;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  445  	if (!is_dma_copy_aligned(chan->device, port_addr, buf_addr, len))
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  446  		goto unmap;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  447  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  448  	desc = dmaengine_prep_dma_memcpy(chan, read ? buf_addr : port_addr,
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  449  					 read ? port_addr : buf_addr, len,
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  450  					 DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  451  	if (!desc)
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  452  		goto unmap;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  453  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  454  	reinit_completion(&cdns_xspi->dma_complete);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  455  	cdns_xspi->dma_error = false;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  456  	desc->callback_result = cdns_xspi_dma_callback;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  457  	desc->callback_param = cdns_xspi;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  458  	cookie = dmaengine_submit(desc);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  459  	if (dma_submit_error(cookie)) {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  460  		dmaengine_terminate_sync(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  461  		goto unmap;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  462  	}
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  463  	dma_async_issue_pending(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  464  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  465  	if (!wait_for_completion_timeout(&cdns_xspi->dma_complete,
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  466  					msecs_to_jiffies(CDNS_XSPI_DMA_TIMEOUT_MS))) {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  467  		dmaengine_terminate_sync(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07 @468  		dev_err(cdns_xspi->dev, "SDMA %s DMA timeout\n", read ? "read" : "write");
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  469  		ret = -ETIMEDOUT;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  470  	} else if (cdns_xspi->dma_error) {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  471  		dmaengine_terminate_sync(chan);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  472  		ret = -EIO;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  473  	} else {
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  474  		ret = 0;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  475  	}
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  476  
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  477  unmap:
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  478  	dma_unmap_single(dma_dev, buf_addr, len, dir);
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  479  	return ret;
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  480  }
-b7d724ff0f4ab6 Jisheng Zhang 2026-11-07  481  
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1176  
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1177  static int typed_init(struct typed_region *r, u32 size)
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1178  {
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1179  	unsigned long start, words;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1180  	int err;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1181  
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1182  	r->ta.slot_shift = order_base_2(size);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1183  	r->ta.chunk_shift = max_t(u8, r->ta.slot_shift, PAGE_SHIFT);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1184  	words = BITS_TO_LONGS(typed_nr_units(r));
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1185  	r->busy = kvcalloc(4 * words, sizeof(*r->busy), GFP_KERNEL_ACCOUNT);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1186  	r->owned_pts = kvcalloc(SZ_2G / PMD_SIZE, sizeof(*r->owned_pts), GFP_KERNEL_ACCOUNT);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1187  	if (!r->busy || !r->owned_pts)
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1188  		return -ENOMEM;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1189  	r->allocated = r->busy + words;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1190  	r->pending = r->allocated + words;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1191  	r->draining = r->pending + words;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12 @1192  	r->fixed_mem = sizeof(*r) + 4 * words * sizeof(*r->busy) +
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1193  		       SZ_2G / PMD_SIZE * sizeof(*r->owned_pts) +
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1194  		       PAGE_SIZE + bpf_typed_arena_chunk(&r->ta);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1195  
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1196  	err = typed_page_records(r);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1197  	if (err)
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1198  		return err;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1199  
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1200  	r->vm = get_vm_area_align(SZ_2G, SZ_2G, VM_SPARSE);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1201  	if (!r->vm)
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1202  		return -ENOMEM;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1203  	start = (unsigned long)r->vm->addr;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1204  	err = arena_populate_upper_levels(start, start + SZ_2G);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1205  	if (err)
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1206  		return err;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1207  
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1208  	/*
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1209  	 * From here on all PMD entries can be walked, even if creation
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1210  	 * fails. NULL dereferences land in slot zero. Give that section a
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1211  	 * private table so one stray access cannot claim the whole section.
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1212  	 */
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1213  	err = typed_alloc_scratch(r);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1214  	if (err)
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1215  		return err;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1216  	r->ta.base = r->vm->addr;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1217  	atomic64_add(r->fixed_mem, &r->arena->typed_arena_mem);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1218  	if (!typed_get_pt(r, start, true))
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1219  		return -ENOMEM;
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1220  	return xa_insert(&typed_regions, start >> ilog2(SZ_2G), r, GFP_KERNEL_ACCOUNT);
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1221  }
+edb74e63210800b Kumar Kartikeya Dwivedi 2026-12-12  1222  
 
 -- 
 0-DAY CI Kernel Test Service
