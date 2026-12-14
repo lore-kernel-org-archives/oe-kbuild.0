@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274633;
-	b=Smugf051JO5C2oWu0yul3XI2lGGVrKJw3mcp+BbLsSlBsEgnO3rhA8EUmeMrTEv2+KVg
-	 CZZfsUy8iJtKcw8AjLFrA8R8xSfFtQh1TFDcrRPFWbel8GHu94rbpgkToLiXaygaTB3De
-	 TFNFyVutaKXf8z1l2oOagUZ5yYPUMRqxN4ckElVgr8AH5R9RXAPCR5VT5QxuQkOVcdZqI
-	 sTYZJHIAzjXjRAivs3oo9iV5LuUpRkA6hP6YO73YQYBU75k/shOtdKKk7CUIOXyqlOAZy
-	 AF0PmO7/ZRMIY4zgEN4TgNKWquaWJucOn96MvdtzS+FysJ05YXAEZBhCys8posUXnNQ==
+	t=1797286867;
+	b=unwXBBSIgzryEuRut460gjUlBWoVYQBmocT/jZjODPRz/RYeXlag8o/ffhIhWDrQD73D
+	 wZr79pelIx675izBoloWDiXJC87fSyvy3tXjdbW5BqW8Yx5gmEEjfr0JGuWMnggTiGZ8f
+	 iP0cblsXlLIcRiJ8ap5yQSOAP3eO629GqwK77BCnTfZm62/oh2pN79N9adkaeSWBvi5W+
+	 6N1B+KZrPHozVDqOGq8KsATkXyTPUMxnJyqTSXZUR+c2fz2BArGZEfWTNpBrH11E4Gw4m
+	 10IO8Zk+A4vejTPeGllv5wmlBR71koaylnR3p9GKh/Amy9GnbyX2NvFpkLx6eyIK1zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797286867;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=WTE8DNTJ5nLb04AXnTeZFAOdk/ngFl74XcLl/hRptos=;
-	b=XCLa+guP7JsUHXiS8GhE5SOzndhlaMd7Xvn71HQcS/8SKTVgPjBcQkBcmRfqdesZu8mf
-	 79eOrjC+FZA4EsPbrS0O1W4OisGd0SPA8+l6tmVm8tB1UvYdNh+TJVo2PTVIXeoH6YwF0
-	 t52TpIzbLXBmfr18tghGQK2XKCpx1B+5/anIUOsOIRVcw0/X56FBzRXpR18GI5LqV4xQo
-	 +zLoq9Dzwfu2Usot4f+LKqQ8U35u4QbdIT5AHL0sQQcIXOtFw3JICRtyjw0miQMITN8Ba
-	 WggTVXDDFFi6g3MlnQyE08la1jr9WIGfXFWal9T6LOmJqBcfEBM/0LrAJcjwEerQD0A==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=+5+qdYK0eDlY51/AXhwWD6jGSZHwXrqTIfFk5HlqQiY=;
+	b=qdSPNBSqt28kp3vo2/qDLjNzDzp9qf5OR5XvE61S+tPnVfG94DBvbOpOxsbumIVR1XNZ
+	 GljhAoOXHmU8bUBpmuShC2ueMRl7H8lFtaXWsgif42dfGTR2NlFWl6BCsJ8kO3Zyo0442
+	 YM+DnJ7mEyUaQI278N7BrXDpHNxiQzfSvOX9thVM11QoAkv+O3gGMHS4C4vTgLFYiDJcp
+	 oYkL+eEmC0MMzuBMIwZKDNO2u7yWgEh2+DgeT7zEpEM5XrWy+mUvioSCC3LmWNYxWYxGl
+	 0pnWYBbKuwTrmdwiimSQEttm8XOr5hQjqqHLBlE9PVXQwhBqMMmWY3JN4DO12lMkedA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="I/d+7RCk";
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HlyOj6bj;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D0C606A31F
-	for <oe-kbuild@lists.linux.dev>; Mon, 14 Dec 2026 18:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D0C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4FA606A31D
+	for <oe-kbuild@lists.linux.dev>; Mon, 14 Dec 2026 22:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D4FA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I/d+7RCk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HlyOj6bj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797274632; x=1828810632;
-  h=date:from:to:cc:subject:message-id;
-  bh=WTE8DNTJ5nLb04AXnTeZFAOdk/ngFl74XcLl/hRptos=;
-  b=I/d+7RCk9BMzvhR2k8QK5m82lii3t+MBgYll4MBffH+S7lZRBl6jKxBF
-   gMSeSOgHpJPz+Q6keawZjVye/7wIoPHp39CeqG3zMc1VfWOWvw3TVAsvf
-   C3PMHYMQzqhXHTLMxxIkrJytOofkj5abTRI4cgCTFKc5Vc059Ry0pUqE9
-   4XmQ1WhFlQDDQXAttVXSyBMlKsuwSdecIW4ePLI5MoAyR606RZf00VsDR
-   te68KGqqe7/fQaq0zXFkDePZUOgTzg2wjMDmNrv7pII+O6XkW8vuIt7NZ
-   dgiCGCf866S0yMIwToqCufVh/0e775l/kAJ7YppiwI+1/3KOsPDmvmNFm
-   Q==;
-X-CSE-ConnectionGUID: xgqsBqKRTSysrMIqI9TgUg==
-X-CSE-MsgGUID: 0Rx3eNOVQLGwRTrCAYcvMg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6386227"
+  t=1797286867; x=1828822867;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=+5+qdYK0eDlY51/AXhwWD6jGSZHwXrqTIfFk5HlqQiY=;
+  b=HlyOj6bj/G8RDRhG7T2wx7ReliONWxne+/O/HCPDcwPJSY/oNm4f3MM/
+   qxy6DzapilkZ2/No5PsWK8KYzmszJ6OwDowvKQe+KIeLUZq5t2Jcu9zoX
+   adqBmFdrS1zGOZLhZ7o+ltcF8WPglZ6HnRROreRTedEv2SfnyfEcIa04k
+   OSc2sxeXLtY1hKlgKLRpMrk2LsM4sJmbYPfD3EkIkSayakB0NbmmtNVh/
+   VfzBqpWXRA7BvWg5xLBVkcjTmjpS7Q1w/rbW/9twk8fj0dOBIIV1+IeEe
+   Y+MzU8dM0u4gZ71ykSVDok80kJRpeMgXIEbNE6AId4eH/OePUbr2NgEKS
+   w==;
+X-CSE-ConnectionGUID: U4fhvAIGSIeoVVrbv8cBIw==
+X-CSE-MsgGUID: NyBrv1PRR1y/U/dl+Kv9+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6202622"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6386227"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:57:12 -0800
-X-CSE-ConnectionGUID: 4YWHHu7rSdC0uEOFKICH1A==
-X-CSE-MsgGUID: foipFFtHS5uvFQGFJ+slRw==
+   d="scan'208";a="6202622"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 14:21:06 -0800
+X-CSE-ConnectionGUID: Yf0FbipHTr2pFY4XjKAcTg==
+X-CSE-MsgGUID: H/8IahQ4QH+u8zjES/GQmg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16672943"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 14 Dec 2026 10:57:11 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="18776291"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa013.fm.intel.com with ESMTP; 14 Dec 2026 14:21:05 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdBES-000000002wv-2ypH;
-	Mon, 14 Dec 2026 18:57:08 +0000
-Date: Mon, 14 Dec 2026 19:56:34 +0100
+	id 1xdEPm-00000000HpX-1VHW;
+	Mon, 14 Dec 2026 22:21:02 +0000
+Date: Tue, 15 Dec 2026 06:20:24 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [qcom:arm64-for-7.5 416/433]
- arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000
- (qcom,soundwire-v3.1.0): qcom,multi-master-peer:
- b'\x00\x00\x00\xef\x00\x00\x00\x00' is not of type 'object', 'integer',
- 'array', 'boolean', 'null'
-Message-ID: <20261214195056.1WRUJuSl-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
+ classic progs on nohz_full CPUs
+Message-ID: <20261215060902.ETBis5AG-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -82,174 +78,113 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Zijun Hu <zijun.hu@oss.qualcomm.com>
-CC: Bjorn Andersson <andersson@kernel.org>
-CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-CC: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-CC: Abel Vesa <abel.vesa@oss.qualcomm.com>
+In-Reply-To: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
+References: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
+TO: Viktor Malik <vmalik@redhat.com>
+TO: bpf@vger.kernel.org
+CC: Alexei Starovoitov <ast@kernel.org>
+CC: Daniel Borkmann <daniel@iogearbox.net>
+CC: John Fastabend <john.fastabend@gmail.com>
+CC: Andrii Nakryiko <andrii@kernel.org>
+CC: Eduard Zingerman <eddyz87@gmail.com>
+CC: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+CC: Martin KaFai Lau <martin.lau@linux.dev>
+CC: Song Liu <song@kernel.org>
+CC: Yonghong Song <yonghong.song@linux.dev>
+CC: Jiri Olsa <jolsa@kernel.org>
+CC: Emil Tsalapatis <emil@etsalapatis.com>
+CC: Ihor Solodrai <ihor.solodrai@linux.dev>
+CC: Thomas Gleixner <tglx@kernel.org>
+CC: Borislav Petkov <bp@alien8.de>
+CC: Peter Zijlstra <peterz@infradead.org>
+CC: Josh Poimboeuf <jpoimboe@kernel.org>
+CC: Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
+CC: Ingo Molnar <mingo@redhat.com>
+CC: Dave Hansen <dave.hansen@linux.intel.com>
+CC: x86@kernel.org
+CC: "H. Peter Anvin" <hpa@zytor.com>
+CC: Valentin Schneider <vschneid@redhat.com>
+CC: Tomas Glozar <tglozar@redhat.com>
+CC: "Anna-Maria Behnsen" <anna-maria@linutronix.de>
+CC: Frederic Weisbecker <frederic@kernel.org>
+CC: Viktor Malik <vmalik@redhat.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux arm64-for-7.5
-head:   457855803966543b2fa0d6407e87df50820ec572
-commit: 814fc5256fc087c5426d6df68f4c5747828cc2e0 [416/433] arm64: dts: qcom: glymur-crd: Switch WiFi/BT to pcie-m2-e-connector
-:::::: branch date: 15 hours ago
+Hi Viktor,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on bpf-next/master]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Viktor-Malik/bpf-Track-unprivileged-classic-BPF-programs/20261211-154253
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
+patch link:    https://lore.kernel.org/r/32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik%40redhat.com
+patch subject: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before classic progs on nohz_full CPUs
+:::::: branch date: 3 days ago
 :::::: commit date: 3 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261214/20261214195056.1WRUJuSl-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214195056.1WRUJuSl-lkp@intel.com/reproduce)
+config: openrisc-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215060902.ETBis5AG-lkp@intel.com/config)
+compiler: or1k-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215060902.ETBis5AG-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261214195056.1WRUJuSl-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261215060902.ETBis5AG-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): '#sound-dai-cells' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset1' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset2' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'dependent\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xef\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-tx-macro.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/codec@6a90000: failed to match any schema with compatible: ['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro']
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/clock-controller@6a94000: failed to match any schema with compatible: ['qcom,glymur-lpassaudiocc']
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'primary\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/glymur-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xf9\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/clock-controller@7680000: failed to match any schema with compatible: ['qcom,glymur-lpasscc']
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: clock-controller@aaf0000 (qcom,glymur-videocc): clocks: [[59, 0], [59, 1], [60]] is too long
-   	from schema $id: http://devicetree.org/schemas/clock/qcom,sm8450-videocc.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/glymur-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
---
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): '#sound-dai-cells' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset1' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset2' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'dependent\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xef\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-tx-macro.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: /soc@0/codec@6a90000: failed to match any schema with compatible: ['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro']
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: /soc@0/clock-controller@6a94000: failed to match any schema with compatible: ['qcom,glymur-lpassaudiocc']
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'primary\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xf9\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: /soc@0/clock-controller@7680000: failed to match any schema with compatible: ['qcom,glymur-lpasscc']
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: clock-controller@aaf0000 (qcom,glymur-videocc): clocks: [[59, 0], [59, 1], [60]] is too long
-   	from schema $id: http://devicetree.org/schemas/clock/qcom,sm8450-videocc.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/glymur-sip-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
---
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): '#sound-dai-cells' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset1' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset2' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'dependent\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xd0\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-tx-macro.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/codec@6a90000: failed to match any schema with compatible: ['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro']
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/clock-controller@6a94000: failed to match any schema with compatible: ['qcom,glymur-lpassaudiocc']
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'primary\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/kalambo-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xda\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/clock-controller@7680000: failed to match any schema with compatible: ['qcom,glymur-lpasscc']
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: clock-controller@aaf0000 (qcom,glymur-videocc): clocks: [[31, 0], [31, 1], [32]] is too long
-   	from schema $id: http://devicetree.org/schemas/clock/qcom,sm8450-videocc.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/kalambo-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
---
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): '#sound-dai-cells' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset1' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): 'qcom,ports-offset2' is a required property
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'dependent\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@6a80000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xde\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: codec@6a90000 (qcom,glymur-lpass-tx-macro): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro'] is too long
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,sc7280-lpass-tx-macro', 'qcom,sm6115-lpass-tx-macro', 'qcom,sm8250-lpass-tx-macro', 'qcom,sm8450-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro', 'qcom,sc8280xp-lpass-tx-macro']
-   	'qcom,glymur-lpass-tx-macro' is not one of ['qcom,eliza-lpass-tx-macro', 'qcom,kaanapali-lpass-tx-macro', 'qcom,sm8650-lpass-tx-macro', 'qcom,sm8750-lpass-tx-macro', 'qcom,x1e80100-lpass-tx-macro']
-   	from schema $id: http://devicetree.org/schemas/sound/qcom,lpass-tx-macro.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/codec@6a90000: failed to match any schema with compatible: ['qcom,glymur-lpass-tx-macro', 'qcom,sm8550-lpass-tx-macro']
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/clock-controller@6a94000: failed to match any schema with compatible: ['qcom,glymur-lpassaudiocc']
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): Unevaluated properties are not allowed ('num-lanes', 'qcom,multi-master-mode', 'qcom,multi-master-peer' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/soundwire/qcom,soundwire.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-mode: b'primary\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
->> arch/arm64/boot/dts/qcom/mahua-crd.dtb: soundwire@7630000 (qcom,soundwire-v3.1.0): qcom,multi-master-peer: b'\x00\x00\x00\xe8\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
-   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/clock-controller@7680000: failed to match any schema with compatible: ['qcom,glymur-lpasscc']
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: clock-controller@aaf0000 (qcom,glymur-videocc): clocks: [[45, 0], [45, 1], [46]] is too long
-   	from schema $id: http://devicetree.org/schemas/clock/qcom,sm8450-videocc.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: /soc@0/clock-controller@15220000: failed to match any schema with compatible: ['qcom,glymur-av1ecc']
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
-   arch/arm64/boot/dts/qcom/mahua-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
+All errors (new ones prefixed by >>, old ones prefixed by <<):
+
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0x14 (section: .data) -> ice_adv_lnk_speed_100 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0x30 (section: .data) -> ice_adv_lnk_speed_1000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0x4c (section: .data) -> ice_adv_lnk_speed_2500 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0x68 (section: .data) -> ice_adv_lnk_speed_5000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0x84 (section: .data) -> ice_adv_lnk_speed_10000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0xa0 (section: .data) -> ice_adv_lnk_speed_25000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0xbc (section: .data) -> ice_adv_lnk_speed_40000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0xd8 (section: .data) -> ice_adv_lnk_speed_50000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0xf4 (section: .data) -> ice_adv_lnk_speed_100000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/intel/ice/ice.ko: section mismatch in reference: ice_adv_lnk_speed_maps+0x110 (section: .data) -> ice_adv_lnk_speed_200000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_ext_maps+0x14 (section: .data) -> qed_mfw_ext_1g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_ext_maps+0x30 (section: .data) -> qed_mfw_ext_10g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_ext_maps+0x4c (section: .data) -> qed_mfw_ext_25g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_ext_maps+0x68 (section: .data) -> qed_mfw_ext_40g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_ext_maps+0x84 (section: .data) -> qed_mfw_ext_50g_base_r (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_ext_maps+0xa0 (section: .data) -> qed_mfw_ext_50g_base_r2 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_ext_maps+0xbc (section: .data) -> qed_mfw_ext_100g_base_r2 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_ext_maps+0xd8 (section: .data) -> qed_mfw_ext_100g_base_r4 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_legacy_maps+0x14 (section: .data) -> qed_mfw_legacy_1g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_legacy_maps+0x30 (section: .data) -> qed_mfw_legacy_10g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_legacy_maps+0x4c (section: .data) -> qed_mfw_legacy_20g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_legacy_maps+0x68 (section: .data) -> qed_mfw_legacy_25g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_legacy_maps+0x84 (section: .data) -> qed_mfw_legacy_40g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_legacy_maps+0xa0 (section: .data) -> qed_mfw_legacy_50g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qed/qed.ko: section mismatch in reference: qed_mfw_legacy_maps+0xbc (section: .data) -> qed_mfw_legacy_bb_100g (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qede/qede.ko: section mismatch in reference: qede_forced_speed_maps+0x14 (section: .data) -> qede_forced_speed_1000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qede/qede.ko: section mismatch in reference: qede_forced_speed_maps+0x30 (section: .data) -> qede_forced_speed_10000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qede/qede.ko: section mismatch in reference: qede_forced_speed_maps+0x4c (section: .data) -> qede_forced_speed_20000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qede/qede.ko: section mismatch in reference: qede_forced_speed_maps+0x68 (section: .data) -> qede_forced_speed_25000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qede/qede.ko: section mismatch in reference: qede_forced_speed_maps+0x84 (section: .data) -> qede_forced_speed_40000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qede/qede.ko: section mismatch in reference: qede_forced_speed_maps+0xa0 (section: .data) -> qede_forced_speed_50000 (section: .init.rodata)
+WARNING: modpost: drivers/net/ethernet/qlogic/qede/qede.ko: section mismatch in reference: qede_forced_speed_maps+0xbc (section: .data) -> qede_forced_speed_100000 (section: .init.rodata)
+>> ERROR: modpost: drivers/net/ethernet/aquantia/atlantic/atlantic.ko: symbol 'bpf_flush_pred_local' undefined!
+>> ERROR: modpost: drivers/net/ethernet/broadcom/bnxt/bnxt_en.ko: symbol 'bpf_flush_pred_local' undefined!
+ERROR: modpost: drivers/net/ethernet/engleder/tsnep.ko: symbol 'bpf_flush_pred_local' undefined!
+>> ERROR: modpost: drivers/net/ethernet/freescale/enetc/fsl-enetc-core.ko: symbol 'bpf_flush_pred_local' undefined!
+ERROR: modpost: drivers/net/ethernet/freescale/fec.ko: symbol 'bpf_flush_pred_local' undefined!
+>> ERROR: modpost: drivers/net/ethernet/fungible/funeth/funeth.ko: symbol 'bpf_flush_pred_local' undefined!
+>> ERROR: modpost: drivers/net/ethernet/intel/igb/igb.ko: symbol 'bpf_flush_pred_local' undefined!
+>> ERROR: modpost: drivers/net/ethernet/intel/igc/igc.ko: symbol 'bpf_flush_pred_local' undefined!
+>> ERROR: modpost: drivers/net/ethernet/intel/ixgbe/ixgbe.ko: symbol 'bpf_flush_pred_local' undefined!
+>> ERROR: modpost: drivers/net/ethernet/intel/ixgbevf/ixgbevf.ko: symbol 'bpf_flush_pred_local' undefined!
+WARNING: modpost: suppressed 28 unresolved symbol warnings because there were too many)
 
 -- 
 0-DAY CI Kernel Test Service
