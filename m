@@ -1,77 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260529;
-	b=uon0wcCHWTpFWPLduTrkjyR2O0gk6SsPc9OOqctLUZAG/cr51sH3/lWKlfCkOL8MriCq
-	 w0DBq30eHMEBBuQVnjiP/QLh8oitYWbry2Kl50NabQpg+jhFwlbibhXH0K3yohhA2E86n
-	 kJs5M6HeLWH3riBRiw1of7vJks+C2wZ6UQIuQ7JP+6RecjvQpQIC/coiyg/LPb8/ct94B
-	 +ekuJHr8aMAnq3Yqdgq3pHjXRkgaOhDUS5ZhPGoHVWjj05S98PWGYdhDA8zpsDGcM2+gy
-	 Gc5NpS69+BKrBOFQ8nD6/dN4AczvE12zSrZSbQ1EM661ginNVqxRJeNlA6+zyFj43hA==
+	t=1797261497;
+	b=JaFJJ7vp5zQ1DAc9r6V02OdPsjeb/5jydIoT8OyFUB/yvDA+OqZrFNTWLCyTtPomXF6b
+	 AEdB7zTVO0cBDR2Uz4bGHd6pcEWlquysvE6D8+897XtLlYNBHI6DSKWOGzwy2EWe83VYH
+	 lRMwuVaTuFdPFZpMI7M9D6oMBP/dJ1FZLQ2lSR5pVwYAZF1/IQBz/eP7cLcvkSPofHPfa
+	 spDmGtgKb1PtX7rc0sYVxeVtb7v0bF/bk9wZYaegEOSeytzhxSGssvwb+FScd77NVzHed
+	 nTJ08EHmLMeu1+4j3LCjdvM8tO4G4Yx6t6GFRiRe9IEAuvOGou3jxKuk0ZYI/rQx9yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260529;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=vHVAUSzJwVRevrxeS53CfpI9dB+WuUyT4bKf1vAX9Fk=;
-	b=njbQeeJpufb+oLzsTY78SOilx3/LT7VTJCNYS8YzQxbjXecXqPwrnAk+YL2DPWB8XMM6
-	 556JBBfiOjiv7SdgxOkZWX91osQM6buUaFRbQI9+twMFoEcwUlRAYUVRHJI6JWWMl34+G
-	 9spLODr1avdwtyg5xMyKHJWHzkpFkQMNQlgpRRO0ec9rk0fursggobI+4iC+ALHoKxKye
-	 VZ8vARpdBbyAplA+469CO2iDINoNTY7toA0kqSbq2+Mi7+5Nf99eKIA5lnjjYoyH3wmCc
-	 gAUAvBVV87eU2Bezv946QX41X4mDGx1eqhHdCeO4CA0APFo5XCljD58200QEBeJG6bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261497;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=6uF3KEJ9vOcwcCmbKqKKi5GENTqFTLI9OlwXtL3jZmI=;
+	b=ymK/1OUMm1kebTeI37DuyIINusOEcLKuG3wjUya5xOXdNh28lPNKj7SCP4coghV0OFnR
+	 45T9tHxhb6KBlTmROBysNeynne7JtrRPvYbs0VgnQ4dBYTzGBZdZZzMOhPC9R7U0Wkhkl
+	 gB8uAjSxUcNBZOqEnKEtNAkHyKGCkLZ/ceBBhyYnLm30xac4AG6Bb2bIf7EH8znG3bs7p
+	 LhDAelGFt/hfqk4XEciXgmARE4lo2qJ0g4OxbFvdEJ/QXAm+qWJMemdVV4JUTZqO2rxaj
+	 PKPxNNY6J5Qihfb5JXonEAj4cSQnT54p5wDPtrT2270Wgt/+we3/bq0LiSsLEWsBBHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="DMrZsD/s";
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKXfZPfI;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB5D606A697
-	for <oe-kbuild@lists.linux.dev>; Mon, 14 Dec 2026 15:02:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB5D606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2878A606A32F
+	for <oe-kbuild@lists.linux.dev>; Mon, 14 Dec 2026 15:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2878A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DMrZsD/s
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKXfZPfI
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so29660115e9.1
+        for <oe-kbuild@lists.linux.dev>; Mon, 14 Dec 2026 07:18:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797260529; x=1828796529;
-  h=date:from:to:cc:subject:message-id;
-  bh=vHVAUSzJwVRevrxeS53CfpI9dB+WuUyT4bKf1vAX9Fk=;
-  b=DMrZsD/sBKY0klK5uDsxRt+EnpPVVmhRCWTWmaST/Bgwou097hXd+t3i
-   qcCuAs2VZiNcBuHDMyRkoPxnvIPnRTyY4nnPthnGJmF8duWQui6/A2CJP
-   5zG8jVuCTtIB0tyykUy18ar4l5u6GlKabhvmsqzW3tWF3uEReNK7e8a0Y
-   LJ8gFOBtEheqYTNQXW81FG2hqfMIV51cV4nsoimytVPaN5rVxOeOniYbq
-   IYz/cbY+zCF0Zl3yE4uKrVoGiPT7UAtPKo3uyh1ki85H0qMrDwgm4HgvG
-   JpP+hdxTfs6RtQqaJJ4+zR7vUaZ6aIviwAOWwHkD5HncnPgCivL9FSuXN
-   Q==;
-X-CSE-ConnectionGUID: so2s/YxpRwKjAV2ZealnMg==
-X-CSE-MsgGUID: fJ5iKVPsTAiW7HnHpiCAnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6279731"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6279731"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:02:08 -0800
-X-CSE-ConnectionGUID: Wvc0IZ3RSPG2BE7tVV4rcw==
-X-CSE-MsgGUID: 3VoFE+N4S6yeM+SqaVrOHw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16861064"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 14 Dec 2026 07:02:08 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xd7Yz-000000002uZ-0ZB8;
-	Mon, 14 Dec 2026 15:02:05 +0000
-Date: Mon, 14 Dec 2026 16:01:39 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+        d=gmail.com; s=20260707; t=1797261495; x=1797866295; darn=lists.linux.dev;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6uF3KEJ9vOcwcCmbKqKKi5GENTqFTLI9OlwXtL3jZmI=;
+        b=yKXfZPfI+eePHDRYi5stT/nD3V/5S6pAAgKmq9dti7ghkr8fdEWobvQjxGhrlX7UNS
+         umg5bd5VbjDpeGTZHh3CqLm5e1bNxqfmXdRRnGj58yFjOs0tgyHuUWh3CuFW1fKHiift
+         FgYccAJbVzvjgT5GnjeHnXiQwsluxfYeJvm3l0PdFFyGtOkO8dkDUSWZnxJ6mi5gU1jq
+         GRszvhPzbbXaD2RmoYNbdtfLjUx9Oazt7AZCFXkfqG03tyeEkL29oJZO68xqeteZ9403
+         bTxy1kW6Cq5jM43X++djZyEIiNu2EG5KKyZhLVl0+L2wtCakz8DlVXxaioYtxMCEd0kV
+         XcPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797261495; x=1797866295;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6uF3KEJ9vOcwcCmbKqKKi5GENTqFTLI9OlwXtL3jZmI=;
+        b=UCnHWqJ1qIFcwobRrK7qGg+U5H/0mNLoafs4OkF6JQxjfFMWOdt10t+8m6Gbafe3yu
+         WNBSL8brB8rIpPQkmkjAiAO3zIKxLtt0a4Pkbw7gp+1bdeI2U8nSy8LGN0g913IO80do
+         HjDbWrwaTbZAniMOdZYAY+QOVpnSQN8zfObFSz8xqA8DrOYCatfrazSm+9uye3AIjsgy
+         ITxlct9LFjjiKi7IHjcvltZhLVNUG69flA5NlW7FF8P4WKetcH0q1nRF0GX1xUNar+Bh
+         9zRdhq9Y7jEBWGJjgXD6r7eVlvbw43Wp3LoQwBuZoe5v/B7pyYEfkjm9E/+4gy0MxV88
+         nN6w==
+X-Gm-Message-State: APuU4Z8bQ2U9NW//94hYj9RQB1IOpwhknG/043XjfdM4rFIs7Eeycumz
+	cyyFLYyZIYBC8SeZgqiKIaX7vrwTcq/YYjR9Usu0rVcYn6a9PtHdAakjSv5SPOaDyq4f5tJH
+X-Gm-Gg: AZFdTZfnC9ReEUx5FwkyM92BlFh7vn3uR1Pm3uzWad2Fcn8ffo2kIRV5JX4tgWXfVAP
+	ujRD3ygZUab1W1wQR3lyBmntsb98ix5J87YBKtFjkYy370yMmDzuHlxdV9IN8HYq/BLX6yaypgV
+	J509d32dzXpTNN3TLMvsFoNJOI65AQ+h00kv/bMWZFjkyhwlTSDcWqu+z9awYEyJIKzf9vxtEdQ
+	jZWm2VU7vSa4IHkqnwms21lYBryws5Z3okCgUbHN6FsdssjbikUqGV9sFHR/XegMqL344If3hkF
+	HarEGPTx3jBX4yBjh4LYigAUwm8NMwn0B4V5JGrl6skq76UrVu+5rKzndqtw75Q17STOwpmNmTl
+	THesgGmQdkQvkxLkbjrVibCOOIj7AdgEEBrRwnKehRVy3afJaPfrJ6B1hFyIsZtB46SYOG4SIEH
+	Onyl/TZO0lXS6uGu28Fm5NSztwH0BaQ4m7qTbcLfntWmt0118sKy8Uk/tDq3trpkiO6bKMk8pRh
+	OhlsDPKjj063k6V6rY8DJlwMBvpnqsfMGqROUqM65VF0M6NEFZn9MBrkn2m53yvEDg5BcW8r4nT
+	8ArLX4l2w5AK3IfE3SGdKm/fllHTfmV/z/EVh8OOfudZs5bX16ko+mGmH1YE8XSJoV7v6R/n6Zx
+	p/PFLbF9rcueDglIqYGgLrj7V1YxpWe/m3b/vf284MXtTZB0HjUQViooaNS16CECmqqWNbUIw4q
+	wgx0h5RHKT6Pa3l4E=
+X-Received: by 2002:a05:600c:a46:b0:4bd:8348:62b2 with SMTP id 5b1f17b1804b1-4bd834864cdmr50756525e9.29.1797261495365;
+        Mon, 14 Dec 2026 07:18:15 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm204730695e9.4.2026.12.14.07.18.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 07:18:13 -0800 (PST)
+Date: Mon, 14 Dec 2026 18:18:09 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: oe-kbuild@lists.linux.dev,
+	"Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev
 Subject: [srivatsabhat:prototype/cascaded-cpu-bring-up 9/30]
  kernel/trace/ring_buffer.c:8111 rb_cpu_prepare_pages() error: we previously
  assumed 'b' could be null (see line 8108)
 Message-ID: <20261214155307.sdvCX844-lkp@intel.com>
-User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -80,19 +95,14 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
-
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-TO: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Message-ID: <20261214151809.vW0qvUU7qV6JK3C-axKZ6Bl9ALImau-mszuZgIBgEdo@z>
 
 tree:   https://github.com/srivatsabhat/linux.git prototype/cascaded-cpu-bring-up
 head:   ddf7af18ae4cda41c156df50f07dc6de202823cf
 commit: 9ca8e957e2b1e28c285c1e87a598ec7f7a86a469 [9/30] cpu/hotplug: stage target-private resources before boot callbacks
-:::::: branch date: 8 hours ago
-:::::: commit date: 8 hours ago
 config: x86_64-randconfig-2200-20261214 (https://download.01.org/0day-ci/archive/20261214/20261214155307.sdvCX844-lkp@intel.com/config)
 compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 smatch: v0.5.0-9187-g5189e3fb
@@ -105,11 +115,9 @@ the same patch/commit), kindly add following tags
 
 smatch warnings:
 kernel/trace/ring_buffer.c:8111 rb_cpu_prepare_pages() error: we previously assumed 'b' could be null (see line 8108)
-kernel/workqueue.c:7020 wq_start_prefetched_worker() error: Calling ida_alloc_max() with a 'max' argument which is a power of 2. -1 missing?
 
 vim +/b +8111 kernel/trace/ring_buffer.c
 
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8099) 
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8100) static unsigned long rb_cpu_prepare_pages(struct trace_buffer *buffer, bool prefetch)
 554f786e284a6ce Steven Rostedt               2009-03-11  8101  {
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8102) 	unsigned long nr_pages = 0;
@@ -119,16 +127,22 @@ vim +/b +8111 kernel/trace/ring_buffer.c
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8106) 		struct ring_buffer_per_cpu *b = READ_ONCE(buffer->buffers[cpu]);
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8107) 
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29 @8108) 		if (prefetch && (!b || b->nr_pages < 2 || rb_is_static(b)))
+
+I assume that b can't actually be NULL?
+
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8109) 			return 0;
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8110) 		if (!nr_pages)
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29 @8111) 			nr_pages = b->nr_pages;
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8112) 		if (nr_pages != b->nr_pages)
+                                                                                        ^
+Otherwise prefetch could be false and b is NULL.
+
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8113) 			return prefetch ? 0 : 2;
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8114) 	}
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8115) 	return nr_pages;
 9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8116) }
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8117) 
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+
