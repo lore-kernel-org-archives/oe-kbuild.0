@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797210893;
-	b=vC/MgamL/4yhICY5Cs65Nw+3dyh/3pMl/kmlEcESMuZzu6gI3b/rXUVnCdk1ptTAdeuf
-	 jkcm7y47UrxaZoeVfcB6vi0Wrwq+WoBhmBXlCdfmG5GTsJeqtCx1aktGnBVwWF5WUtyMb
-	 r0u0iGhhkNTr7hwQDHZMU50prI1xv5DwCNJRCuvkBysQ/HSxeWDite2ce/1TAIgNQyVDP
-	 7/JbxazC7AfwIfLq2/MQqrX+i0VEOf5Xjl5sg2Qyjyeq3hHOvc+ZpIOPOUUmqC0r8det3
-	 5t7qc3AwkxMo2UQdvR7qmEUSrTw3nA233fWpNOABbLd9isXpB30WhQ0x/9nvHiNjYSg==
+	t=1797212754;
+	b=H5dVndg278bF4Og8WoI1Gm0HbRhJkMteagHHlcw21BJ1a7Zl02092n/gJMY1aZRjzqbM
+	 ng/lASZjO0WsS2tXhn8AhQdY9r4Fad17JDYAgFCNv7VWwCNTBFBQswks4Hjf8nSaV/xOa
+	 nmtU9/v7xMbaBQ9gNT4PrhkjIgE5HtgS55AIhvK73a0Sz+nZ5JJLPQu0kgTCoWzEs5GW5
+	 QHfehfdX6X5lSC1iIsvKXBys2tPmSGoeE8zXyhRRx5fF1KIUyVmreWJA8knD2MncYlax/
+	 uwWQgdEgwieLLOc5HqwMnM1gLVMp40Prw7ifZGBMG2jmY84UmdpU/52wKGMlXsJFkPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797210893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212754;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=A2h3lhO59eZVTTFfdyc9KjfVvjC/JuArmF5nzd4cfaQ=;
-	b=b1KmxCUtSg2xmqm2JeBh48+DWMGcWgnMvzWDASc1zAPOyW9K/V49sRH+gsUPY5MhE27J
-	 wIw/3ZxF5AWxhjqkFna8IiSlFnwTEi4X0JrNQOS1Ck3Mw/DoEu/HUIHSrD5j9kIMUqhkL
-	 AAwj5ZYoHSY+LRpc8nd3/1orcZ1xaEqp2pGC3HDToFtOW+yRag/yMXLfzy24x7EvM9B34
-	 XZdB9qLfpIuIx2WQIHaCn3dyQCYB/JbHrd5y3qSeLlL1r8ecQ4sP2M/VqqL/3DCV+8L32
-	 aCJS/OGCBZzvZiP9G47Nj4KL75/GNN/P4Y9VXWGckyOqY00He7sFk+2wRKoDXvhAzoQ==
+	bh=3YM6YI8qVyY9O5Z5egr7NKDfE//ISBkk+a3nYw5Dk/8=;
+	b=PtSBkycipNveiS0KCDXMXL9d4yd7Zch2Ul0stDDJJVLEGYgwaNE8MIFMQd65Lau+vhAg
+	 kCTtwhO071S/5yIXF6WX/0Ai3kJKLUid4kyIXdyZFN9prC7m/frBAdd5nA7QX5+7VYgF1
+	 uVkuqeotBHJlWyW8WRV1zzC9CbbOPCg2GnX7cKklRyzXSHAvMN+Rwf9oPcqSOpTwrG70y
+	 mI7xcqOzzsnUfF2uuplJlXP2gSqPbWojjyB0JTE6hCywitKpwIJ7ZK4eUhBq29o9ugXZx
+	 pIvu+JejLtEe0o3bxzMq98Slu+cCPCU+/H275wUlPCZCfF/1lygY+qyo7x+P9HPKTug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N96QE4D4;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hvOPsdIg;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70581606A31D
-	for <oe-kbuild@lists.linux.dev>; Mon, 14 Dec 2026 01:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70581606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA344606A31D
+	for <oe-kbuild@lists.linux.dev>; Mon, 14 Dec 2026 01:45:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA344606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N96QE4D4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hvOPsdIg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797210893; x=1828746893;
+  t=1797212753; x=1828748753;
   h=date:from:to:cc:subject:message-id;
-  bh=A2h3lhO59eZVTTFfdyc9KjfVvjC/JuArmF5nzd4cfaQ=;
-  b=N96QE4D4PuUyAyA4wQ10lk6Q1yQibCG4Mu6Qqe2vSIdA4AW8Y5hnGPm3
-   otzMGl7Ivw3jZlFUCEsM8TOIVrofwYT8GnaCnqa0wvBc7/H827qYLNLuZ
-   0gIJEP0EJR0jFAqrBXazGPRLeQlSwLXVtJw3xur7wddXz4GYcQSmCMql7
-   Cg3l9P/mdEJK+KufKlwMxWKUqE726K8qkmHUFwPDYO7zEp+H4FsYV7NKj
-   7kDvTbdfguZGs2KA7cl1+VI2h3IQWDmpX50esEs2xaSKDFeh/Vlw2ux2o
-   QCANnOjahlKBLqzu5OkBI31Y0GQsucDEPlMhN3YQ+GJkehLvWwZEywIyx
+  bh=3YM6YI8qVyY9O5Z5egr7NKDfE//ISBkk+a3nYw5Dk/8=;
+  b=hvOPsdIgXEr3MGyoHrjPHioTjpVod0dfAol03TGh1Kchl0wm3ryxs6LU
+   LqfuXjfwfRJ5CeI3hjK9zHgr3rYlgsyicsmd1CyEzVA/pfYEVKWWWfsTF
+   J/smGIg1XaqhtKX+5sOluZ7wxRncON/aWx8ljZCJkUEL3J8ragsU9424X
+   UoYZ3Y0TTPt9K0YKMc3piNlA74HIGQVY1pt1Y2tYQObdvKyMbtDz/324R
+   45zaPHK/BJCNF6KVWCQCjxQ13w1pvKD73DpkOeAppMXxYDM9Y11ZaFBwd
+   xKVXL8aoIP1ZQ66f6KcY1/YxmLp3unGyjDa0kzPpf+xv9V/VW/DnUERUp
    g==;
-X-CSE-ConnectionGUID: blExoEhZQMeJPLTNDjaWaA==
-X-CSE-MsgGUID: nJwEf2LkR/ut2wMk7E09EA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6098682"
+X-CSE-ConnectionGUID: CIlZgLrORFWIJOixS7L4pA==
+X-CSE-MsgGUID: vU8fKaUWT7+jGXaNmuagow==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6149511"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6098682"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 17:14:52 -0800
-X-CSE-ConnectionGUID: aQo6zd3rQZuYFQnthspB9w==
-X-CSE-MsgGUID: rje3OYZjT7Gimi6r7WpYSw==
+   d="scan'208";a="6149511"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 17:45:52 -0800
+X-CSE-ConnectionGUID: srAr/agVS0iEdEI5WnnnlA==
+X-CSE-MsgGUID: DrHbBcn8Qpygh1+Il7EqXA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16266055"
+   d="scan'208";a="16380550"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 13 Dec 2026 17:14:50 -0800
+  by orviesa003.jf.intel.com with ESMTP; 13 Dec 2026 17:45:51 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcueN-000000002ir-41rW;
-	Mon, 14 Dec 2026 01:14:47 +0000
-Date: Mon, 14 Dec 2026 02:14:46 +0100
+	id 1xcv8O-000000002jp-3R7n;
+	Mon, 14 Dec 2026 01:45:48 +0000
+Date: Mon, 14 Dec 2026 02:45:29 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [linux-next:master 7646/20321]
- sound/soc/codecs/nau8310.c:684:28-29: WARNING opportunity for max()
-Message-ID: <20261214020927.hOUcAHeD-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [linusw-pinctrl:for-next 9/9]
+ arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb:
+ /soc/pinctrl@2000000: failed to match any schema with compatible:
+ ['allwinner,sun55i-a523-pinctrl']
+Message-ID: <20261214024051.IWf1wL9H-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -80,91 +82,126 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
+:::::: 
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: 
+
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Neo Chang <YLCHANG2@nuvoton.com>
-CC: Mark Brown <broonie@kernel.org>
+CC: linux-gpio@vger.kernel.org
+TO: Linus Walleij <linusw@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-commit: 8aaede9ea8acf58db6e2622d97c29902a8acf0e3 [7646/20321] ASoC: codecs: nau8310: Add support for NAU83G10 amplifier
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git for-next
+head:   88af039582e5ac3100a9735a2e90270ffd20da98
+commit: 88af039582e5ac3100a9735a2e90270ffd20da98 [9/9] Merge branch 'devel' into for-next
 :::::: branch date: 2 days ago
-:::::: commit date: 3 weeks ago
-config: hexagon-randconfig-r2109-20261212 (https://download.01.org/0day-ci/archive/20261214/20261214020927.hOUcAHeD-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 46df0d77dc500b16a9688600632595f2523acea4)
+:::::: commit date: 2 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261214/20261214024051.IWf1wL9H-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214024051.IWf1wL9H-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261214020927.hOUcAHeD-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261214024051.IWf1wL9H-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> sound/soc/codecs/nau8310.c:684:28-29: WARNING opportunity for max()
-
-vim +684 sound/soc/codecs/nau8310.c
-
-8aaede9ea8acf5 Neo Chang 2026-11-18  657  
-8aaede9ea8acf5 Neo Chang 2026-11-18  658  static int nau8310_clock_apply(struct nau8310 *nau8310,
-8aaede9ea8acf5 Neo Chang 2026-11-18  659  	const struct nau8310_srate_attr *srate_table,
-8aaede9ea8acf5 Neo Chang 2026-11-18  660  	int n1_sel, int mclk_mult_sel, int n2_sel, int dsp_mult_sel)
-8aaede9ea8acf5 Neo Chang 2026-11-18  661  {
-8aaede9ea8acf5 Neo Chang 2026-11-18  662  	struct regmap *regmap = nau8310->regmap;
-8aaede9ea8acf5 Neo Chang 2026-11-18  663  	int mult_sel;
-8aaede9ea8acf5 Neo Chang 2026-11-18  664  	unsigned int ctrl_val = 0;
-8aaede9ea8acf5 Neo Chang 2026-11-18  665  
-8aaede9ea8acf5 Neo Chang 2026-11-18  666  	static const unsigned int mclkx_val[] = {
-8aaede9ea8acf5 Neo Chang 2026-11-18  667  		/* multiplier 4x, i.e. 2^2 */
-8aaede9ea8acf5 Neo Chang 2026-11-18  668  		[2] = NAU8310_MCLK4XEN,
-8aaede9ea8acf5 Neo Chang 2026-11-18  669  		/* multiplier 8x, i.e. 2^3 */
-8aaede9ea8acf5 Neo Chang 2026-11-18  670  		[3] = NAU8310_MCLK8XEN | NAU8310_MCLK4XEN,
-8aaede9ea8acf5 Neo Chang 2026-11-18  671  		/* multiplier 16x, i.e. 2^4 */
-8aaede9ea8acf5 Neo Chang 2026-11-18  672  		[4] = NAU8310_MCLK16XEN | NAU8310_MCLK8XEN | NAU8310_MCLK4XEN,
-8aaede9ea8acf5 Neo Chang 2026-11-18  673  	};
-8aaede9ea8acf5 Neo Chang 2026-11-18  674  
-8aaede9ea8acf5 Neo Chang 2026-11-18  675  	if (dsp_mult_sel < 0 || dsp_mult_sel >= ARRAY_SIZE(dsp_src_mult) ||
-8aaede9ea8acf5 Neo Chang 2026-11-18  676  		n2_sel < 0 || n2_sel >= ARRAY_SIZE(mclk_n2_div) ||
-8aaede9ea8acf5 Neo Chang 2026-11-18  677  		n1_sel < 0 || n1_sel >= ARRAY_SIZE(mclk_n1_div)) {
-8aaede9ea8acf5 Neo Chang 2026-11-18  678  		dev_err(nau8310->dev, "The fs %d isn't support in DSP.", srate_table->fs);
-8aaede9ea8acf5 Neo Chang 2026-11-18  679  		return -EINVAL;
-8aaede9ea8acf5 Neo Chang 2026-11-18  680  	}
-8aaede9ea8acf5 Neo Chang 2026-11-18  681  
-8aaede9ea8acf5 Neo Chang 2026-11-18  682  	if (mclk_mult_sel != CLK_PROC_BYPASS) {
-8aaede9ea8acf5 Neo Chang 2026-11-18  683  		ctrl_val |= mclk_src_mult[mclk_mult_sel].val << NAU8310_MCLK_SEL_SFT;
-8aaede9ea8acf5 Neo Chang 2026-11-18 @684  		mult_sel = (mclk_mult_sel > dsp_mult_sel ? mclk_mult_sel : dsp_mult_sel);
-8aaede9ea8acf5 Neo Chang 2026-11-18  685  	} else
-8aaede9ea8acf5 Neo Chang 2026-11-18  686  		mult_sel = dsp_mult_sel;
-8aaede9ea8acf5 Neo Chang 2026-11-18  687  
-8aaede9ea8acf5 Neo Chang 2026-11-18  688  	if (mult_sel < 2 || mult_sel > 4)
-8aaede9ea8acf5 Neo Chang 2026-11-18  689  		return -EINVAL;
-8aaede9ea8acf5 Neo Chang 2026-11-18  690  
-8aaede9ea8acf5 Neo Chang 2026-11-18  691  	if (srate_table->adc_div >= 0) {
-8aaede9ea8acf5 Neo Chang 2026-11-18  692  		regmap_update_bits(regmap, NAU8310_R03_CLK_CTRL,
-8aaede9ea8acf5 Neo Chang 2026-11-18  693  			NAU8310_CLK_ADC_DIV2 | NAU8310_CLK_ADC_DIV4,
-8aaede9ea8acf5 Neo Chang 2026-11-18  694  			srate_table->adc_div << NAU8310_CLK_ADC_DIV4_SFT);
-8aaede9ea8acf5 Neo Chang 2026-11-18  695  	}
-8aaede9ea8acf5 Neo Chang 2026-11-18  696  
-8aaede9ea8acf5 Neo Chang 2026-11-18  697  	regmap_update_bits(regmap, NAU8310_R40_CLK_DET_CTRL,
-8aaede9ea8acf5 Neo Chang 2026-11-18  698  		NAU8310_SRATE_MASK | NAU8310_DIV_MAX | NAU8310_ALT_SRATE_EN,
-8aaede9ea8acf5 Neo Chang 2026-11-18  699  		(srate_table->range << NAU8310_SRATE_SFT) |
-8aaede9ea8acf5 Neo Chang 2026-11-18  700  		(srate_table->max ? NAU8310_DIV_MAX : 0) |
-8aaede9ea8acf5 Neo Chang 2026-11-18  701  		(srate_table->fs == 44100 ? NAU8310_ALT_SRATE_EN : 0));
-8aaede9ea8acf5 Neo Chang 2026-11-18  702  
-8aaede9ea8acf5 Neo Chang 2026-11-18  703  	regmap_update_bits(regmap, NAU8310_R03_CLK_CTRL,
-8aaede9ea8acf5 Neo Chang 2026-11-18  704  		NAU8310_MCLK_SRC_MASK, mclk_n2_div[n2_sel].val);
-8aaede9ea8acf5 Neo Chang 2026-11-18  705  
-8aaede9ea8acf5 Neo Chang 2026-11-18  706  	ctrl_val |= (dsp_src_mult[dsp_mult_sel].val << NAU8310_CLK_DSP_SRC_SFT) |
-8aaede9ea8acf5 Neo Chang 2026-11-18  707  		(mclk_n1_div[n1_sel].val << NAU8310_CLK_MUL_SRC_SFT);
-8aaede9ea8acf5 Neo Chang 2026-11-18  708  	regmap_update_bits(regmap, NAU8310_R04_ENA_CTRL,
-8aaede9ea8acf5 Neo Chang 2026-11-18  709  		NAU8310_CLK_DSP_SRC_MASK | NAU8310_CLK_MUL_SRC_MASK |
-8aaede9ea8acf5 Neo Chang 2026-11-18  710  		NAU8310_MCLK_SEL_MASK, ctrl_val);
-8aaede9ea8acf5 Neo Chang 2026-11-18  711  
-8aaede9ea8acf5 Neo Chang 2026-11-18  712  	regmap_update_bits(regmap, NAU8310_R68_ANALOG_CONTROL_7,
-8aaede9ea8acf5 Neo Chang 2026-11-18  713  		NAU8310_MCLKX_MASK, mclkx_val[mult_sel]);
-8aaede9ea8acf5 Neo Chang 2026-11-18  714  
-8aaede9ea8acf5 Neo Chang 2026-11-18  715  	return 0;
-8aaede9ea8acf5 Neo Chang 2026-11-18  716  }
-8aaede9ea8acf5 Neo Chang 2026-11-18  717  
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi:108.6-1146.4: Warning (unit_address_vs_reg): /soc: node has a reg or ranges property, but no unit name
+>> arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb: /soc/pinctrl@2000000: failed to match any schema with compatible: ['allwinner,sun55i-a523-pinctrl']
+>> arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb: mmc0-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb: mmc1-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb: mmc2-pins: allwinner,pinmux: b'\x00\x00\x00\x03' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb: rgmii0-pins: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb: rgmii1-pins: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb: uart0-pb-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb: /soc/pinctrl@7022000: failed to match any schema with compatible: ['allwinner,sun55i-a523-r-pinctrl']
+>> arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dtb: r-i2c-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+--
+   arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi:108.6-1146.4: Warning (unit_address_vs_reg): /soc: node has a reg or ranges property, but no unit name
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: /soc/pinctrl@2000000: failed to match any schema with compatible: ['allwinner,sun55i-a523-pinctrl']
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: mmc0-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: mmc1-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: mmc2-pins: allwinner,pinmux: b'\x00\x00\x00\x03' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: rgmii0-pins: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: rgmii1-pins: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: spdif-ph-pin: allwinner,pinmux: b'\x00\x00\x00\x04' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: uart0-pb-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: /soc/pinctrl@7022000: failed to match any schema with compatible: ['allwinner,sun55i-a523-r-pinctrl']
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: r-i2c-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dtb: r-ir-rx-pl-pin: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+--
+   arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi:108.6-1146.4: Warning (unit_address_vs_reg): /soc: node has a reg or ranges property, but no unit name
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: /soc/pinctrl@2000000: failed to match any schema with compatible: ['allwinner,sun55i-a523-pinctrl']
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: ir-rx-pi-pin: allwinner,pinmux: b'\x00\x00\x00\x03' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: ledc-ph-pin: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: mmc0-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: mmc1-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: mmc2-pins: allwinner,pinmux: b'\x00\x00\x00\x03' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: rgmii0-pins: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: rgmii1-pins: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: spi0-pj-pins: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: spi0-cs0-pj-pin: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: spi0-hold-pj-pin: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: spi0-wp-pj-pin: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: uart0-pb-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: /soc/pinctrl@7022000: failed to match any schema with compatible: ['allwinner,sun55i-a523-r-pinctrl']
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dtb: r-i2c-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+--
+   arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi:108.6-1146.4: Warning (unit_address_vs_reg): /soc: node has a reg or ranges property, but no unit name
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: /soc/pinctrl@2000000: failed to match any schema with compatible: ['allwinner,sun55i-a523-pinctrl']
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: mmc0-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: mmc1-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: mmc2-pins: allwinner,pinmux: b'\x00\x00\x00\x03' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: rgmii0-pins: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: rgmii1-pins: allwinner,pinmux: b'\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: spi0-pc-pins: allwinner,pinmux: b'\x00\x00\x00\x04' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: spi0-cs0-pc-pin: allwinner,pinmux: b'\x00\x00\x00\x04' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: uart0-pb-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: uart1-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: uart1-rts-cts-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: /soc/pinctrl@7022000: failed to match any schema with compatible: ['allwinner,sun55i-a523-r-pinctrl']
+>> arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dtb: r-i2c-pins: allwinner,pinmux: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
 
 -- 
 0-DAY CI Kernel Test Service
