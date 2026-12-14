@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240374;
-	b=iFso5sxWS3Q9TCVBHp6vI0EfFkTaH9gZCAHh5VW6lXDkiLgkZDGfXPMUhyjZODfOdpvO
-	 Yoczfy+9c5BHjdXlAJPARLMm8WmeAW9El0+iZBMr6/YKvDuoGlJGkzgR0tKgINEWpEYWY
-	 CfIKFXbhuTR0Glogc4uIh0vI/3emxQQ5a/xtWlWUW9+iPNIcwoJpmwLE4PE2WBs6Hs3zi
-	 zh24lB4uYnAYUhafTbSMVzeu5TwbGILQHXjSSnkck/pEJBmCa2f8wmGr9Ra0Qpwne2Lfc
-	 RK22Ht6Q6TFEK2VFrkvowanBHrp7nT9eCvLN1QV7IRlcidSVXfoBioc/jB2Oc8Ive5w==
+	t=1797242046;
+	b=V+oPgrLzWvpeUA907GKlCfBZVA2HgRrkEC220vPfcp1AIr6s0rxyI0W+/7ltywEmGdzI
+	 zxbraV4ysFOCeNqkLSoB8oFRROa9MNTQQk4ipAWgBDzdvSql5WakdkNKIhu1lHP4SgRJc
+	 uAGp8/bX7X/ENmyXr2FVh5UdG/jQibX90R+wyD9m/IKur0ONCSmqeQ6lmjrhy0jC8EDA1
+	 DBYIfpzY8WquhF3h6BthWSMPXCbsJ3q3GqaYpp5eeIU+wbivhdKAhgrjg8E8Oji3j48dh
+	 crDg/UEYiUqpwkz1Xkx6KNdBp3x3eF0MYIVQ6g9m4H/bzwIqupqvYXKLa/0wZQweeqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242046;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=lwtWQCncG4albio38m4qEIbkvW8EvqG09q/GOhvafk0=;
-	b=RCPVKnrL5IgYbYMpW9DHtqH9uhlg1bDhTNCU/2e7MrIEH/SmNgL00CRqJdZNxnUG08Jx
-	 pELWALAE1GC5q8liQKvnoRrEt1PX5DUCHqfbg1KGEyFdIeVlh4qfbSysHrK48v8BdPNnl
-	 c8pK8nzpeY14hF0rVxnJc9bILKU+2c/dGTcY6jlZOFEZsf37H7C6xv162LmKbWAyXbxAL
-	 3tdD6u18b1afOQXRtoUop6NGaBP8VZyir++7wjyghDeQlmezTwvK1bJEfmm/iIOyzG5Bc
-	 4lVhw6RfivbtkQoiQBMKQfirnu7L2oa0H7V0YWH9XEhL92UR7ywQ9k4097oaXm6fNDg==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=eYzD+V3yg9RTXIJ6liO1oP06QFS+yy7FhBeeGbDcPjQ=;
+	b=WMjGIOM7hax5YZp2299WRdymlTVXM2Bi207D3talhHgT+QLwxnhWENIqA/H7D3lZ6+jI
+	 kKfGqbAHD+YqOPJ0nQ5/GThVe2VWrDC60RR7tM+sJ9xqP5zODtdfoRD8bKiNT6P2gv3SU
+	 A70QnOIE4NGCRXWLOtqzegKAelBH/NtzLBvYkQUjIKu+z+R5kGtc+zQ8dRoCQ3rewOhk5
+	 a7A38hBPAMU7e4mgQPXmdrAmN5WZXlzRdf8yjc7bf1lEOu6uPpOw+te7Co0q0mql5eoZk
+	 BxOnhahxHh2jWTEHa66xc/tn1wStxZ4owTK6Cd94HKnANsSEPykrt/JiCg9kOjxUiZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OzmkZh2k;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i8xArmtz;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F42606A31D
-	for <oe-kbuild@lists.linux.dev>; Mon, 14 Dec 2026 09:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91F42606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95D6606A33A
+	for <oe-kbuild@lists.linux.dev>; Mon, 14 Dec 2026 09:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E95D6606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OzmkZh2k
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i8xArmtz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797240374; x=1828776374;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=lwtWQCncG4albio38m4qEIbkvW8EvqG09q/GOhvafk0=;
-  b=OzmkZh2k07BsxI3eHaIHXQwRIzqROTEuY1Kb1P/4St35LTf3WkR1jwgn
-   Lu3AnVhvJxkM53WbpB6NqdD7Yn/8I6ynpp++WZ/C4JlGBP0uNJ+S71rt0
-   PJJaooEm1PSi0JUU8+wqNlDpheZ8dXa/VggOINT3NuLVgYvDksDhIJQSx
-   LQraPMStQyoGXS3GeeCE/mLJk7e2GK7ElonpilToRA07RiOTu0Jg23soO
-   4G1eGlp0XMzf8J47I3/Oer2wvGWuDUFthvAZobYKPn72WGB6kMgeXuk58
-   IESUid8bJwwfygyZRtqBqFl4DwlPVm3/o6W5QTe7LCLDhtJ39ygW4QGxA
-   Q==;
-X-CSE-ConnectionGUID: PVrvmo2vSje5+K7digj2Jg==
-X-CSE-MsgGUID: HdSIwHz1QEKclMfJzpBu8g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6135735"
+  t=1797242045; x=1828778045;
+  h=date:from:to:cc:subject:message-id;
+  bh=eYzD+V3yg9RTXIJ6liO1oP06QFS+yy7FhBeeGbDcPjQ=;
+  b=i8xArmtzzHQ+9NTA92jSJYCbn99S/s5baAfrTQ+JLJIYUJLOt1flxORS
+   hK4cG/aSWI7LkV22Wwy9tBi37DP9/0TKekNcHyceC6xBrX3AOEyGpQNii
+   a3Osy6CTvUJlu/LGsrGvMHVsRJWNb2XgaabYWPeQMFhv0t8iEtNvGT8LY
+   ZXMhWE5jQsRovfTbAWTF+aJPIM5SyhaNLv7TaO1Yk2DOMrVPQ+FN4I/+Q
+   kWBCQWrqf0YjRr8K/imZ9IJuTdGYxbYkwuCo2UvBqY5Rl+IS1MmFJQNpu
+   m4O1NgCNaykayVdilrjFU7maKX8Z0ZKqVWkjkmimuEmpu1H2PDNj0OTy0
+   w==;
+X-CSE-ConnectionGUID: 7Y8UYRygSIGH8BkaDvmteQ==
+X-CSE-MsgGUID: 1aQDnUcfRACvXR1DuVG3Ng==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6251977"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6135735"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:26:13 -0800
-X-CSE-ConnectionGUID: 3AtUH0DlT9KMkQKHTLAd8w==
-X-CSE-MsgGUID: ARPCh1O2S+2AZQUf17LWEA==
+   d="scan'208";a="6251977"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:54:03 -0800
+X-CSE-ConnectionGUID: h7Kolt0gQ9O8ZZ7jIMjM7w==
+X-CSE-MsgGUID: 6VHn6qZmToKggdyOxjiYVw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17186108"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 01:26:11 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="8094782"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa010.jf.intel.com with ESMTP; 14 Dec 2026 01:54:02 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xd2Jt-00000000GPn-2w2I;
-	Mon, 14 Dec 2026 09:26:09 +0000
-Date: Mon, 14 Dec 2026 17:25:54 +0800
+	id 1xd2kp-000000002pf-4AEP;
+	Mon, 14 Dec 2026 09:53:59 +0000
+Date: Mon, 14 Dec 2026 10:53:19 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
- classic progs on nohz_full CPUs
-Message-ID: <20261214171213.HWfEBz7R-lkp@intel.com>
+Subject: [qcom:arm64-for-7.5 413/433]
+ arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dtb:
+ /soc@0/geniqup@9c0000/i2c@9a0000/fuel-gauge@71: failed to match any schema
+ with compatible: ['siliconmitus,sm5714-fuel-gauge']
+Message-ID: <20261214104547.vqiGnSK0-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -78,81 +81,35 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
-References: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
-TO: Viktor Malik <vmalik@redhat.com>
-TO: bpf@vger.kernel.org
-CC: Alexei Starovoitov <ast@kernel.org>
-CC: Daniel Borkmann <daniel@iogearbox.net>
-CC: John Fastabend <john.fastabend@gmail.com>
-CC: Andrii Nakryiko <andrii@kernel.org>
-CC: Eduard Zingerman <eddyz87@gmail.com>
-CC: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-CC: Martin KaFai Lau <martin.lau@linux.dev>
-CC: Song Liu <song@kernel.org>
-CC: Yonghong Song <yonghong.song@linux.dev>
-CC: Jiri Olsa <jolsa@kernel.org>
-CC: Emil Tsalapatis <emil@etsalapatis.com>
-CC: Ihor Solodrai <ihor.solodrai@linux.dev>
-CC: Thomas Gleixner <tglx@kernel.org>
-CC: Borislav Petkov <bp@alien8.de>
-CC: Peter Zijlstra <peterz@infradead.org>
-CC: Josh Poimboeuf <jpoimboe@kernel.org>
-CC: Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
-CC: Ingo Molnar <mingo@redhat.com>
-CC: Dave Hansen <dave.hansen@linux.intel.com>
-CC: x86@kernel.org
-CC: "H. Peter Anvin" <hpa@zytor.com>
-CC: Valentin Schneider <vschneid@redhat.com>
-CC: Tomas Glozar <tglozar@redhat.com>
-CC: "Anna-Maria Behnsen" <anna-maria@linutronix.de>
-CC: Frederic Weisbecker <frederic@kernel.org>
-CC: Viktor Malik <vmalik@redhat.com>
+TO: Nizat Mikayilli <nacht@dxdmail.cc>
+CC: Bjorn Andersson <andersson@kernel.org>
 
-Hi Viktor,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on bpf-next/master]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Viktor-Malik/bpf-Track-unprivileged-classic-BPF-programs/20261211-154253
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
-patch link:    https://lore.kernel.org/r/32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik%40redhat.com
-patch subject: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before classic progs on nohz_full CPUs
-:::::: branch date: 3 days ago
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux arm64-for-7.5
+head:   457855803966543b2fa0d6407e87df50820ec572
+commit: 26e3b237e06196ad0b089ffd0c48cf1cba4ce2c8 [413/433] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add battery fuel gauge
+:::::: branch date: 6 hours ago
 :::::: commit date: 3 days ago
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214171213.HWfEBz7R-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214171213.HWfEBz7R-lkp@intel.com/reproduce)
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261214/20261214104547.vqiGnSK0-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214104547.vqiGnSK0-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261214171213.HWfEBz7R-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261214104547.vqiGnSK0-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
-
->> ERROR: modpost: drivers/net/ethernet/engleder/tsnep.ko: symbol 'bpf_flush_pred_local' undefined!
->> ERROR: modpost: drivers/net/ethernet/freescale/fec.ko: symbol 'bpf_flush_pred_local' undefined!
-ERROR: modpost: drivers/net/ethernet/marvell/mvneta.ko: symbol 'bpf_flush_pred_local' undefined!
->> ERROR: modpost: drivers/net/ethernet/marvell/mvpp2/mvpp2.ko: symbol 'bpf_flush_pred_local' undefined!
-ERROR: modpost: drivers/net/ethernet/mediatek/mtk_eth.ko: symbol 'bpf_flush_pred_local' undefined!
-ERROR: modpost: drivers/net/ethernet/microchip/lan966x/lan966x-switch.ko: symbol 'bpf_flush_pred_local' undefined!
-ERROR: modpost: drivers/net/ethernet/socionext/netsec.ko: symbol 'bpf_flush_pred_local' undefined!
->> ERROR: modpost: drivers/net/ethernet/stmicro/stmmac/stmmac.ko: symbol 'bpf_flush_pred_local' undefined!
-ERROR: modpost: drivers/net/team/team_mode_loadbalance.ko: symbol 'bpf_flush_pred_local' undefined!
-ERROR: modpost: drivers/net/tun.ko: symbol 'bpf_flush_pred_local' undefined!
-WARNING: modpost: suppressed 8 unresolved symbol warnings because there were too many)
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dtb: /soc@0/geniqup@9c0000/i2c@9a0000/fuel-gauge@71: failed to match any schema with compatible: ['siliconmitus,sm5714-fuel-gauge']
 
 -- 
 0-DAY CI Kernel Test Service
