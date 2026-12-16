@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424317;
-	b=SXiEcMPl1EefdXpzNTEK2pwomFAsyPZW+SJ+AIPTpK0hkaRSaK5Nu1IRfnb47FycHBfj
-	 CAs+M4XwIiJMIGZou1S8sJQWPXX633D394NH+m/j7X4oSE9Hk4eQKnN6FtopghEaA9uFm
-	 rf5c7+yE4HBKMoaXIYH61fAqg9y/ILEsGZMtadZ8Mxw2wjSpd4VtO0J7XzmThhtfkx5Vw
-	 SAq42ZWk8FCDZG3Rxf9pMKzNHMjbvmZQZ734s3oh+skwh13Bpqv6670q6gissd8WtOp4d
-	 NoIMzoIJE31wrKfOSRr8Q5pliPclMYW+LMEBYOjrIGAnpnZhoiukTAZVbhUTLk5NJUw==
+	t=1797427462;
+	b=C4JPt7NBoxSsYz2HqMJ1Ec3dYFP0T7TBwCopBnWLiVq1UrQC1Z88jUVg9hdCzJXcCYlK
+	 gfRdhqAzGzw7kRD5gCvNZ4Z+IoQ6jnop3x/UHI/fofoouoMPznIpRgXTWr8NuVq+NncTF
+	 63NYvZR36UFSlSMqyR7RD2cBOAJcw+f8UTPBIfAl5RgKsNHETGeA+ChmTPNNlCS+TkXQc
+	 vFdNiqPYIuzdRTPWFcf0cAFXNCCPwf3qLxrRK48n4qetH1jSNOBMqtmwjss+/3jHcbvZv
+	 AW5ixHre/nzEDgYMgK1SSLywSBNgTAV3iUc6ROSYVX6poVJi4I4RLrb2QQt88BMcADw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427462;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=9JpsdHjf9unVT8yFJfZUilS71V8ODcR1v0u0uUOl2Uw=;
-	b=lO5Mbqb3EaMnV3AFuxjT1rL3es4Utbu/6UD43oNSqCYe9iD+trzHrFZ/hwEw6eJphff9
-	 EF1P5mYnaD65vPaB/JkWDgfpWwjWz9JJPQ1sSfq6/V6D4SLoTBBUpVkxRvYMvddF8AlC9
-	 +wh0QdpVzTNQnfZeA6COTJIq3SW/Ui5bdjbFLU7oaWyMXtCQxlxM7Lqu4iGSThF1OfiqR
-	 TE7niLP7N/CWUoGah1qvpt/XrZZzb922SyPzEFHTWWo7LpzSnMcgrYBywfqiWJsaFdh4o
-	 VEfY1kQUcqloQTMzx/9r/JOjKng5AVagmDViiSJBb/oPscBO5C6mfRMm86CiBoc2J7g==
+	bh=wbCvYTz5BtR7IyKXa66AVeoJfHrW6oWRvLHOf7hCZVU=;
+	b=ImzYeTlSiMl02LGx2bPNE6om6MDgVu+4mbNnTp+i9QfQpQ43koxXzmOmJclMn9Il8lKP
+	 5cHF32fMPyj2A7/qmFq7qhEdiiNyK8hoHHi+jNBwL8FsHF7XRl+Skom66DHZveqDad41p
+	 MtQSaVvDhSD0iBuWOqd1SNsYBcQ/L/mbthF1C09tnlwJQmyPxK1eCsf3lhi/FJz/djLbm
+	 RBXI0wY4d114TsQf6OTbUEV1m0qighWzl3eJI1vaYYr3zhHVWb0E+kQCRFsdK2wD0m1BW
+	 559v5HZNSnQTkO4aG3U65HUPjNEu+RTHMZGs5qfFb6GZycTgQT3PzmkCs9dzLiCQWiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="I6KX9F/o";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GFiIseot;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12D0606A31D
-	for <oe-kbuild@lists.linux.dev>; Wed, 16 Dec 2026 12:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A12D0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A0E606A320
+	for <oe-kbuild@lists.linux.dev>; Wed, 16 Dec 2026 13:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A0E606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I6KX9F/o
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GFiIseot
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797424315; x=1828960315;
+  t=1797427462; x=1828963462;
   h=date:from:to:cc:subject:message-id;
-  bh=9JpsdHjf9unVT8yFJfZUilS71V8ODcR1v0u0uUOl2Uw=;
-  b=I6KX9F/oFj35+TDa2HH+dZsuUZMCFf9GsutTU4VE4X1V4j8dPWk2ifNc
-   tHkcbdfDxOZZHXBSwKDCuo6Nxh8hyNG3FjKb7ULenCwELby9eyJLUnq79
-   wcW9cUUrSiWyfEsT3Gx1myKX+UscFZsBRc9Tsz89sjoMpapVrJvPVPxUo
-   GwKki/LwU/e9ZcrSZFdi7ulqkxNeQni4WMIWK3Qxit31lZplyUD4jQTPe
-   MEbIOtudl+hpTX8E040VLgqcrYlE8e8jPAhu9MotOt9ikE4RVAbaT9XRs
-   5d5HlXtSrBktInE4nvK03w8MzhU3lnko8nWIcEH7FvpXGQXFGXVtos5BA
-   A==;
-X-CSE-ConnectionGUID: CZcL+b9DT/ed2rXFdTK7ig==
-X-CSE-MsgGUID: S+7gCXAnSIGYQ+duEIppiw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6509844"
+  bh=wbCvYTz5BtR7IyKXa66AVeoJfHrW6oWRvLHOf7hCZVU=;
+  b=GFiIseotpsSbJXdXrcmNjXGUsVwEfJ4Ilj5tJ7C49Q8g8Av5Q2I1dymC
+   DYRUCcBKKSHejYwEFYrK2tA9Y7G5r08g0Z5TDgo+n5rMWc0ehQtkXOFVF
+   /8sCyQ4b+13+U1aQPfKtqgKZ4wTPch7YZEXncfpcyUMt1KBZD+tUya7CB
+   SHn0PTeiom94LQlwMh8HP+04PfYMC91o5Yl9q2YFtOSwfmnwPDBCQqG84
+   Un3TPRSSkXjtw11YvLpZs/Oq+pabEJVzpwYeFsk4OJWvjIZSD1XOpeQeW
+   I4KrjUGQcFFQ/bkzBPrpx0e3ZdseZLYSEEsvJ0N/PG23eYIxLtD+pP+Nn
+   Q==;
+X-CSE-ConnectionGUID: ntJuHq1+Q1aogpmeXqhQPQ==
+X-CSE-MsgGUID: uvOIHsfwTSOHg4e0DimpZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6407710"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6509844"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:31:55 -0800
-X-CSE-ConnectionGUID: 4ryPlafbQ2+HeasrdJg4WQ==
-X-CSE-MsgGUID: fMlyXN6vRXCmTeJhT7R9Cw==
+   d="scan'208";a="6407710"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:23:57 -0800
+X-CSE-ConnectionGUID: esAnY757RsOSoNRUTZ4Vrg==
+X-CSE-MsgGUID: eAT+cj3RSNCniUaxXOJUNg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17180766"
+   d="scan'208";a="8866038"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 16 Dec 2026 04:31:54 -0800
+  by orviesa010.jf.intel.com with ESMTP; 16 Dec 2026 05:23:55 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdoAi-000000003k1-0OnS;
-	Wed, 16 Dec 2026 12:31:52 +0000
-Date: Wed, 16 Dec 2026 13:31:27 +0100
+	id 1xdoz3-000000003kp-0EuS;
+	Wed, 16 Dec 2026 13:23:53 +0000
+Date: Wed, 16 Dec 2026 14:23:06 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [linux-next:master 1750/21353] ERROR: modpost: vmlinux:
- local symbol 'hazptr_percpu_slots' was exported
-Message-ID: <20261216132447.UCkRpbpX-lkp@intel.com>
+Subject: [morimoto:sound-cleanup-2026-12-16-2 161/288]
+ sound/soc/codecs/nau8810.c:628:50: error: invalid use of undefined type
+ 'struct snd_soc_component'
+Message-ID: <20261216141215.bVEx5hCL-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,235 +82,131 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "loongarch32: modpost local symbol was exported, likely ELF32 symbol index overflow with DWARF5"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-CC: "Paul E. McKenney" <paulmck@kernel.org>
+TO: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-commit: c17cd0a8e176d7fae69ebd94d3d128f783b0a6e2 [1750/21353] hazptr: Implement Hazard Pointers
-:::::: branch date: 21 hours ago
-:::::: commit date: 6 weeks ago
-config: loongarch-randconfig-2002-20261215 (https://download.01.org/0day-ci/archive/20261216/20261216132447.UCkRpbpX-lkp@intel.com/config)
-compiler: loongarch64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216132447.UCkRpbpX-lkp@intel.com/reproduce)
+tree:   https://github.com/morimoto/linux sound-cleanup-2026-12-16-2
+head:   c97cbcd0278895db76de46684cfd2dffd15ec506
+commit: fb11cb1ed1fbf04b5f0c25204048b0922378ba2b [161/288] ASoC: soc-component: capsuling Component
+:::::: branch date: 9 hours ago
+:::::: commit date: 9 hours ago
+config: i386-randconfig-2200-20261216 (https://download.01.org/0day-ci/archive/20261216/20261216141215.bVEx5hCL-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216141215.bVEx5hCL-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261216132447.UCkRpbpX-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261216141215.bVEx5hCL-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
-   ERROR: modpost: vmlinux: local symbol 'system_bh_wq' was exported
-   ERROR: modpost: vmlinux: local symbol 'system_bh_highpri_wq' was exported
-   ERROR: modpost: vmlinux: local symbol 'system_dfl_long_wq' was exported
-   ERROR: modpost: vmlinux: local symbol '__init_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'destroy_work_on_stack' was exported
-   ERROR: modpost: vmlinux: local symbol 'destroy_delayed_work_on_stack' was exported
-   ERROR: modpost: vmlinux: local symbol 'queue_work_on' was exported
-   ERROR: modpost: vmlinux: local symbol 'queue_work_node' was exported
-   ERROR: modpost: vmlinux: local symbol 'delayed_work_timer_fn' was exported
-   ERROR: modpost: vmlinux: local symbol 'queue_delayed_work_on' was exported
-   ERROR: modpost: vmlinux: local symbol 'mod_delayed_work_on' was exported
-   ERROR: modpost: vmlinux: local symbol 'queue_rcu_work' was exported
-   ERROR: modpost: vmlinux: local symbol '__flush_workqueue' was exported
-   ERROR: modpost: vmlinux: local symbol 'drain_workqueue' was exported
-   ERROR: modpost: vmlinux: local symbol 'flush_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'flush_delayed_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'flush_rcu_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'cancel_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'cancel_work_sync' was exported
-   ERROR: modpost: vmlinux: local symbol 'cancel_delayed_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'cancel_delayed_work_sync' was exported
-   ERROR: modpost: vmlinux: local symbol 'disable_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'disable_work_sync' was exported
-   ERROR: modpost: vmlinux: local symbol 'enable_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'disable_delayed_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'disable_delayed_work_sync' was exported
-   ERROR: modpost: vmlinux: local symbol 'enable_delayed_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'execute_in_process_context' was exported
-   ERROR: modpost: vmlinux: local symbol 'alloc_workqueue_noprof' was exported
-   ERROR: modpost: vmlinux: local symbol 'devm_alloc_workqueue_noprof' was exported
-   ERROR: modpost: vmlinux: local symbol 'alloc_workqueue_lockdep_map' was exported
-   ERROR: modpost: vmlinux: local symbol 'destroy_workqueue' was exported
-   ERROR: modpost: vmlinux: local symbol 'workqueue_set_max_active' was exported
-   ERROR: modpost: vmlinux: local symbol 'current_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'current_is_workqueue_mem_reclaim' was exported
-   ERROR: modpost: vmlinux: local symbol 'workqueue_congested' was exported
-   ERROR: modpost: vmlinux: local symbol 'work_busy' was exported
-   ERROR: modpost: vmlinux: local symbol 'set_worker_desc' was exported
-   ERROR: modpost: vmlinux: local symbol '__warn_flushing_systemwide_wq' was exported
-   ERROR: modpost: vmlinux: local symbol 'init_pid_ns' was exported
-   ERROR: modpost: vmlinux: local symbol 'put_pid' was exported
-   ERROR: modpost: vmlinux: local symbol 'find_pid_ns' was exported
-   ERROR: modpost: vmlinux: local symbol 'find_vpid' was exported
-   ERROR: modpost: vmlinux: local symbol 'pid_task' was exported
-   ERROR: modpost: vmlinux: local symbol 'get_task_pid' was exported
-   ERROR: modpost: vmlinux: local symbol 'get_pid_task' was exported
-   ERROR: modpost: vmlinux: local symbol 'find_get_pid' was exported
-   ERROR: modpost: vmlinux: local symbol 'pid_nr_ns' was exported
-   ERROR: modpost: vmlinux: local symbol 'pid_vnr' was exported
-   ERROR: modpost: vmlinux: local symbol '__task_pid_nr_ns' was exported
-   ERROR: modpost: vmlinux: local symbol 'task_active_pid_ns' was exported
-   ERROR: modpost: vmlinux: local symbol 'find_ge_pid' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_byte' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_byte' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_byte' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_short' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_short' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_short' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_ushort' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_ushort' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_ushort' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_int' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_int' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_int' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_uint' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_uint' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_uint' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_long' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_long' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_long' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_ulong' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_ulong' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_ulong' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_ullong' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_ullong' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_ullong' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_hexint' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_hexint' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_hexint' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_uint_minmax' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_charp' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_charp' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_free_charp' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_charp' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_bool' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_bool' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_bool' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_bool_enable_only' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_bool_enable_only' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_invbool' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_invbool' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_invbool' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_bint' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_bint' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_array_ops' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_set_copystring' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_get_string' was exported
-   ERROR: modpost: vmlinux: local symbol 'param_ops_string' was exported
-   ERROR: modpost: vmlinux: local symbol 'kernel_param_lock' was exported
-   ERROR: modpost: vmlinux: local symbol 'kernel_param_unlock' was exported
->> ERROR: modpost: vmlinux: local symbol 'hazptr_percpu_slots' was exported
->> ERROR: modpost: vmlinux: local symbol '__hazptr_acquire' was exported
->> ERROR: modpost: vmlinux: local symbol 'hazptr_synchronize' was exported
->> ERROR: modpost: vmlinux: local symbol 'hazptr_chain_backup_slot' was exported
->> ERROR: modpost: vmlinux: local symbol 'hazptr_unchain_backup_slot' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_should_stop' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_should_park' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_freezable_should_stop' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_func' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_data' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_parkme' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_complete_and_exit' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_create_on_node' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_bind' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_create_on_cpu' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_unpark' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_park' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_stop' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_stop_put' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_affine_preferred' was exported
-   ERROR: modpost: vmlinux: local symbol '__kthread_init_worker' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_worker_fn' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_create_worker_on_node' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_create_worker_on_cpu' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_queue_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_delayed_work_timer_fn' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_queue_delayed_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_flush_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_mod_delayed_work' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_cancel_work_sync' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_cancel_delayed_work_sync' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_flush_worker' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_destroy_worker' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_use_mm' was exported
-   ERROR: modpost: vmlinux: local symbol 'kthread_unuse_mm' was exported
-   ERROR: modpost: vmlinux: local symbol 'net_ns_tree' was exported
-   ERROR: modpost: vmlinux: local symbol '__ns_tree_remove' was exported
-   ERROR: modpost: vmlinux: local symbol 'atomic_notifier_chain_register' was exported
-   ERROR: modpost: vmlinux: local symbol 'atomic_notifier_chain_register_unique_prio' was exported
-   ERROR: modpost: vmlinux: local symbol 'atomic_notifier_chain_unregister' was exported
-   ERROR: modpost: vmlinux: local symbol 'devm_atomic_notifier_chain_register' was exported
-   ERROR: modpost: vmlinux: local symbol 'atomic_notifier_call_chain' was exported
-   ERROR: modpost: vmlinux: local symbol 'blocking_notifier_chain_register' was exported
-   ERROR: modpost: vmlinux: local symbol 'blocking_notifier_chain_register_unique_prio' was exported
-   ERROR: modpost: vmlinux: local symbol 'blocking_notifier_chain_unregister' was exported
-   ERROR: modpost: vmlinux: local symbol 'blocking_notifier_call_chain_robust' was exported
-   ERROR: modpost: vmlinux: local symbol 'devm_blocking_notifier_chain_register' was exported
-   ERROR: modpost: vmlinux: local symbol 'blocking_notifier_call_chain' was exported
-   ERROR: modpost: vmlinux: local symbol 'raw_notifier_chain_register' was exported
-   ERROR: modpost: vmlinux: local symbol 'raw_notifier_chain_unregister' was exported
-   ERROR: modpost: vmlinux: local symbol 'raw_notifier_call_chain_robust' was exported
-   ERROR: modpost: vmlinux: local symbol 'raw_notifier_call_chain' was exported
-   ERROR: modpost: vmlinux: local symbol 'srcu_notifier_chain_register' was exported
-   ERROR: modpost: vmlinux: local symbol 'srcu_notifier_chain_unregister' was exported
-   ERROR: modpost: vmlinux: local symbol 'srcu_notifier_call_chain' was exported
-   ERROR: modpost: vmlinux: local symbol 'srcu_init_notifier_head' was exported
-   ERROR: modpost: vmlinux: local symbol 'register_die_notifier' was exported
-   ERROR: modpost: vmlinux: local symbol 'unregister_die_notifier' was exported
-   ERROR: modpost: vmlinux: local symbol 'kernel_kobj' was exported
-   ERROR: modpost: vmlinux: local symbol '__put_cred' was exported
-   ERROR: modpost: vmlinux: local symbol 'get_task_cred' was exported
-   ERROR: modpost: vmlinux: local symbol 'prepare_creds' was exported
-   ERROR: modpost: vmlinux: local symbol 'commit_creds' was exported
-   ERROR: modpost: vmlinux: local symbol 'abort_creds' was exported
-   ERROR: modpost: vmlinux: local symbol 'cred_fscmp' was exported
-   ERROR: modpost: vmlinux: local symbol 'prepare_kernel_cred' was exported
-   ERROR: modpost: vmlinux: local symbol 'set_security_override' was exported
-   ERROR: modpost: vmlinux: local symbol 'set_create_files_as' was exported
-   ERROR: modpost: vmlinux: local symbol 'reboot_mode' was exported
-   ERROR: modpost: vmlinux: local symbol 'emergency_restart' was exported
-   ERROR: modpost: vmlinux: local symbol 'register_reboot_notifier' was exported
-   ERROR: modpost: vmlinux: local symbol 'unregister_reboot_notifier' was exported
-   ERROR: modpost: vmlinux: local symbol 'devm_register_reboot_notifier' was exported
-   ERROR: modpost: vmlinux: local symbol 'register_restart_handler' was exported
-   ERROR: modpost: vmlinux: local symbol 'unregister_restart_handler' was exported
-   ERROR: modpost: vmlinux: local symbol 'kernel_restart' was exported
-   ERROR: modpost: vmlinux: local symbol 'kernel_halt' was exported
-   ERROR: modpost: vmlinux: local symbol 'register_sys_off_handler' was exported
-   ERROR: modpost: vmlinux: local symbol 'unregister_sys_off_handler' was exported
-   ERROR: modpost: vmlinux: local symbol 'devm_register_sys_off_handler' was exported
-   ERROR: modpost: vmlinux: local symbol 'devm_register_power_off_handler' was exported
-   ERROR: modpost: vmlinux: local symbol 'devm_register_restart_handler' was exported
-   ERROR: modpost: vmlinux: local symbol 'register_platform_power_off' was exported
-   ERROR: modpost: vmlinux: local symbol 'unregister_platform_power_off' was exported
-   ERROR: modpost: vmlinux: local symbol 'kernel_can_power_off' was exported
-   ERROR: modpost: vmlinux: local symbol 'kernel_power_off' was exported
-   ERROR: modpost: vmlinux: local symbol 'orderly_poweroff' was exported
-   ERROR: modpost: vmlinux: local symbol 'orderly_reboot' was exported
-   ERROR: modpost: vmlinux: local symbol '__hw_protection_trigger' was exported
-   ERROR: modpost: vmlinux: local symbol 'async_schedule_node_domain' was exported
-   ERROR: modpost: vmlinux: local symbol 'async_schedule_node' was exported
-   ERROR: modpost: vmlinux: local symbol 'async_synchronize_full' was exported
-   ERROR: modpost: vmlinux: local symbol 'async_synchronize_full_domain' was exported
-   ERROR: modpost: vmlinux: local symbol 'async_synchronize_cookie_domain' was exported
-   ERROR: modpost: vmlinux: local symbol 'async_synchronize_cookie' was exported
-   ERROR: modpost: vmlinux: local symbol 'current_is_async' was exported
-   ERROR: modpost: vmlinux: local symbol 'smpboot_register_percpu_thread' was exported
-   ERROR: modpost: vmlinux: local symbol 'smpboot_unregister_percpu_thread' was exported
-   ERROR: modpost: vmlinux: local symbol 'inc_ucount' was exported
-   ERROR: modpost: vmlinux: local symbol 'dec_ucount' was exported
-   ERROR: modpost: vmlinux: local symbol 'regset_get' was exported
-   ERROR: modpost: vmlinux: local symbol 'regset_get_alloc' was exported
-   ERROR: modpost: vmlinux: local symbol 'groups_alloc' was exported
-   ERROR: modpost: vmlinux: local symbol 'groups_free' was exported
-   ERROR: modpost: vmlinux: local symbol 'groups_sort' was exported
+   In file included from include/linux/device.h:15,
+                    from include/linux/acpi.h:15,
+                    from include/linux/i2c.h:13,
+                    from sound/soc/codecs/nau8810.c:19:
+   sound/soc/codecs/nau8810.c: In function 'nau8810_set_sysclk':
+>> sound/soc/codecs/nau8810.c:628:50: error: invalid use of undefined type 'struct snd_soc_component'
+     628 |                                 dev_err(component->dev, "Failed to set PLL\n");
+         |                                                  ^~
+   include/linux/dev_printk.h:110:25: note: in definition of macro 'dev_printk_index_wrap'
+     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+         |                         ^~~
+   sound/soc/codecs/nau8810.c:628:33: note: in expansion of macro 'dev_err'
+     628 |                                 dev_err(component->dev, "Failed to set PLL\n");
+         |                                 ^~~~~~~
+--
+   In file included from include/linux/device.h:15,
+                    from include/linux/acpi.h:15,
+                    from include/linux/i2c.h:13,
+                    from sound/soc/codecs/wm8962.c:19:
+   sound/soc/codecs/wm8962.c: In function 'wm8962_gpio_direction_in':
+>> sound/soc/codecs/wm8962.c:3587:34: error: invalid use of undefined type 'struct snd_soc_component'
+    3587 |                 dev_err(component->dev, "Only GPIO5/GPIO6 can be used as inputs!\n");
+         |                                  ^~
+   include/linux/dev_printk.h:110:25: note: in definition of macro 'dev_printk_index_wrap'
+     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+         |                         ^~~
+   sound/soc/codecs/wm8962.c:3587:17: note: in expansion of macro 'dev_err'
+    3587 |                 dev_err(component->dev, "Only GPIO5/GPIO6 can be used as inputs!\n");
+         |                 ^~~~~~~
+   sound/soc/codecs/wm8962.c: In function 'wm8962_gpio_get':
+   sound/soc/codecs/wm8962.c:3624:50: error: invalid use of undefined type 'struct snd_soc_component'
+    3624 |         ret = pm_runtime_resume_and_get(component->dev);
+         |                                                  ^~
+   sound/soc/codecs/wm8962.c:3626:34: error: invalid use of undefined type 'struct snd_soc_component'
+    3626 |                 dev_err(component->dev, "Failed to resume device: %d\n", ret);
+         |                                  ^~
+   include/linux/dev_printk.h:110:25: note: in definition of macro 'dev_printk_index_wrap'
+     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+         |                         ^~~
+   sound/soc/codecs/wm8962.c:3626:17: note: in expansion of macro 'dev_err'
+    3626 |                 dev_err(component->dev, "Failed to resume device: %d\n", ret);
+         |                 ^~~~~~~
+   sound/soc/codecs/wm8962.c:3630:45: error: invalid use of undefined type 'struct snd_soc_component'
+    3630 |         ret = regmap_read_bypassed(component->regmap, WM8962_GPIO_BASE + offset, &val);
+         |                                             ^~
+   sound/soc/codecs/wm8962.c:3632:34: error: invalid use of undefined type 'struct snd_soc_component'
+    3632 |                 dev_err(component->dev, "Failed to read GP%d_LVL: %d\n", offset + 1, ret);
+         |                                  ^~
+   include/linux/dev_printk.h:110:25: note: in definition of macro 'dev_printk_index_wrap'
+     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+         |                         ^~~
+   sound/soc/codecs/wm8962.c:3632:17: note: in expansion of macro 'dev_err'
+    3632 |                 dev_err(component->dev, "Failed to read GP%d_LVL: %d\n", offset + 1, ret);
+         |                 ^~~~~~~
+   sound/soc/codecs/wm8962.c:3633:41: error: invalid use of undefined type 'struct snd_soc_component'
+    3633 |                 pm_runtime_put(component->dev);
+         |                                         ^~
+   sound/soc/codecs/wm8962.c:3637:33: error: invalid use of undefined type 'struct snd_soc_component'
+    3637 |         pm_runtime_put(component->dev);
+         |                                 ^~
+
+
+vim +628 sound/soc/codecs/nau8810.c
+
+b6970b48e384a60 John Hsu          2016-08-19  610  
+76f1de02af571bf Mehmet Fide       2026-12-03  611  static int nau8810_set_sysclk(struct snd_soc_dai *dai,
+76f1de02af571bf Mehmet Fide       2026-12-03  612  				 int clk_id, unsigned int freq, int dir)
+76f1de02af571bf Mehmet Fide       2026-12-03  613  {
+5be715ca417ad74 Kuninori Morimoto 2026-12-16  614  	struct snd_soc_component *component = snd_soc_dai_to_component(dai);
+5be715ca417ad74 Kuninori Morimoto 2026-12-16  615  	struct device *dev = snd_soc_component_to_dev(component);
+5be715ca417ad74 Kuninori Morimoto 2026-12-16  616  	struct nau8810 *nau8810 = dev_get_drvdata(dev);
+04618f0ed2b1692 Mehmet Fide       2026-12-03  617  	unsigned long mclk_freq;
+76f1de02af571bf Mehmet Fide       2026-12-03  618  
+76f1de02af571bf Mehmet Fide       2026-12-03  619  	nau8810->clk_id = clk_id;
+76f1de02af571bf Mehmet Fide       2026-12-03  620  	nau8810->sysclk = freq;
+04618f0ed2b1692 Mehmet Fide       2026-12-03  621  
+04618f0ed2b1692 Mehmet Fide       2026-12-03  622  	if (nau8810->mclk) {
+04618f0ed2b1692 Mehmet Fide       2026-12-03  623  		mclk_freq = clk_get_rate(nau8810->mclk);
+04618f0ed2b1692 Mehmet Fide       2026-12-03  624  		if (mclk_freq != freq) {
+04618f0ed2b1692 Mehmet Fide       2026-12-03  625  			int ret = nau8810_set_pll(dai, NAU8810_SCLK_MCLK,
+04618f0ed2b1692 Mehmet Fide       2026-12-03  626  				NAU8810_SCLK_MCLK, mclk_freq, freq);
+04618f0ed2b1692 Mehmet Fide       2026-12-03  627  			if (ret) {
+04618f0ed2b1692 Mehmet Fide       2026-12-03 @628  				dev_err(component->dev, "Failed to set PLL\n");
+04618f0ed2b1692 Mehmet Fide       2026-12-03  629  				return ret;
+04618f0ed2b1692 Mehmet Fide       2026-12-03  630  			}
+04618f0ed2b1692 Mehmet Fide       2026-12-03  631  			nau8810->clk_id = NAU8810_SCLK_PLL;
+04618f0ed2b1692 Mehmet Fide       2026-12-03  632  		}
+04618f0ed2b1692 Mehmet Fide       2026-12-03  633  	}
+04618f0ed2b1692 Mehmet Fide       2026-12-03  634  
+76f1de02af571bf Mehmet Fide       2026-12-03  635  	dev_dbg(nau8810->dev, "master sysclk %dHz, source %s\n",
+04618f0ed2b1692 Mehmet Fide       2026-12-03  636  		freq, nau8810->clk_id == NAU8810_SCLK_PLL ? "PLL" : "MCLK");
+76f1de02af571bf Mehmet Fide       2026-12-03  637  
+76f1de02af571bf Mehmet Fide       2026-12-03  638  	return 0;
+76f1de02af571bf Mehmet Fide       2026-12-03  639  }
+76f1de02af571bf Mehmet Fide       2026-12-03  640  
+
+:::::: The code at line 628 was first introduced by commit
+:::::: 04618f0ed2b1692b593f281e54d4714ac89ab459 ASoC: nau8810: add MCLK support
+
+:::::: TO: Mehmet Fide <mehmet.fide@screeningeagle.com>
+:::::: CC: Mark Brown <broonie@kernel.org>
 
 -- 
 0-DAY CI Kernel Test Service
