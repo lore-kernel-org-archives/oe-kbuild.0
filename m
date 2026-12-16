@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361274;
-	b=0KFLmeP/VQeaX+iOkVjVnZhbSOfaC9Agv4AnFSPOyQKA76jKZIN5XODoYTJxB/IEM9Va
-	 A422CD/jQyOlcx2A0Sjrk5cW9Z9cPtaUjbq0T5kzgaR5ZYVBdnXEILv/aRO/4eUuvd4We
-	 yXjCTcCvwbJPULScj0hAXA7DhO0E1EXi0opfkX/oUGPrdcYDghyw6n68Olq2rbJLBjQ+T
-	 RJOJ2Jt8/aHivBsllQtvRAJSTTS372PLd2RG6QU9mAikdCewdBgujwauWzllAmxH8oP3p
-	 eMcVBa7zUtB7JPT/WZdbVFpIC7I3AHCOF7stQzdvTdjFGiimdpnCsJgVDee+VPrrJdQ==
+	t=1797379815;
+	b=QRD27uJn+lG384/S5lM6HWlzKXItowzZYE6kRw+gg39hfGZWnlObDpMO4kpKLuNaTqeG
+	 wu9zEttEYpQn5hdPk6Ay1Y8MOXXzMXb+ApTtmBlGFPNEXR4Y3SegcOySPRsy2UeEjc+tG
+	 AOF285D69/1DWi4SPLomlwAnfAwpaypfEmvuWoE9vt+U80+yp1uz3uQYLdzPi58PrBsQ5
+	 ApFolSZQJlmMdyRpMbPVR/4+HYjTVvKdiWKPVib/0wL1M+ECvTm3Hjzriq76164kFcJJO
+	 OBrAlEK9QADnTHe5xKPeehafO38SSyhowuKNHFIteAawyw6IroEza7yZA1ocAHWViVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379815;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=V2Ro1ZrJBcTsq0ebiU4L/k+Oku/bwm4lPJEtkTfZWuI=;
-	b=vHXkCw8pFuyDzMVXe/MdfXcCFRbM0ds8DxQWRiHY2kyBN5afTze2leoSYwSjs3A/8hZd
-	 YQN4X7W7m5u74FCnjq2pKDL79igvkZlRVippjFWCqCpMK73HWyBr2G4HIZQd3IvvMq6aI
-	 6FXC2sNdXw/9YZpSAL4+9FLX4MmsEE/opK8HvFTCci4yo7MkM8IAaI/+Im8/PomGzQGRw
-	 wLvofhUbYytT3lCpAKv35UgCrJmx8x+uGddfHvPIWiBp003ZwDJh6h4/wfa9GlnbnkU4+
-	 5QieJqns7skZAnkq9UYKdoX6f3QgbmbUcvvvPbrM5/L4MqXrIsJ2SAXBi9RvCYqBYIw==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=EGxVPU57SpNccG7ba28Tk0EkxvWxCFN1q/CyZBBmzp8=;
+	b=gEwrqxvFwOzsGpdrvq4Ng7brEfHCz9g0xdMc4IDQFfWW1vnCN3mvx7l4VtQyN02OfxMB
+	 cTML1M6dexkA6m6U3Ro+XPcAEe8obxzHudYU54UxMXyhCRwW93cmiZN7uxNUdR73fBW5y
+	 +lsaPhXT8zNN/ooTWv9EumBGBpf85rOL1f2pyZpU6pdFJ0jSX3vks1Jm1SNwMEuCINott
+	 U2E4puhePu7ZRVfg1Tl+muoWXw6m4OfJFPzP2aCKerEeF43WTUXSQ7begDHAE0wsMB2+P
+	 non4IJduNiyZ5YIYGvcNvA0/RTMs+ukqj7aP9xQ30dDau6Eyv4K4bV9jy9cRVqzMXHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=InrocTjc;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IfIrv7Lu;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0176A606A31D
-	for <oe-kbuild@lists.linux.dev>; Tue, 15 Dec 2026 19:01:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0176A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F42606A31D
+	for <oe-kbuild@lists.linux.dev>; Wed, 16 Dec 2026 00:10:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F42606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=InrocTjc
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IfIrv7Lu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797361274; x=1828897274;
-  h=date:from:to:cc:subject:message-id;
-  bh=V2Ro1ZrJBcTsq0ebiU4L/k+Oku/bwm4lPJEtkTfZWuI=;
-  b=InrocTjc+mejVFOMUMXvlq/V+hToGifqNRa9/nYJ/gP/kLUuV8WzNv1y
-   pW9MyxDk5bVMylbJ76Lod6+wfGG4uQJFZZkCz3oIdgoukoTbItiyX9Eoj
-   4qMBi6Fah1Oq9+8YFdIvFBuy0AZdMlNmpQtv8DE1bt5xHmcCPaPljwDel
-   a6vz7rtsKVeiwmd7OKLMniL8UPI3Fa3oaKwyQfHf+dMTLrtmKAOb0YyBy
-   elSlNzUK2OKiDvGrybQzXIIvEJTi+q3qyl4RJ7GoR7XJkmCNz/FvQmJUt
-   lSazOrZPTNeUZAjFgNZbWErz/d/DnOL5+hZn0f1vLZIZL93ShiBpS8jDM
-   A==;
-X-CSE-ConnectionGUID: n+qSW9+9TzGwkbCHY5W7kg==
-X-CSE-MsgGUID: EvQkM5bzQre1gzk+163XHA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6454742"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6454742"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:01:14 -0800
-X-CSE-ConnectionGUID: R8b0HQxSTQe02OFSqWtLfw==
-X-CSE-MsgGUID: yfMjOuTLRyaiHaG+59vwcA==
+  t=1797379815; x=1828915815;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=EGxVPU57SpNccG7ba28Tk0EkxvWxCFN1q/CyZBBmzp8=;
+  b=IfIrv7LuNH87VI3ncVEaigH39Zz9ccVJUQll8aPO4cTAWo5F0phFdI+c
+   hTJlMGwCb1/sgizo6GLO7s4D1kPLDFwT7v+0CUnsTbi0sbXvekeoXWgXP
+   /2DlCwLKxQdSlNjt2dkBPQ0B81HbrngTQCkohdk1NI7m+uGvbBQ2/mLIy
+   xDlbkyVwApeOazRw1KxbBAS19vSlW2H0J/rRZZVbOrCBiunUo5aQJE+AE
+   QfSQ1P56dA6SUcIr2sPsSq2I+y57GS9wiT6eDv976B4Vh4lq3lT0CoxOY
+   hsXD61EzQNiwyGbYAtU1GPBV7f6/M56ZMQB6twJyJcWIprSSZrVLkHcUx
+   w==;
+X-CSE-ConnectionGUID: C/ewwptfQbOc6I92zwmtYA==
+X-CSE-MsgGUID: VC65LahPSNqe35t4MM1V3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6331270"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6331270"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:10:14 -0800
+X-CSE-ConnectionGUID: Wc0kQH1AQn6cSi5A+mzrhQ==
+X-CSE-MsgGUID: PXttZ2CWTMuZpsSDHq69vw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17341517"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 15 Dec 2026 11:01:13 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17077498"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:10:12 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdXlu-000000003Nx-27bz;
-	Tue, 15 Dec 2026 19:01:10 +0000
-Date: Tue, 15 Dec 2026 20:00:41 +0100
+	id 1xdcaw-00000000K2h-2PRR;
+	Wed, 16 Dec 2026 00:10:10 +0000
+Date: Wed, 16 Dec 2026 08:09:15 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: ld.lld: error: call to __compiletime_assert_432 marked
- "dontcall-error": BUILD_BUG failed
-Message-ID: <20261215195935.w8LWXGCk-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
+Message-ID: <20261216075108.phJ09Nxh-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,6 +77,9 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 :::::: 
 :::::: Manual check reason: "too many reports for this commit"
@@ -86,32 +87,133 @@ Precedence: list
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Rong Xu <xur@google.com>
-CC: Nathan Chancellor <nathan@kernel.org>
-CC: Masahiro Yamada <masahiroy@kernel.org>
+In-Reply-To: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
+References: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
+TO: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+TO: linux-kernel@vger.kernel.org
+TO: cgroups@vger.kernel.org
+TO: rcu@vger.kernel.org
+TO: linux-doc@vger.kernel.org
+CC: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+CC: Jonathan Corbet <corbet@lwn.net>
+CC: Shuah Khan <skhan@linuxfoundation.org>
+CC: Randy Dunlap <rdunlap@infradead.org>
+CC: Ingo Molnar <mingo@redhat.com>
+CC: Peter Zijlstra <peterz@infradead.org>
+CC: Juri Lelli <juri.lelli@redhat.com>
+CC: Vincent Guittot <vincent.guittot@linaro.org>
+CC: Dietmar Eggemann <dietmar.eggemann@arm.com>
+CC: Steven Rostedt <rostedt@goodmis.org>
+CC: Ben Segall <bsegall@google.com>
+CC: Mel Gorman <mgorman@suse.de>
+CC: Valentin Schneider <vschneid@redhat.com>
+CC: K Prateek Nayak <kprateek.nayak@amd.com>
+CC: luca abeni <luca.abeni@santannapisa.it>
+CC: Yuri Andriaccio <yurand2000@gmail.com>
+CC: "Paul E. McKenney" <paulmck@kernel.org>
+CC: Frederic Weisbecker <frederic@kernel.org>
+CC: Neeraj Upadhyay <neeraj.upadhyay@kernel.org>
+CC: Joel Fernandes <joelagnelf@nvidia.com>
+CC: Josh Triplett <josh@joshtriplett.org>
+CC: Boqun Feng <boqun@kernel.org>
+CC: Uladzislau Rezki <urezki@gmail.com>
+CC: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+CC: Lai Jiangshan <jiangshanlai@gmail.com>
+CC: Zqiang <qiang.zhang@linux.dev>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   9e74372f2d5d53703018ea93805f0f3315399193
-commit: 9f2aee8f7d1842be08da860e45265d30dba0d1f7 kbuild: distributed build support for Clang ThinLTO
-date:   7 months ago
-:::::: branch date: 3 hours ago
-:::::: commit date: 7 months ago
-config: x86_64-randconfig-r2105-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215195935.w8LWXGCk-lkp@intel.com/config)
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215195935.w8LWXGCk-lkp@intel.com/reproduce)
+Hi Sebastian,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261214-172915
+base:   af472be82873f9e0f184a44ec22aabb3a88c9577
+patch link:    https://lore.kernel.org/r/20261214-sched_dl-v7-2-7f8335bb9521%40linutronix.de
+patch subject: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
+:::::: branch date: 31 hours ago
+:::::: commit date: 31 hours ago
+config: xtensa-allnoconfig (https://download.01.org/0day-ci/archive/20261216/20261216075108.phJ09Nxh-lkp@intel.com/config)
+compiler: xtensa-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216075108.phJ09Nxh-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 9f2aee8f7d18 ("kbuild: distributed build support for Clang ThinLTO")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261215195935.w8LWXGCk-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261216075108.phJ09Nxh-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> ld.lld: error: call to __compiletime_assert_432 marked "dontcall-error": BUILD_BUG failed
-   ld.lld: error: call to __compiletime_assert_433 marked "dontcall-error": BUILD_BUG failed
-   ld.lld: error: call to __compiletime_assert_431 marked "dontcall-error": BUILD_BUG failed
+   In file included from kernel/sched/build_policy.c:58:
+   kernel/sched/deadline.c: In function 'sched_dl_try_boundary':
+>> kernel/sched/deadline.c:4303:15: error: implicit declaration of function 'sched_rt_global_validate'; did you mean 'sched_dl_global_validate'? [-Wimplicit-function-declaration]
+    4303 |         ret = sched_rt_global_validate(period_ns, runtime_ns);
+         |               ^~~~~~~~~~~~~~~~~~~~~~~~
+         |               sched_dl_global_validate
+
+
+vim +4303 kernel/sched/deadline.c
+
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4270  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4271  #define SCHED_ATTR(_name)					\
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4272  	static struct kobj_attribute sched_attr_## _name =	\
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4273  	__ATTR(_name, 0644, sched_attr_##_name##_show, sched_attr_##_name##_store)
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4274  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4275  DEFINE_MUTEX(sched_dl_update_lock);
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4276  int sched_dl_try_boundary(int *period, int *runtime)
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4277  {
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4278  	u64 period_ns, runtime_ns;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4279  	int ret;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4280  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4281  	lockdep_assert_held(&sched_dl_update_lock);
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4282  	if (runtime) {
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4283  		if (*runtime < 0)
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4284  			runtime_ns = RUNTIME_INF;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4285  		else
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4286  			runtime_ns = (u64)*runtime * NSEC_PER_USEC;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4287  	} else {
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4288  		runtime_ns = global_dl_runtime();
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4289  	}
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4290  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4291  	if (period)
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4292  		period_ns = (u64)*period * NSEC_PER_USEC;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4293  	else
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4294  		period_ns = global_dl_period();
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4295  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4296  	if (runtime_ns != RUNTIME_INF) {
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4297  		if (runtime_ns > period_ns || runtime_ns > MAX_BW)
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4298  			return -EINVAL;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4299  	}
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4300  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4301  	sched_domains_mutex_lock();
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4302  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14 @4303  	ret = sched_rt_global_validate(period_ns, runtime_ns);
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4304  	if (ret) {
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4305  		sched_domains_mutex_unlock();
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4306  		return ret;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4307  	}
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4308  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4309  	ret = sched_dl_global_validate(period_ns, runtime_ns);
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4310  	if (ret) {
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4311  		sched_domains_mutex_unlock();
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4312  		return ret;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4313  	}
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4314  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4315  	if (period)
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4316  		sysfs_dl_period = *period;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4317  	if (runtime)
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4318  		sysfs_dl_runtime = *runtime;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4319  
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4320  	sched_dl_do_global();
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4321  	sched_domains_mutex_unlock();
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4322  	/*
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4323  	 * After changing maximum available bandwidth for DEADLINE, we need to
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4324  	 * recompute per root domain and per cpus variables accordingly.
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4325  	 */
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4326  	rebuild_sched_domains();
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4327  	return 0;
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4328  }
+da8cde88ab2bd01 Sebastian Andrzej Siewior 2026-12-14  4329  
 
 -- 
 0-DAY CI Kernel Test Service
