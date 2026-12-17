@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506463;
-	b=daK0WR0g8Qwk/zuiTapPrq6oth7TM7UJa92ASJDfH1028i28k731RT7uKvDBlM7luf/c
-	 AUEeWvaCbvb65H0sxMJqIcOKmZT783qc+P4LTLbwAog1Q8tSLrlArV4FP6aqTO9l2gSeO
-	 GTre9n2jsdX4LdSvW1ODjsQPLbxhhlmrZNL9lhI2XIAygaQDKb+IsvnK3OCckriaEfXSH
-	 xWe4cFWivf81V+cEMsLLGeJEqNE0eM+HrtwmQAeWorHt/TZhzF7oWQ3Qt3CxfIpG6SR//
-	 N+YdxnMCi9nbMrf9HYTlbUNiXov9GmWKqXUztDJ3Z5nXt2DIKNjCsK1gdBa6epJpkdQ==
+	t=1797520382;
+	b=nxlz6X+U3wsm/7KZlFGY3dRxti0KKJrsTVQd2EnKnxKWvLXUUOjgXIXVFWcV2WnzjFzL
+	 NgvkRxbnJ8T0h5GiFCo53Qgv74n2525d7iBjr4sfRgMf1R0zrDCDk91sxfcutY2lllkpw
+	 VmF5EeXnqPDeMwgxGHy4SAsv2BJbVpJaMo0fOiRn7AnjGKjD3uFIGh0uVHaV14h4SAM2o
+	 bcWgDMbtZD9MkdzVKhT4SaD0UTCIcSzNGahLI2b7oyINkDbbBfawgtUqfazkfcKaGj/Pt
+	 jzV9LfgDR+0IIqIIpv0503U6rqYMzJSK9v4Jr3ap+iGUPJqLAwuxR8n3nkYUC/j5JpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520382;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=zbgLQ/qg6ejIOu/zbNfMUT1B08g8IT/fK7QEq7HA9d4=;
-	b=mnaSIhBvltIG1REfP3CKf4vbAdyAma9j5OKpWMwkYFgzywKG4wuaMv/41tk4a2D0LGwG
-	 Ok8Kgo0Nycm71IXfJuANH2uGm84EjGCo2N6nrcz9XHsBEIXfbt3XodvB+Gz58ROvkcpEV
-	 gFc+4aZ1eOImTCJ2YbAAx2a4vYXUv+0GXTVfh3MAhzRBRlAs+JLmrwe1wH3qe6Zzs0qAG
-	 D7t9vH8N8YmWBsRXnqzHqHOani/0kz/7JKimL57P9mpeUItUyAhMtDMp5DiuApmXuYGln
-	 VTTJEXVfTSzG8VXEehcBiShRZjqspgXHH7b4Rw3CuIh3oOjn6RTx4wHqtIWEIeypqyQ==
+	bh=RFGx/pAJAghNDfSztxuq8FXVdgEHyBpGIJ57NjLj0Ns=;
+	b=t8FSmQJdiQGdXL9Vrp+eBrVMJpjqCudAM4gZjRKuWSKONoavCNdbM9bmkewUWHwQiGOv
+	 +hfR74dLr5PymJ4GlmM5V4kRKe+5rRfnMxoQ97gVQmFGXHBe6I117yDHoBO8WTQ2xMbV0
+	 8A+pIpidJrcFDpkJ/C9UKsZoHBR1VKHxBrHQhpNhmQTw4kSYSot+7QA050RnQ/htBYYjB
+	 1Q0GeyPKhHt3HXzh58q5fajWozpN9tUHrRbNDLl7QwXjl5Ns1CJXaHh6dpQ9e4A/p6L+8
+	 NorFE3qlOZEhH/FYACgawolEkkAH83ggsbkBJ3QD6+A4iujFci8UPEjI26xnbptxYgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Smoo4ksj;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BbcyCSa2;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45179606A31D
-	for <oe-kbuild@lists.linux.dev>; Thu, 17 Dec 2026 11:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45179606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92D2606A31D
+	for <oe-kbuild@lists.linux.dev>; Thu, 17 Dec 2026 15:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B92D2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Smoo4ksj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BbcyCSa2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797506462; x=1829042462;
+  t=1797520381; x=1829056381;
   h=date:from:to:cc:subject:message-id;
-  bh=4SM/C2nWuMnygBYiJk/xX0RGfdRM7k7OQFT1mhvb6yo=;
-  b=Smoo4ksjpe5p++e0P2PBiD8/R/5W/teMOjDuhuRc2RdOCtroVR/5EL/n
-   mkI0mcvYni+Py45xLZrxmMxIlAblwfmMSXiM/xARDwf/Lm/slXvItgwfs
-   xR6+Kg2poS1+XrmuPhicKM9ac5AhxM2oZ1e1i1VGg8tjdSxCiH6oG/6hS
-   YITy+OCRWpVsJbKOdnhBcsmcID7U99FcrnxFDzxaV9uRe0fTefp7iHHnI
-   10+zL/ZSfgH2ARvhmHzWORqnZ9GQOXqGXIjUjO3SnXOh5IvDWfzy6lR+v
-   U/wl/PwXcPjP+e4DUDf8QBuraVs+YbhzNQ0A7TLXXHhAQbO/B490ziu09
-   A==;
-X-CSE-ConnectionGUID: +jAMJIssTyWD5mnuxVHZpg==
-X-CSE-MsgGUID: FdoRz73gT3SZVrnDqq7sQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="1385321"
+  bh=RFGx/pAJAghNDfSztxuq8FXVdgEHyBpGIJ57NjLj0Ns=;
+  b=BbcyCSa27GbnXIPsWa/q6DM+0fHK4rUecGRrfLWbWK05PFFYgnLvE0M1
+   7x71iOXe8dbBlq9YI0512nD7cMawA6V5H+k0erMX4Y3LQUXz4L/MdpI0N
+   YL/sSK1QxAG3MiRQmvqqkRPOxsm9R2N/dX6/U9yq98JmyERYmfk/NP9bd
+   rCoCna582UyFLe9X+rIDPQPTxwl961h79MdPD/kRXFV85WlC6hBT+Xude
+   kCX+rlWlKL0jSUNT12pZQexC/NRpr9HexpQo34a58TmtZDi3OcMH87Vlr
+   cnMYPdzJU4imfduDkrGEXzSTXWD/z4phpG9Ygu/wNQxgoF0rJLTR4NIiw
+   g==;
+X-CSE-ConnectionGUID: aAtgVHA+Q6ysyyJ5HNHHgQ==
+X-CSE-MsgGUID: Og36vn/NSmmlr42o3GepPw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6653775"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1385321"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 03:20:59 -0800
-X-CSE-ConnectionGUID: m9MRqpXmT7mJSuLvhxnY0A==
-X-CSE-MsgGUID: AxlgadyxTeWRpm8KIGttNw==
+   d="scan'208";a="6653775"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 07:13:01 -0800
+X-CSE-ConnectionGUID: S7eT6c9QRfyuNN+CEXeQ6Q==
+X-CSE-MsgGUID: sKnz0J35Rg6L9jM7ElVBTA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="9159621"
+   d="scan'208";a="18446024"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 17 Dec 2026 03:20:55 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 17 Dec 2026 07:13:01 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xe9XY-0000000048Z-0oUL;
-	Thu, 17 Dec 2026 11:20:52 +0000
-Date: Thu, 17 Dec 2026 12:20:00 +0100
+	id 1xeDAA-000000004BN-0zC8;
+	Thu, 17 Dec 2026 15:12:58 +0000
+Date: Thu, 17 Dec 2026 16:12:32 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [paulmckrcu:dev 57/67] ERROR: modpost: vmlinux: local symbol
- 'rcu_get_barrier_seq' was exported
-Message-ID: <20261217121201.FyRihzKy-lkp@intel.com>
+Subject: [robh:alif-e8 6/13] arch/arm/boot/dts/alif/devkit-e8.dtb:
+ watchdog@1a300000 (arm,sbsa-gwdt): Unevaluated properties are not allowed
+ ('clock-names', 'clocks' were unexpected)
+Message-ID: <20261217160913.VVhTWw76-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,230 +82,69 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "loongarch32: modpost local symbol was exported, likely ELF32 symbol index overflow with DWARF5"
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: "Paul E. McKenney" <paulmck@kernel.org>
+TO: "Rob Herring (Arm)" <robh@kernel.org>
 
-tree:   https://github.com/paulmckrcu/linux dev
-head:   4cec396998846fdabf20311790ac58dcd0ef011e
-commit: 65c291f744e3fa220e5f010668e93b5270ebd467 [57/67] rcuscale: Make rcu_barrier() batching visible
-:::::: branch date: 8 hours ago
-:::::: commit date: 5 days ago
-config: loongarch-randconfig-2002-20261215 (https://download.01.org/0day-ci/archive/20261217/20261217121201.FyRihzKy-lkp@intel.com/config)
-compiler: loongarch64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217121201.FyRihzKy-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git alif-e8
+head:   05a79e56fef4f8ee7473cb70e8205cd45d1e430a
+commit: 9f0da7bf1ed4e38ee663c7469378e323f1137f9a [6/13] ARM: dts: Add Alif Ensemble E8
+:::::: branch date: 8 days ago
+:::::: commit date: 4 months ago
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261217/20261217160913.VVhTWw76-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217160913.VVhTWw76-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261217121201.FyRihzKy-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261217160913.VVhTWw76-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
-
-ERROR: modpost: vmlinux: local symbol 'irq_domain_simple_ops' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_translate_onecell' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_translate_twocell' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_translate_twothreecell' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_reset_irq_data' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_disconnect_hierarchy' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_get_irq_data' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_set_hwirq_and_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_set_info' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_free_irqs_common' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_free_irqs_top' was exported
-ERROR: modpost: vmlinux: local symbol '__irq_domain_alloc_irqs' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_push_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_pop_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_free_irqs' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_alloc_irqs_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_free_irqs_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_create_sim' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_create_sim_full' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_remove_sim' was exported
-ERROR: modpost: vmlinux: local symbol 'devm_irq_domain_create_sim' was exported
-ERROR: modpost: vmlinux: local symbol 'devm_irq_domain_create_sim_full' was exported
-ERROR: modpost: vmlinux: local symbol 'get_cached_msi_msg' was exported
-ERROR: modpost: vmlinux: local symbol '__msi_lock_descs' was exported
-ERROR: modpost: vmlinux: local symbol '__msi_unlock_descs' was exported
-ERROR: modpost: vmlinux: local symbol 'msi_domain_first_desc' was exported
-ERROR: modpost: vmlinux: local symbol 'msi_next_desc' was exported
-ERROR: modpost: vmlinux: local symbol 'msi_domain_get_virq' was exported
-ERROR: modpost: vmlinux: local symbol 'msi_create_parent_irq_domain' was exported
-ERROR: modpost: vmlinux: local symbol 'msi_domain_alloc_irqs_range' was exported
-ERROR: modpost: vmlinux: local symbol 'msi_domain_free_irqs_all' was exported
-ERROR: modpost: vmlinux: local symbol 'msi_device_has_isolated_msi' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_read_lock_sched_held' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_gp_is_normal' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_async_should_hurry' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_async_hurry' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_async_relax' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_gp_is_expedited' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_expedite_gp' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_unexpedite_gp' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_inkernel_boot_has_ended' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_lock_map' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_bh_lock_map' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_sched_lock_map' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_callback_map' was exported
-ERROR: modpost: vmlinux: local symbol 'debug_lockdep_rcu_enabled' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_read_lock_held' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_read_lock_bh_held' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_read_lock_any_held' was exported
-ERROR: modpost: vmlinux: local symbol 'wakeme_after_rcu' was exported
-ERROR: modpost: vmlinux: local symbol '__wait_rcu_gp' was exported
-ERROR: modpost: vmlinux: local symbol 'finish_rcuwait' was exported
-ERROR: modpost: vmlinux: local symbol 'do_trace_rcu_torture_read' was exported
-ERROR: modpost: vmlinux: local symbol 'torture_sched_setaffinity' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_cpu_stall_notifiers' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_cpu_stall_suppress' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_cpu_stall_suppress_at_boot' was exported
-ERROR: modpost: vmlinux: local symbol 'get_completed_synchronize_rcu' was exported
-ERROR: modpost: vmlinux: local symbol 'call_rcu_tasks' was exported
-ERROR: modpost: vmlinux: local symbol 'synchronize_rcu_tasks' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_barrier_tasks' was exported
-ERROR: modpost: vmlinux: local symbol 'show_rcu_tasks_classic_gp_kthread' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_tasks_torture_stats_print' was exported
-ERROR: modpost: vmlinux: local symbol 'get_rcu_tasks_gp_kthread' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_tasks_get_gp_data' was exported
-ERROR: modpost: vmlinux: local symbol 'synchronize_rcu_tasks_rude' was exported
-ERROR: modpost: vmlinux: local symbol 'show_rcu_tasks_rude_gp_kthread' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_tasks_rude_torture_stats_print' was exported
-ERROR: modpost: vmlinux: local symbol 'get_rcu_tasks_rude_gp_kthread' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_tasks_rude_get_gp_data' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_tasks_trace_srcu_struct' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_tasks_trace_batches_completed' was exported
-ERROR: modpost: vmlinux: local symbol 'init_srcu_struct_lockdep' was exported
-ERROR: modpost: vmlinux: local symbol '__init_srcu_struct_fast' was exported
-ERROR: modpost: vmlinux: local symbol '__init_srcu_struct_fast_updown' was exported
-ERROR: modpost: vmlinux: local symbol '__init_srcu_struct_atomic' was exported
-ERROR: modpost: vmlinux: local symbol 'cleanup_srcu_struct' was exported
-ERROR: modpost: vmlinux: local symbol '__srcu_check_read_flavor' was exported
-ERROR: modpost: vmlinux: local symbol '__srcu_read_lock' was exported
-ERROR: modpost: vmlinux: local symbol '__srcu_read_unlock' was exported
-ERROR: modpost: vmlinux: local symbol '__srcu_read_lock_nmisafe' was exported
-ERROR: modpost: vmlinux: local symbol '__srcu_read_unlock_nmisafe' was exported
-ERROR: modpost: vmlinux: local symbol 'call_srcu' was exported
-ERROR: modpost: vmlinux: local symbol 'synchronize_srcu_expedited' was exported
-ERROR: modpost: vmlinux: local symbol 'synchronize_srcu' was exported
-ERROR: modpost: vmlinux: local symbol 'get_state_synchronize_srcu' was exported
-ERROR: modpost: vmlinux: local symbol 'start_poll_synchronize_srcu' was exported
-ERROR: modpost: vmlinux: local symbol 'poll_state_synchronize_srcu' was exported
-ERROR: modpost: vmlinux: local symbol 'srcu_barrier' was exported
-ERROR: modpost: vmlinux: local symbol 'srcu_expedite_current' was exported
-ERROR: modpost: vmlinux: local symbol 'srcu_batches_completed' was exported
-ERROR: modpost: vmlinux: local symbol 'synchronize_srcu_atomic' was exported
-ERROR: modpost: vmlinux: local symbol 'srcutorture_get_gp_data' was exported
-ERROR: modpost: vmlinux: local symbol 'srcu_torture_stats_print' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_get_gpwrap_count' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_scheduler_active' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_get_gp_kthreads_prio' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_momentary_eqs' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_get_gp_seq' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_exp_batches_completed' was exported
->> ERROR: modpost: vmlinux: local symbol 'rcu_get_barrier_seq' was exported
-ERROR: modpost: vmlinux: local symbol 'rcutorture_get_gp_data' was exported
-ERROR: modpost: vmlinux: local symbol 'rcutorture_gather_gp_seqs' was exported
-ERROR: modpost: vmlinux: local symbol 'rcutorture_format_gp_seqs' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_is_watching' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_set_gpwrap_lag' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_gp_slow_register' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_gp_slow_unregister' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_gp_set_torture_wait' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_force_quiescent_state' was exported
-ERROR: modpost: vmlinux: local symbol 'call_rcu' was exported
-ERROR: modpost: vmlinux: local symbol 'synchronize_rcu' was exported
-ERROR: modpost: vmlinux: local symbol 'get_completed_synchronize_rcu_full' was exported
-ERROR: modpost: vmlinux: local symbol 'get_state_synchronize_rcu' was exported
-ERROR: modpost: vmlinux: local symbol 'get_state_synchronize_rcu_full' was exported
-ERROR: modpost: vmlinux: local symbol 'start_poll_synchronize_rcu' was exported
-ERROR: modpost: vmlinux: local symbol 'start_poll_synchronize_rcu_full' was exported
-ERROR: modpost: vmlinux: local symbol 'poll_state_synchronize_rcu' was exported
-ERROR: modpost: vmlinux: local symbol 'poll_state_synchronize_rcu_full' was exported
-ERROR: modpost: vmlinux: local symbol 'cond_synchronize_rcu' was exported
-ERROR: modpost: vmlinux: local symbol 'cond_synchronize_rcu_full' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_barrier' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_exp_jiffies_till_stall_check' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_jiffies_till_stall_check' was exported
-ERROR: modpost: vmlinux: local symbol 'show_rcu_gp_kthreads' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_fwd_progress_check' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_stall_chain_notifier_register' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_stall_chain_notifier_unregister' was exported
-ERROR: modpost: vmlinux: local symbol 'synchronize_rcu_expedited' was exported
-ERROR: modpost: vmlinux: local symbol 'start_poll_synchronize_rcu_expedited' was exported
-ERROR: modpost: vmlinux: local symbol 'start_poll_synchronize_rcu_expedited_full' was exported
-ERROR: modpost: vmlinux: local symbol 'cond_synchronize_rcu_expedited' was exported
-ERROR: modpost: vmlinux: local symbol 'cond_synchronize_rcu_expedited_full' was exported
-ERROR: modpost: vmlinux: local symbol 'rcu_note_context_switch' was exported
-ERROR: modpost: vmlinux: local symbol '__rcu_read_lock' was exported
-ERROR: modpost: vmlinux: local symbol '__rcu_read_unlock' was exported
-ERROR: modpost: vmlinux: local symbol 'dmam_free_coherent' was exported
-ERROR: modpost: vmlinux: local symbol 'dmam_alloc_attrs' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_map_phys' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_map_page_attrs' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_unmap_phys' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_unmap_page_attrs' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_map_sg_attrs' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_map_sgtable' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_unmap_sg_attrs' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_map_resource' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_unmap_resource' was exported
-ERROR: modpost: vmlinux: local symbol '__dma_sync_single_for_cpu' was exported
-ERROR: modpost: vmlinux: local symbol '__dma_sync_single_for_device' was exported
-ERROR: modpost: vmlinux: local symbol '__dma_sync_sg_for_cpu' was exported
-ERROR: modpost: vmlinux: local symbol '__dma_sync_sg_for_device' was exported
-ERROR: modpost: vmlinux: local symbol '__dma_need_sync' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_need_unmap' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_get_sgtable_attrs' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_can_mmap' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_mmap_attrs' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_get_required_mask' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_alloc_attrs' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_free_attrs' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_alloc_pages' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_free_pages' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_mmap_pages' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_alloc_noncontiguous' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_free_noncontiguous' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_vmap_noncontiguous' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_vunmap_noncontiguous' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_mmap_noncontiguous' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_pci_p2pdma_supported' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_set_mask' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_set_coherent_mask' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_addressing_limited' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_max_mapping_size' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_max_opt_mapping_size' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_get_merge_boundary' was exported
-ERROR: modpost: vmlinux: local symbol 'dma_contiguous_get_area_by_idx' was exported
-ERROR: modpost: vmlinux: local symbol 'dev_get_cma_area' was exported
-ERROR: modpost: vmlinux: local symbol 'debug_dma_map_single' was exported
-ERROR: modpost: vmlinux: local symbol 'debug_dma_mapping_error' was exported
-ERROR: modpost: vmlinux: local symbol 'register_module_notifier' was exported
-ERROR: modpost: vmlinux: local symbol 'unregister_module_notifier' was exported
-ERROR: modpost: vmlinux: local symbol '__module_put_and_kthread_exit' was exported
-ERROR: modpost: vmlinux: local symbol '__tracepoint_module_get' was exported
-ERROR: modpost: vmlinux: local symbol '__traceiter_module_get' was exported
-ERROR: modpost: vmlinux: local symbol '__SCK__tp_func_module_get' was exported
-ERROR: modpost: vmlinux: local symbol 'module_refcount' was exported
-ERROR: modpost: vmlinux: local symbol '__symbol_put' was exported
-ERROR: modpost: vmlinux: local symbol 'symbol_put_addr' was exported
-ERROR: modpost: vmlinux: local symbol '__module_get' was exported
-ERROR: modpost: vmlinux: local symbol 'try_module_get' was exported
-ERROR: modpost: vmlinux: local symbol 'module_put' was exported
-ERROR: modpost: vmlinux: local symbol '__symbol_get' was exported
-ERROR: modpost: vmlinux: local symbol '__request_module' was exported
-ERROR: modpost: vmlinux: local symbol 'is_module_sig_enforced' was exported
-ERROR: modpost: vmlinux: local symbol 'freezer_active' was exported
-ERROR: modpost: vmlinux: local symbol 'freezing_slow_path' was exported
-ERROR: modpost: vmlinux: local symbol '__refrigerator' was exported
-ERROR: modpost: vmlinux: local symbol 'set_freezable' was exported
-ERROR: modpost: vmlinux: local symbol 'stack_trace_print' was exported
-ERROR: modpost: vmlinux: local symbol 'stack_trace_snprint' was exported
-ERROR: modpost: vmlinux: local symbol 'stack_trace_save' was exported
-ERROR: modpost: vmlinux: local symbol 'stack_trace_save_tsk' was exported
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm/boot/dts/alif/devkit-e8.dts:14.3-45: Warning (alias_paths): /aliases:serial0: aliases property is not a valid node (/apb@49010000/serial@4901c000)
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: watchdog@1a300000 (arm,sbsa-gwdt): Unevaluated properties are not allowed ('clock-names', 'clocks' were unexpected)
+   	from schema $id: http://devicetree.org/schemas/watchdog/arm,sbsa-gwdt.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: /regulator@1a609000: failed to match any schema with compatible: ['alif,ensemble-regulator']
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: /rtc@42000000: failed to match any schema with compatible: ['snps,designware-rtc']
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: /ahb@48100000/ethernet@0: failed to match any schema with compatible: ['snps,dwc-qos-ethernet-4.10']
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: mmc@2000 (snps,dwcmshc-sdhci): interrupts: [[0, 27, 4], [0, 28, 4]] is too long
+   	from schema $id: http://devicetree.org/schemas/mmc/snps,dwcmshc-sdhci.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: spi@6000 (snps,dwc-ssi-1.01a): Unevaluated properties are not allowed ('spi-max-frequency' was unexpected)
+   	from schema $id: http://devicetree.org/schemas/spi/snps,dw-apb-ssi.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: codec@1a (wlf,wm8904): 'AVDD-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/sound/wlf,wm8904.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: codec@1a (wlf,wm8904): 'CPVDD-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/sound/wlf,wm8904.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: codec@1a (wlf,wm8904): 'DBVDD-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/sound/wlf,wm8904.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: codec@1a (wlf,wm8904): 'DCVDD-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/sound/wlf,wm8904.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: codec@1a (wlf,wm8904): 'MICVDD-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/sound/wlf,wm8904.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: /apb@49020000/clock-controller@f000: failed to match any schema with compatible: ['alif,ensemble-ccps']
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: i3c@4000 (snps,dw-i3c-master-1.00a): bmi323_i3c@69:reg:0:1: 0 was expected
+   	from schema $id: http://devicetree.org/schemas/i3c/snps,dw-i3c-master.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: i3c@4000 (snps,dw-i3c-master-1.00a): bmi323_i3c@69: 'compatible' is a required property
+   	from schema $id: http://devicetree.org/schemas/i3c/snps,dw-i3c-master.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: i3c@4000 (snps,dw-i3c-master-1.00a): Unevaluated properties are not allowed ('#address-cells', '#size-cells', 'bmi323_i3c@69', 'i2c-scl-hz' were unexpected)
+   	from schema $id: http://devicetree.org/schemas/i3c/snps,dw-i3c-master.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: i3c@4000 (snps,dw-i3c-master-1.00a): bmi323_i3c@69:reg:0:1: 0 was expected
+   	from schema $id: http://devicetree.org/schemas/i3c/i3c.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: i3c@4000 (snps,dw-i3c-master-1.00a): bmi323_i3c@69: 'compatible' is a required property
+   	from schema $id: http://devicetree.org/schemas/i3c/i3c.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: npu@2000 (arm,ethos-u85): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['arm,ethos-u85'] is too short
+   	'arm,ethos-u85' is not one of ['fsl,imx93-npu']
+   	'arm,corstone1000-ethos-u85' was expected
+   	from schema $id: http://devicetree.org/schemas/npu/arm,ethos.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: dma-controller@60000 (arm,pl330): interrupts: [[0, 288, 4], [0, 289, 4], [0, 290, 4], [0, 291, 4], [0, 292, 4], [0, 293, 4], [0, 294, 4], [0, 295, 4], [0, 296, 4], [0, 297, 4], [0, 298, 4], [0, 299, 4], [0, 300, 4], [0, 301, 4], [0, 302, 4], [0, 303, 4], [0, 304, 4], [0, 305, 4], [0, 306, 4], [0, 307, 4], [0, 308, 4], [0, 309, 4], [0, 310, 4], [0, 311, 4], [0, 312, 4], [0, 313, 4], [0, 314, 4], [0, 315, 4], [0, 316, 4], [0, 317, 4], [0, 318, 4], [0, 319, 4], [0, 320, 4]] is too long
+   	from schema $id: http://devicetree.org/schemas/dma/arm,pl330.yaml
+>> arch/arm/boot/dts/alif/devkit-e8.dtb: dma-controller@60000 (arm,pl330): Unevaluated properties are not allowed ('#dma-channels', '#dma-requests' were unexpected)
+   	from schema $id: http://devicetree.org/schemas/dma/arm,pl330.yaml
 
 -- 
 0-DAY CI Kernel Test Service
