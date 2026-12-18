@@ -1,96 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602023;
-	b=mOoWBm3GfdAmQTvZk8OdZIgLB2E+nB4AHb0J4v3DTq/DKjzK7+RXbz5Z7EqYHOYhRsbS
-	 EtVJaxFP6QwOJKV1z6MtWYpf3UQC/9RNTWTOAEEUHUSCDG6JK8wRex7L22RwzHuJWet5U
-	 4dMWOj2AkGANP/+1U7srx8u1IJRNet0TxaKWJ/NYt5Irev6kfJHRfkhc48crQXZCZiMbS
-	 FhSIJwsFSXt5aru7Aui2DCYg520fnKYm658mkXI4QuDP72Xs29OnGXNGQCJOvmI9Yc5ch
-	 qH2M8HnaXLMdT6HZFf4RtCVN/G+p7eSKP81fXktihJgV57sZ91UbdfESsJNjRxdNkSw==
+	t=1797604444;
+	b=tnvmRkn2GS7vNw9n+M5v2Is1kEVIbUlfgVlOEq+J3TjYFtGl5qUXZiNhSFnuP1Gy9RY6
+	 peG41bNTL5Hsz6Oj1AFwpIUkbRaiVp968PXKe6f7x87h8GhtgXRaxl/Vt7Sc2vkd8ndjF
+	 +uNRhSsSaY81sD4bEnx8VyeBoShM1mTBrFZrrlg/zemTGdfbpew12N50apcB5Cik1jVum
+	 dU7p63iuTpx79ZnMAGlc09pJZlhmhFeJVYZJHaPcCh/Ak3K8a2V9isiLVaIahGMO4myQ/
+	 AiIrGbH2FC9Kq+s53EYVgjCZt3noHXJv3P87NCQAIYifHQCYsghswrAKw39rgxOJCPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602023;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=bL1I/hKzB8/NvrEXURvjhv1GKN7aR6dSdW8QMuP/8sY=;
-	b=g9cR1EIS+VBcQJJKgJe8LtKwnxhDJStiEYh9RtOxrqvNLVNX4Z74ypVmF/8PClQ+gZSq
-	 xuDAmdnLCiToDT5jhxw/9ZghAiAMBB6g/A64+f4Ywre6fdL8E6DmDWeoHvNHNefp/WMtU
-	 Gp/uziwg2cUBfPxauuEEDhyuhF3gDosdD6809MLzcrYqv/aE1grd/Ux23OwuegPzwRk2A
-	 UQ+Z0GBgAXMcZxAQ+OkLXbYxgti/eCh3zXLg94XmU5Gy8X9URFeLaAAVCo7KrS7B6aNuX
-	 NuUfwF5LF1meRwq1OhAqMne0Dd27+sQmXDSq4fxEshogKxRlFHhbfUBzGDsEE7Fm3jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604444;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=wJdr9O5/8UOwq3VA1slUi3lJwg75ynHXCNIJ5YC8mBU=;
+	b=CmwLktQ6HWDFvzM8l/wzjI+LxWoOE2E3tEtFul1tddvsUO3MSfHfBVeOfTth81UYnymw
+	 yAACxyTWw8F9Nr4EEiWa9uJzUgqKFiVHY3paaapU/aRdhJLKZWkLBJH3FKW0s9lTyPXFh
+	 +lSnja6XP3TwT7U/gw8y2F1LAlyGZA6Wh1GcQu45zXTVhQ+/i5ktDK0fMxUeLr6v3gw4+
+	 37NN0AhAytM725wEFzj7VMF6KsRmKJnaxLcTLchvIUA3BdlIeKK5K8j62DDK1eUKOySrh
+	 hbsDBRfB/koIGv2wkIhS4QWZG9x9jo0nqTHUDtUA1+paNRrZ7OetgLhKL2e5rzPjmVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XsOgbM8K;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cy73Xkve;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04560606A336
-	for <oe-kbuild@lists.linux.dev>; Fri, 18 Dec 2026 13:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04560606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0279C606A32E
+	for <oe-kbuild@lists.linux.dev>; Fri, 18 Dec 2026 14:34:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0279C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XsOgbM8K
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so15707295e9.0
-        for <oe-kbuild@lists.linux.dev>; Fri, 18 Dec 2026 05:53:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797602021; x=1798206821; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bL1I/hKzB8/NvrEXURvjhv1GKN7aR6dSdW8QMuP/8sY=;
-        b=XsOgbM8Kt5B/8m2YIwVYEzWgYtNEBu5nLy8xj0l52Agn2We6dJx4Ww3S6bnwo7uTeK
-         pUwXJig23AuIspWFq2r4ryYupzlu28wWDhZgGrZ4dj8GpOhWMOAI3EF+IXC0sr5HjNfE
-         1Optp+m9JlarG0vROEkcvTszOpIVlQs1v8L6rhduYub4rmbaavrJrDKVAh5UK56eDfje
-         6zEi8dCc0dxdYhbgxoehe9P9oN9iCAgWKRSghqjNuHJ8r0h4CqJiIeNdBzKiG+8kbCcU
-         VphA4ITUb3d6ap6d7Qz0IFeyAri6okG+bD6EO4hZFpO55zyoBZf+bogtBQGvCWI3eeQf
-         2Q2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602021; x=1798206821;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bL1I/hKzB8/NvrEXURvjhv1GKN7aR6dSdW8QMuP/8sY=;
-        b=M/rnrgRSKU5BLmuvJHc8oMYePH2JFBWDYK3AzPBwM/AchsRWBvps7Cnmc9/XSJw+r8
-         dwtCxkALYiRZOVRR8jGhugGSEb9yTjvSG+Nt1zyNVBPeHQ4zoLmXvYL9XaOtuMHZ+FQN
-         LCaTH1aoe0XIddVSdwJcXz3dqMHu9I7L8C9gcNjJc721T9WVaX4+rsRBjfY8YEDQrbEL
-         Q9h6MuMlEQMideA/H2bDLyv1TVNbW3ocQBVaY+Z5HIt/vZNiGK2K2ewu/74Aa1rlFNSp
-         CoSGCWZ5oOLAzhHMXtOgJfyA3NmDOu+cyKwlOjgSAzQSt5AyUbw50UGW528iZm7GpW3+
-         ppNA==
-X-Gm-Message-State: AB4q+uEAixCoXGOfdNLGNw3RLCJd7X/JSbzi9BlIM6dUY+yQhpZKNJWu
-	ey0m3fHYbsJu6gtQTrUhbtDOc8cgeQaMpZGOVKtd8cUEpsv5TDweaIrq1KwgyKT6UQvTVg==
-X-Gm-Gg: AZFdTZdPbpRup4U7Emli0UXqeIpkS2M/Sl+MsUPF0eC7GQ/x3VFkchC4FZiduwLkrKL
-	bKLOuNcat7UBBq3MBxVPSZDC2VzKuyFVfe8H0IuTvbiDt24axNoFzmMrGFyXSvdUS6PKvZCN0hs
-	DdTuJCxJIlboZsTUiYqq6xEf/k4bILPzXC9Mr2gNsRkN+txyDonMXbJTViS9FioKxF6v7yp39tV
-	dxe2ZaIJsQyKYedQIVQvoqB9Bqh26c3XHTWZZAuJcqf1hfcQfMPwzezNySflEOTIUzrsb0tmtsQ
-	GNC9paBNSyMOtpHtgXEt67JYLBB6jW361pt6EpUmY/I1UdBFRv47rTxOWdFT2tkQsq0P72mmU+T
-	j9xOE9UTezi72yrvf2fAPzH6vQC19/buP9K6bhz4Qvhiuspu0k79uvxs6OHhpT7GFr43Pukj4/6
-	JVjAEYzulnfZw3rDvti81t+NLmrs1hPvsP5+AC7DixzaKZ1Fv8FTu2TsueltVaHO8ShjCU++NH5
-	gjue/woBHlAuuTY1kTH5hDEV+o5vRS+Wax6p4bBRQlrguplLKhPogo9bceebdNz4X1KypXWlYdb
-	5wz27+qn2i4xJbbJBhTQblmTQswaZ9PNmMyvuiwfiC/dSYf9pglIG8O73s87m7zqkVYmDy7aGoD
-	J/7rqDINhXROe+Axk+PoqWRzEH34DbvJuE274LwDFPEkR7wfY204gtYwNr1Q++84fTt/jeT7bUd
-	cM3S8RkhJH2b+wiA==
-X-Received: by 2002:a05:600c:46cc:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bd9e139c9amr102549555e9.33.1797602021241;
-        Fri, 18 Dec 2026 05:53:41 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm20089114f8f.8.2026.12.18.05.53.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:53:40 -0800 (PST)
-Date: Fri, 18 Dec 2026 16:53:36 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: oe-kbuild@lists.linux.dev,
-	Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>,
-	Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Airlie <airlied@gmail.com>
-Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
-	Dave Airlie <airlied@redhat.com>
-Subject: Re: [PATCH 4/4] drm/nouveau: make open/ioctl not always wake card up.
-Message-ID: <20261218142141.agMDx3i9-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cy73Xkve
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797604445; x=1829140445;
+  h=date:from:to:cc:subject:message-id;
+  bh=k/r6OMEbEF4R8ZwcAwW1AFayAuLYL/gGkP8n4P4gukw=;
+  b=Cy73XkvebDl5LptgibrB9fg86rEMwMep4I+RASg4G/hXe7pescg1Q7s4
+   5q1OOEyDCBujTYWo8kBo/kNbUt8+cFzuhz9t1rObAxC/cjXuqfaxnRneF
+   hkE+AuXV+0i5lgPErSbxk+bSAor/NeOPF1O6tKyh2ri6Na1nojM01GiUl
+   X0EIU7Z2T9c2c7dLPg7FUmZnUO5VHoygBOvw8HJGQN76J1TuVFzr6iQ25
+   sJH48dkGMOQZ6eCH5YC+xKSdpROzN1ClnSTWindqcbxQjp8fYN7f/DRYL
+   SXiK9hTzFlWrjuEe6xOn2WNDcVFOp1KS/V0n+7ffXLXCmIAqTv9snD6YW
+   w==;
+X-CSE-ConnectionGUID: qoaUheg0R8uzUAL+GF339A==
+X-CSE-MsgGUID: 9WK0i4Z4R8uTV9CWWliysg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="857364"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="857364"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 06:34:03 -0800
+X-CSE-ConnectionGUID: lO1EJ7G9QmyMRzVDsyf4bQ==
+X-CSE-MsgGUID: X7UtI1giQNCQXn4lpPS7GA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="9549725"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa010.jf.intel.com with ESMTP; 18 Dec 2026 06:34:01 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeZ1z-000000004dB-0OAV;
+	Fri, 18 Dec 2026 14:33:59 +0000
+Date: Fri, 18 Dec 2026 15:33:17 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/pci/pwrctrl/core.c:198:1-7: ERROR: missing
+ put_device; call of_find_device_by_node on line 168, but without a
+ corresponding object release within this function.
+Message-ID: <20261218152807.fm7hGxwv-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -99,63 +80,84 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-nouveau-no-wake-v1-4-f498cc90a688@redhat.com>
-Message-ID: <20261218135336.DiQJhSY5hokKFW9fP7aVS9uYf5w8MAvP2NioiP2-VCo@z>
 
-Hi Dave,
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+CC: Bjorn Helgaas <helgaas@kernel.org>
+CC: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+CC: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-kernel test robot noticed the following build warnings:
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Dave-Airlie-via-B4-Relay/drm-nouveau-fifo-add-nvkm_fifo_engine_sclass_get/20261215-161356
-base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-patch link:    https://lore.kernel.org/r/20261215-nouveau-no-wake-v1-4-f498cc90a688%40redhat.com
-patch subject: [PATCH 4/4] drm/nouveau: make open/ioctl not always wake card up.
-config: arm64-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218142141.agMDx3i9-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 11.5.0
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   93204efc930bd7e1d6c4ac323e77b7d1bd856023
+commit: 4c413248920106393b35b5e014e6ac525405437e PCI/pwrctrl: Add APIs to create, destroy pwrctrl devices
+date:   11 months ago
+:::::: branch date: 10 hours ago
+:::::: commit date: 11 months ago
+config: um-randconfig-r2102-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218152807.fm7hGxwv-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project e9ba9d2a90c9f7f4776575ed40d099c80fc7fed3)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 4c4132489201 ("PCI/pwrctrl: Add APIs to create, destroy pwrctrl devices")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261218142141.agMDx3i9-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261218152807.fm7hGxwv-lkp@intel.com/
 
-smatch warnings:
-drivers/gpu/drm/nouveau/nouveau_abi16.c:392 nouveau_abi16_ioctl_channel_alloc() warn: variable dereferenced before check 'abi16' (see line 386)
-drivers/gpu/drm/nouveau/nouveau_exec.c:362 nouveau_exec_ioctl_exec() warn: variable dereferenced before check 'abi16' (see line 355)
-drivers/gpu/drm/nouveau/nouveau_gem.c:772 nouveau_gem_ioctl_pushbuf() warn: variable dereferenced before check 'abi16' (see line 759)
+cocci warnings: (new ones prefixed by >>)
+>> drivers/pci/pwrctrl/core.c:198:1-7: ERROR: missing put_device; call of_find_device_by_node on line 168, but without a corresponding object release within this function.
 
-vim +/abi16 +392 drivers/gpu/drm/nouveau/nouveau_abi16.c
+vim +198 drivers/pci/pwrctrl/core.c
 
-2a259a3d84c440 Ben Skeggs       2012-05-08  380  int
-2a259a3d84c440 Ben Skeggs       2012-05-08  381  nouveau_abi16_ioctl_channel_alloc(ABI16_IOCTL_ARGS)
-2a259a3d84c440 Ben Skeggs       2012-05-08  382  {
-2a259a3d84c440 Ben Skeggs       2012-05-08  383  	struct drm_nouveau_channel_alloc *init = data;
-ebb945a94bba2c Ben Skeggs       2012-07-20  384  	struct nouveau_drm *drm = nouveau_drm(dev);
-09433f24e6e16e Ben Skeggs       2015-11-03  385  	struct nouveau_abi16 *abi16 = nouveau_abi16_get(file_priv);
-20e35759c5c223 Dave Airlie      2026-12-15 @386  	struct nouveau_cli *cli = abi16->cli;
-                                                                                  ^^^^^^^^^^^
-Patch adds a dereference
-
-ebb945a94bba2c Ben Skeggs       2012-07-20  387  	struct nouveau_abi16_chan *chan;
-d075d99ef73bbe Ben Skeggs       2024-07-26  388  	struct nvif_device *device = &cli->device;
-6de125383a5cce Ben Skeggs       2022-06-01  389  	u64 engine, runm;
-2a259a3d84c440 Ben Skeggs       2012-05-08  390  	int ret;
-2a259a3d84c440 Ben Skeggs       2012-05-08  391  
-ebb945a94bba2c Ben Skeggs       2012-07-20 @392  	if (unlikely(!abi16))
-
-The ancient code checked for NULL.
-
-ebb945a94bba2c Ben Skeggs       2012-07-20  393  		return -ENOMEM;
-bf7e438bcaff4b Marcin Slusarz   2012-11-11  394  
-bf7e438bcaff4b Marcin Slusarz   2012-11-11  395  	if (!drm->channel)
-bf7e438bcaff4b Marcin Slusarz   2012-11-11  396  		return nouveau_abi16_put(abi16, -ENODEV);
-bf7e438bcaff4b Marcin Slusarz   2012-11-11  397  
+4565d2652a37e4 drivers/pci/pwrctl/core.c  Bartosz Golaszewski       2024-06-12  154  
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  155  static int pci_pwrctrl_create_device(struct device_node *np,
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  156  				     struct device *parent)
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  157  {
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  158  	struct platform_device *pdev;
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  159  	int ret;
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  160  
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  161  	for_each_available_child_of_node_scoped(np, child) {
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  162  		ret = pci_pwrctrl_create_device(child, parent);
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  163  		if (ret)
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  164  			return ret;
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  165  	}
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  166  
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  167  	/* Bail out if the platform device is already available for the node */
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15 @168  	pdev = of_find_device_by_node(np);
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  169  	if (pdev) {
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  170  		platform_device_put(pdev);
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  171  		return 0;
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  172  	}
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  173  
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  174  	/*
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  175  	 * Sanity check to make sure that the node has the compatible property
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  176  	 * to allow driver binding.
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  177  	 */
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  178  	if (!of_property_present(np, "compatible"))
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  179  		return 0;
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  180  
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  181  	/*
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  182  	 * Check whether the pwrctrl device really needs to be created or not.
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  183  	 * This is decided based on at least one of the power supplies being
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  184  	 * defined in the devicetree node of the device.
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  185  	 */
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  186  	if (!of_pci_supply_present(np)) {
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  187  		dev_dbg(parent, "Skipping OF node: %s\n", np->name);
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  188  		return 0;
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  189  	}
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  190  
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  191  	/* Now create the pwrctrl device */
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  192  	pdev = of_platform_device_create(np, NULL, parent);
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  193  	if (!pdev) {
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  194  		dev_err(parent, "Failed to create pwrctrl device for node: %s\n", np->name);
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  195  		return -EINVAL;
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  196  	}
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  197  
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15 @198  	return 0;
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  199  }
+4c413248920106 drivers/pci/pwrctrl/core.c Krishna Chaitanya Chundru 2026-01-15  200  
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
-
