@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580676;
-	b=I1SWGXSm77VG+81Eq/MQsgJrjguQbxvomE9Ng8WSbTV66iDBFDCWuhIuFOtnx0eepLsO
-	 8zi6m2MbqSxsfe1dlqHVAi+bjm8h2de8goaLOYMVEtvwfrRzDmi4QBdNXoZpLRXM85GvO
-	 qE15bcDejYJK6fhyId9NdIrwgm7OQLWqH2bBQ5zQ3/VOXJgbe1vFNqcvE5W+FLE62hGmK
-	 CTHGtsEbOiNGMdOFUL6Q6lK2C1dLMJLz55SDDuDnnaB6FuKZZBFW/TgN1Z+fIJ3S1wWjF
-	 7IX+fjSZs5cOn+/nyIfh8pgHN/0B7XgYvVyGfyEWqhHD1s/ecd8HyRWSQg/K3Y41aug==
+	t=1797584398;
+	b=2hlZtg4l6thj9VTySalLpbFf7ygPzCqISaREgPl0GKwlUVLHTa0z61Nf2ebnQD6628bj
+	 UpPnlYBi2+rtk/mRImQdiL7agohv3vcuoUv9pphA183VJ+ptNdN7OIJ9h2KxRWkw+S/bA
+	 MT4/rF1c+3bfyyo0RdTQ5Oche1365QwqiblmR31sqeVAtBKg1pL3qnD5o4ZQNVz5NY1Bt
+	 u7RFPzmbCMjcPZhbRtL7185ASjb5Ip+b8Re49FOh98gAKVMoMiA8YRuGem0LTBDxgQEnS
+	 7kRbchqyIIkSndbDvSvgRngX/1JvVifxInJfMirjjvdY0w0R+nNRzG+i2d2ELN3RV7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584398;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=IL1Os+TeBD4MRLHOEwn31C/kgj/oySkjwcmiQl+oaL8=;
-	b=SOW6KYgaJPnEycmrS7s7nGt+5vVEMsa8TgxSjK5mlbeKoPuVMj88qxt3CX/iZqDIK6U2
-	 rik8dia7y4P2gNg4sS5FCZcSrj9gDrHNmgsYmEQ0IuwI2vPdIvvcyooOuk7Py6Ap1ynDu
-	 tf3AZ4debTKi4VavrGYUuK8G8Ki6M+6R59UOrNm/63CNSaSwwTjgtoYosyMMqRp7405ff
-	 EuAbVZ6naYLbuBadJd0fLMlw5MJfbW4h9ybZYBwTDY3B5JJ1SLB9D+Qf9MjeEu+0SF400
-	 5DnhfhlZKMec5TD/VE3QjpQ74/47qgZXm/vJQ/lH/Z+TRIuzmiO0VzSlAqIh1ML3Ybw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=DpXi9drAIqdFPW6bVbstKLgPjJn+BsPuDMp7IwqKwSQ=;
+	b=jgEZrmsvqthG4UXR60QX4f6KuQFgMKSgI1Hvi3GaoNNfpDjrjiWAwaH9jZs8jmGoUcmy
+	 Y570DnoqKyhR9EebCL9llFI4zdu2VoFLM/3XyrfiyktN6kBJO+X8XoUuMDAvV41LkphlG
+	 ku5FGJ/7vqZmicMXhSRdPmZk/lDJ4p363gFIvtqfbMy2gtU9vsyUAXBGk8FE3vz3uH6v1
+	 ujCUh2NGfmfWd9z5DD0acaNNHgDHt9FpeSZDrK6Uyx37jIqQDTpuGbGRviLoi3TOad2St
+	 QsIj/H798udnr50fMnrCXh+XKqgvhxC2L7TcZBFrEWx+0KIDa6/K0ao5fj757eUc6sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kh7wCrN7;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hAA5Hp2Z;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3619606A331
-	for <oe-kbuild@lists.linux.dev>; Fri, 18 Dec 2026 07:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3619606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A6B606A32D
+	for <oe-kbuild@lists.linux.dev>; Fri, 18 Dec 2026 08:59:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8A6B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kh7wCrN7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hAA5Hp2Z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797580676; x=1829116676;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=IL1Os+TeBD4MRLHOEwn31C/kgj/oySkjwcmiQl+oaL8=;
-  b=Kh7wCrN7mLZIyLp0HM8hBX3svcEAZeeUljhn9yNitkCwDMDuRXweeKVQ
-   7XnmNeueV9/e1l9BsESiHDKdMUsbkoWsUVnK/W77o2BiZGKfrqvjiE2P9
-   A7f5h0YCd5pNj6PT6YdN4NpjV0jn2abUIyRGQ6AXLx4m6p+bmKGVSaNJx
-   kAGk1ofYfNpdiBruR3lmuNs5IHwLgVg6UUKJVvCLzvbKz9XRLIjKwJRgh
-   pDSM9tsLBmyuO6n+Xp9PAj2LduXsPNUJV+KYscWYSv+kMeAnH1NxAdfSP
-   0gMap5LyZ+urDLEDZVOF41g/Y/14vP6q1WTdXEiuM7dcVABstxCJKa4Nj
-   w==;
-X-CSE-ConnectionGUID: CIYSPQ6vQsCILS8HHz4SOA==
-X-CSE-MsgGUID: fDETequzT2GbQNKG9BaCnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6739038"
+  t=1797584397; x=1829120397;
+  h=date:from:to:cc:subject:message-id;
+  bh=DpXi9drAIqdFPW6bVbstKLgPjJn+BsPuDMp7IwqKwSQ=;
+  b=hAA5Hp2ZL8LOxT8q8BPCADcn3UCJMZiK/hI14wv7gER5ZS2FZkESM2DU
+   Q8A0NaOw6OYa6qJCmQmg6/9KgRyZAUxlH4XmNHn15abwyJ+jc7bH2fMbc
+   BqCkX1x7BPnbDTjLdEAMYuc1zZpqfEcLQ6BatAurKFaiawGgxlRyF9eiq
+   85QQ7osNBLva533T8BdLgx9HKqI/chWD4w0z4mRO6Jsi52EI72oNnZE9q
+   4RTOZk0pSPb4tp4jrQaA8/GPQwCMN1k+i0/fNpLzgIZDI6RAaZ7hfGpye
+   LabES+ZKtcHFkw7i6UfbT4scey1ETws3LBHHH4BRes9BQgtIPtGpJeAKl
+   A==;
+X-CSE-ConnectionGUID: SGy8ADRhSWyYUlQ1BQYVSA==
+X-CSE-MsgGUID: ZEytb2ObRAC+lbelyvZzoQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6729288"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6739038"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:57:55 -0800
-X-CSE-ConnectionGUID: /I9ho8wHR+OaLO/qRz2F+Q==
-X-CSE-MsgGUID: FDFjzh7UQreDClBI9vH67w==
+   d="scan'208";a="6729288"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:59:57 -0800
+X-CSE-ConnectionGUID: Jzpq3qHMQlWSYshy5OXkMA==
+X-CSE-MsgGUID: XRPiw/DdR+yW29j4g2wO2A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17944903"
+   d="scan'208";a="17876586"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 17 Dec 2026 23:57:53 -0800
+  by orviesa003.jf.intel.com with ESMTP; 18 Dec 2026 00:59:55 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeSqc-000000004V1-36aM;
-	Fri, 18 Dec 2026 07:57:50 +0000
-Date: Fri, 18 Dec 2026 08:57:36 +0100
+	id 1xeToe-000000004WP-1NI0;
+	Fri, 18 Dec 2026 08:59:52 +0000
+Date: Fri, 18 Dec 2026 09:59:36 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH] fs: introduce explicit STATMOUNT_BY_NS_FD flag
-Message-ID: <20261218084913.YirkJ4sv-lkp@intel.com>
+Subject: [soc:qcom/arm64-dt-3 397/433]
+ arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: pmic@7 (qcom,pm8550):
+ typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+Message-ID: <20261218095254.xGMrfTWr-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,358 +80,642 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 
 :::::: 
-:::::: Manual check reason: "low confidence bisect report"
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261211202902.344975-2-erin.kalouskova@nic.cz>
-References: <20261211202902.344975-2-erin.kalouskova@nic.cz>
-TO: "Erin Kalousková" <erin.kalouskova@nic.cz>
-TO: Christian Brauner <brauner@kernel.org>
-TO: viro@zeniv.linux.org.uk
-TO: jack@suse.cz
-CC: linux-fsdevel@vger.kernel.org
-CC: "Erin Kalousková" <erin.kalouskova@nic.cz>
+CC: linux-arm-kernel@lists.infradead.org
+CC: arm@kernel.org
+TO: Neil Armstrong <neil.armstrong@linaro.org>
+CC: Bjorn Andersson <andersson@kernel.org>
+CC: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
-Hi Erin,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on shuah-kselftest/next]
-[also build test ERROR on shuah-kselftest/fixes brauner-vfs/vfs.all linus/master v7.4-rc7 next-20261217]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Erin-Kalouskov/fs-introduce-explicit-STATMOUNT_BY_NS_FD-flag/20261211-212900
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest.git next
-patch link:    https://lore.kernel.org/r/20261211202902.344975-2-erin.kalouskova%40nic.cz
-patch subject: [PATCH] fs: introduce explicit STATMOUNT_BY_NS_FD flag
-:::::: branch date: 6 days ago
-:::::: commit date: 6 days ago
-config: s390-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261218/20261218084913.YirkJ4sv-lkp@intel.com/config)
-compiler: s390x-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218084913.YirkJ4sv-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git qcom/arm64-dt-3
+head:   457855803966543b2fa0d6407e87df50820ec572
+commit: fbe399f1ce065449e8d81a85b9a3e6bbdf946c3b [397/433] arm64: dts: qcom: pm8550b: add USB VBUS regulator and Type-C nodes
+:::::: branch date: 4 days ago
+:::::: commit date: 7 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261218/20261218095254.xGMrfTWr-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218095254.xGMrfTWr-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261218084913.YirkJ4sv-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261218095254.xGMrfTWr-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
-
-   open_tree_ns_test.c: In function 'dump_mounts':
->> open_tree_ns_test.c:84:56: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-      84 |         nr_mounts = listmount(LSMT_ROOT, mnt_ns_id, 0, list, 256, 0);
-         |                                                        ^~~~
-         |                                                        |
-         |                                                        uint64_t * {aka long unsigned int *}
-   In file included from open_tree_ns_test.c:28:
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
->> open_tree_ns_test.c:84:62: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-      84 |         nr_mounts = listmount(LSMT_ROOT, mnt_ns_id, 0, list, 256, 0);
-         |                                                              ^~~
-         |                                                              |
-         |                                                              int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
->> open_tree_ns_test.c:84:21: error: too few arguments to function 'listmount'
-      84 |         nr_mounts = listmount(LSMT_ROOT, mnt_ns_id, 0, list, 256, 0);
-         |                     ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   open_tree_ns_test.c: In function 'open_tree_ns_create_namespace':
-   open_tree_ns_test.c:251:56: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-     251 |         nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                                                        ^~~~
-         |                                                        |
-         |                                                        uint64_t * {aka long unsigned int *}
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
-   open_tree_ns_test.c:251:62: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-     251 |         nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                                                              ^~~
-         |                                                              |
-         |                                                              int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
-   open_tree_ns_test.c:251:21: error: too few arguments to function 'listmount'
-     251 |         nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                     ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   open_tree_ns_test.c: In function 'open_tree_ns_verify_mount_properties':
-   open_tree_ns_test.c:321:56: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-     321 |         nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                                                        ^~~~
-         |                                                        |
-         |                                                        uint64_t * {aka long unsigned int *}
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
-   open_tree_ns_test.c:321:62: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-     321 |         nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                                                              ^~~
-         |                                                              |
-         |                                                              int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
-   open_tree_ns_test.c:321:21: error: too few arguments to function 'listmount'
-     321 |         nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                     ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   open_tree_ns_test.c: In function 'open_tree_ns_userns_create_in_userns':
-   open_tree_ns_test.c:480:64: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-     480 |                 nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                                                                ^~~~
-         |                                                                |
-         |                                                                uint64_t * {aka long unsigned int *}
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
-   open_tree_ns_test.c:480:70: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-     480 |                 nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                                                                      ^~~
-         |                                                                      |
-         |                                                                      int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
-   open_tree_ns_test.c:480:29: error: too few arguments to function 'listmount'
-     480 |                 nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                             ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   open_tree_ns_test.c: In function 'open_tree_ns_userns_recursive_in_userns':
-   open_tree_ns_test.c:640:64: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-     640 |                 nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                                                                ^~~~
-         |                                                                |
-         |                                                                uint64_t * {aka long unsigned int *}
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
-   open_tree_ns_test.c:640:70: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-     640 |                 nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                                                                      ^~~
-         |                                                                      |
-         |                                                                      int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
-   open_tree_ns_test.c:640:29: error: too few arguments to function 'listmount'
-     640 |                 nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, 0);
-         |                             ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   open_tree_ns_test.c: In function 'open_tree_ns_userns_umount_fails_einval':
-   open_tree_ns_test.c:715:64: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-     715 |                 nr_mounts = listmount(LSMT_ROOT, new_ns_id, 0, list, 256, LISTMOUNT_REVERSE);
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
 --
-   mount-notify_test.c: In function 'check_mounted':
->> mount-notify_test.c:230:42: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-     230 |         ret = listmount(LSMT_ROOT, 0, 0, list, num + 1, 0);
-         |                                          ^~~~
-         |                                          |
-         |                                          uint64_t * {aka long unsigned int *}
-   In file included from mount-notify_test.c:23:
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
->> mount-notify_test.c:230:52: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-     230 |         ret = listmount(LSMT_ROOT, 0, 0, list, num + 1, 0);
-         |                                                ~~~~^~~
-         |                                                    |
-         |                                                    size_t {aka long unsigned int}
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'size_t' {aka 'long unsigned int'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
->> mount-notify_test.c:230:15: error: too few arguments to function 'listmount'
-     230 |         ret = listmount(LSMT_ROOT, 0, 0, list, num + 1, 0);
-         |               ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
 --
-   mount-notify_test_ns.c: In function 'check_mounted':
->> mount-notify_test_ns.c:257:42: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-     257 |         ret = listmount(LSMT_ROOT, 0, 0, list, num + 1, 0);
-         |                                          ^~~~
-         |                                          |
-         |                                          uint64_t * {aka long unsigned int *}
-   In file included from mount-notify_test_ns.c:23:
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
->> mount-notify_test_ns.c:257:52: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-     257 |         ret = listmount(LSMT_ROOT, 0, 0, list, num + 1, 0);
-         |                                                ~~~~^~~
-         |                                                    |
-         |                                                    size_t {aka long unsigned int}
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'size_t' {aka 'long unsigned int'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
->> mount-notify_test_ns.c:257:15: error: too few arguments to function 'listmount'
-     257 |         ret = listmount(LSMT_ROOT, 0, 0, list, num + 1, 0);
-         |               ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
 --
-   In file included from empty_mntns_test.c:23:
-   empty_mntns.h: In function 'count_mounts':
->> empty_mntns.h:22:43: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-      22 |         return listmount(LSMT_ROOT, 0, 0, list, sizeof(list) / sizeof(list[0]), 0);
-         |                                           ^~~~
-         |                                           |
-         |                                           uint64_t * {aka long unsigned int *}
-   In file included from empty_mntns.h:8:
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
->> empty_mntns.h:22:49: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-      22 |         return listmount(LSMT_ROOT, 0, 0, list, sizeof(list) / sizeof(list[0]), 0);
-         |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-         |                                                 |
-         |                                                 long unsigned int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'long unsigned int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
->> empty_mntns.h:22:16: error: too few arguments to function 'listmount'
-      22 |         return listmount(LSMT_ROOT, 0, 0, list, sizeof(list) / sizeof(list[0]), 0);
-         |                ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   empty_mntns_test.c: In function 'empty_mntns_listmount_single_entry':
->> empty_mntns_test.c:441:56: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-     441 |                 nr_mounts = listmount(LSMT_ROOT, 0, 0, list, 16, 0);
-         |                                                        ^~~~
-         |                                                        |
-         |                                                        uint64_t * {aka long unsigned int *}
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
->> empty_mntns_test.c:441:62: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-     441 |                 nr_mounts = listmount(LSMT_ROOT, 0, 0, list, 16, 0);
-         |                                                              ^~
-         |                                                              |
-         |                                                              int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
->> empty_mntns_test.c:441:29: error: too few arguments to function 'listmount'
-     441 |                 nr_mounts = listmount(LSMT_ROOT, 0, 0, list, 16, 0);
-         |                             ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   empty_mntns.h: In function 'count_mounts':
-   empty_mntns.h:23:1: warning: control reaches end of non-void function [-Wreturn-type]
-      23 | }
-         | ^
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
 --
-   In file included from overmount_chroot_test.c:34:
-   empty_mntns.h: In function 'count_mounts':
->> empty_mntns.h:22:43: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-      22 |         return listmount(LSMT_ROOT, 0, 0, list, sizeof(list) / sizeof(list[0]), 0);
-         |                                           ^~~~
-         |                                           |
-         |                                           uint64_t * {aka long unsigned int *}
-   In file included from empty_mntns.h:8:
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
->> empty_mntns.h:22:49: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-      22 |         return listmount(LSMT_ROOT, 0, 0, list, sizeof(list) / sizeof(list[0]), 0);
-         |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-         |                                                 |
-         |                                                 long unsigned int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'long unsigned int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
->> empty_mntns.h:22:16: error: too few arguments to function 'listmount'
-      22 |         return listmount(LSMT_ROOT, 0, 0, list, sizeof(list) / sizeof(list[0]), 0);
-         |                ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   empty_mntns.h:23:1: warning: control reaches end of non-void function [-Wreturn-type]
-      23 | }
-         | ^
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
 --
-   In file included from clone3_empty_mntns_test.c:30:
-   empty_mntns.h: In function 'count_mounts':
->> empty_mntns.h:22:43: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-      22 |         return listmount(LSMT_ROOT, 0, 0, list, sizeof(list) / sizeof(list[0]), 0);
-         |                                           ^~~~
-         |                                           |
-         |                                           uint64_t * {aka long unsigned int *}
-   In file included from empty_mntns.h:8:
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
->> empty_mntns.h:22:49: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-      22 |         return listmount(LSMT_ROOT, 0, 0, list, sizeof(list) / sizeof(list[0]), 0);
-         |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-         |                                                 |
-         |                                                 long unsigned int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'long unsigned int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
->> empty_mntns.h:22:16: error: too few arguments to function 'listmount'
-      22 |         return listmount(LSMT_ROOT, 0, 0, list, sizeof(list) / sizeof(list[0]), 0);
-         |                ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   clone3_empty_mntns_test.c: In function 'clone3_empty_mntns_listmount_single_entry':
->> clone3_empty_mntns_test.c:553:64: error: passing argument 4 of 'listmount' makes integer from pointer without a cast [-Wint-conversion]
-     553 |                         nr_mounts = listmount(LSMT_ROOT, 0, 0, list, 16, 0);
-         |                                                                ^~~~
-         |                                                                |
-         |                                                                uint64_t * {aka long unsigned int *}
-   ../statmount/statmount.h:79:42: note: expected 'uint64_t' {aka 'long unsigned int'} but argument is of type 'uint64_t *' {aka 'long unsigned int *'}
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                 ~~~~~~~~~^~~~~~~~~~~
->> clone3_empty_mntns_test.c:553:70: error: passing argument 5 of 'listmount' makes pointer from integer without a cast [-Wint-conversion]
-     553 |                         nr_mounts = listmount(LSMT_ROOT, 0, 0, list, 16, 0);
-         |                                                                      ^~
-         |                                                                      |
-         |                                                                      int
-   ../statmount/statmount.h:79:64: note: expected 'uint64_t *' {aka 'long unsigned int *'} but argument is of type 'int'
-      79 |                                 uint64_t last_mnt_id, uint64_t list[],
-         |                                                       ~~~~~~~~~^~~~~~
->> clone3_empty_mntns_test.c:553:37: error: too few arguments to function 'listmount'
-     553 |                         nr_mounts = listmount(LSMT_ROOT, 0, 0, list, 16, 0);
-         |                                     ^~~~~~~~~
-   ../statmount/statmount.h:78:23: note: declared here
-      78 | static inline ssize_t listmount(uint64_t mnt_id, uint64_t mnt_ns_id, int fd,
-         |                       ^~~~~~~~~
-   empty_mntns.h: In function 'count_mounts':
-   empty_mntns.h:23:1: warning: control reaches end of non-void function [-Wreturn-type]
-      23 | }
-         | ^
-..
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+   arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts:1426.29-1429.4: Warning (unit_address_vs_reg): /reserved-memory/lost-reg-mem: node has a reg or ranges property, but no unit name
+   arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts:1436.31-1440.4: Warning (unit_address_vs_reg): /reserved-memory/splash-region: node has a reg or ranges property, but no unit name
+   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+   arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
+   	'qcom,kpss-wdt' was expected
+   	'qcom,scss-timer' was expected
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
+   	'qcom,msm-timer' was expected
+   	'qcom,kpss-timer' was expected
+   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
+--
+   arch/arm64/boot/dts/qcom/sm8650.dtsi:5763.27-5838.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+   arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
+   	'qcom,kpss-wdt' was expected
+   	'qcom,scss-timer' was expected
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
+   	'qcom,msm-timer' was expected
+   	'qcom,kpss-timer' was expected
+   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
+--
+   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+   arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
+   	'qcom,kpss-wdt' was expected
+   	'qcom,scss-timer' was expected
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
+   	'qcom,msm-timer' was expected
+   	'qcom,kpss-timer' was expected
+   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
+--
+   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+   arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
+   	'qcom,kpss-wdt' was expected
+   	'qcom,scss-timer' was expected
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
+   	'qcom,msm-timer' was expected
+   	'qcom,kpss-timer' was expected
+   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
+--
+   arch/arm64/boot/dts/qcom/sm8650.dtsi:5763.27-5838.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+>> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+   arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
+   	'qcom,kpss-wdt' was expected
+   	'qcom,scss-timer' was expected
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
+   	'qcom,msm-timer' was expected
+   	'qcom,kpss-timer' was expected
+   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
+--
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+--
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+   arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
+   	'qcom,kpss-wdt' was expected
+   	'qcom,scss-timer' was expected
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
+   	'qcom,msm-timer' was expected
+   	'qcom,kpss-timer' was expected
+   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
+--
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+   arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
+   	'qcom,kpss-wdt' was expected
+   	'qcom,scss-timer' was expected
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
+   	'qcom,msm-timer' was expected
+   	'qcom,kpss-timer' was expected
+   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
+--
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-vbus-reg'] is too short
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
+   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
+   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
+   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
+   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
+   	'qcom,pmi632-typec' was expected
+   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
+>> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
+   arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
+   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
+   	'qcom,kpss-wdt' was expected
+   	'qcom,scss-timer' was expected
+   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
+   	'qcom,msm-timer' was expected
+   	'qcom,kpss-timer' was expected
+   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
 
 -- 
 0-DAY CI Kernel Test Service
