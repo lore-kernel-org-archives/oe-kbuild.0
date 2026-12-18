@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595681;
-	b=zyqbXDwpdylQKbC1iaKbRWh2/c74EJBxgv9pm8dB6l08lbdzHB+33DycFc6QL38lV1ic
-	 6uksXc8LfyJnc8E/ZpxmTrgI61ICXJYBrNFAeIlk9yuPKRG+VorTdmWOvsfDjxUYZ1Q1z
-	 Bi3xV+utJS0zDcSLr5SioNlhYus6L8mDb7m+cZwviGOXrK2a2fOT8Xqb43blOD/17wU0A
-	 qvakV2jZBDOIouzgOC1TqvIJZ7WXHN/dh58WqARW7mjzPVyEjjKz+3FQRaotRMSmyWlPL
-	 wv/VfI1CsY2DC/HOJFO2frkhSpV856drgTCE+9+6E/tet+G8e20ecHR55MB1H8/q8UA==
+	t=1797596342;
+	b=vjradPVar1cTWdRsGdtazgAhMSyTsNGUkwuPQnDB2NbAckgJsfWac72x2a0+dEArTNCp
+	 A0DxVOoExzLg/Xwo/f7GoBQCtSpUrrhP7pmxP7hiNGMqufwr8jcDhpIpHU0txzOgd+0TA
+	 9e9ySYW0iphxIyTpCcT9IXBoWhpLmD17bi1mes7qCQ5NoYOtSPw8oXCboBGHMKBnLuID5
+	 qtQsMNmLCVMw8OeXgwkWqDDIP4OGab+93r6GhUcoXAVlsdqNzEzGih8t8qGiohfnF2cAU
+	 17NkthUWSyFzgmVJSQFHeeG4c7f3KvGATGxxZffdZiUWvxDO5nenLOPxqDtn8+aD2dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596342;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=MNpFDPlD4lhCf5l8XGPG1p9WXrdprozmpmsBvnBVsy4=;
-	b=OdKcwIb0iMg4eRgQpq2K8NfFhS1MpCys5GqWrsPC/09iIZra/ONOyajHT0NOFbNGQbfu
-	 jng3xWDObSI0f8NlMl14xzKq5V0A/LtF9XK0uS5nOAgOJ59tPWBIPTJRIxAP6zrzN5Bjd
-	 JhenWWMO2v6btoX5j623F+Z2dhZxnqYgRwbJ3IdOlz4GBFMlMt1wRIQQnCzJ5A5YLL9IF
-	 1oN7lM1570zfEjBWZvJ/VgH0BkVwTdlrjEbmuODPjmfgSNM7tWqNsFo94JxlOvhjXnvMI
-	 uXZhOn0oUKXsIxQnAr8/NzCCrwLEh9L+8U6hk2q37gddI1xYV0I0IPIFDNDnXp+Xapg==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=elDkRmFkd9HWbtL4WAm3kg7wvTTHZ6OCNHtXKH4Bt+M=;
+	b=LSSY+/1uXrToQAiiIcI1rtb4imy7EouVlbIh6Vu6tNgNoMAshIcnPsWM1ULB0QzpBjol
+	 U/2JLiGttb5NR14Sh6kMQMONFwukLTkIahyhsr1YucYG8HDITt7joNqx+jVPslvUY4NaR
+	 KtSLtiOn51DsfQ2tlMbuZMFWTDgaIp5Yn7fIbpAYNPmWZwhLF9UDeBqspXDnUCFuCGWTC
+	 X+MDAtLTMgDEdcb6uWB3TfpguNhSy4o5Y2tlMOhAMiBUOLmtfHVWytAsItUurYNkeU5Yn
+	 vwljpRza5ksGYBgzOG7pTwXBQm/jrX0zU70+yRMot3Y0JoEq988PYGq9OQE83p2I54w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=acZK9KyX;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fIfR7BBg;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A011606A32D
-	for <oe-kbuild@lists.linux.dev>; Fri, 18 Dec 2026 12:08:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A011606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1A0606A32D
+	for <oe-kbuild@lists.linux.dev>; Fri, 18 Dec 2026 12:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D1A0606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=acZK9KyX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fIfR7BBg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797595681; x=1829131681;
-  h=date:from:to:cc:subject:message-id;
-  bh=zpr2u38TIo0laun37H3QLrnaSht8x7Y3BNFx0Yujw7I=;
-  b=acZK9KyXO22FF14I//ajtgdQ+LmKXQ6QAYvFt4lhOu9RMl1k00U8cDSk
-   /qHj8FNbbhn/nt3I4b4WOkRiyFuo5JFDb9Ru88tSdXobJkzAllkg4J9rz
-   c+Vzm3EWKP/uf/9Hk5YkaZ38B8G7eLc/azOf+kEanUQsFeGyeVhB+bee+
-   oghZGKzrLIvMlkG3r6QSctuv73C3CPijJ1BNg3JLVxsDb9M3r5/TJKWUm
-   N5G9Ja2QgaEmPDrSfVo3zXXRPHDtfaII6JeVI1bNmdQcOxsnqG5xi5bw5
-   W534leTBjrgJSq6EX9GEwdpjYbIEPSAMaMc3RNE9EBJn5Ej20OWwdt8a9
-   g==;
-X-CSE-ConnectionGUID: hz3BU7WxRg+Uh1YbKXLhqA==
-X-CSE-MsgGUID: U9JblnqGRMK133GMehvUNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="1511898"
+  t=1797596341; x=1829132341;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=elDkRmFkd9HWbtL4WAm3kg7wvTTHZ6OCNHtXKH4Bt+M=;
+  b=fIfR7BBgKIZzoCGp3vx/OoCuP9y4T/LrhhZvhHFCPKRjHZjmFr/KobbM
+   VJeA8VKlY3UyNOTXw6WVclDrucN8KKOYrNrnBlgDGOZzCRlbhKzoRhJmn
+   bgNjp+sb937MMtAXspMWaro1xIzCwusN4xSMVDYky6QxtZXTeeD9JHkZc
+   O3myuVGa2v/DSfZ2M9WhIbNzNrTVWUog98mSa6mllxroYxq2u3zqym/3g
+   jnHIlwXpM9AkGFJx+QXS1u9Mu5vXZoklppFX5UzPHJT8Qax17bd0m7tee
+   duHwiOFewXcCQEtaiuAv5sAUCdnebje1QDrh4WdNU4u0Q2RMw5jQGev2j
+   Q==;
+X-CSE-ConnectionGUID: cjm8D6DTRQKX5/GUzJE+JA==
+X-CSE-MsgGUID: oknsnhJPQTe4WBSmnpE4Kg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6758001"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1511898"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:08:00 -0800
-X-CSE-ConnectionGUID: u1sEwjXoR9OWMIVFOUXX/A==
-X-CSE-MsgGUID: yqDP+4DOTfe+WFqGMyNXJw==
+   d="scan'208";a="6758001"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:19:01 -0800
+X-CSE-ConnectionGUID: eg/r3NFGReCA0AGNNDPFOg==
+X-CSE-MsgGUID: WFBgqCcQTGuAPGZlCeaPDw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18154941"
+   d="scan'208";a="18267520"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 18 Dec 2026 04:07:59 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 18 Dec 2026 04:18:59 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeWkf-000000004bJ-17TR;
-	Fri, 18 Dec 2026 12:07:57 +0000
-Date: Fri, 18 Dec 2026 13:07:50 +0100
+	id 1xeWvJ-000000004bV-21II;
+	Fri, 18 Dec 2026 12:18:57 +0000
+Date: Fri, 18 Dec 2026 13:18:42 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/input/misc/pf1550-onkey.c:113:10-35: WARNING:
- Threaded IRQ with no primary handler requested without IRQF_ONESHOT (unless
- it is nested IRQ)
-Message-ID: <20261218130558.iDau4ryM-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: Re: [PATCH v2 3/3] scsi: target: xcopy: Honour write protection of
+ the destination LUN
+Message-ID: <20261218131604.nHs8OWw0-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -80,109 +78,112 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Samuel Kayode <samuel.kayode@savoirfairelinux.com>
-CC: Lee Jones <lee@kernel.org>
-CC: Frank Li <Frank.Li@nxp.com>
+In-Reply-To: <20261217013904.30066-3-sujaltuladhar1231@gmail.com>
+References: <20261217013904.30066-3-sujaltuladhar1231@gmail.com>
+TO: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+TO: "Martin K. Petersen" <mkp@kernel.org>
+CC: linux-scsi@vger.kernel.org
+CC: target-devel@vger.kernel.org
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   93204efc930bd7e1d6c4ac323e77b7d1bd856023
-commit: 9acb215cbebdce721af2219e2859ad17342c9084 Input: pf1550 - add onkey support
-date:   1 year, 2 months ago
-:::::: branch date: 8 hours ago
-:::::: commit date: 1 year, 2 months ago
-config: um-randconfig-r2102-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218130558.iDau4ryM-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project e9ba9d2a90c9f7f4776575ed40d099c80fc7fed3)
+Hi Sujal,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on mkp-scsi/for-next]
+[also build test WARNING on jejb-scsi/for-next linus/master v7.4-rc7 next-20261217]
+[cannot apply to linux-review/Sujal-Tuladhar/scsi-target-sbc-Reject-WRITE-SAME-without-a-data-out-buffer/20261217-025008]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Sujal-Tuladhar/scsi-target-sbc-Reject-WRITE-SAME-without-a-data-out-buffer/20261217-123903
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/mkp/scsi.git for-next
+patch link:    https://lore.kernel.org/r/20261217013904.30066-3-sujaltuladhar1231%40gmail.com
+patch subject: [PATCH v2 3/3] scsi: target: xcopy: Honour write protection of the destination LUN
+:::::: branch date: 35 hours ago
+:::::: commit date: 35 hours ago
+config: arc-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218131604.nHs8OWw0-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 12.5.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 9acb215cbebd ("Input: pf1550 - add onkey support")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261218130558.iDau4ryM-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261218131604.nHs8OWw0-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/input/misc/pf1550-onkey.c:113:10-35: WARNING: Threaded IRQ with no primary handler requested without IRQF_ONESHOT (unless it is nested IRQ)
+smatch warnings:
+drivers/target/target_core_xcopy.c:112 target_xcopy_locate_se_dev_e4() warn: missing unwind goto?
 
-vim +113 drivers/input/misc/pf1550-onkey.c
+vim +112 drivers/target/target_core_xcopy.c
 
-9acb215cbebdce Samuel Kayode 2025-10-01   59  
-9acb215cbebdce Samuel Kayode 2025-10-01   60  static int pf1550_onkey_probe(struct platform_device *pdev)
-9acb215cbebdce Samuel Kayode 2025-10-01   61  {
-9acb215cbebdce Samuel Kayode 2025-10-01   62  	struct onkey_drv_data *onkey;
-9acb215cbebdce Samuel Kayode 2025-10-01   63  	struct input_dev *input;
-9acb215cbebdce Samuel Kayode 2025-10-01   64  	bool key_power = false;
-9acb215cbebdce Samuel Kayode 2025-10-01   65  	int i, irq, error;
-9acb215cbebdce Samuel Kayode 2025-10-01   66  
-9acb215cbebdce Samuel Kayode 2025-10-01   67  	onkey = devm_kzalloc(&pdev->dev, sizeof(*onkey), GFP_KERNEL);
-9acb215cbebdce Samuel Kayode 2025-10-01   68  	if (!onkey)
-9acb215cbebdce Samuel Kayode 2025-10-01   69  		return -ENOMEM;
-9acb215cbebdce Samuel Kayode 2025-10-01   70  
-9acb215cbebdce Samuel Kayode 2025-10-01   71  	onkey->dev = &pdev->dev;
-9acb215cbebdce Samuel Kayode 2025-10-01   72  
-9acb215cbebdce Samuel Kayode 2025-10-01   73  	onkey->pf1550 = dev_get_drvdata(pdev->dev.parent);
-9acb215cbebdce Samuel Kayode 2025-10-01   74  	if (!onkey->pf1550->regmap)
-9acb215cbebdce Samuel Kayode 2025-10-01   75  		return dev_err_probe(&pdev->dev, -ENODEV,
-9acb215cbebdce Samuel Kayode 2025-10-01   76  				     "failed to get regmap\n");
-9acb215cbebdce Samuel Kayode 2025-10-01   77  
-9acb215cbebdce Samuel Kayode 2025-10-01   78  	onkey->wakeup = device_property_read_bool(pdev->dev.parent,
-9acb215cbebdce Samuel Kayode 2025-10-01   79  						  "wakeup-source");
-9acb215cbebdce Samuel Kayode 2025-10-01   80  
-9acb215cbebdce Samuel Kayode 2025-10-01   81  	if (device_property_read_bool(pdev->dev.parent,
-9acb215cbebdce Samuel Kayode 2025-10-01   82  				      "nxp,disable-key-power")) {
-9acb215cbebdce Samuel Kayode 2025-10-01   83  		error = regmap_clear_bits(onkey->pf1550->regmap,
-9acb215cbebdce Samuel Kayode 2025-10-01   84  					  PF1550_PMIC_REG_PWRCTRL1,
-9acb215cbebdce Samuel Kayode 2025-10-01   85  					  PF1550_ONKEY_RST_EN);
-9acb215cbebdce Samuel Kayode 2025-10-01   86  		if (error)
-9acb215cbebdce Samuel Kayode 2025-10-01   87  			return dev_err_probe(&pdev->dev, error,
-9acb215cbebdce Samuel Kayode 2025-10-01   88  					     "failed: disable turn system off");
-9acb215cbebdce Samuel Kayode 2025-10-01   89  	} else {
-9acb215cbebdce Samuel Kayode 2025-10-01   90  		key_power = true;
-9acb215cbebdce Samuel Kayode 2025-10-01   91  	}
-9acb215cbebdce Samuel Kayode 2025-10-01   92  
-9acb215cbebdce Samuel Kayode 2025-10-01   93  	input = devm_input_allocate_device(&pdev->dev);
-9acb215cbebdce Samuel Kayode 2025-10-01   94  	if (!input)
-9acb215cbebdce Samuel Kayode 2025-10-01   95  		return dev_err_probe(&pdev->dev, -ENOMEM,
-9acb215cbebdce Samuel Kayode 2025-10-01   96  				     "failed to allocate the input device\n");
-9acb215cbebdce Samuel Kayode 2025-10-01   97  
-9acb215cbebdce Samuel Kayode 2025-10-01   98  	input->name = pdev->name;
-9acb215cbebdce Samuel Kayode 2025-10-01   99  	input->phys = "pf1550-onkey/input0";
-9acb215cbebdce Samuel Kayode 2025-10-01  100  	input->id.bustype = BUS_HOST;
-9acb215cbebdce Samuel Kayode 2025-10-01  101  
-9acb215cbebdce Samuel Kayode 2025-10-01  102  	if (key_power)
-9acb215cbebdce Samuel Kayode 2025-10-01  103  		input_set_capability(input, EV_KEY, KEY_POWER);
-9acb215cbebdce Samuel Kayode 2025-10-01  104  
-9acb215cbebdce Samuel Kayode 2025-10-01  105  	onkey->input = input;
-9acb215cbebdce Samuel Kayode 2025-10-01  106  	platform_set_drvdata(pdev, onkey);
-9acb215cbebdce Samuel Kayode 2025-10-01  107  
-9acb215cbebdce Samuel Kayode 2025-10-01  108  	for (i = 0; i < PF1550_ONKEY_IRQ_NR; i++) {
-9acb215cbebdce Samuel Kayode 2025-10-01  109  		irq = platform_get_irq(pdev, i);
-9acb215cbebdce Samuel Kayode 2025-10-01  110  		if (irq < 0)
-9acb215cbebdce Samuel Kayode 2025-10-01  111  			return irq;
-9acb215cbebdce Samuel Kayode 2025-10-01  112  
-9acb215cbebdce Samuel Kayode 2025-10-01 @113  		error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
-9acb215cbebdce Samuel Kayode 2025-10-01  114  						  pf1550_onkey_irq_handler,
-9acb215cbebdce Samuel Kayode 2025-10-01  115  						  IRQF_NO_SUSPEND,
-9acb215cbebdce Samuel Kayode 2025-10-01  116  						  "pf1550-onkey", onkey);
-9acb215cbebdce Samuel Kayode 2025-10-01  117  		if (error)
-9acb215cbebdce Samuel Kayode 2025-10-01  118  			return dev_err_probe(&pdev->dev, error,
-9acb215cbebdce Samuel Kayode 2025-10-01  119  					     "failed: irq request (IRQ: %d)\n",
-9acb215cbebdce Samuel Kayode 2025-10-01  120  					     i);
-9acb215cbebdce Samuel Kayode 2025-10-01  121  	}
-9acb215cbebdce Samuel Kayode 2025-10-01  122  
-9acb215cbebdce Samuel Kayode 2025-10-01  123  	error = input_register_device(input);
-9acb215cbebdce Samuel Kayode 2025-10-01  124  	if (error)
-9acb215cbebdce Samuel Kayode 2025-10-01  125  		return dev_err_probe(&pdev->dev, error,
-9acb215cbebdce Samuel Kayode 2025-10-01  126  				     "failed to register input device\n");
-9acb215cbebdce Samuel Kayode 2025-10-01  127  
-9acb215cbebdce Samuel Kayode 2025-10-01  128  	device_init_wakeup(&pdev->dev, onkey->wakeup);
-9acb215cbebdce Samuel Kayode 2025-10-01  129  
-9acb215cbebdce Samuel Kayode 2025-10-01  130  	return 0;
-9acb215cbebdce Samuel Kayode 2025-10-01  131  }
-9acb215cbebdce Samuel Kayode 2025-10-01  132  
+cbf031f425fd0b3 Nicholas Bellinger 2013-08-20   68  
+2896c93811e39d6 David Disseldorp   2020-11-03   69  static int target_xcopy_locate_se_dev_e4(struct se_session *sess,
+2896c93811e39d6 David Disseldorp   2020-11-03   70  					const unsigned char *dev_wwn,
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17   71  					bool write,
+2896c93811e39d6 David Disseldorp   2020-11-03   72  					struct se_device **_found_dev,
+2896c93811e39d6 David Disseldorp   2020-11-03   73  					struct percpu_ref **_found_lun_ref)
+6906d008b4b06e4 Mike Christie      2017-06-23   74  {
+2896c93811e39d6 David Disseldorp   2020-11-03   75  	struct se_dev_entry *deve;
+2896c93811e39d6 David Disseldorp   2020-11-03   76  	struct se_node_acl *nacl;
+2896c93811e39d6 David Disseldorp   2020-11-03   77  	struct se_lun *this_lun = NULL;
+2896c93811e39d6 David Disseldorp   2020-11-03   78  	struct se_device *found_dev = NULL;
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17   79  	bool write_protected = false;
+2896c93811e39d6 David Disseldorp   2020-11-03   80  
+2896c93811e39d6 David Disseldorp   2020-11-03   81  	/* cmd with NULL sess indicates no associated $FABRIC_MOD */
+2896c93811e39d6 David Disseldorp   2020-11-03   82  	if (!sess)
+2896c93811e39d6 David Disseldorp   2020-11-03   83  		goto err_out;
+2896c93811e39d6 David Disseldorp   2020-11-03   84  
+2896c93811e39d6 David Disseldorp   2020-11-03   85  	pr_debug("XCOPY 0xe4: searching for: %*ph\n",
+2896c93811e39d6 David Disseldorp   2020-11-03   86  		 XCOPY_NAA_IEEE_REGEX_LEN, dev_wwn);
+2896c93811e39d6 David Disseldorp   2020-11-03   87  
+2896c93811e39d6 David Disseldorp   2020-11-03   88  	nacl = sess->se_node_acl;
+2896c93811e39d6 David Disseldorp   2020-11-03   89  	rcu_read_lock();
+2896c93811e39d6 David Disseldorp   2020-11-03   90  	hlist_for_each_entry_rcu(deve, &nacl->lun_entry_hlist, link) {
+2896c93811e39d6 David Disseldorp   2020-11-03   91  		struct se_device *this_dev;
+2896c93811e39d6 David Disseldorp   2020-11-03   92  		int rc;
+6906d008b4b06e4 Mike Christie      2017-06-23   93  
+ef4f7e4bf1dc26a Dmitry Bogdanov    2022-07-28   94  		this_lun = deve->se_lun;
+2896c93811e39d6 David Disseldorp   2020-11-03   95  		this_dev = rcu_dereference_raw(this_lun->lun_se_dev);
+2896c93811e39d6 David Disseldorp   2020-11-03   96  
+2896c93811e39d6 David Disseldorp   2020-11-03   97  		rc = target_xcopy_locate_se_dev_e4_iter(this_dev, dev_wwn);
+2896c93811e39d6 David Disseldorp   2020-11-03   98  		if (rc) {
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17   99  			/* It may also be mapped read-write through another LUN. */
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17  100  			if (write && deve->lun_access_ro) {
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17  101  				write_protected = true;
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17  102  				continue;
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17  103  			}
+2896c93811e39d6 David Disseldorp   2020-11-03  104  			if (percpu_ref_tryget_live(&this_lun->lun_ref))
+2896c93811e39d6 David Disseldorp   2020-11-03  105  				found_dev = this_dev;
+2896c93811e39d6 David Disseldorp   2020-11-03  106  			break;
+2896c93811e39d6 David Disseldorp   2020-11-03  107  		}
+2896c93811e39d6 David Disseldorp   2020-11-03  108  	}
+2896c93811e39d6 David Disseldorp   2020-11-03  109  	rcu_read_unlock();
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17  110  	if (!found_dev) {
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17  111  		if (write_protected)
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17 @112  			return -EROFS;
+2896c93811e39d6 David Disseldorp   2020-11-03  113  		goto err_out;
+ac392f3896f45b8 Sujal Tuladhar     2026-12-17  114  	}
+6906d008b4b06e4 Mike Christie      2017-06-23  115  
+2896c93811e39d6 David Disseldorp   2020-11-03  116  	pr_debug("lun_ref held for se_dev: %p se_dev->se_dev_group: %p\n",
+2896c93811e39d6 David Disseldorp   2020-11-03  117  		 found_dev, &found_dev->dev_group);
+2896c93811e39d6 David Disseldorp   2020-11-03  118  	*_found_dev = found_dev;
+2896c93811e39d6 David Disseldorp   2020-11-03  119  	*_found_lun_ref = &this_lun->lun_ref;
+6906d008b4b06e4 Mike Christie      2017-06-23  120  	return 0;
+2896c93811e39d6 David Disseldorp   2020-11-03  121  err_out:
+449a137846c8482 Nicholas Bellinger 2016-10-08  122  	pr_debug_ratelimited("Unable to locate 0xe4 descriptor for EXTENDED_COPY\n");
+cbf031f425fd0b3 Nicholas Bellinger 2013-08-20  123  	return -EINVAL;
+cbf031f425fd0b3 Nicholas Bellinger 2013-08-20  124  }
+cbf031f425fd0b3 Nicholas Bellinger 2013-08-20  125  
 
 -- 
 0-DAY CI Kernel Test Service
