@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584398;
-	b=2hlZtg4l6thj9VTySalLpbFf7ygPzCqISaREgPl0GKwlUVLHTa0z61Nf2ebnQD6628bj
-	 UpPnlYBi2+rtk/mRImQdiL7agohv3vcuoUv9pphA183VJ+ptNdN7OIJ9h2KxRWkw+S/bA
-	 MT4/rF1c+3bfyyo0RdTQ5Oche1365QwqiblmR31sqeVAtBKg1pL3qnD5o4ZQNVz5NY1Bt
-	 u7RFPzmbCMjcPZhbRtL7185ASjb5Ip+b8Re49FOh98gAKVMoMiA8YRuGem0LTBDxgQEnS
-	 7kRbchqyIIkSndbDvSvgRngX/1JvVifxInJfMirjjvdY0w0R+nNRzG+i2d2ELN3RV7w==
+	t=1797585057;
+	b=AdNqBazClcDnE/M5xTyqSOJT6yxYe4R6REy0KI6a2AejJlTjzjt9HsWbp6jNfGg2y31+
+	 VeoPHNDRIT5zx8+o+jZhZLJrpr4sqSAWUL9z6E/XoM9CTTP4ZYRRCDBj31mzggSodjtR2
+	 6XqhAPedEhMRyljBKKYyN9loHG/5OPN3EO5OP0OHrNLy7AxnzPYAFo98IpUY6ED2CKvjX
+	 PtKDqW6u7Fmmp35bfavSb9/fe8kcMIGjQ/Pg504zbCPDlLJ0j2OdRNMCFA48f8kEh9AgU
+	 KuzXfLw7cLsuEToLT3RU+4FhTtjT2+gZgoj5VK3IM0b/T4aZi46ZTlALSn7NSaTIpyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585057;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=DpXi9drAIqdFPW6bVbstKLgPjJn+BsPuDMp7IwqKwSQ=;
-	b=jgEZrmsvqthG4UXR60QX4f6KuQFgMKSgI1Hvi3GaoNNfpDjrjiWAwaH9jZs8jmGoUcmy
-	 Y570DnoqKyhR9EebCL9llFI4zdu2VoFLM/3XyrfiyktN6kBJO+X8XoUuMDAvV41LkphlG
-	 ku5FGJ/7vqZmicMXhSRdPmZk/lDJ4p363gFIvtqfbMy2gtU9vsyUAXBGk8FE3vz3uH6v1
-	 ujCUh2NGfmfWd9z5DD0acaNNHgDHt9FpeSZDrK6Uyx37jIqQDTpuGbGRviLoi3TOad2St
-	 QsIj/H798udnr50fMnrCXh+XKqgvhxC2L7TcZBFrEWx+0KIDa6/K0ao5fj757eUc6sg==
+	bh=pBJmZPyCDiUi3zvortIh3mYd1DrPV+3Ck1W3pnRbucg=;
+	b=iEU982YrTtWBdtDFwwYpUhBjU3M5wu9E5sXB1ALnBmzgimrWGhcrE2lblECoNDj38np2
+	 tsAoifFBmwDAPMd0SwVP74SdV+m3T/h0sYBq/XB/NwNlZpsoeJ9r3Sz/1Mbs4KeGR571F
+	 THJM6ELeFk4sHRrmIbap72HpXARmzy5DE5AIAWI2TJFOjGGJVkipCRyvtX/V8ZCiN+Bwm
+	 /MwU87HQCYTzuK8ZACoULXfAMAsOsmWtN31SQdKztqGGjrj5suCdywiyPuF6Czh1dvSDD
+	 HL+ekBnu13xAsJorq86WqVimDK+UGnZErdamKOuF3x0hUgAn8+ud5Eb9TTxvn7jdQVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hAA5Hp2Z;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CMdQXIIk;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A6B606A32D
-	for <oe-kbuild@lists.linux.dev>; Fri, 18 Dec 2026 08:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8A6B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AD1606A32D
+	for <oe-kbuild@lists.linux.dev>; Fri, 18 Dec 2026 09:10:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59AD1606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hAA5Hp2Z
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CMdQXIIk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797584397; x=1829120397;
+  t=1797585056; x=1829121056;
   h=date:from:to:cc:subject:message-id;
-  bh=DpXi9drAIqdFPW6bVbstKLgPjJn+BsPuDMp7IwqKwSQ=;
-  b=hAA5Hp2ZL8LOxT8q8BPCADcn3UCJMZiK/hI14wv7gER5ZS2FZkESM2DU
-   Q8A0NaOw6OYa6qJCmQmg6/9KgRyZAUxlH4XmNHn15abwyJ+jc7bH2fMbc
-   BqCkX1x7BPnbDTjLdEAMYuc1zZpqfEcLQ6BatAurKFaiawGgxlRyF9eiq
-   85QQ7osNBLva533T8BdLgx9HKqI/chWD4w0z4mRO6Jsi52EI72oNnZE9q
-   4RTOZk0pSPb4tp4jrQaA8/GPQwCMN1k+i0/fNpLzgIZDI6RAaZ7hfGpye
-   LabES+ZKtcHFkw7i6UfbT4scey1ETws3LBHHH4BRes9BQgtIPtGpJeAKl
-   A==;
-X-CSE-ConnectionGUID: SGy8ADRhSWyYUlQ1BQYVSA==
-X-CSE-MsgGUID: ZEytb2ObRAC+lbelyvZzoQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6729288"
+  bh=pBJmZPyCDiUi3zvortIh3mYd1DrPV+3Ck1W3pnRbucg=;
+  b=CMdQXIIkqIr2l9tkFHf9SakGJxyvapLTVlR3mCbCYeWsfPIyvSZpCUBd
+   3rPoLUfKCcnuAJgQtw/uFq1TjbxIqfoOsIDqam4dLFUqS3gfFSUwWc3IT
+   uH1r4mDcBV40XaH4wEoxpEuA0g4btCST5MQJ3fXVbAQ13YqfD/D6GCLb3
+   +FzybaxH2NIipKiPJMRP2g4ZojIuUgs8YL0WleYi9Wsq3LY/qDZq+W3Xj
+   d9gpe28hAbritnFC1325Oja26Ah48p5owJV2nwgcU94NufEqSO7R6qC0F
+   bn1pGwfl75CVUOEwIUaqXVvwNAu0DWUnVlXPGX7aAFZl2Q62g/R7bEiZh
+   Q==;
+X-CSE-ConnectionGUID: tNfdpPV1S5e8pRlR5gmGvw==
+X-CSE-MsgGUID: 0G2SkaoOT3uMPAuaMjyMWw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6806916"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6729288"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:59:57 -0800
-X-CSE-ConnectionGUID: Jzpq3qHMQlWSYshy5OXkMA==
-X-CSE-MsgGUID: XRPiw/DdR+yW29j4g2wO2A==
+   d="scan'208";a="6806916"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 01:10:56 -0800
+X-CSE-ConnectionGUID: GPsMBPG/R2yKmPpu3y+iqQ==
+X-CSE-MsgGUID: GX9hi1O2SC2oCojVIOgJSg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17876586"
+   d="scan'208";a="18035864"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 18 Dec 2026 00:59:55 -0800
+  by orviesa002.jf.intel.com with ESMTP; 18 Dec 2026 01:10:55 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeToe-000000004WP-1NI0;
-	Fri, 18 Dec 2026 08:59:52 +0000
-Date: Fri, 18 Dec 2026 09:59:36 +0100
+	id 1xeTzI-000000004Wh-2Zq1;
+	Fri, 18 Dec 2026 09:10:52 +0000
+Date: Fri, 18 Dec 2026 10:10:33 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: [soc:qcom/arm64-dt-3 397/433]
- arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: pmic@7 (qcom,pm8550):
- typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-Message-ID: <20261218095254.xGMrfTWr-lkp@intel.com>
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: [brauner-github:pr/4 32/55] fs/pipe.c:2452:1-7: preceding
+ lock on line 2422
+Message-ID: <20261218100950.DaywzYfq-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,641 +80,80 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-:::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
-:::::: 
-
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-arm-kernel@lists.infradead.org
-CC: arm@kernel.org
-TO: Neil Armstrong <neil.armstrong@linaro.org>
-CC: Bjorn Andersson <andersson@kernel.org>
-CC: Abel Vesa <abel.vesa@oss.qualcomm.com>
+CC: Christian Brauner <christianvanbrauner@gmail.com>
+TO: Christian Brauner <brauner@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git qcom/arm64-dt-3
-head:   457855803966543b2fa0d6407e87df50820ec572
-commit: fbe399f1ce065449e8d81a85b9a3e6bbdf946c3b [397/433] arm64: dts: qcom: pm8550b: add USB VBUS regulator and Type-C nodes
+tree:   https://github.com/brauner/linux.git pr/4
+head:   19fbda961aba6e896c064cad84d6a73afe824f2b
+commit: 16aad20c70694a3d6af9e47077750f45e9ab783f [32/55] pipe: allocate the ring of F_SETPIPE_SZ without the pipe lock
 :::::: branch date: 4 days ago
-:::::: commit date: 7 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261218/20261218095254.xGMrfTWr-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218095254.xGMrfTWr-lkp@intel.com/reproduce)
+:::::: commit date: 4 days ago
+config: sparc64-randconfig-r2105-20261217 (https://download.01.org/0day-ci/archive/20261218/20261218100950.DaywzYfq-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 038a67bd2ec183fbab25d528267965ae7f74ce5c)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261218095254.xGMrfTWr-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261218100950.DaywzYfq-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2mini.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-ayntec-thor.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-nova.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/qcs8550-retroidpocket-rp6.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8550-mtp.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8550-qrd.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4289.27-4363.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
-   arch/arm64/boot/dts/qcom/sm8550.dtsi:4384.27-4439.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
-   arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts:1426.29-1429.4: Warning (unit_address_vs_reg): /reserved-memory/lost-reg-mem: node has a reg or ranges property, but no unit name
-   arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts:1436.31-1440.4: Warning (unit_address_vs_reg): /reserved-memory/splash-region: node has a reg or ranges property, but no unit name
-   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
-   arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
-   	'qcom,kpss-wdt' was expected
-   	'qcom,scss-timer' was expected
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
-   	'qcom,msm-timer' was expected
-   	'qcom,kpss-timer' was expected
-   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
---
-   arch/arm64/boot/dts/qcom/sm8650.dtsi:5763.27-5838.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
-   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
-   arch/arm64/boot/dts/qcom/sm8650-hdk.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
-   	'qcom,kpss-wdt' was expected
-   	'qcom,scss-timer' was expected
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
-   	'qcom,msm-timer' was expected
-   	'qcom,kpss-timer' was expected
-   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
---
-   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
-   arch/arm64/boot/dts/qcom/sm8650-mtp.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
-   	'qcom,kpss-wdt' was expected
-   	'qcom,scss-timer' was expected
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
-   	'qcom,msm-timer' was expected
-   	'qcom,kpss-timer' was expected
-   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
---
-   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
-   arch/arm64/boot/dts/qcom/sm8650-qrd.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
-   	'qcom,kpss-wdt' was expected
-   	'qcom,scss-timer' was expected
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
-   	'qcom,msm-timer' was expected
-   	'qcom,kpss-timer' was expected
-   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
---
-   arch/arm64/boot/dts/qcom/sm8650.dtsi:5763.27-5838.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
-   arch/arm64/boot/dts/qcom/sm8650.dtsi:5860.27-5916.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
->> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
-   arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
-   	'qcom,kpss-wdt' was expected
-   	'qcom,scss-timer' was expected
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
-   	'qcom,msm-timer' was expected
-   	'qcom,kpss-timer' was expected
-   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
---
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk-display-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
->> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8550-hdk-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
---
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
-   arch/arm64/boot/dts/qcom/sm8650-hdk-display-card-rear-camera-card.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
-   	'qcom,kpss-wdt' was expected
-   	'qcom,scss-timer' was expected
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
-   	'qcom,msm-timer' was expected
-   	'qcom,kpss-timer' was expected
-   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
---
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
-   arch/arm64/boot/dts/qcom/sm8650-hdk-display-card.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
-   	'qcom,kpss-wdt' was expected
-   	'qcom,scss-timer' was expected
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
-   	'qcom,msm-timer' was expected
-   	'qcom,kpss-timer' was expected
-   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
---
->> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: pmic@7 (qcom,pm8550): typec@2b00:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: pmic@7 (qcom,pm8550): usb-vbus-regulator@2700:compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-vbus-reg'] is too short
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm8150b-vbus-reg', 'qcom,pm4125-vbus-reg']
-   	'qcom,pm8550b-vbus-reg' is not one of ['qcom,pm6150-vbus-reg', 'qcom,pm7250b-vbus-reg', 'qcom,pmi632-vbus-reg']
-   	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/usb-vbus-regulator@2700: failed to match any schema with compatible: ['qcom,pm8550b-vbus-reg']
->> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: typec@2b00 (qcom,pm8550b-typec): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,pm8550b-typec', 'qcom,pm8150b-typec'] is too long
-   	'qcom,pm8550b-typec' is not one of ['qcom,pmi632-typec', 'qcom,pm8150b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm6150-typec', 'qcom,pm7250b-typec']
-   	'qcom,pm8550b-typec' is not one of ['qcom,pm4125-typec']
-   	'qcom,pmi632-typec' was expected
-   	from schema $id: http://devicetree.org/schemas/usb/qcom,pmic-typec.yaml
->> arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: /soc@0/spmi@c400000/pmic@7/typec@2b00: failed to match any schema with compatible: ['qcom,pm8550b-typec', 'qcom,pm8150b-typec']
-   arch/arm64/boot/dts/qcom/sm8650-hdk-rear-camera-card.dtb: watchdog@17411000 (qcom,apss-wdt-sm8650): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too long
-   	['qcom,apss-wdt-sm8650', 'qcom,kpss-wdt'] is too short
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,apss-wdt-glymur', 'qcom,apss-wdt-hawi', 'qcom,kpss-wdt-ipq4019', 'qcom,apss-wdt-ipq5018', 'qcom,apss-wdt-ipq5210', 'qcom,apss-wdt-ipq5332', 'qcom,apss-wdt-ipq5424', 'qcom,apss-wdt-ipq9574', 'qcom,apss-wdt-ipq9650', 'qcom,apss-wdt-kaanapali', 'qcom,apss-wdt-maili', 'qcom,apss-wdt-msm8226', 'qcom,apss-wdt-msm8974', 'qcom,apss-wdt-msm8994', 'qcom,apss-wdt-nord', 'qcom,apss-wdt-qcm2290', 'qcom,apss-wdt-qcs404', 'qcom,apss-wdt-qcs615', 'qcom,apss-wdt-qcs8300', 'qcom,apss-wdt-sa8255p', 'qcom,apss-wdt-sa8775p', 'qcom,apss-wdt-sc7180', 'qcom,apss-wdt-sc7280', 'qcom,apss-wdt-sc8180x', 'qcom,apss-wdt-sc8280xp', 'qcom,apss-wdt-sdm845', 'qcom,apss-wdt-sdx55', 'qcom,apss-wdt-sdx65', 'qcom,apss-wdt-shikra', 'qcom,apss-wdt-sm6115', 'qcom,apss-wdt-sm6350', 'qcom,apss-wdt-sm8150', 'qcom,apss-wdt-sm8250', 'qcom,apss-wdt-x1e80100']
-   	'qcom,kpss-wdt' was expected
-   	'qcom,scss-timer' was expected
-   	'qcom,apss-wdt-sm8650' is not one of ['qcom,kpss-wdt-apq8064', 'qcom,kpss-wdt-ipq8064', 'qcom,kpss-wdt-mdm9615', 'qcom,kpss-wdt-msm8960']
-   	'qcom,msm-timer' was expected
-   	'qcom,kpss-timer' was expected
-   	from schema $id: http://devicetree.org/schemas/watchdog/qcom-wdt.yaml
+cocci warnings: (new ones prefixed by >>)
+>> fs/pipe.c:2452:1-7: preceding lock on line 2422
+
+vim +2452 fs/pipe.c
+
+542d0bb53bd67b2 Christian Brauner           2026-12-09  2411  
+515c5046650d8f5 Luca Vizzarro               2023-02-01  2412  long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2413  {
+16aad20c70694a3 Christian Brauner           2026-12-11  2414  	struct pipe_resize rs = { .resource = -1, .admin = -1 };
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2415  	struct pipe_inode_info *pipe;
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2416  	long ret;
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2417  
+c73be61cede5882 David Howells               2020-01-14  2418  	pipe = get_pipe_info(file, false);
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2419  	if (!pipe)
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2420  		return -EBADF;
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2421  
+85f273a6a1e492a Kent Overstreet             2024-01-26 @2422  	mutex_lock(&pipe->mutex);
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2423  
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2424  	switch (cmd) {
+d37d41666408102 Michael Kerrisk (man-pages  2016-10-11  2425) 	case F_SETPIPE_SZ:
+16aad20c70694a3 Christian Brauner           2026-12-11  2426  		for (;;) {
+542d0bb53bd67b2 Christian Brauner           2026-12-09  2427  			ret = pipe_shrink_wait(pipe, arg, file->f_flags & O_NONBLOCK);
+542d0bb53bd67b2 Christian Brauner           2026-12-09  2428  			if (ret)
+16aad20c70694a3 Christian Brauner           2026-12-11  2429  				goto out;
+16aad20c70694a3 Christian Brauner           2026-12-11  2430  			ret = pipe_set_size(pipe, arg, &rs);
+16aad20c70694a3 Christian Brauner           2026-12-11  2431  			if (ret || rs.bufs)
+16aad20c70694a3 Christian Brauner           2026-12-11  2432  				break;
+16aad20c70694a3 Christian Brauner           2026-12-11  2433  			__pipe_unlock(pipe);
+16aad20c70694a3 Christian Brauner           2026-12-11  2434  			rs.bufs = pipe_alloc_ring(round_pipe_size(arg) >> PAGE_SHIFT);
+16aad20c70694a3 Christian Brauner           2026-12-11  2435  			if (!rs.bufs)
+16aad20c70694a3 Christian Brauner           2026-12-11  2436  				return -ENOMEM;
+16aad20c70694a3 Christian Brauner           2026-12-11  2437  			mutex_lock(&pipe->mutex);
+16aad20c70694a3 Christian Brauner           2026-12-11  2438  		}
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2439  		break;
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2440  	case F_GETPIPE_SZ:
+542d0bb53bd67b2 Christian Brauner           2026-12-09  2441  		ret = pipe_slots(pipe) * PAGE_SIZE;
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2442  		break;
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2443  	default:
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2444  		ret = -EINVAL;
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2445  		break;
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2446  	}
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2447  
+542d0bb53bd67b2 Christian Brauner           2026-12-09  2448  	__pipe_unlock(pipe);
+16aad20c70694a3 Christian Brauner           2026-12-11  2449  out:
+16aad20c70694a3 Christian Brauner           2026-12-11  2450  	/* The old ring, or one that wasn't needed after all. */
+16aad20c70694a3 Christian Brauner           2026-12-11  2451  	kfree(rs.bufs);
+35f3d14dbbc5844 Jens Axboe                  2010-05-20 @2452  	return ret;
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2453  }
+35f3d14dbbc5844 Jens Axboe                  2010-05-20  2454  
+
+:::::: The code at line 2452 was first introduced by commit
+:::::: 35f3d14dbbc58447c61e38a162ea10add6b31dc7 pipe: add support for shrinking and growing pipes
+
+:::::: TO: Jens Axboe <jens.axboe@oracle.com>
+:::::: CC: Jens Axboe <jens.axboe@oracle.com>
 
 -- 
 0-DAY CI Kernel Test Service
