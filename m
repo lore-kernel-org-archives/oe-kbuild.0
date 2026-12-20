@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761643;
-	b=sPLpbJf9NKoaE2i+xuuPyrjfloCffpEvVnCSz5bgQASjIBUmbhOBO8yfsLlZBkHyy20F
-	 6o1REdcFVmv38XlhyB4CsCmIZ+aakwGpcT4CoYWo327VYGQgX6dOEm9suXbaSfDFqhGV2
-	 l5WpY0xVzwhyhHqjzHTH5fb++BVxWb0gQ4q7CJx+UfnfgwWrOgkGbuP2HFRVYT+YG5cAM
-	 WnUnTcOgFzqLO5YVUK7lWSffWpdfK0xiQSTYzxlzcFEmceRfij2M1EJpwD5+9gBnU5Ppm
-	 6s8liRZ5T8sq+Y6ooseyAF/A4lIZiiHBIqRYh9LXakR2b9N94n+BAZl1tROIfCtnDmA==
+	t=1797762303;
+	b=AZZmSjr2hQ1soZ8deKSXWK1lLOxzI3BPl5JtHc5shrSQB5H+KQe9f7C4yrmPYAbU7XFV
+	 UhEpa84SmGxBNXRlXQqRJevDX1RYSxg0855tUlnC6dRKXzVidlnmOmCIMQ3LqWSYJa7F1
+	 ASEFIVjoNIrJ+G9PVMUQYgO8Ndyn0FnGP5CPYIRgBgWep3R6kei6dTUcYqzmSQa9ug7Oi
+	 TPuCqG96JzanDiTQXzDBqalr7s5gxyTAvD3HQoPqE/XqgPKmxULopdpoR0LPwJ26kfP6F
+	 pqvBHjnpZqu0r/Y4OWSwWw5PNhlF8jmQrmk+/9ubpuO/pRnACNZXGlUIF2EML5e9YBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762303;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=dBo3wUg3+UQ+MFA1UU89EPrLWzCWaiyssybXxGy83SY=;
-	b=u/8sz+IyIt6a/ZDolv0O9RDfPivN7+vZEa1xiIKDlGKfFGWrwZ2JCeS2tChvM2CHOIpd
-	 maw3gnST7KRIB2qLReiitsQhCYqbxLSKyshkjxa+4xo5GcIBbo9vj/4JgLR8iy6uKjxpJ
-	 Z00S25N2avT0M8JwpkMB779cobvmaaM4BZ+mKtA/ZQ8c44AgydfosWY73hOhZcsO2yYBU
-	 WQpJ0XY4+v1BZWwvCm3pOML5jDcXnBYNpcFyOUWyBQUJ0wBla0EplS8ZjgKcG6tsjR5PF
-	 mxqkgH+TfTWJJJrC5R8OAMIwmkXnkjEX9WUEbY0R4fIPtv8tsmcJ7VZAn76GMVdxEBQ==
+	bh=pJhjRqHKutqhTyHQmGC5nE1+P62rOrZz8EOSe4zGejo=;
+	b=hRo8ZEhWTYFS85YNnNIr1M68QSsn/JP0CzhYp+jJ7uYdXhbxU/nN+vD4Ll+5s4R2NAD0
+	 9wgDgzjfY8F6ro2XBLD3QvRAr9MbNqRI2PdYA1toG4xqD3Hk5EID+/DTtl9p4DiiQbpa4
+	 KELffOJ1qOAieXpfQ8aqRTpCmfDTpYelq03OuLeuzNDNJtacJZZy5oTJioWra94lefhLy
+	 E4y5L/bq82s2M6vPUCFa3NNQ9lR/ncDc7vJv/ZEp8V5jPA6llk+XyAfVz24YX4BFAtia0
+	 uBNoFGTWwEzec9HUAsEf4AKkSQDRZcnJOfhyDMcTZ/QYNk7gmmQ5QCU4H24YpDl66Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZlQy0+qF;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aF6X9Tf6;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF6B606A31A
-	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 10:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF6B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA468606A31A
+	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 10:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA468606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZlQy0+qF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aF6X9Tf6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797761643; x=1829297643;
+  t=1797762303; x=1829298303;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=fCO3LyCqvQGJn3LCO45B7VszpqaprJehQYp0G/2Ine0=;
-  b=ZlQy0+qFJYNVrTWosp7XJ5IkzyM8kkk+vvYAQ0SHdqXpE8RA88GZYEo4
-   rBQ3ukq6la1Ht/UkwN6M1yvlqxhSXX0iEK53N1ohXuXY4PaL2Jzx34iTv
-   a0fV2cu3t+E7VJsF+L87yRinJiB0v602W3WAUq9Vh9vr5ACJpcTc4bDbv
-   Wp/Aflqi/aoww5rK1tUQ9ymdRhdGbYo5xkknoIkAVtcW7t50kXy6qncto
-   VhpCGKHTov11THR4F2pUBOzjbhaPFnJelIqcn5JNGWs2DPfN6cvHJNuFo
-   J4VTcX6O6H+J2do36AA9QBU6zP//lZXIFiHExFrg4gh1SDEpxTPAbZbzK
-   A==;
-X-CSE-ConnectionGUID: 2Vi/KuweTJeQVylt6XLb1Q==
-X-CSE-MsgGUID: hIC3TUGWQeSl806Guu+JbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="914398"
+  bh=pJhjRqHKutqhTyHQmGC5nE1+P62rOrZz8EOSe4zGejo=;
+  b=aF6X9Tf6csRc44EHyoW9+L1L/zgYlgYq+1Xf3PpYQGO8Cx29BIxmba6B
+   Xe68g+J7wEwucPKNsUfBhNXFgFzDxzcNlsWq1wYGiGTVWsJ0LzPtErmY3
+   1eZVir6FrwCc/A1x9tGPCuXqSXoTj/B1v3sNlXtRNQnrD9BRzFgt79dCw
+   MsAPGf2RwzND2r1niHHohaoEQkSkzTuLptysuxSu/6kW+hzbQedFQZlv+
+   aFWaeLMBc/t2WrfgwxyKsWSn+9tqJD+O1Ne0Mnp+QWTX/nKWqRfee5Xyh
+   00S5e2xre+hZ9IsUQCRNezFZ0utZV+5xjGNq/I7SHPK1onjQIXNolVcLG
+   w==;
+X-CSE-ConnectionGUID: WDbok8/ySAu2afCcsnFfsA==
+X-CSE-MsgGUID: de/73LsZSvyzHiokRDoDpw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6932445"
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="914398"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:14:03 -0800
-X-CSE-ConnectionGUID: Kyzgr7XzQmWSCiFkjQIyLA==
-X-CSE-MsgGUID: bhjWSqyuSAGIpJMbtYNb1Q==
+   d="scan'208";a="6932445"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:25:02 -0800
+X-CSE-ConnectionGUID: 8g21oJafS4mMQ4do2csrug==
+X-CSE-MsgGUID: VCFN+e45RtStdN1jNGehWw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="18319207"
+   d="scan'208";a="20096478"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 20 Dec 2026 02:14:02 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 20 Dec 2026 02:25:02 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfDvT-00000000043-05oy;
-	Sun, 20 Dec 2026 10:13:59 +0000
-Date: Sun, 20 Dec 2026 11:13:34 +0100
+	id 1xfE67-0000000004R-1TsR;
+	Sun, 20 Dec 2026 10:24:59 +0000
+Date: Sun, 20 Dec 2026 11:24:02 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
 Subject: Re: [PATCH v4 3/4] drm/intel-display: introduce new kernel module
  for Intel display
-Message-ID: <20261220111238.0AD5xEbz-lkp@intel.com>
+Message-ID: <20261220111741.F3EPAtqA-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -87,7 +87,6 @@ Content-Disposition: inline
 :::::: 
 
 BCC: lkp@intel.com
-CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
 In-Reply-To: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
 References: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
@@ -110,28 +109,23 @@ patch link:    https://lore.kernel.org/r/7bdadd57b7701922b02f897e3ab57047880cf09
 patch subject: [PATCH v4 3/4] drm/intel-display: introduce new kernel module for Intel display
 :::::: branch date: 3 days ago
 :::::: commit date: 3 days ago
-config: x86_64-randconfig-2010-20261220 (https://download.01.org/0day-ci/archive/20261220/20261220111238.0AD5xEbz-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220111238.0AD5xEbz-lkp@intel.com/reproduce)
+config: powerpc-randconfig-2200-20261220 (https://download.01.org/0day-ci/archive/20261220/20261220111741.F3EPAtqA-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 11.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220111741.F3EPAtqA-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261220111238.0AD5xEbz-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261220111741.F3EPAtqA-lkp@intel.com/
 
 All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_dp_rc_buffer_size' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_connector_attach_content_protection_property' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_hdcp_update_content_protection' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_hdcp_check_ksvs_revoked' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'mipi_dsi_set_maximum_return_packet_size' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_compute_rc_parameters' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'mipi_dsi_dcs_nop' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'mipi_dsi_create_packet' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'mipi_dsi_packet_format_is_long' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'mipi_dsi_dcs_read' undefined!
-WARNING: modpost: suppressed 11 unresolved symbol warnings because there were too many)
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'cfb_copyarea' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'fb_io_read' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'cfb_imageblit' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'fb_io_write' undefined!
+>> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'cfb_fillrect' undefined!
 
 -- 
 0-DAY CI Kernel Test Service
