@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797764765;
-	b=Sc1hL2QMI49Jr2X8CWnk+DLD2Foexe95hMiKBu4ITxxYZReoc1H2bzfhYcNPlohn6yZ5
-	 +oZ4HAgy1hpaX5NWlZguGJfRP6OCBXJW0Mv5E3eRN0+rjh81Cur/hL67Due/N0kgO9Rq4
-	 otwNgQFhHlbmG+0x8b927uY9HIWkz4xJpDMolM+y04uHG43uhl/cy/G6ryUA14Bo0d9PH
-	 y381YJ/WURg2cFxYIZw72F5SXXjUCMCA9pANGj1R2b2YqAoQ8cS1UhyP+E/+rBI5SvxAr
-	 I2TFMjJApYBbG+zPWnAEGWFs8/do+xNJV5rz+ZQ9O3Ke/krbwFzBWQOt3+W8VDm2cvw==
+	t=1797765368;
+	b=ksBrzNZduIgo/d/a4koo+BY0ut+DU0xaetilDBGlM5D5WLnwDq5MX88vGCe+uWniwuri
+	 xWvaVNjgJP+sd0uRqdoj5oP3nr1RfKrjtTKMtrCZ29kQA24LC88pt+Snh27QAl56gdKMv
+	 TCW27uxyvqHwdc2F+10W2XpssTyOk07sPsOpgIoGUrEVk4grrNQj1qOrsaZZJuyhOWfJA
+	 8qlpnWusZMA6Xb7nY3LXwv63ITASLVpRHiKxTVVvPHOUOFvFNYfyDiBOCDNKECpHZN5uR
+	 NE/BgyXWTii/mfdNYwFB39eyyiIU8fDFvkgxEU/FZRx+SOdyUzgMtjLTTkg+3skja7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797764765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797765368;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=ETmc3J5oLQuNaNvyGdBHYls+GzKdIVQmgXW0GMRMQuA=;
-	b=rcDdc2VOSkizYKrmMFFIo5VFduYtBxoBRHE5yjv5Iw3zszBzm4RGUsLkF8ER/hbRfBYz
-	 v4O1ToV3ejKBzJ6r5fXqiMw3sPGFYBtIiZLQ6ozJkLuykYvz3RVe2Lw3wCASVK6JNv2K5
-	 GS43hpvz14CeUv8rmOmL7Vvs69MZU2P+yoZkFM/DfoJsiZ7wG5EvfBJcpLmxP2VHBtX9p
-	 W7h8G2vnkz9a2xpepe0N284jCgN3At+Lt8HxqEMo0sMo40RFY2jdnFYdsT+oRjKmscOVm
-	 3brUKLRpYzZdPzWlh2Fu7kmK6m8YIWZH4Bzz34NfBkKQ+frh4MP0bYUzHg24wQ8SywA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=eGnyUmSyWVCzDfxleaxh80/4qQ7XK5yOfoWA9j4//Ng=;
+	b=hrij0FKAWLJZB01WZ/PKcY4JaGwuWta4+FdrXMLWPsxo96Gi2vltUE+O4MWRBnOHw2Un
+	 c74cMWhwoDxHURVh6rstqd7xEO7S20Vl6sMrPdhN26D5bHZhH1kNWAleJinUYCXH3exfE
+	 UEgoITE6/IJzwYU7ZnFpqHKWrpduooR2QVCI3PAz/q1RF3mh8csNzvypm0B4HantsTEA2
+	 q47qAWYg1HFTEPKaxEfn65ofb5voW3eNqjr2TbL+jGRHV2m9jU6XEtz9P+TyKAQiwNJDp
+	 2FV7QkELpTSnwxNL8PbPIEbR+6op9BQ4AKtNdJHMjDFuYNj6iFAQHJo3COwlR0muTzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QUh1Dq00;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IzfukqIh;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697EE606A32F
-	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 11:06:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 697EE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB4B606A31A
+	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 11:16:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB4B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QUh1Dq00
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IzfukqIh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797764766; x=1829300766;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=ETmc3J5oLQuNaNvyGdBHYls+GzKdIVQmgXW0GMRMQuA=;
-  b=QUh1Dq00vgnE63GiQiQwJqh908U+4ezyMiUCYbdNfeWMSXdA+SibgGf8
-   JZPB5/A7yPUClbgCpBCrar1Aec/NNOLKlXOfdTRs9igpQiJ6jQctYJ1Rv
-   UpekOPGCMpoR3yvtjqWQeO9f/0TdLNlMaEA96QqSH9bpyiFweO2eG0CAZ
-   WiqteaJYxbm6mRoXOCCWNRS1jfItj7TPvJMrXbfDdo5hFYPgnIIqpsaJC
-   zj1RlQwq9+saX7JdVlmZyic/7/g451H1H/9Lbn4XYyV5WLn9aOJxoogbR
-   I9gfuhuJMbL43FY406xf84EQMiYdZm2NKbmNEzu29GiqQ8Nv3p6cwCLx/
-   A==;
-X-CSE-ConnectionGUID: F0whOnzqRLCE82gP4MhyzA==
-X-CSE-MsgGUID: mVyOfvIRT2CSOGF2aaKzQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6786590"
+  t=1797765367; x=1829301367;
+  h=date:from:to:cc:subject:message-id;
+  bh=eGnyUmSyWVCzDfxleaxh80/4qQ7XK5yOfoWA9j4//Ng=;
+  b=IzfukqIhO05npWFQRP2vkAj1Ysjg/jOqnslnTN/iBNhJyfck1Z5vRIbc
+   j+4/wM8NA+0wK+Ljh93DuB79NZW7pburZkTvAQx7Rem3qSNtiYbU6TWOU
+   DYJRs1feZEItymQSaEzHmQKyea7HZCJldaKaB+ryz9eA+UnFg93kBEqWE
+   PaFxhxxAiug1JXR1gTbzS+Km5U+szHW9EkIO2jodFTrD1+4ZdcdDFYksf
+   mFQnknxSalezW5N/kFer3/vrcGv8VJgX8b8ukVy4R9lrCaUgBZOjmUzIs
+   2ZITbrbniETSeGFEp45aNW5nW6qtaxXpBBRR3WmQaPFxdwJF9LyCi8nKA
+   g==;
+X-CSE-ConnectionGUID: AwZ1NdbURz6yySbz5JAWOw==
+X-CSE-MsgGUID: wze6dLPETP+8SPUY6O1B1A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6893157"
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="6786590"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:06:05 -0800
-X-CSE-ConnectionGUID: EA2VBg47TpaHkXTv32Dwhw==
-X-CSE-MsgGUID: hsR+GiN8SRGzVCuxXN+4aw==
+   d="scan'208";a="6893157"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:16:06 -0800
+X-CSE-ConnectionGUID: GNLUJwHSRt2wkWeX/YTVHw==
+X-CSE-MsgGUID: o/Ii+m5+TvCo04EJVteJvg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="18340588"
+   d="scan'208";a="18330636"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 20 Dec 2026 03:06:04 -0800
+  by orviesa008.jf.intel.com with ESMTP; 20 Dec 2026 03:16:05 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfEjq-00000000050-12SK;
-	Sun, 20 Dec 2026 11:06:02 +0000
-Date: Sun, 20 Dec 2026 12:05:03 +0100
+	id 1xfEtX-00000000059-0K66;
+	Sun, 20 Dec 2026 11:16:03 +0000
+Date: Sun, 20 Dec 2026 12:15:35 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH v4 3/4] drm/intel-display: introduce new kernel module
- for Intel display
-Message-ID: <20261220120414.d540awOi-lkp@intel.com>
+Subject: error: unknown target CPU 'la32rv1.0'
+Message-ID: <20261220120702.OwCBCHxV-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -78,59 +78,54 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
 :::::: 
 :::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "only suspicious fbc files changed"
 :::::: 
 
 BCC: lkp@intel.com
-CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
-References: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
-TO: Jani Nikula <jani.nikula@intel.com>
-TO: intel-gfx@lists.freedesktop.org
-TO: intel-xe@lists.freedesktop.org
-CC: dri-devel@lists.freedesktop.org
-CC: jani.nikula@intel.com
-CC: jeevan.b@intel.com
+CC: linux-kernel@vger.kernel.org
+TO: Huacai Chen <chenhuacai@loongson.cn>
 
-Hi Jani,
+Hi Huacai,
 
-kernel test robot noticed the following build errors:
+FYI, the error/warning still remains.
 
-[auto build test ERROR on 8edd09dce60210eccc19c11e1842f281183027a3]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Jani-Nikula/drm-xe-display-remove-xe-display-kunit-tests/20261217-193613
-base:   8edd09dce60210eccc19c11e1842f281183027a3
-patch link:    https://lore.kernel.org/r/7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula%40intel.com
-patch subject: [PATCH v4 3/4] drm/intel-display: introduce new kernel module for Intel display
-:::::: branch date: 3 days ago
-:::::: commit date: 3 days ago
-config: riscv-defconfig (https://download.01.org/0day-ci/archive/20261220/20261220120414.d540awOi-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220120414.d540awOi-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   1e61db4fe7c354e8414e0ea90424301678ab0d41
+commit: 5643c6b2c8308b206cb01cbfd0e6ac80f9f1bc9a LoongArch: Specify -m32/-m64 explicitly for 32BIT/64BIT
+date:   8 months ago
+:::::: branch date: 9 hours ago
+:::::: commit date: 8 months ago
+config: loongarch-randconfig-r2106-20261220 (https://download.01.org/0day-ci/archive/20261220/20261220120702.OwCBCHxV-lkp@intel.com/config)
+compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220120702.OwCBCHxV-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 5643c6b2c830 ("LoongArch: Specify -m32/-m64 explicitly for 32BIT/64BIT")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261220120414.d540awOi-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261220120702.OwCBCHxV-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_dp_rc_buffer_size' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_connector_attach_content_protection_property' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_hdcp_update_content_protection' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_hdcp_check_ksvs_revoked' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_compute_rc_parameters' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_set_rc_buf_thresh' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_setup_rc_params' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_pps_payload_pack' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_dp_pps_header_init' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_dump_config' undefined!
+>> error: unknown target CPU 'la32rv1.0'
+   note: valid target CPU values are: loongarch64, la464, la664
+>> error: unknown target CPU 'la32rv1.0'
+   note: valid target CPU values are: loongarch64, la464, la664
+>> error: unknown target CPU 'la32rv1.0'
+   note: valid target CPU values are: loongarch64, la464, la664
+   make[3]: *** [scripts/Makefile.build:184: scripts/mod/devicetable-offsets.s] Error 1 shuffle=3774361796
+   make[3]: *** [scripts/Makefile.build:289: scripts/mod/empty.o] Error 1 shuffle=3774361796
+   make[3]: Target 'scripts/mod/' not remade because of errors.
+   make[2]: *** [Makefile:1372: prepare0] Error 2 shuffle=3774361796
+   make[2]: Target 'prepare' not remade because of errors.
+   make[1]: *** [Makefile:248: __sub-make] Error 2 shuffle=3774361796
+   make[1]: Target 'prepare' not remade because of errors.
+   make: *** [Makefile:248: __sub-make] Error 2 shuffle=3774361796
+   make: Target 'prepare' not remade because of errors.
 
 -- 
 0-DAY CI Kernel Test Service
