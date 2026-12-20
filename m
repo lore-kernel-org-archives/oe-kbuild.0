@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797787885;
-	b=V+iFOWKsRlacrRgQDTw9H76M00XHu90JWeqNi6sgP/uDKWUnv/oZjWdD38B7T/1zJm1o
-	 OZ3jTSTC1/v6DugNPmbyzcR4OrqQk5/kwlHKwJrZVj9sIR2dn8KnWrEghEwXIo0FxE4F0
-	 t1W6DuxXkn1KJjqQI1U/it8/Ryzpemh4BB6gPRuKH8eDmWMUgTpzyEhpQ3vpRZwzwXInU
-	 vJVuUWRjrm8lD1zCfPw5a7WzWd0qrOdPlHIfCpZREkmNE/7yzBZiunmiC6qnExP5negY9
-	 CgJ950DuxTqpRIGlfobgEgqxXjP5PH2nKLsRDZzUBGX1DBSHJZ/5Jm1pM1Hwl0JyyMQ==
+	b=w0kkmYT5h+x9aUOtm81SR8/q15ChJCAkTBdyvhBfZ7nP5eHe7m9zPSeuC+fIpt7CtcJk
+	 GSYRkMeQPGCFBmIYZL3SRUkoZQ87cYh1fHtpL8Ij88+i9aWUJ15yLDOf24seGUl+skl+O
+	 fNFkXBkoiRJlGbEvuqwY/eZfXEcCadottdGor4gKqB6lfQpgGbb6+OslGGAc5tlrLP8yV
+	 8RB6wSenzio80Myd2hyjvtmPeQjb76LLHZIGiRF6OkfaDszwD6ftOOXoDCjq2LWsxB0HR
+	 IcrPs/7mP9ezz4UYFtwlLR2Sdjyc6l4dKiMUKm2ctHl2Nn44huriOGDZI0r8D5SAxyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797787885;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=xkcygUCAEuWzR1zfq8C+7nmoOKdNcMWMbUCzD0GfHAE=;
-	b=YYhnBDd19WW+9MfbkfJZzw1j5BMqDPGCdl1nwvt7eoRP57Zb6vUclj7Sz8+c3gHFTW1X
-	 +8CGxH0U0mVX3c3cFWJMHxbpDRteihpBMeEdzdhPJ+WqgEqxuYjbtrH2hsgkcCh/a8ie6
-	 el64GwxYUEpvMtor8+7LF6UJesvoBa7p9Tp/+X6Vy/Zcil3SltgWDFmWIOOY+tc6NxZ7g
-	 Cnf1sYi2vZ6CvSaMRAug8MiKOPLH9VUXzqHfLufNczg+TRCjRG+XimG3nZJJhKzrrvzU2
-	 GRuyOep6ARqiNYeBII5KWnLx5oGwy84Vwl7Q3mCIMAbannBx22tw1ZPZYDo2/4piUWw==
+	bh=pca2/UYFLK7RCX7xeXORjVyLSp7sSdee4ORq9FcmDlk=;
+	b=ljXmUwCvQkfnyUybEnQN5q+7OmTE3yAHQFb9yF8t/NnuhAwHW3NnKLF6JJ21jijEa08o
+	 ngnMyQ1G9N8pguplsELoQktBBqT5f8kqGRd0rw5/1oNnJ811Ccjr+LVG9rUHTJ29oaHMg
+	 yZgx9J0JIWNLk5fKxqHbOtvnN7G/FzZS8NTMHjV6mqgiyblpBrQzvusyuxAecCXFbP1nA
+	 xIOwnagwFpOaZaSMyXjFXsOX42NXTQWfZEMwrdd5Ta1pjGGAbjt0Q4mbReQFOrDxgjWQz
+	 NPhotNo54wZ3M2oPjTA3ZEcB18TQC+XLSbVMsvmi5QPfFr3iDgldNbx1F/pcMD759XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TRQkEOl9;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jNBwdSDx;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBAA4606A31A
-	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 17:31:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBAA4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B024D606A32F
+	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 17:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B024D606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TRQkEOl9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jNBwdSDx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797787884; x=1829323884;
+  t=1797787885; x=1829323885;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=YyPcE6GUFoR+Jp2hQDgo7Wc2p4i1sl2OvhFIo8ayioM=;
-  b=TRQkEOl9F6j3sKbvLrEd1FICnhokilgfYfB8tadQ29ujB1SNTmV/098l
-   X3rtccVrhJA6oiqwI7kzYPlsCLn0+pJsERpP7BGKVBe1wo6kw2LqBRly7
-   eS9DsC1p7XUAZdByTwz6XeNq6/lakWtAvYXIIC0PivjIeXxxFAFE+6+PK
-   RVWDDZCG1Ff/zhvAbSA1epKlxIc1kr7Trp4c0nUn5b3x8DBhcAWSOo1D7
-   eEAVLrlyaDK9TItzDzL7gAPVjN4fw5T8jbCqi1sBHsDMh2Oj7bdwJtrGW
-   79tpAXgCDsOjQ4Z0MBHW8aV0wDNEtbpQ4XYQxUO99ofm0W/RfNi+CYWA/
+  bh=pca2/UYFLK7RCX7xeXORjVyLSp7sSdee4ORq9FcmDlk=;
+  b=jNBwdSDxRcnxqh4h0SiNk4prVrjqFL4KG1IzIcDDxvV+ToSDavOMQ4yy
+   HPvsSHvl4tX2ZiXmE4+wQv7cz7xUqwqkl+qMerSwwnJ8cGcjNeQBbJjm8
+   LESmTzRC9zCU51uS9l82EZWwp5ko7MSm9zWL12DWyjLOI5lv6QOH916ab
+   vHdbeB+6GXQsN2b3lYBGyqm6BhRx8ch2PtluBTx1yNCkgnGoojTVGvBab
+   HI9EftPyiEK97zzqgqyHSB0ii31cfQkjEQ9NjPfSSiKpPONi8jYSC/S1u
+   ihy2hB6DM2NVWgeABwERQwSlPNYb8mqOv3AUoRSywtWxJ28ZHDDtwAVmB
    Q==;
-X-CSE-ConnectionGUID: tk7kK5w3ScyhIlHtw1l5cg==
-X-CSE-MsgGUID: UweYwJu2R0CNnADbGpeJ/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="205950"
+X-CSE-ConnectionGUID: SXj25PzXSxOv55Dd2gNvIg==
+X-CSE-MsgGUID: arvvyQbCSRO0Mxs7JGgxAg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6888509"
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="205950"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 09:31:23 -0800
-X-CSE-ConnectionGUID: b/+kf8VuTtSOOm9vsgITjg==
-X-CSE-MsgGUID: mndBiXS6Tqqa+p0MSUE7FQ==
+   d="scan'208";a="6888509"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 09:31:25 -0800
+X-CSE-ConnectionGUID: ZcUWP4q8QZOdT13R5/YwfA==
+X-CSE-MsgGUID: ZPl/H87DQ1epZuSz74Ub4w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18753673"
+   d="scan'208";a="20170228"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 20 Dec 2026 09:31:22 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 20 Dec 2026 09:31:23 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfKki-0000000009T-29Zp;
-	Sun, 20 Dec 2026 17:31:20 +0000
-Date: Sun, 20 Dec 2026 18:31:14 +0100
+	id 1xfKkj-0000000009W-08AQ;
+	Sun, 20 Dec 2026 17:31:21 +0000
+Date: Sun, 20 Dec 2026 18:31:16 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: Re: [PATCH v4 3/4] drm/intel-display: introduce new kernel module
- for Intel display
-Message-ID: <20261220182031.fuBZqRmr-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: Re: [PATCH v5 14/51] ceph: don't wait for I_NEW inodes in readdir
+ prepopulation
+Message-ID: <20261220182601.LmDHs9ak-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -82,56 +82,108 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-:::::: 
-:::::: Manual check reason: "too many reports for this commit"
-:::::: 
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
-References: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
-TO: Jani Nikula <jani.nikula@intel.com>
-TO: intel-gfx@lists.freedesktop.org
-TO: intel-xe@lists.freedesktop.org
-CC: dri-devel@lists.freedesktop.org
-CC: jani.nikula@intel.com
-CC: jeevan.b@intel.com
+In-Reply-To: <20261218122526.3429257-15-max.kellermann@ionos.com>
+References: <20261218122526.3429257-15-max.kellermann@ionos.com>
+TO: Max Kellermann <max.kellermann@ionos.com>
+TO: idryomov@gmail.com
+TO: amarkuze@redhat.com
+TO: xiubo.li@clyso.com
+TO: ceph-devel@vger.kernel.org
+TO: linux-kernel@vger.kernel.org
+CC: Max Kellermann <max.kellermann@ionos.com>
+CC: stable@vger.kernel.org
 
-Hi Jani,
+Hi Max,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on 8edd09dce60210eccc19c11e1842f281183027a3]
+[auto build test WARNING on ceph-client/testing]
+[cannot apply to ceph-client/for-linus linus/master v7.4-rc7 next-20261218]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jani-Nikula/drm-xe-display-remove-xe-display-kunit-tests/20261217-193613
-base:   8edd09dce60210eccc19c11e1842f281183027a3
-patch link:    https://lore.kernel.org/r/7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula%40intel.com
-patch subject: [PATCH v4 3/4] drm/intel-display: introduce new kernel module for Intel display
-:::::: branch date: 3 days ago
-:::::: commit date: 3 days ago
-config: x86_64-randconfig-r2309-20261220 (https://download.01.org/0day-ci/archive/20261220/20261220182031.fuBZqRmr-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220182031.fuBZqRmr-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Max-Kellermann/ceph-assert-mdsc-mutex-in-__verify_registered_session/20261218-132435
+base:   https://github.com/ceph/ceph-client.git testing
+patch link:    https://lore.kernel.org/r/20261218122526.3429257-15-max.kellermann%40ionos.com
+patch subject: [PATCH v5 14/51] ceph: don't wait for I_NEW inodes in readdir prepopulation
+:::::: branch date: 2 days ago
+:::::: commit date: 2 days ago
+config: powerpc64-randconfig-2200-20261220 (https://download.01.org/0day-ci/archive/20261220/20261220182601.LmDHs9ak-lkp@intel.com/config)
+compiler: powerpc64-linux-gcc (GCC) 10.5.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261220182031.fuBZqRmr-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261220182601.LmDHs9ak-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+New smatch warnings:
+fs/ceph/inode.c:2133 readdir_prepopulate_inodes_only() warn: 'in' is an error pointer or valid
+fs/ceph/inode.c:2342 ceph_readdir_prepopulate() warn: 'in' is an error pointer or valid
 
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_downstream_max_dotclock' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_mst_topology_mgr_set_mst' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_remove_payload_part2' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_channel_eq_ok' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_downstream_debug' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_hdmi_avi_infoframe_colorimetry' undefined!
-ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_mst_connector_late_register' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_remove_payload_part1' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_scdc_get_scrambling_status' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_scdc_read' undefined!
-WARNING: modpost: suppressed 155 unresolved symbol warnings because there were too many)
+Old smatch warnings:
+fs/ceph/inode.c:1867 ceph_fill_trace() error: we previously assumed 'rinfo->targeti.in' could be null (see line 1784)
+fs/ceph/inode.c:1956 ceph_fill_trace() error: we previously assumed 'rinfo->diri.in' could be null (see line 1781)
+fs/ceph/inode.c:2029 ceph_fill_trace() warn: variable dereferenced before check 'in' (see line 1929)
+
+vim +/in +2133 fs/ceph/inode.c
+
+355da1eb7a1f91 Sage Weil      2009-10-06  2111  
+355da1eb7a1f91 Sage Weil      2009-10-06  2112  /*
+355da1eb7a1f91 Sage Weil      2009-10-06  2113   * Prepopulate our cache with readdir results, leases, etc.
+355da1eb7a1f91 Sage Weil      2009-10-06  2114   */
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2115  static int readdir_prepopulate_inodes_only(struct ceph_mds_request *req,
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2116  					   struct ceph_mds_session *session)
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2117  {
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2118  	struct ceph_mds_reply_info_parsed *rinfo = &req->r_reply_info;
+38d46409c4639a Xiubo Li       2023-06-12  2119  	struct ceph_client *cl = session->s_mdsc->fsc->client;
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2120  	int i, err = 0;
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2121  
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2122  	for (i = 0; i < rinfo->dir_nr; i++) {
+2a5beea3f1b654 Yan, Zheng     2016-04-28  2123  		struct ceph_mds_reply_dir_entry *rde = rinfo->dir_entries + i;
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2124  		struct ceph_vino vino;
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2125  		struct inode *in;
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2126  		int rc;
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2127  
+2a5beea3f1b654 Yan, Zheng     2016-04-28  2128  		vino.ino = le64_to_cpu(rde->inode.in->ino);
+2a5beea3f1b654 Yan, Zheng     2016-04-28  2129  		vino.snap = le64_to_cpu(rde->inode.in->snapid);
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2130  
+6dfae1d699d57e Max Kellermann 2026-12-18  2131  		in = ceph_get_inode_nowait(req->r_dentry->d_sb, vino);
+6dfae1d699d57e Max Kellermann 2026-12-18  2132  		/* being instantiated or freed elsewhere */
+6dfae1d699d57e Max Kellermann 2026-12-18 @2133  		if (!in)
+6dfae1d699d57e Max Kellermann 2026-12-18  2134  			continue;
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2135  		if (IS_ERR(in)) {
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2136  			err = PTR_ERR(in);
+11add64882a23c Alex Markuze   2026-11-22  2137  			doutc(cl, "badness got %d\n", err);
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2138  			continue;
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2139  		}
+966c716018de1c Jeff Layton    2019-12-05  2140  		rc = ceph_fill_inode(in, NULL, &rde->inode, NULL, session,
+57c219948245cb Jeff Layton    2019-12-04  2141  				     -1, &req->r_caps_reservation);
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2142  		if (rc < 0) {
+38d46409c4639a Xiubo Li       2023-06-12  2143  			pr_err_client(cl, "inode badness on %p got %d\n", in,
+38d46409c4639a Xiubo Li       2023-06-12  2144  				      rc);
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2145  			err = rc;
+fa49168ea091b5 Mateusz Guzik  2025-10-09  2146  			if (inode_state_read_once(in) & I_NEW) {
+893e456b2c0bae Jeff Layton    2019-12-11  2147  				ihold(in);
+299f2cfb0384e5 Max Kellermann 2026-12-18  2148  				iget_failed(in);
+893e456b2c0bae Jeff Layton    2019-12-11  2149  			}
+fa49168ea091b5 Mateusz Guzik  2025-10-09  2150  		} else if (inode_state_read_once(in) & I_NEW) {
+893e456b2c0bae Jeff Layton    2019-12-11  2151  			unlock_new_inode(in);
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2152  		}
+893e456b2c0bae Jeff Layton    2019-12-11  2153  
+23c2c76ead541b Jeff Layton    2021-06-04  2154  		iput(in);
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2155  	}
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2156  
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2157  	return err;
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2158  }
+79f9f99ad1e3e1 Sage Weil      2013-01-29  2159  
 
 -- 
 0-DAY CI Kernel Test Service
