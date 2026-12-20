@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797804399;
-	b=MrMgamF6LKa9r0zZs8mDjYKqAcnxNslX+94OPHLY13Yboq+VfrMX6kEi4Kz4W7mqByWP
-	 y9A+facBdd3GQYw3a5srrtHrdlwSXGb/O79oeGW70r2CsQkiJO4d9gtJXrQcV07n2/9cd
-	 +Q29D5ZzCfwy3jpLNRDKDApNVJGbVd3r2nvg91Ntmzg/ASglCE+TcTwH7cfZv1W9eBi8r
-	 +YOwwdusVP1a52dOpJE7lxhhMdQHvE/4+7GHDVJLGi5aqFEDnbX8rgFM16HJwJ0ECWKH7
-	 gsfAQz+bWR89x0OrSSwPozcHM2/+D19nUB2yffsucaZSUkFelAc1Dvrj18DYP51dbNw==
+	t=1797805600;
+	b=pVx/r8Owe+4vB/YXhYG9/wXl+W6xGOHr1zt7s49ieEdyQ8KPRK6msUGuvpQoDA9Pdtg7
+	 p8cznXm4n1Gg8iMb5KT5MC4L5ACbPdq0WJbXKqKB2p13rIGBNPgO4yX6tR+9gDkuJY9Z7
+	 lD51AKf3Lh3uAJhKhthqDXX5/tPK1nvOf+6TxcCYApqpCn3o3Bdl1VLSPk0pjKFjimb1b
+	 NAmWX4IxbFC6upe26TlvfQuP1BOSsSer1m81mOwjallOx4Hlx4gGd6I2KbtNF5GfWESki
+	 ntVahmGFwNr5JMnnf3VnYoJdFLt1ACIZBEbMhCMLIi1v/XCPuErA1FC/IX1V0c/No4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797804399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797805600;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=cR+NL2TZ3QY3QpvCn9XQ13BUOS2du7e3Trx26ew26Wk=;
-	b=jPfi7KoQ0wK0H7q7JHO8DD4w28FXHDdzHGOcnoRcTnnciByuhJHvNnhL3YDWRGvHIX91
-	 Enh3h4vC4Qvmnq97BWYJc3R6Li3eKWOpoRfk0a9OZohk211kNIAXkOjMzteSgbq0YyeeE
-	 Shtn6Flzt8J6MFiaJ04ovAOp9+KisArdO1gWfT3qxCA4WGr+YnRrubOwpLyGYaXglSGTM
-	 NS7TVHw7TBIfZXXkMlg+hvPo8ZGS+2uLzhwAR757iRcaDMOpu6iHvhGMk+EpU+pThPCjq
-	 2mteKxF6+02OAxyzAMHlX9JMEd7qDtHeQ2Z9z5BAeNJwHNJfPclkCXl7gR7QreT9n6g==
+	bh=sUXzMiKSilGXtXa9tXYFWxu0wIjxczUeriC1KUVQN3o=;
+	b=EkKZVwpkxRvtc1nXYvR+fa0X/jOhzwfpdWrbyMeVA4SD4Rv+I1hOTattWaSKiL7QI2AE
+	 kL2MIceHKn9D0OykLotgbHoGrDxpn+q5BKIMZ5LSEp/+/mAzdxhqo6P308VnyMPrHuH8I
+	 t6RSyQDQz31qJ76jC8tFEMnoNX43TpJITGz3TfZCqwBvM412PnKbzA6qmq2RRNCk0mWGK
+	 9dKJBW9/wbZMBLeYfaauhGnvfWsasTWaksPcVpoXgUq8lFm+4Mc/P9mZGzuOu54CM5MoF
+	 Bgrqg6P1XMCKHH53aR6hyc+fLhps+WVjGX9gjrZq13/7X0TIvVRn94p9O8ecX7h1d1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jb2UGGDk;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AZ3+fKLT;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D6A606A31A
-	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 22:06:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D6A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290D8606A31A
+	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 22:26:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 290D8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jb2UGGDk
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AZ3+fKLT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797804398; x=1829340398;
+  t=1797805598; x=1829341598;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=cR+NL2TZ3QY3QpvCn9XQ13BUOS2du7e3Trx26ew26Wk=;
-  b=Jb2UGGDk/VT9PbWa4Ty+xAJHV59B56gFueNQjCALfVObPjuOBUqFQ9Ii
-   Wtls3n4bhIzpFJdakNCOx7hlAbx3cdN6P+TVJ36fWzePJ86ZBA7pfLC1p
-   SGPrbmBwBCK6TKrADGkIrUQFRJ/Wm6pA2rW446eLfacHLRNhXBxCe6vkM
-   160uVxWDSEBMpRCfCu8lgOc021QKY6ktJMtJ2aluOpQ/Up6UthkIr6Ntp
-   dVcAQ4z/RwCmObzcPSf5OO7+bSQWKeRA2YwXIXgn3dsQXI6L1FM1v/IK0
-   BOD23gIY8kuUhoTvTBXcowcFu3DnMRUBoLhEx3D1yKQW73snR3d71dIY7
-   A==;
-X-CSE-ConnectionGUID: Gu8OoGStQPaWCvY0e7oXzw==
-X-CSE-MsgGUID: gd4Vnxh0SZ2no1p0IwHG7g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6805280"
+  bh=sUXzMiKSilGXtXa9tXYFWxu0wIjxczUeriC1KUVQN3o=;
+  b=AZ3+fKLTUj9q9bW29zDgnWMpxqEKvDCAQyl5a7Tisa1330mhQzDeKNlb
+   xaCcm3+5ZOsGrrqR6PvjXzDbpkzVhc0R+8hUK60wFiyKXcDO1Ij5s2fo5
+   qHErX6y+Cl815s7L52+9cMAdOlIGGHdranjKZSRYpyQl3Slv3AXRkppVP
+   0HyQx+WkBKWdHv39OGW9IFNg2asn8JQSg+lsJvwidZYM+I5YlIUhUkQj7
+   cMquuT9YGGwC1PilAeBrUi1lwvm7eLgDWipu4dC7r2/H0O4X7KcxPMSR2
+   lnqHO7DFN44RGijQqyG+lliXWM8B3EWQ9UfiG4ZLFzgqml+Li/nQxjAtu
+   w==;
+X-CSE-ConnectionGUID: o2tSvvxGRzmnGUvA+EHOfg==
+X-CSE-MsgGUID: g+32OlE+ROGyxP9TNQ4Q4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6896487"
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6805280"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 14:06:38 -0800
-X-CSE-ConnectionGUID: Ha7RwuGsSFe0XxypI8LpzA==
-X-CSE-MsgGUID: TPMYxOdwTG+uA0jD5Q0vMQ==
+   d="scan'208";a="6896487"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 14:26:38 -0800
+X-CSE-ConnectionGUID: 6rlusrTEQo6XlllbQnf/qA==
+X-CSE-MsgGUID: F2bvdZbuSva2dhOWb/bxSw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="20205394"
+   d="scan'208";a="18445978"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 20 Dec 2026 14:06:36 -0800
+  by orviesa006.jf.intel.com with ESMTP; 20 Dec 2026 14:26:37 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfP34-000000000D9-0ZZO;
-	Sun, 20 Dec 2026 22:06:34 +0000
-Date: Sun, 20 Dec 2026 23:05:43 +0100
+	id 1xfPMQ-000000000DX-261q;
+	Sun, 20 Dec 2026 22:26:34 +0000
+Date: Sun, 20 Dec 2026 23:26:15 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH 1/2] arm64: dts: renesas: r9a09g056: Add IVC and ISP nodes
-Message-ID: <20261220225756.Yz6dWbfM-lkp@intel.com>
+Subject: Re: [PATCH v2 3/3] arm64: dts: rockchip: Add YourLand CodeBook
+Message-ID: <20261220231828.U5XV8hZC-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -87,70 +87,57 @@ Content-Disposition: inline
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261216195910.3028043-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261216195910.3028043-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
-TO: Prabhakar <prabhakar.csengg@gmail.com>
-TO: Geert Uytterhoeven <geert+renesas@glider.be>
-TO: Magnus Damm <magnus.damm@gmail.com>
+In-Reply-To: <20261217165244.2284702-4-weihong.guan@gmail.com>
+References: <20261217165244.2284702-4-weihong.guan@gmail.com>
+TO: Weihong Guan <weihong.guan@gmail.com>
+TO: Heiko Stuebner <heiko@sntech.de>
 TO: Rob Herring <robh@kernel.org>
 TO: Krzysztof Kozlowski <krzk@kernel.org>
 TO: Conor Dooley <conor+dt@kernel.org>
-CC: linux-renesas-soc@vger.kernel.org
+CC: Zhang Yinkui <yinkui.zhang@nanocode.cn>
 CC: devicetree@vger.kernel.org
-CC: Prabhakar <prabhakar.csengg+renesas@gmail.com>
-CC: Biju Das <biju.das.jz@bp.renesas.com>
-CC: Fabrizio Castro <fabrizio.castro.jz@renesas.com>
-CC: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+CC: linux-arm-kernel@lists.infradead.org
+CC: linux-rockchip@lists.infradead.org
+CC: linux-kernel@vger.kernel.org
+CC: Weihong Guan <weihong.guan@gmail.com>
 
-Hi Prabhakar,
+Hi Weihong,
 
 kernel test robot noticed the following build warnings:
 
-[auto build test WARNING on linux-review/Prabhakar/dt-bindings-media-renesas-r9a09g057-ivc-Add-RZ-V2N-support/20261216-194727]
+[auto build test WARNING on b26739a0015c6bf48c488be6965c86b4ae0e95b9]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Prabhakar/arm64-dts-renesas-r9a09g056-Add-IVC-and-ISP-nodes/20261216-195909
-base:   https://github.com/intel-lab-lkp/linux Prabhakar/dt-bindings-media-renesas-r9a09g057-ivc-Add-RZ-V2N-support/20261216-194727
-patch link:    https://lore.kernel.org/r/20261216195910.3028043-2-prabhakar.mahadev-lad.rj%40bp.renesas.com
-patch subject: [PATCH 1/2] arm64: dts: renesas: r9a09g056: Add IVC and ISP nodes
-:::::: branch date: 4 days ago
-:::::: commit date: 4 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261220/20261220225756.Yz6dWbfM-lkp@intel.com/config)
+url:    https://github.com/intel-lab-lkp/linux/commits/Weihong-Guan/dt-bindings-vendor-prefixes-Add-Gedu-Information-Technology/20261217-165242
+base:   b26739a0015c6bf48c488be6965c86b4ae0e95b9
+patch link:    https://lore.kernel.org/r/20261217165244.2284702-4-weihong.guan%40gmail.com
+patch subject: [PATCH v2 3/3] arm64: dts: rockchip: Add YourLand CodeBook
+:::::: branch date: 3 days ago
+:::::: commit date: 3 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261220/20261220231828.U5XV8hZC-lkp@intel.com/config)
 compiler: aarch64-linux-gcc (GCC) 16.2.0
 dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220225756.Yz6dWbfM-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220231828.U5XV8hZC-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261220225756.Yz6dWbfM-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261220231828.U5XV8hZC-lkp@intel.com/
 
 dtcheck warnings: (new ones prefixed by >>)
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk.dtb: isp-input@16040000 (renesas,r9a09g056-ivc): 'interrupt-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/media/renesas,r9a09g057-ivc.yaml
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk.dtb: isp-input@16040000 (renesas,r9a09g056-ivc): interrupts: [[0, 861, 1], [0, 860, 1], [0, 864, 4]] is too long
-   	from schema $id: http://devicetree.org/schemas/media/renesas,r9a09g057-ivc.yaml
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk.dtb: isp@16080000 (arm,mali-c55): 'interrupt-names', 'power-domains' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/media/arm,mali-c55.yaml
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk.dtb: isp@16080000 (arm,mali-c55): interrupts: [[0, 859, 4], [0, 865, 1], [0, 866, 1]] is too long
-   	from schema $id: http://devicetree.org/schemas/media/arm,mali-c55.yaml
---
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk-cn15-emmc.dtb: isp-input@16040000 (renesas,r9a09g056-ivc): 'interrupt-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/media/renesas,r9a09g057-ivc.yaml
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk-cn15-emmc.dtb: isp-input@16040000 (renesas,r9a09g056-ivc): interrupts: [[0, 861, 1], [0, 860, 1], [0, 864, 4]] is too long
-   	from schema $id: http://devicetree.org/schemas/media/renesas,r9a09g057-ivc.yaml
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk-cn15-emmc.dtb: isp@16080000 (arm,mali-c55): 'interrupt-names', 'power-domains' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/media/arm,mali-c55.yaml
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk-cn15-emmc.dtb: isp@16080000 (arm,mali-c55): interrupts: [[0, 859, 4], [0, 865, 1], [0, 866, 1]] is too long
-   	from schema $id: http://devicetree.org/schemas/media/arm,mali-c55.yaml
---
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk-cn15-sd.dtb: isp-input@16040000 (renesas,r9a09g056-ivc): 'interrupt-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/media/renesas,r9a09g057-ivc.yaml
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk-cn15-sd.dtb: isp-input@16040000 (renesas,r9a09g056-ivc): interrupts: [[0, 861, 1], [0, 860, 1], [0, 864, 4]] is too long
-   	from schema $id: http://devicetree.org/schemas/media/renesas,r9a09g057-ivc.yaml
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk-cn15-sd.dtb: isp@16080000 (arm,mali-c55): 'interrupt-names', 'power-domains' do not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/media/arm,mali-c55.yaml
->> arch/arm64/boot/dts/renesas/r9a09g056n48-rzv2n-evk-cn15-sd.dtb: isp@16080000 (arm,mali-c55): interrupts: [[0, 859, 4], [0, 865, 1], [0, 866, 1]] is too long
-   	from schema $id: http://devicetree.org/schemas/media/arm,mali-c55.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+   arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: bluetooth (brcm,bcm43752-bt): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['brcm,bcm43752-bt', 'brcm,bcm4329-bt'] is too long
+   	'brcm,bcm43752-bt' is not one of ['infineon,cyw43439-bt']
+   	'brcm,bcm43752-bt' is not one of ['brcm,bcm20702a1', 'brcm,bcm4329-bt', 'brcm,bcm4330-bt', 'brcm,bcm4334-bt', 'brcm,bcm43430a0-bt', 'brcm,bcm43430a1-bt', 'brcm,bcm43438-bt', 'brcm,bcm4345c5', 'brcm,bcm43540-bt', 'brcm,bcm4335a0', 'brcm,bcm4349-bt', 'brcm,bcm4384-bt', 'cypress,cyw4373a0-bt', 'infineon,cyw55572-bt']
+   	from schema $id: http://devicetree.org/schemas/net/bluetooth/brcm,bluetooth.yaml
+   arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: /serial@feb40000/bluetooth: failed to match any schema with compatible: ['brcm,bcm43752-bt', 'brcm,bcm4329-bt']
 
 -- 
 0-DAY CI Kernel Test Service
