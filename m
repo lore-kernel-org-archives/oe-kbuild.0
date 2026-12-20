@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797732773;
-	b=JbF3mz7RPnHfWYI3CrbDdtesPVtY/d1S9WoceKAp+1yyJtUsUpzyDYRoZ6q5H1nyHEet
-	 EQro9JLgmfyBfE7mykvoHVn9JLdBWdPlMt56cUTupBcOmcgP01juEcPkMlvEXwhJGN5wR
-	 9+HxCllPAuD+7ZV3namlAxCSt08+WS2E9oyTSbLlFeZg5EOgTHsq4/izzUTc2IGfV6f58
-	 FzPcU5pEvdVKdZWY9wswkUJtkchhEVL/JkBne4qtKmwqIlvBrvsesqtN/CAlsmefYQUkh
-	 5VYTLJ1HxkcHE5HMa5LI9T7bcNRV8rY/yo4Sryw1RmkJkcdoPj4y8sk6RywXgHmhUNA==
+	t=1797734974;
+	b=ApCfXv+QYB5lBNGwovp1qiqW2PDryjgWy1R4TO7xXqmMgsfpIQbSTi0QdcJgKyNYhi4T
+	 ++jWZ5yNvLffFPJqfz7bbFN1vk8LMIlCDuvhrJzm1Vyy3LAgNlVAXsci0h1JBPHM+n3Nf
+	 IzhSIkxTvk0WCvaTjLTUnv7+2xOcSO6X4PaPI75qTpgaxLauvfOypjhJduSpdE/xObSgu
+	 UIv1uLk4pvWBcy5wx0+K6XEzJGkJ/rM52+E/S4I7Mpa/1JnQHjHuvJP/tvz2ql+erRDv0
+	 ZwGIAqhZqZugYqrTb3gnMKUIVUrhKVWvdJ0e8W6liPvbPXAAUr4SBCRRl3eoNhdo4GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797732773;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=4xmVnjlPULsIMvHWF8g1YoxwG0gJ4T95YHvAvEGndPo=;
-	b=baEoUxgjFdvOvxf/wzFn/to5ledVadE3XrPHzV7ZLeK4rcx+mXLIlg2NJCgg3BMgNNKD
-	 BDGKmLhbV1CTHl9oHbAxiTZZe+59iKLKqIjU2+vomBO1BGih55hJ07BBEQEkfs0pWp4Th
-	 NHBCXZhAx5o7xc0aw/BNiZtz2OnPeDsGd0qX2/vAS/YrS7RK7Js37n9sDRNDcNhVmI8YP
-	 Ipg4cKAkKZ1gDNFnV/AAYbxwEyxLq97ZSTjQwteKCn+/enG+NOgV0Nxt/BqYKoG5T5YHq
-	 A5AdrkuWN7YGnbCs7EY1r10ovoiaGtc+dMC1H8C45nACFDLCL1AaRMvtgkBd/J+srPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734974;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DAnXOQAfZHfXlRhJl/I8FW7Z3FQ7Rm9U9gmqP+m8/Eg=;
+	b=eGW/74z7msGYMRPtmoZkNZI2ZNezK/0OMSujuml/wYNfjazWskeNc8MhXQsfkmxbQTET
+	 M9P4B6KJyRa0vLAPa/exQUQZKx2Nl5hvlzX2ChAqQC2l80J+9zS6l4nL9PLOmlZaQi1aI
+	 Ra/L6F2R4TKoasc5GBPNX3HwzF5TCksjruft634HgHCO9SNrs4mOTOn15bsty0lCnGDI6
+	 sJZ2/2Bni3yNmG8bhSGrQ8opFw5R0Yfh2PqOljHZfBNvbbUFq77AW03j6UxlqLX0NZipp
+	 zRN0l1LtjV/cZvVzVD/nGc/nEdxw6BEAcpvH/Bi/DtNA7CNO97HaCYg6KzE5578HGIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vgtojyn0;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RTHX//KY";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBBC606A32F
-	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 02:12:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CBBC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5505606A325;
+	Sun, 20 Dec 2026 02:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vgtojyn0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797732772; x=1829268772;
-  h=date:from:to:cc:subject:message-id;
-  bh=4xmVnjlPULsIMvHWF8g1YoxwG0gJ4T95YHvAvEGndPo=;
-  b=Vgtojyn0pIo8bCgxFJNMOMW8A8aiUYpaSl+kMFAZG1Chuop6jXwGHt9k
-   UUrUu51lXW3GQoTgfZZWMNcaiAXodYGBm8x7eXggZ2BcyD5fdyx/ZrKoe
-   ps2UWS6FccIbhCdTHf8vknkW6bCVpKa+gtS4Y4VgAvjlelFMfCUpoDCB9
-   nbIUFi52BxG4IC2VKkLDkEGTaqlJ9FamMBrW/iFLnVSVTcGER8WIwzcCZ
-   C1gOrxO7Jlh2eKLizLEo7SA9FXIKLVDYy9mkqU76FZFJvxqDTr8J9GkUr
-   z0pID9bUxYtaSsPuKTxHLxYw9R43gBWkgZoEI6SQVzpK2IplHaIQE+RR3
-   g==;
-X-CSE-ConnectionGUID: VkCz5lKcQhKuOmbJxDdOKw==
-X-CSE-MsgGUID: AxyZF1gqRkaeoK4cjR2nmA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6832658"
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="6832658"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 18:12:51 -0800
-X-CSE-ConnectionGUID: T1NpN+X+TO2SZqnTZgzVJg==
-X-CSE-MsgGUID: 1UuZc07vQP2FcxwqOb7j9w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="9912227"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 19 Dec 2026 18:12:50 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xf6Pn-000000005AX-2SeE;
-	Sun, 20 Dec 2026 02:12:47 +0000
-Date: Sun, 20 Dec 2026 03:12:10 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [cel:nfsd-testing 189/304]
- fs/nfsd/tests/nfsd_state_kunit.c:386:8-11: ERROR: reference preceded by free
- on line 383
-Message-ID: <20261220031030.joFCuDPN-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTHX//KY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336EA1F000D9;
+	Sun, 20 Dec 2026 02:49:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797734974;
+	bh=DAnXOQAfZHfXlRhJl/I8FW7Z3FQ7Rm9U9gmqP+m8/Eg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RTHX//KYH42trdMug+Cau2HXfccRsDyrT8w8Dx3soF0ZlJQSCu0ojeRtGA1BMoubG
+	 9pG6KbNcJ2oACFF/BUMkXyHYDcGKv6UuZ7UIlU1PY2GK5GJvMxDoLC7BO+imue+x+v
+	 hCWcWOs7rSHzkcYN7Gjq/FwTcqidFOlDjQD1IplvHe5jmYqZCuX0lFN52un6eSqQjr
+	 pSKhh0UB/hknmB+klX4nBp74grtqiWo66HARfh8cUVFKZ4QZa0F8PtsjwQ8LOkS0fB
+	 fTzCcSBJC6DWqyYuptoFP74CWd0f1TR1512Jr6oXKvwAxux3BPzTzAuJJkOcgayybt
+	 QUjjsdOxAjChQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: error27@gmail.com
+Cc: oe-kbuild@lists.linux.dev, Weiming Shi <bestswngs@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, lkp@intel.com, oe-kbuild-all@lists.linux.dev, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>
+Subject: Re: [PATCH v7] ftrace: Finish removing subops after a hash update failure
+Date: Sun, 20 Dec 2026 11:49:30 +0900
+Message-ID: <undine-1797734970406550390-fa6add58ab5f5707@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261219154204.BLuWZhdD-lkp@intel.com>
+References: <20261219154204.BLuWZhdD-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -80,62 +57,35 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-TO: Chuck Lever <cel@kernel.org>
+Hi Dan,
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/cel/linux nfsd-testing
-head:   9eeac3cd2d0fb992dad333f5d4d1fc683c807ef1
-commit: 7dd08e3594f83fbb421459707436eb63412ba4e7 [189/304] NFSD: Add KUnit tests for the random identifier generators
-:::::: branch date: 8 hours ago
-:::::: commit date: 6 days ago
-config: x86_64-randconfig-2105-20261220 (https://download.01.org/0day-ci/archive/20261220/20261220031030.joFCuDPN-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+On Sat, 19 Dec 2026 18:06:18 +0300
+Dan Carpenter <error27@gmail.com> wrote:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261220031030.joFCuDPN-lkp@intel.com/
+> smatch warnings:
+> kernel/trace/fprobe.c:1031 register_fprobe_ips() error: we previously assumed 'fp' could be null (see line 1021)
+>
+> vim +/fp +1031 kernel/trace/fprobe.c
+>
+> 944240317711bc Weiming Shi               2026-12-18  1020  	/* fprobe_graph_wait_cleanup() may release fprobe_mutex. */
+> 944240317711bc Weiming Shi               2026-12-18 @1021  	if (fp && !fprobe_is_ftrace(fp) && !fprobe_registered(fp))
+>
+> I don't think "fp" can be NULL.  Delete this check.
 
-cocci warnings: (new ones prefixed by >>)
->> fs/nfsd/tests/nfsd_state_kunit.c:386:8-11: ERROR: reference preceded by free on line 383
+Thanks for the report. Hmm, this seems like a false positive: fprobe_init()
+checks `if (!fp || !addrs || num <= 0) return -EINVAL;` (and
+fprobe_registered() does not dereference `fp`), so line 1031 is unreachable
+when `fp` is NULL and the patch is safe as-is.
 
-vim +386 fs/nfsd/tests/nfsd_state_kunit.c
+That said, moving the `!fp` check up front in register_fprobe_ips() would
+make a nice cleanup to silence smatch, which we can do separately if needed.
 
-7dd08e3594f83f Chuck Lever 2026-11-10  358  
-7dd08e3594f83f Chuck Lever 2026-11-10  359  static struct nfs4_cpntf_state *nfsd_cp_test_entry(struct kunit *test,
-7dd08e3594f83f Chuck Lever 2026-11-10  360  						   struct nfsd_net *nn,
-7dd08e3594f83f Chuck Lever 2026-11-10  361  						   struct list_head *parent,
-7dd08e3594f83f Chuck Lever 2026-11-10  362  						   const clientid_t *owner,
-7dd08e3594f83f Chuck Lever 2026-11-10  363  						   u32 key, u32 word)
-7dd08e3594f83f Chuck Lever 2026-11-10  364  {
-7dd08e3594f83f Chuck Lever 2026-11-10  365  	struct nfs4_cpntf_state *cps;
-7dd08e3594f83f Chuck Lever 2026-11-10  366  	u32 k = key;
-7dd08e3594f83f Chuck Lever 2026-11-10  367  	int ret;
-7dd08e3594f83f Chuck Lever 2026-11-10  368  
-7dd08e3594f83f Chuck Lever 2026-11-10  369  	/* Not kunit_kzalloc(): a successful revoke frees the entry. */
-7dd08e3594f83f Chuck Lever 2026-11-10  370  	cps = kzalloc_obj(*cps);
-7dd08e3594f83f Chuck Lever 2026-11-10  371  	KUNIT_ASSERT_NOT_NULL(test, cps);
-7dd08e3594f83f Chuck Lever 2026-11-10  372  	cps->cp_p_clid = *owner;
-7dd08e3594f83f Chuck Lever 2026-11-10  373  	cps->cp_stateid.cs_stid.si_opaque.so_clid.cl_boot = (u32)nn->boot_time;
-7dd08e3594f83f Chuck Lever 2026-11-10  374  	cps->cp_stateid.cs_stid.si_opaque.so_clid.cl_id = word;
-7dd08e3594f83f Chuck Lever 2026-11-10  375  	cps->cp_stateid.cs_stid.si_opaque.so_id = key;
-7dd08e3594f83f Chuck Lever 2026-11-10  376  	cps->cp_stateid.cs_type = NFS4_COPYNOTIFY_STID;
-7dd08e3594f83f Chuck Lever 2026-11-10  377  	refcount_set(&cps->cp_stateid.cs_count, 1);
-7dd08e3594f83f Chuck Lever 2026-11-10  378  	list_add(&cps->cp_list, parent);
-7dd08e3594f83f Chuck Lever 2026-11-10  379  	ret = idr_alloc_u32(&nn->s2s_cp_stateids, &cps->cp_stateid, &k, k,
-7dd08e3594f83f Chuck Lever 2026-11-10  380  			    GFP_KERNEL);
-7dd08e3594f83f Chuck Lever 2026-11-10  381  	if (ret) {
-7dd08e3594f83f Chuck Lever 2026-11-10  382  		list_del(&cps->cp_list);
-7dd08e3594f83f Chuck Lever 2026-11-10 @383  		kfree(cps);
-7dd08e3594f83f Chuck Lever 2026-11-10  384  	}
-7dd08e3594f83f Chuck Lever 2026-11-10  385  	KUNIT_ASSERT_EQ(test, 0, ret);
-7dd08e3594f83f Chuck Lever 2026-11-10 @386  	return cps;
-7dd08e3594f83f Chuck Lever 2026-11-10  387  }
-7dd08e3594f83f Chuck Lever 2026-11-10  388  
+Thank you,
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
