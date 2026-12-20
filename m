@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762303;
-	b=AZZmSjr2hQ1soZ8deKSXWK1lLOxzI3BPl5JtHc5shrSQB5H+KQe9f7C4yrmPYAbU7XFV
-	 UhEpa84SmGxBNXRlXQqRJevDX1RYSxg0855tUlnC6dRKXzVidlnmOmCIMQ3LqWSYJa7F1
-	 ASEFIVjoNIrJ+G9PVMUQYgO8Ndyn0FnGP5CPYIRgBgWep3R6kei6dTUcYqzmSQa9ug7Oi
-	 TPuCqG96JzanDiTQXzDBqalr7s5gxyTAvD3HQoPqE/XqgPKmxULopdpoR0LPwJ26kfP6F
-	 pqvBHjnpZqu0r/Y4OWSwWw5PNhlF8jmQrmk+/9ubpuO/pRnACNZXGlUIF2EML5e9YBw==
+	t=1797764765;
+	b=s1CYxZVn3hoJJO7qmc4oMPdtTguy5LYwEc+YO6tvsbnXkiSMAwhDgGCIU9bzsyQw6p6r
+	 uelNJfMeXkVULKLbiWQew+GKvh9zCkuza4MPFR/MkgYuAb1mbT7f8bluJ9Xy/QpkAcNvs
+	 USqI8Dh4tmcI73mVNfwoo+MX5y5xDYdGBmLifYXZm6FUldC00mkD1d6twUhrEWgzuC3fd
+	 00FuNM6C6+eL/DMBf1uRPvQhYIEExfGHNHzANNItlcSXtsPpWvRN+PFK32Hm2vyrnCdrc
+	 AEFfiropo+5A6wfMemoAyJ4y/dUQIzcIKtLUoeVpLo4fSmSJzI1iZAZ4WNDjWXh9qWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764765;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=pJhjRqHKutqhTyHQmGC5nE1+P62rOrZz8EOSe4zGejo=;
-	b=hRo8ZEhWTYFS85YNnNIr1M68QSsn/JP0CzhYp+jJ7uYdXhbxU/nN+vD4Ll+5s4R2NAD0
-	 9wgDgzjfY8F6ro2XBLD3QvRAr9MbNqRI2PdYA1toG4xqD3Hk5EID+/DTtl9p4DiiQbpa4
-	 KELffOJ1qOAieXpfQ8aqRTpCmfDTpYelq03OuLeuzNDNJtacJZZy5oTJioWra94lefhLy
-	 E4y5L/bq82s2M6vPUCFa3NNQ9lR/ncDc7vJv/ZEp8V5jPA6llk+XyAfVz24YX4BFAtia0
-	 uBNoFGTWwEzec9HUAsEf4AKkSQDRZcnJOfhyDMcTZ/QYNk7gmmQ5QCU4H24YpDl66Hg==
+	bh=lQO6aqVBsUMiKOJNy9DVrU0dHt9W8NpKEJnchQGZRXw=;
+	b=CnzJ8E0FzfZFL6vl3oB/LpERrHIlp/vXCd3EvtIDOb9gN1mM4mr1C4ptT7tFx7p73J8e
+	 D4wHzkbN4dSn1+g9azOYr/Bt+02DGAJpKlnLPj5mFRKF3wEYwQyJho7VPc7hnxlknO41I
+	 Qm/7ybT/8ZzakbRLnFHBOdDW9Gu4pkM8PZb3Iq5qrnQZNNGitopkeSCjaRpsR4aQve09B
+	 FTTIIoQNrVAkxJPT9yDfBWtJA+Lha/W7ADcI52gQukRSckNDq6GpF5aKvwPFruP4ntVOP
+	 ngxJjcXgWpwU+yfGINrLei2f90tG2hfn49QXDnDhF+uCvIxfjsjY/IMMthMO4yPkMJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aF6X9Tf6;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e+xneMr8;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA468606A31A
-	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 10:25:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA468606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7874606A31A
+	for <oe-kbuild@lists.linux.dev>; Sun, 20 Dec 2026 11:06:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7874606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aF6X9Tf6
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e+xneMr8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797762303; x=1829298303;
+  t=1797764765; x=1829300765;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=pJhjRqHKutqhTyHQmGC5nE1+P62rOrZz8EOSe4zGejo=;
-  b=aF6X9Tf6csRc44EHyoW9+L1L/zgYlgYq+1Xf3PpYQGO8Cx29BIxmba6B
-   Xe68g+J7wEwucPKNsUfBhNXFgFzDxzcNlsWq1wYGiGTVWsJ0LzPtErmY3
-   1eZVir6FrwCc/A1x9tGPCuXqSXoTj/B1v3sNlXtRNQnrD9BRzFgt79dCw
-   MsAPGf2RwzND2r1niHHohaoEQkSkzTuLptysuxSu/6kW+hzbQedFQZlv+
-   aFWaeLMBc/t2WrfgwxyKsWSn+9tqJD+O1Ne0Mnp+QWTX/nKWqRfee5Xyh
-   00S5e2xre+hZ9IsUQCRNezFZ0utZV+5xjGNq/I7SHPK1onjQIXNolVcLG
-   w==;
-X-CSE-ConnectionGUID: WDbok8/ySAu2afCcsnFfsA==
-X-CSE-MsgGUID: de/73LsZSvyzHiokRDoDpw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6932445"
+  bh=lQO6aqVBsUMiKOJNy9DVrU0dHt9W8NpKEJnchQGZRXw=;
+  b=e+xneMr829qwbcVuTsEmXmW70DY1ClkT1xa4HJunoi4r7mxhUgLZEGLR
+   W6FBN2dCf4bYEhSEz80zLyj8KKkqL8i0TDipgk1aBIfhJlTDjwFcBRNpb
+   M/+wtkI+fXlXfvC//oD9iPS4wc+Vz/cz1uvU//A11/sdtwuZ7sisWlP7T
+   ZOXlC7+vIMnzYibDgojh15D7bbOiiztgWO9r+V4THFoBf4r3UvOqXJMlp
+   HGD9Y9c6G93rApBVZ463WrszlRpCrMrvQA4s1zbz1WuRSfAQn3bt51soq
+   wKEi/YwcXA56+xEUsjThxj8YpwsKX5exN1zfV/f3P2siu2P+aR6A9RizV
+   A==;
+X-CSE-ConnectionGUID: z9vjutEHR92+hmW5RLNsBw==
+X-CSE-MsgGUID: wwjR7odeShWt6OXA9ulnzQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6786586"
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="6932445"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:25:02 -0800
-X-CSE-ConnectionGUID: 8g21oJafS4mMQ4do2csrug==
-X-CSE-MsgGUID: VCFN+e45RtStdN1jNGehWw==
+   d="scan'208";a="6786586"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:06:04 -0800
+X-CSE-ConnectionGUID: pI7/g5+UT9ePNw5+FkQR8g==
+X-CSE-MsgGUID: DQ3C0PZcTRqunpv7PM4F6Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="20096478"
+   d="scan'208";a="18340579"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 20 Dec 2026 02:25:02 -0800
+  by orviesa003.jf.intel.com with ESMTP; 20 Dec 2026 03:06:03 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfE67-0000000004R-1TsR;
-	Sun, 20 Dec 2026 10:24:59 +0000
-Date: Sun, 20 Dec 2026 11:24:02 +0100
+	id 1xfEjo-0000000004x-4Abg;
+	Sun, 20 Dec 2026 11:06:00 +0000
+Date: Sun, 20 Dec 2026 12:05:01 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH v4 3/4] drm/intel-display: introduce new kernel module
- for Intel display
-Message-ID: <20261220111741.F3EPAtqA-lkp@intel.com>
+Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
+Message-ID: <20261220120116.A4z5pYfI-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -83,49 +82,61 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
-References: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
-TO: Jani Nikula <jani.nikula@intel.com>
-TO: intel-gfx@lists.freedesktop.org
-TO: intel-xe@lists.freedesktop.org
-CC: dri-devel@lists.freedesktop.org
-CC: jani.nikula@intel.com
-CC: jeevan.b@intel.com
+In-Reply-To: <20261216135757.2179563-5-weihong.guan@gmail.com>
+References: <20261216135757.2179563-5-weihong.guan@gmail.com>
+TO: Weihong Guan <weihong.guan@gmail.com>
+TO: Heiko Stuebner <heiko@sntech.de>
+TO: Rob Herring <robh@kernel.org>
+TO: Krzysztof Kozlowski <krzk@kernel.org>
+TO: Conor Dooley <conor+dt@kernel.org>
+CC: Marcel Holtmann <marcel@holtmann.org>
+CC: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+CC: Linus Walleij <linusw@kernel.org>
+CC: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
+CC: Zhang Yinkui <yinkui.zhang@nanocode.cn>
+CC: devicetree@vger.kernel.org
+CC: linux-arm-kernel@lists.infradead.org
+CC: linux-rockchip@lists.infradead.org
+CC: linux-bluetooth@vger.kernel.org
+CC: linux-kernel@vger.kernel.org
+CC: Weihong Guan <weihong.guan@gmail.com>
 
-Hi Jani,
+Hi Weihong,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on 8edd09dce60210eccc19c11e1842f281183027a3]
+[auto build test WARNING on b26739a0015c6bf48c488be6965c86b4ae0e95b9]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jani-Nikula/drm-xe-display-remove-xe-display-kunit-tests/20261217-193613
-base:   8edd09dce60210eccc19c11e1842f281183027a3
-patch link:    https://lore.kernel.org/r/7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula%40intel.com
-patch subject: [PATCH v4 3/4] drm/intel-display: introduce new kernel module for Intel display
-:::::: branch date: 3 days ago
-:::::: commit date: 3 days ago
-config: powerpc-randconfig-2200-20261220 (https://download.01.org/0day-ci/archive/20261220/20261220111741.F3EPAtqA-lkp@intel.com/config)
-compiler: powerpc-linux-gcc (GCC) 11.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220111741.F3EPAtqA-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Weihong-Guan/dt-bindings-vendor-prefixes-Add-YourLand/20261216-135754
+base:   b26739a0015c6bf48c488be6965c86b4ae0e95b9
+patch link:    https://lore.kernel.org/r/20261216135757.2179563-5-weihong.guan%40gmail.com
+patch subject: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
+:::::: branch date: 4 days ago
+:::::: commit date: 4 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261220/20261220120116.A4z5pYfI-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220120116.A4z5pYfI-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261220111741.F3EPAtqA-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261220120116.A4z5pYfI-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
-
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'cfb_copyarea' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'fb_io_read' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'cfb_imageblit' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'fb_io_write' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'cfb_fillrect' undefined!
+dtcheck warnings: (new ones prefixed by >>)
+>> arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+>> arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+   	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
 
 -- 
 0-DAY CI Kernel Test Service
