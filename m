@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797888453;
-	b=UTe+Q+znDdLQA3F4qXpUAAaIUbO3oXWL3R6Imk9/VoAH83ZMHOuqPY9VuXfPpOq3kZ5N
-	 8qk+nr0QDxs1R/hKtWdDprXzzcF9PKawEwW3Y3+GmeSOBD+BswSBb4VnJJQWeyy7wyGU8
-	 Dy2LGQMdfEu0IU6+M/b9IeHEu6ZwdLV1AR2FPfc4wcAvqPnzhV+0c2L5sYf8+URtLRlnM
-	 t+2Vskm/rJ9RqOZXhDaH5RDJitFfF+G2XfppvMb9WhAsn4lT0WPAWwcpA07GVKrEkDSck
-	 W6PRuwOOk+/suqAeCwHIOCRO8sS2L4tg4y0bZeMao3E5Zt4PfogN6Yrd5yzMidBEWjA==
+	t=1797892118;
+	b=rxybDtCmW/nGWiDphzeCahBIquRySkhoUyE7nH4bwn5Df77OJ+h982FGAj2mi1hSQvqH
+	 i6PH0Md2CzplYS7xbBZEPknXKJ09f8Do9sib/20IeeLMoQq1NcV0aJUEZaJneD2Qfb5j/
+	 ZulrM/1mgs5Z76UnOJV6iW2R7q2pdQ8ctJbrDPgU5U/e0pK3Au/kObocORxojKed4oDH8
+	 Fz4c3rcaLPpmxc6y463uL/LvboIdTaKGERwYdywQ6ISfmG1TURPCL2EHWADDx7JXZKP+d
+	 wgaJdjq1e/uANQ+6s3f7N2foW2Z9gmHySYaAUCLyaf9jfivMxQWEDI5eQ8URo4f4mwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892118;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=7eXZjJstYTynt6NRTE+kITxMGwUAvUYQQ+aFEuyRdqE=;
-	b=Vhj1VCfqp9AGPtJnh5AamAeBT13ngM+L/oejOZmrqpYGYgdghdnEl2XBeSYdyFUZrLdq
-	 /bYyJ5NGFlFpYit/h1yoKqVWm8/cVI0Eu1vLi87GQ0tgjuQA4kzmKo5WV+jAeTAdpxDyX
-	 2hRX6FY8zyVVYjRAAeAlKgC4nvu6QfInM2HTwz0CfnsTzmF65jynF1fKsu4PX125Llzyc
-	 kWOvp6r5HUyJ8O6WFju3BOHvZUXP9DoCzjJOkDYozs1SCL9eGW8yg9UJUNnFXJ74GEBX5
-	 lhbMYGEQpO7US4B5k7HlILZvKoONig0iz3XBAQjNIW/nAq+dZrO0qUPbL5Q7QOLKxNA==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=bBD+0Zxxx9TUKLwD7uV1h23NDte9ETGgcsGdF+9NUec=;
+	b=mGOpP1PD8HpFGg4MtwltUyyOmpiyu+n9dcOhz5FGuS+yTjuKbBmf2ytl9Knoj09OLnfn
+	 MDeuThE4OuObsdAjkUv5uXTLHb5Pea57JZS9QOU5JglOxeseL56uXbGG6XVeTd9wuoIpv
+	 xi+LJ3ZJwO+V+1LXx+b2tGC8dzMawbwvv5wxermQ0ZaoPklXzCFN6ZUxsI92aFs99hGVs
+	 9JA55WYkIqwdITRk4nv0amVTcl6NFKFUO1IhoVnujMbAxys7bGzxofgGFAw1YqsO1Yv4y
+	 CdHl9OjvjE1ounAHKNz2BvTAFfmownxX6RRqkpr6d9USnYjHMEK/ru9ub7G98fzOCBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cDyBQo26;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mMcH4SAM;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EDF606A31A
-	for <oe-kbuild@lists.linux.dev>; Mon, 21 Dec 2026 21:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98EDF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8432B606A31A
+	for <oe-kbuild@lists.linux.dev>; Mon, 21 Dec 2026 22:28:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8432B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cDyBQo26
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mMcH4SAM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797888452; x=1829424452;
-  h=date:from:to:cc:subject:message-id;
-  bh=7eXZjJstYTynt6NRTE+kITxMGwUAvUYQQ+aFEuyRdqE=;
-  b=cDyBQo26996OsGMctW0MshF+iybM0VCRRVq6KefeKPiUY9XxwigTKFWd
-   //E9j0tGUyL0rMcF3eeZ7LN9wJITgiVC2GukPfbO+uli2DQIES8sS8PEn
-   c1yxmVhSXCJQDC0FwAHBDZBpBbgFeA5HiGnnB0MRLuh78FxuAfvd2BCYf
-   y1QU0PzqBE40KfoIUbd0gJgMiLrjOyOpIWrfBStTlNIsJ4lxVcFngRbH4
-   AjbXHsEQOdNXyo3os4FPxP3APJ9lPhpKNbosdeEOjiQKe24KdvmpS2oZp
-   2fWkppueiDF9i9DfiG10oyEWeLUrfzSu3ZCKg+6gW0QjeS7pNvMmq5Sj7
-   w==;
-X-CSE-ConnectionGUID: 2BLeFhaTQRa8u+vRlO9UmQ==
-X-CSE-MsgGUID: 3nZgpZwyRz+l2JfYy1GzSg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6922613"
+  t=1797892116; x=1829428116;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=bBD+0Zxxx9TUKLwD7uV1h23NDte9ETGgcsGdF+9NUec=;
+  b=mMcH4SAMBNHGZPeD9IL36mN3Ew21jmlf74HXrZYyJXI3RODSCWtJfh2w
+   EMC0ZasvxKSZdB1g8kn9h/BlHEwUDEY+UIGSlG5TkOb/VHINRXmHKCvSE
+   d8fGAF9iG0ruDRfObKrkRs1+CVJGSNckgI0yI930zH6eXfO/XQqw06YFi
+   mR/LFqGxX9qHIuODbwCt2PPiENv76zD/6WWYkAXb1p2/BPxD1F6nGRk4H
+   JEFILrcKzbvVu7NiLWfcFTddyfNNk63P9lQMf3x32MYezrx3AiczPyfyg
+   06Gw7nivDIsz7mW+Sg6YFY0XbYi152ETPROwCijk9N9pBXQi/Zh4M67iv
+   Q==;
+X-CSE-ConnectionGUID: ostHycDnRzu8GcsV5KvgXA==
+X-CSE-MsgGUID: S3a9CoCmSb64W+qUYvCDbw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7008655"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6922613"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 13:27:32 -0800
-X-CSE-ConnectionGUID: KtRwf8xjRHWknmvFhyhWRw==
-X-CSE-MsgGUID: PYEOpFH0Q3aQMB9Db4pqEg==
+   d="scan'208";a="7008655"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 14:28:36 -0800
+X-CSE-ConnectionGUID: KF1WyhlXTeaku6Sw/9HrJA==
+X-CSE-MsgGUID: RWyNKSOOQEKqs5/dMEV39w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18759646"
+   d="scan'208";a="18761704"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 21 Dec 2026 13:27:31 -0800
+  by orviesa008.jf.intel.com with ESMTP; 21 Dec 2026 14:28:35 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfkun-000000000Vr-0i1o;
-	Mon, 21 Dec 2026 21:27:29 +0000
-Date: Mon, 21 Dec 2026 22:27:04 +0100
+	id 1xflrs-000000000WZ-3I23;
+	Mon, 21 Dec 2026 22:28:32 +0000
+Date: Mon, 21 Dec 2026 23:28:06 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [geert-renesas-devel:renesas-dts-for-v7.6 35/35]
- arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dtb: i3c@100e0000
- (renesas,r9a08g046-i3c): interrupt-names: ['ierr', 'terr', 'abort', 'resp',
- 'cmd', 'ibi', 'rx', 'tx', 'rcv', 'st', 'sp', 'tend', 'nack', 'al', 'tmo',
- 'wu'] is too short
-Message-ID: <20261221222129.cV4V7ayV-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig
+ as part of "make all"
+Message-ID: <20261221232448.BnFrfGFm-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -82,66 +80,83 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "too many reports for this commit"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-renesas-soc@vger.kernel.org
-TO: Diogo Ivo <diogo.ivo.sx@renesas.com>
-CC: Geert Uytterhoeven <geert+renesas@glider.be>
-CC: Wolfram Sang <wsa-dev@sang-engineering.com>
+In-Reply-To: <20261220024640.1480089-10-sashal@kernel.org>
+References: <20261220024640.1480089-10-sashal@kernel.org>
+TO: Sasha Levin <sashal@kernel.org>
+TO: Nathan Chancellor <nathan@kernel.org>
+TO: Nicolas Schier <nsc@kernel.org>
+TO: linux-kbuild@vger.kernel.org
+CC: Sasha Levin <sashal@kernel.org>
+CC: Shuah Khan <skhan@linuxfoundation.org>
+CC: linux-kselftest@vger.kernel.org
+CC: Peter Zijlstra <peterz@infradead.org>
+CC: Ingo Molnar <mingo@redhat.com>
+CC: Arnaldo Carvalho de Melo <acme@kernel.org>
+CC: Namhyung Kim <namhyung@kernel.org>
+CC: Mark Rutland <mark.rutland@arm.com>
+CC: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+CC: Jiri Olsa <jolsa@kernel.org>
+CC: Ian Rogers <irogers@google.com>
+CC: Adrian Hunter <adrian.hunter@intel.com>
+CC: James Clark <james.clark@linaro.org>
+CC: linux-perf-users@vger.kernel.org
+CC: "Thomas Weiﬂschuh" <linux@weissschuh.net>
+CC: Andrew Morton <akpm@linux-foundation.org>
+CC: Linux Memory Management List <linux-mm@kvack.org>
+CC: Thorsten Leemhuis <linux@leemhuis.info>
+CC: linux-kernel@vger.kernel.org
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git renesas-dts-for-v7.6
-head:   aaa42fd0ac57d49dc468bebc41b5db30fad3b20c
-commit: aaa42fd0ac57d49dc468bebc41b5db30fad3b20c [35/35] arm64: dts: renesas: r9a08g046: Add I3C support
-:::::: branch date: 12 hours ago
-:::::: commit date: 12 hours ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261221/20261221222129.cV4V7ayV-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221222129.cV4V7ayV-lkp@intel.com/reproduce)
+Hi Sasha,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 0c2bc7e77f8a46125d6da37a048612fe7dd4be24]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Sasha-Levin/selftests-lib-mk-define-LINK-c-COMPILE-S-and-LINK-S-when-make-has-none/20261219-214632
+base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+patch link:    https://lore.kernel.org/r/20261220024640.1480089-10-sashal%40kernel.org
+patch subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
+:::::: branch date: 2 days ago
+:::::: commit date: 2 days ago
+config: um-randconfig-r2300-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221232448.BnFrfGFm-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 16105a325d310780517beb33f5376a812e6c4bc2)
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221232448.BnFrfGFm-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261221222129.cV4V7ayV-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261221232448.BnFrfGFm-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
->> arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dtb: i3c@100e0000 (renesas,r9a08g046-i3c): interrupt-names: ['ierr', 'terr', 'abort', 'resp', 'cmd', 'ibi', 'rx', 'tx', 'rcv', 'st', 'sp', 'tend', 'nack', 'al', 'tmo', 'wu'] is too short
-   	from schema $id: http://devicetree.org/schemas/i3c/renesas,i3c.yaml
->> arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dtb: i3c@100e0000 (renesas,r9a08g046-i3c): interrupts: [[0, 354, 4], [0, 355, 4], [0, 358, 4], [0, 359, 1], [0, 360, 1], [0, 361, 1], [0, 362, 1], [0, 363, 1], [0, 364, 1], [0, 369, 4], [0, 370, 4], [0, 372, 4], [0, 373, 4], [0, 374, 4], [0, 375, 4], [0, 376, 4]] is too short
-   	from schema $id: http://devicetree.org/schemas/i3c/renesas,i3c.yaml
->> arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dtb: i3c@100e0000 (renesas,r9a08g046-i3c): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['renesas,r9a08g046-i3c', 'renesas,r9a08g045-i3c'] is too long
-   	'renesas,r9a08g046-i3c' is not one of ['renesas,r9a08g045-i3c', 'renesas,r9a09g047-i3c']
-   	'renesas,r9a08g046-i3c' is not one of ['renesas,r9a09g056-i3c', 'renesas,r9a09g057-i3c']
-   	'renesas,r9a09g047-i3c' was expected
-   	from schema $id: http://devicetree.org/schemas/i3c/renesas,i3c.yaml
+All warnings (new ones prefixed by >>):
+
+>> ffs-test.c:551:7: warning: variable 'len' is used uninitialized whenever switch case is taken [-Wsometimes-uninitialized]
+     551 |         case PAT_PIPE:
+         |              ^~~~~~~~
+   ffs-test.c:572:9: note: uninitialized use occurs here
+     572 |         return len;
+         |                ^~~
+   ffs-test.c:531:12: note: initialize the variable 'len' to silence this warning
+     531 |         size_t len;
+         |                   ^
+         |                    = 0
+   1 warning generated.
 --
->> arch/arm64/boot/dts/renesas/r9a08g046l48-smarc-dsi-adv7535.dtb: i3c@100e0000 (renesas,r9a08g046-i3c): interrupt-names: ['ierr', 'terr', 'abort', 'resp', 'cmd', 'ibi', 'rx', 'tx', 'rcv', 'st', 'sp', 'tend', 'nack', 'al', 'tmo', 'wu'] is too short
-   	from schema $id: http://devicetree.org/schemas/i3c/renesas,i3c.yaml
->> arch/arm64/boot/dts/renesas/r9a08g046l48-smarc-dsi-adv7535.dtb: i3c@100e0000 (renesas,r9a08g046-i3c): interrupts: [[0, 354, 4], [0, 355, 4], [0, 358, 4], [0, 359, 1], [0, 360, 1], [0, 361, 1], [0, 362, 1], [0, 363, 1], [0, 364, 1], [0, 369, 4], [0, 370, 4], [0, 372, 4], [0, 373, 4], [0, 374, 4], [0, 375, 4], [0, 376, 4]] is too short
-   	from schema $id: http://devicetree.org/schemas/i3c/renesas,i3c.yaml
->> arch/arm64/boot/dts/renesas/r9a08g046l48-smarc-dsi-adv7535.dtb: i3c@100e0000 (renesas,r9a08g046-i3c): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['renesas,r9a08g046-i3c', 'renesas,r9a08g045-i3c'] is too long
-   	'renesas,r9a08g046-i3c' is not one of ['renesas,r9a08g045-i3c', 'renesas,r9a09g047-i3c']
-   	'renesas,r9a08g046-i3c' is not one of ['renesas,r9a09g056-i3c', 'renesas,r9a09g057-i3c']
-   	'renesas,r9a09g047-i3c' was expected
-   	from schema $id: http://devicetree.org/schemas/i3c/renesas,i3c.yaml
---
->> arch/arm64/boot/dts/renesas/r9a08g046l48-smarc-lvds-ite6263.dtb: i3c@100e0000 (renesas,r9a08g046-i3c): interrupt-names: ['ierr', 'terr', 'abort', 'resp', 'cmd', 'ibi', 'rx', 'tx', 'rcv', 'st', 'sp', 'tend', 'nack', 'al', 'tmo', 'wu'] is too short
-   	from schema $id: http://devicetree.org/schemas/i3c/renesas,i3c.yaml
->> arch/arm64/boot/dts/renesas/r9a08g046l48-smarc-lvds-ite6263.dtb: i3c@100e0000 (renesas,r9a08g046-i3c): interrupts: [[0, 354, 4], [0, 355, 4], [0, 358, 4], [0, 359, 1], [0, 360, 1], [0, 361, 1], [0, 362, 1], [0, 363, 1], [0, 364, 1], [0, 369, 4], [0, 370, 4], [0, 372, 4], [0, 373, 4], [0, 374, 4], [0, 375, 4], [0, 376, 4]] is too short
-   	from schema $id: http://devicetree.org/schemas/i3c/renesas,i3c.yaml
->> arch/arm64/boot/dts/renesas/r9a08g046l48-smarc-lvds-ite6263.dtb: i3c@100e0000 (renesas,r9a08g046-i3c): compatible: 'oneOf' conditional failed, one must be fixed:
-   	['renesas,r9a08g046-i3c', 'renesas,r9a08g045-i3c'] is too long
-   	'renesas,r9a08g046-i3c' is not one of ['renesas,r9a08g045-i3c', 'renesas,r9a09g047-i3c']
-   	'renesas,r9a08g046-i3c' is not one of ['renesas,r9a09g056-i3c', 'renesas,r9a09g057-i3c']
-   	'renesas,r9a09g047-i3c' was expected
-   	from schema $id: http://devicetree.org/schemas/i3c/renesas,i3c.yaml
+>> taskstats_fill_stats_tgid.c:31:22: warning: variable 'busy_sink' set but not used [-Wunused-but-set-global]
+      31 | static unsigned long busy_sink;
+         |                      ^
+   1 warning generated.
 
 -- 
 0-DAY CI Kernel Test Service
