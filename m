@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882326;
-	b=RrBByGuodqGV99fPGb+YLU6MUmMPjiNSHJU2wjC1gbxmDFtavjfLonviqxYIlFVEO3o8
-	 Ienhqteovmgv1tdvXyzPQo8ltEgHkoJ2ya6IMeVC5H4xTlciOPaV/3wQ/Ksh0PDpmgkI5
-	 UX6icEGwWT7/mmtAVR/iOE3qXMsQVMprYps09GN/BHnp+puVNGLIK7CTaogG0RtE87xJ1
-	 5CQjAK3UDyw09RWmiGp/GTnrFgMLUU0k/xv+nnga9HlnTs6rpPSJmvt4R01AYC2ZlV/vH
-	 Wrov+qezllPengsaJgcT7Hgl+5gouiqG/wonLyCuDZCi986yGVXgqg4WuZqaizTWOEg==
+	t=1797884185;
+	b=AvaxAr8yFqEPN00aRo6d1jqxzPLwsknD1wLl0uIHa3Z/AJBvQnUOyNThzYLeodYpAprf
+	 lAMoDreXh0N4TWOmzGfRTwMeHRBPzlXmLn9D5jDs0WwS6KldfX5FFNOn60A5etBubKYi/
+	 flpyQR4JxOwCMb24gRM3X7mYWuJNKAtrrzHnrD6qe4415H0sc++9bwTmQ78zjSopXj44u
+	 WwXhT4xwCYBdnljo2Br0S5qUATrSdN4ln2efMdIw1Yx84FaDUieXwqV3Ra2Q8TxjYxLfz
+	 O0CiyfWKY/7LlNXmqb05Yd4E4fN177HwzGsWK0PJ9OL5+v0V50XavGM6qxH1HBpoh7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797884185;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=GpVLBgq0FMxcFQUSiniVK+Kbz58g+9InBBv9c4zw/FY=;
-	b=hfQQp8QzdYWi+Ihwr4cG3ymY+3tVE6D/VSOZGWWmgXE/OQZ6+RoLKgUQ21OUuR6nOY8P
-	 ma3ygydL8ieGS5QvlQ7RX7DN+5zaK0yz+ImMXqoHMOeY/h9uKU8l/3qUJg/pcdDJKGoue
-	 quk5Njkvf4QTRA2UqHrETKHFW8sgGBXVMl/nnRci8t1E1GUID30D0S0NNcYYZpqG2NX8P
-	 yjm8HnjtE0gYkhJs9iUz9bE9JnWyGMQLDC7cGR/2aS8OE4yUOUGK+BWCo4DpE90FSIGqv
-	 d+RTxEnlCe3mz4l8h5DPqCSyF7dcyUTsPbAzlpLoo5xBXTTt9Pwhg3moo8gR9+8wEDg==
+	bh=lGPaesnr/klOiXnhbfkHo0JDE/33AxXrM70TpAcT6OM=;
+	b=TqXROSyiJFwvRTdOJxaANbOM2EAdJ85uZHFq+GRhx2GyWMUud55u5bLeD9asWmBcalcJ
+	 vJ6rz4YGxkksUlI96f2Z94mDzTTbPdv9pRZ3RHQgfv82py7Zdg0U+BolFIcvcKsDpSsw2
+	 +WdLxKwYJW3wqremdUkMfZDX4KQdE8g1yi1ODRZ/aJgFWkGPPcYBAZV19Sw0qT2SWYgRW
+	 NJOiceA8j74uv9q2bjs8/DUz+Mz2TI92o64v+g0HqZOBTNwOqg89PVcywKexu79qv7Wee
+	 R0lU9YIUb69EPbTpGvqUdOdRs6R7T4Fis31YdaPrgG3uXIqTwUbA4CGlENAd1jcEtiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c1h8W7RH;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="QbvDNq/M";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D1B5606A31A
-	for <oe-kbuild@lists.linux.dev>; Mon, 21 Dec 2026 19:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D1B5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DC1606A31A
+	for <oe-kbuild@lists.linux.dev>; Mon, 21 Dec 2026 20:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DC1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c1h8W7RH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QbvDNq/M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797882326; x=1829418326;
+  t=1797884185; x=1829420185;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=EHbehqXrtwQKY6ddMZFhoCPoHx+nMBXbO6RZy2zmO8s=;
-  b=c1h8W7RHvIh37FMPQNQWFmat1LwiLLu6H6C7ma4pZ7rmMA1lpHx0qj3X
-   UYJSzpVda2tyb5mdBuWSNNvstsT4We3lk/7cuFmSNdfcaJ9T4ynSnC+Uu
-   kAKvHacdEtqSLv2gqG3lieh+VJ+TIJdfXky2RNF0T80wkJv2Sl5rDOLuf
-   0RrC+H7B2PlW7NGNWBCHhAPripu/LCYKBjfCuD1DiTBMORQTJZK+aYTo6
-   WZxWDaooMCxSplTbYjosauhhPwt4gWPwkcEWNTdfxE5M2/2yp1ewPIla3
-   kRCvpaUwkWtc2vZ6hawuxdungi7cJ3sOSdfICRK6eI+OkfrmgnRtDei4D
-   g==;
-X-CSE-ConnectionGUID: lswCvkRPSQOyFUI+OZuxJg==
-X-CSE-MsgGUID: Rpl30pTYRFml1sZZPuj3Xg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="979812"
+  bh=lGPaesnr/klOiXnhbfkHo0JDE/33AxXrM70TpAcT6OM=;
+  b=QbvDNq/M2N/FC2oDzkqvAcEKyg9kMnxnqxqvf4dPeNLs88nrThAO7N/H
+   qki49JNWsJJqpJe3Cbg7sZ7InNTKi1VTOwzf7MacT7LE5xiGPyYJPo3ao
+   XPtvjyosc5UKrhLGlE0nHKkkMKUAakRXOBETG6ZToHJcbwkdXGsGtuL5T
+   RVEIPdulbXRxU0OQIzNiGSJAHLzCKRAks+gMagNeOLSPNmEUiVkK8praj
+   sxsLy1h0mnvN6uMbHiwMhuZC7dN8EHIer0p9cIZELxIBAQk3uMJoXTOcH
+   jyWLthLk4PkYIvLx10lBbbUa8XWMh/VVCbKLqvD5Rk/zlgnC2yRI+jCEm
+   w==;
+X-CSE-ConnectionGUID: 77TY8Kr3RnuDCtsW2BeuMw==
+X-CSE-MsgGUID: zpTtMdDwS42R360j/HrhDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6991318"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="979812"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 11:45:25 -0800
-X-CSE-ConnectionGUID: heLxquNgSTOgs00jTbhhmg==
-X-CSE-MsgGUID: hzSINcOcTcy6Tffob7tHXA==
+   d="scan'208";a="6991318"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:16:24 -0800
+X-CSE-ConnectionGUID: TQNb2wVGRR+4ScjWb7B4EQ==
+X-CSE-MsgGUID: /G5UNu6iRbmsHnyM0ANVFA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18738076"
+   d="scan'208";a="19073476"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 21 Dec 2026 11:45:24 -0800
+  by orviesa001.jf.intel.com with ESMTP; 21 Dec 2026 12:16:24 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfjJx-000000000Uh-2Efk;
-	Mon, 21 Dec 2026 19:45:21 +0000
-Date: Mon, 21 Dec 2026 20:45:11 +0100
+	id 1xfjnx-000000000V5-3ybz;
+	Mon, 21 Dec 2026 20:16:21 +0000
+Date: Mon, 21 Dec 2026 21:15:56 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
-Message-ID: <20261221204257.nPO8iBHS-lkp@intel.com>
+Subject: Re: [PATCH v2 3/3] arm64: dts: rockchip: Add YourLand CodeBook
+Message-ID: <20261221210736.XOYgbR1Q-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -87,22 +87,17 @@ Content-Disposition: inline
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261216135757.2179563-5-weihong.guan@gmail.com>
-References: <20261216135757.2179563-5-weihong.guan@gmail.com>
+In-Reply-To: <20261217165244.2284702-4-weihong.guan@gmail.com>
+References: <20261217165244.2284702-4-weihong.guan@gmail.com>
 TO: Weihong Guan <weihong.guan@gmail.com>
 TO: Heiko Stuebner <heiko@sntech.de>
 TO: Rob Herring <robh@kernel.org>
 TO: Krzysztof Kozlowski <krzk@kernel.org>
 TO: Conor Dooley <conor+dt@kernel.org>
-CC: Marcel Holtmann <marcel@holtmann.org>
-CC: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-CC: Linus Walleij <linusw@kernel.org>
-CC: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
 CC: Zhang Yinkui <yinkui.zhang@nanocode.cn>
 CC: devicetree@vger.kernel.org
 CC: linux-arm-kernel@lists.infradead.org
 CC: linux-rockchip@lists.infradead.org
-CC: linux-bluetooth@vger.kernel.org
 CC: linux-kernel@vger.kernel.org
 CC: Weihong Guan <weihong.guan@gmail.com>
 
@@ -112,31 +107,37 @@ kernel test robot noticed the following build warnings:
 
 [auto build test WARNING on b26739a0015c6bf48c488be6965c86b4ae0e95b9]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Weihong-Guan/dt-bindings-vendor-prefixes-Add-YourLand/20261216-135754
+url:    https://github.com/intel-lab-lkp/linux/commits/Weihong-Guan/dt-bindings-vendor-prefixes-Add-Gedu-Information-Technology/20261217-165242
 base:   b26739a0015c6bf48c488be6965c86b4ae0e95b9
-patch link:    https://lore.kernel.org/r/20261216135757.2179563-5-weihong.guan%40gmail.com
-patch subject: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
-:::::: branch date: 5 days ago
-:::::: commit date: 5 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261221/20261221204257.nPO8iBHS-lkp@intel.com/config)
+patch link:    https://lore.kernel.org/r/20261217165244.2284702-4-weihong.guan%40gmail.com
+patch subject: [PATCH v2 3/3] arm64: dts: rockchip: Add YourLand CodeBook
+:::::: branch date: 4 days ago
+:::::: commit date: 4 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261221/20261221210736.XOYgbR1Q-lkp@intel.com/config)
 compiler: aarch64-linux-gcc (GCC) 16.2.0
 dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221204257.nPO8iBHS-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221210736.XOYgbR1Q-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261221204257.nPO8iBHS-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261221210736.XOYgbR1Q-lkp@intel.com/
 
 dtcheck warnings: (new ones prefixed by >>)
->> arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
+>> arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: vop@fdd90000 (rockchip,rk3588-vop): 'reset-names', 'resets' do not match any of the regexes: '^pinctrl-[0-9]+$'
    	from schema $id: http://devicetree.org/schemas/display/rockchip/rockchip-vop2.yaml
->> arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
+>> arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names:0: 'pclk_ddr_mon' was expected
    	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
->> arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
+>> arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clock-names: ['pclk_ddr_mon_ch0', 'pclk_ddr_mon_ch1', 'pclk_ddr_mon_ch2', 'pclk_ddr_mon_ch3'] is too long
    	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
->> arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
+>> arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: dfi@fe060000 (rockchip,rk3588-dfi): clocks: [[33, 726], [33, 727], [33, 728], [33, 729]] is too long
    	from schema $id: http://devicetree.org/schemas/devfreq/event/rockchip,dfi.yaml
+   arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: bluetooth (brcm,bcm43752-bt): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['brcm,bcm43752-bt', 'brcm,bcm4329-bt'] is too long
+   	'brcm,bcm43752-bt' is not one of ['infineon,cyw43439-bt']
+   	'brcm,bcm43752-bt' is not one of ['brcm,bcm20702a1', 'brcm,bcm4329-bt', 'brcm,bcm4330-bt', 'brcm,bcm4334-bt', 'brcm,bcm43430a0-bt', 'brcm,bcm43430a1-bt', 'brcm,bcm43438-bt', 'brcm,bcm4345c5', 'brcm,bcm43540-bt', 'brcm,bcm4335a0', 'brcm,bcm4349-bt', 'brcm,bcm4384-bt', 'cypress,cyw4373a0-bt', 'infineon,cyw55572-bt']
+   	from schema $id: http://devicetree.org/schemas/net/bluetooth/brcm,bluetooth.yaml
+   arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dtb: /serial@feb40000/bluetooth: failed to match any schema with compatible: ['brcm,bcm43752-bt', 'brcm,bcm4329-bt']
 
 -- 
 0-DAY CI Kernel Test Service
