@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931437;
-	b=D9kvBXMAmgKEcB4Msmvk8ELykMrzX4pLglmC08GBN6H3ZpaqcTqWHebKyVC9dTmRrNWg
-	 Dvvv//XKxy2mL2FAkPRd1zAOIWJDk7umT0MpJoYIz7LM5QShDCjYox1atnU7b9kM3caMf
-	 YJ773I0XTOst2o70xG0w9itRW45SfiSUqLqwXf1uRsRH77pa9IcKqiBnxp9Do0ZGbE9qK
-	 uGVQ7bdlLV2oJP/FQ/Z0dTC42rik79ZbaP8gdhDFZ1Tp41SXkFnN+vV3HJRIs64kGj/xH
-	 nP1GATYnCKp31H6VOCasF/7QB/XKFIg2sEo0V4m6shKke38ki4pujE+E3muzMlX8UKw==
+	t=1797931488;
+	b=VsJ5UmcuLj6rOJVjmkSV0N2H3Tw2Kl9aFiX/wiwGZW7cN1Du+61so/rNm+wqt4kgAjM0
+	 gwcR/pE9zRCE1XVn95fphmtNgg6hd/acW/Ajc9r4XLURc228Z4Kfd0NoLo9URkY+urGi+
+	 xZyMTc4zFDDC7Kqsdz7BzpMxF4PazUMcHv457EfJMHgsfqWXfD+eP5YTftLOe0VAdkfKm
+	 1P1psKfz0AVI6R6pTkZYmqv+kph/xWl1fxEu6ZIWDFOMrgVs2KFGv6GguQ+7hpEkhUNHS
+	 vzyBXtEdez1vQv07F5kyK1jyzv5YQ5xbXL8NrHRWqkX4ktbUHLOiyp2ADRx5zx4y97Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931488;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=PKzV2srY8kMVxf7zdmPlPkgKOhWnhO8d3u1Nl9SYAZA=;
-	b=i2xw56wQEHo7XHj+vCFsYsJOCzIyE7T5OxLFBkZZHhhIzpqf5o5uPskON31ckudCHtof
-	 DM7/usXruSFbkqM79isRL/PO3uwZCP6Rw7ZtpBLujsaZWTIvVoQI/V0N8440/+PmNHHTO
-	 b5W5e3HMaX68bTQhTFlvqub//pNRo79Yurpan8Pr6q6zf4bUaTv0U2f9I+mf6PZ6SQJM8
-	 UAQjDok8iN8gAijkBc3f+MPWzuDeIeii6oL5dtrMSjLp5INpjZfJoS4lCE2MDWQWmt8HA
-	 5eVjxzB/yhK8AJfoCWyUpJAO/rNx9wSno1FIILxfenqGvYQFVGeOtCbF5nfN+gzITgg==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DAoPdfJwuCHvj8HF/Ky9G/Yll5d1RXcHNQj5FgAf6QI=;
+	b=HJt6O3JJMNsFVe7PmyYXqVIzK1ZJ+0EG8iyTvpB6ijIKae+C8DFN9bWPyd6pXbuYBUw5
+	 eT09AGrt9l/mHSnDCFaGdf56ojtn/D7yt1v9CuXuM7WHIUQ4fNKSwNuy5T+q0yeq4GXtb
+	 JPIBPElJ7VHBFfjz1kZDrnIwc8r0vJEaCFHzp0wqboREjJoV0XlVwNQSVvoy8D8jrT6ua
+	 efDYG0xnOy9MLht8nppf4Bf1UwDIxq/iJdypuLGW8B/HYZsvl/Cs5Zc665IE0L5/jl5BS
+	 ukbjIBcocviLHo3hTeiUR5IwMhWYy3lm2iF96xRwyFW0iW2GJsYFWrUj0ar4KUPRCIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k8qSYbTh;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PveLRllq;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FAC606A336
-	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 09:23:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90FAC606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B2E606A31A
+	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 09:24:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B2E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k8qSYbTh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PveLRllq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797931436; x=1829467436;
-  h=date:from:to:cc:subject:message-id;
-  bh=/HRKbMA0jIZ7KVoogXaIuOeAiDnZA23+vncP2u2VoGk=;
-  b=k8qSYbThsmzm5RW0FY/NNefR4KPwMFBxq+XcOIBIasE5FZGge2nEgaCj
-   GfCT7SelxqgKXaY0mCJjrtNIOhc86FZt3rR2CDJIHFWzEouCRGUkMRPhK
-   GReZpwvRkvitGsX8+jVtDoKHXxLfP+w9kcCuFuNVInRcJaN6QQ02K7rOu
-   nRIZe9tqva3awaONdbrNGtJAegOJzC+4VYwoqjEwH5XRqORyi6y0Qj7a+
-   Nu4MBrlql7bRghJq5lbkaFZGdRY/VLXmfUOoZf7LjgKV/VIZO9V6/j9RX
-   sFktyK37Wgw9KBPAtASPcG6UkELmIhmUqYbHQimcojxteG+9xW4FV+xjv
-   w==;
-X-CSE-ConnectionGUID: od6ZSew+S9ud97pjhZpcOA==
-X-CSE-MsgGUID: hQWI4+fJR9Oxphn4ZI9K4w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="227902"
+  t=1797931488; x=1829467488;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=DAoPdfJwuCHvj8HF/Ky9G/Yll5d1RXcHNQj5FgAf6QI=;
+  b=PveLRllqKTMdT2416l5DlBodf6bzJHWvp+SveDPknLxh5TDD4Aqxp8NT
+   V50Mr+smRVeuUqOGAIrFa+lh4Jd+20x+KANXKuM/i3udVP9MupmZTAd3a
+   /ZI+Ek18hz36EEQsylRFBzqrHFh4xjFrwHoowTgx2Q4tXaN7zHZn4IqmL
+   yU2dplKM6sHLDN3XCuReqRyJ11iyy2bA+yCFXkIisJMIOlRKQX4S6jAwO
+   ywXpISJLF79+6Aph4DWxAG68Sai1R0YkqcAFW/KRk8XDm2oXqK6v9lnv1
+   dZXUbyunDqLbOJbX10QLxSZFI3pIU/D8pJjyfeluwiognkA6PQojzFKx/
+   Q==;
+X-CSE-ConnectionGUID: QqK6ZZ/gTUuGaSI04BHoSw==
+X-CSE-MsgGUID: 9kXdTGC6QGeXYtyZcFS9nA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7028834"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="227902"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 01:23:52 -0800
-X-CSE-ConnectionGUID: A9D/k5IXQHWli9hL23Nkvg==
-X-CSE-MsgGUID: tgLO0fT5S7C1SSSCIvjH+w==
+   d="scan'208";a="7028834"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 01:24:46 -0800
+X-CSE-ConnectionGUID: ELmUE1xVSbqvzBnT3dG3vw==
+X-CSE-MsgGUID: lglDHaJBTRqdho+Ck2frfw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="15833130"
+   d="scan'208";a="19719936"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 22 Dec 2026 01:14:45 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 22 Dec 2026 01:24:46 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfvxC-000000000kR-3uv7;
-	Tue, 22 Dec 2026 09:14:42 +0000
-Date: Tue, 22 Dec 2026 10:14:00 +0100
+	id 1xfw6t-000000000kl-0yPZ;
+	Tue, 22 Dec 2026 09:24:43 +0000
+Date: Tue, 22 Dec 2026 10:24:33 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: [linux-next:master 7995/23625]
- zstd_decompress_block.c:undefined reference to `__st_r13_to_r19'
-Message-ID: <20261222100336.f5XnOffs-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: [tip:timers/vdso 13/20] internal error:
+ arch/mips/vdso/../../../lib/vdso/gettimeofday.c:356 SQL error #2: near "and":
+ syntax error
+Message-ID: <20261222101749.G8dsXm3W-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -79,117 +82,51 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-:::::: 
-:::::: Manual check reason: "too many reports for this commit"
-:::::: Manual check reason: "only suspicious fbc files changed"
-:::::: 
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Vineet Gupta <vgupta@kernel.org>
-CC: linux-snps-arc@lists.infradead.org
-CC: Arnd Bergmann <arnd@arndb.de>
+CC: linux-kernel@vger.kernel.org
+CC: x86@kernel.org
+TO: "Thomas Wei=C3=9Fschuh" <thomas.weissschuh@linutronix.de>
+CC: Thomas Gleixner <tglx@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-commit: 2af7e26affe0d25e8461fefd340284a002c36e07 [7995/23625] ARC: stop linking libgcc
-:::::: branch date: 16 hours ago
-:::::: commit date: 4 weeks ago
-config: arc-randconfig-2007-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222100336.f5XnOffs-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 12.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222100336.f5XnOffs-lkp@intel.com/reproduce)
+Hi Thomas,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
+First bad commit (maybe !=3D root cause):
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git timers/=
+vdso
+head:   1e8c597f99eeedc46548cc3321e4e766fbc67132
+commit: 258200bbd4d7398c4dbfc3732c0a29684706247c [13/20] MIPS: VDSO: Direct=
+ly include the generic vDSO implementations
+:::::: branch date: 2 weeks ago
+:::::: commit date: 2 weeks ago
+config: mips-randconfig-2200-20261222 (https://download.01.org/0day-ci/arch=
+ive/20261222/20261222101749.G8dsXm3W-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 600970=
+8b4367171ccdbf4b5905cb6a803753fe18)
+smatch: v0.5.0-9187-g5189e3fb
+
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261222100336.f5XnOffs-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261222101749.G8dsXm3W-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+smatch warnings:
+internal error: arch/mips/vdso/../../../lib/vdso/gettimeofday.c:356 SQL err=
+or #2: near "and": syntax error
+internal error: arch/mips/vdso/../../../lib/vdso/gettimeofday.c:356 SQL: 's=
+elect * from return_states where  and type =3D 1044 and parameter =3D -1 an=
+d key =3D '$' limit 1;'
 
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_safecopyDstBeforeSrc':
-   zstd_decompress_block.c:(.text+0xe4): undefined reference to `__st_r13_to_r18'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0xe4): undefined reference to `__st_r13_to_r18'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x10a): undefined reference to `__ld_r13_to_r18_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x10a): undefined reference to `__ld_r13_to_r18_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_safecopy':
->> zstd_decompress_block.c:(.text+0x1c8): undefined reference to `__st_r13_to_r19'
->> arc-linux-ld: zstd_decompress_block.c:(.text+0x1c8): undefined reference to `__st_r13_to_r19'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x1e4): undefined reference to `__ld_r13_to_r19_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x1e4): undefined reference to `__ld_r13_to_r19_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_execSequenceEndSplitLitBuffer':
-   zstd_decompress_block.c:(.text+0x32c): undefined reference to `__st_r13_to_r22'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x32c): undefined reference to `__st_r13_to_r22'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x36c): undefined reference to `__ld_r13_to_r22_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x36c): undefined reference to `__ld_r13_to_r22_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_execSequenceEnd':
-   zstd_decompress_block.c:(.text+0x3e0): undefined reference to `__st_r13_to_r23'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3e0): undefined reference to `__st_r13_to_r23'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x424): undefined reference to `__ld_r13_to_r23_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x424): undefined reference to `__ld_r13_to_r23_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decodeLiteralsBlock':
-   zstd_decompress_block.c:(.text+0x4a0): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x4a0): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x4be): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x4be): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `BIT_initDStream':
-   zstd_decompress_block.c:(.text+0x8c8): undefined reference to `__st_r13_to_r15'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x8c8): undefined reference to `__st_r13_to_r15'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x8e8): undefined reference to `__ld_r13_to_r15_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x8e8): undefined reference to `__ld_r13_to_r15_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_initFseState':
-   zstd_decompress_block.c:(.text+0x9ac): undefined reference to `__st_r13_to_r15'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x9ac): undefined reference to `__st_r13_to_r15'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x9f0): undefined reference to `__ld_r13_to_r15_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x9f0): undefined reference to `__ld_r13_to_r15_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressSequencesLong_default.constprop.0':
-   zstd_decompress_block.c:(.text+0xa34): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0xa34): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x229c): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x229c): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressSequencesSplitLitBuffer_default.constprop.0':
-   zstd_decompress_block.c:(.text+0x22ac): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x22ac): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x31e6): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x31e6): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressSequences_default.constprop.0':
-   zstd_decompress_block.c:(.text+0x3244): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3244): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3902): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3902): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_buildFSETable_body_default.constprop.0':
-   zstd_decompress_block.c:(.text+0x3914): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3914): undefined reference to `__st_r13_to_r24'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x39a6): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x39a6): undefined reference to `__ld_r13_to_r24_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_buildSeqTable.constprop.0':
->> zstd_decompress_block.c:(.text+0x3adc): undefined reference to `__st_r13_to_r20'
->> arc-linux-ld: zstd_decompress_block.c:(.text+0x3adc): undefined reference to `__st_r13_to_r20'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3b5e): undefined reference to `__ld_r13_to_r20_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3b5e): undefined reference to `__ld_r13_to_r20_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decodeSeqHeaders':
-   zstd_decompress_block.c:(.text+0x3c40): undefined reference to `__st_r13_to_r21'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3c40): undefined reference to `__st_r13_to_r21'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3c5c): undefined reference to `__ld_r13_to_r21_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3c5c): undefined reference to `__ld_r13_to_r21_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressBlock_internal.part.0':
-   zstd_decompress_block.c:(.text+0x3dd4): undefined reference to `__st_r13_to_r22'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3dd4): undefined reference to `__st_r13_to_r22'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3e8a): undefined reference to `__ld_r13_to_r22'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3e8a): undefined reference to `__ld_r13_to_r22'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3f28): undefined reference to `__ld_r13_to_r22'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3f28): undefined reference to `__ld_r13_to_r22'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3f58): undefined reference to `__ld_r13_to_r22'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o:zstd_decompress_block.c:(.text+0x3f58): more undefined references to `__ld_r13_to_r22' follow
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressBlock_internal.part.0':
->> zstd_decompress_block.c:(.text+0x3f6e): undefined reference to `__ld_r13_to_r22_ret'
->> arc-linux-ld: zstd_decompress_block.c:(.text+0x3f6e): undefined reference to `__ld_r13_to_r22_ret'
-   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressBlock_deprecated':
-   zstd_decompress_block.c:(.text+0x3fdc): undefined reference to `__st_r13_to_r18'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x3fdc): undefined reference to `__st_r13_to_r18'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x4020): undefined reference to `__ld_r13_to_r18_ret'
-   arc-linux-ld: zstd_decompress_block.c:(.text+0x4020): undefined reference to `__ld_r13_to_r18_ret'
-
--- 
+--=20
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
