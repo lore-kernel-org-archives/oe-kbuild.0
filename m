@@ -1,77 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935271;
-	b=eF79Xfs3SSwgWdJHlNqqGvA9UaGIlJ+YCph/E7qvBQRaaRCBeMa9CPcaUdSs4zb3Mg/i
-	 ypATL2bICNuXO7bm1ZM+JDcN/U//Ywt+/EgTFIAjrWiVT+cCpI3FdSrA8rdetDbxEp6Fy
-	 1l+sK4u18kLtwCzmXjh8W2ADwgWfxciyjslKlC+vtuXdJ2Ox9iDIg1mj7d22rqX2dWRJ0
-	 U/pL3UhPjedeYd7jqwmE05WeypIIKye/8OW1azsK8aTHLQovnUldHHd48Ui13e47shMkM
-	 iQT3qumh8EL9eGrgbNkld7UEn0MDHoUG8TejolfktAiyns7BC+4U4QZ/NPA5+bXNIFg==
+	t=1797935273;
+	b=QWl0GA3nh2QsPvf7Rr6AJFfUg31GpctqoIN3/i5xfm/m5KsP89QUGDyvcsiSyeqO3DH/
+	 xkNPSMLWMaF6MCESIkQGPOoPDXJgEvz5MlOKmqJjlbfb/UaIEcZj5MFkiLmgBM1BuZiOn
+	 TYEblfI/AZbuJ/y2IPgail/ZjesZ2DMJrle4mpDs2ynKwXVELLQCVRtZgO5zQXVO1M47G
+	 3APNuNvmLilA/rO1qbWrUMTt6L/f/waKuGdFkbh5lD1dNLKCk9QQc5HKK6IKjkAakuHaS
+	 o8YURWzKMGW/6Yg7doOBe5D0VbQfuHddHpwmTpe2uXEmCFyqTpLh1baUCV3xOycH/eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935273;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SoA9RBYzpxXNigiBg5lC6cZOIJRhhGxGrqk9Wy/i0CQ=;
-	b=N4SEzMN/pBvyPmDhdfjrzMQ1V96WZ7Qw54G8CoZC8safjtsHw0LDFGCe610HSBkJ9n+U
-	 6/v7VZd5WIhGvr08S5xkfSpo5xnzr8mHOTH/WrUWWcGCeAvswNwc7qTzu7q/tJmFo+pDj
-	 gplpa62xzA00+RwtGYwxsZ7Ao1iNe0MgEKkShXlyWaUPVrxM3dP9ez4PV5bulwAynm0I+
-	 e4+o6jdTVVkQRiSoVMCh4ADkqpSqlgqXrsfr3t7w+5tZ2zZ2yHEGgynnW05CuH63M4SPI
-	 xjv2UQ7ZqtbxpBdTX8rkllVjpEx2DBTBSe051CP9bCacSIU5wSLr9CFCt4patlxByKA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=qAKCqCor9+E15C43SbaQ1EEGOCifguzkZsg2NTV9sMc=;
+	b=cnErSK4irYHcAQupdxtdiDY230fNu9nlbvUGongnFtY45aXAMPgjsl/SSpP2QjYRVd9V
+	 c6pgakYxsixvuhApvw/mGE9a/GE/nDMjVnnX0VEX7tetf4bgTLTMy58hMl/poN6DTbfQy
+	 hO13hkuDohtYudj/1+Zd9LsY9VaATjYk1epdVls1B6bzoyUN+XH7Jj32i9ehUUUdZqQFK
+	 hHgRlZPKhLJAUgiRRbOdL1APG6X//0fR4IZhPkqQY/J2OdlKvjwaLC6UFh9Zr24H4HeTk
+	 8nHY4cZAZg25O5+6vX7Izb5CaReGTe0ntXF1R1uR2umV7p7AhdaYIwvQAL1Ocpzez/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="gBl/xhUz";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gTuGlIr6;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6788B606A31A
-	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 10:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6788B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8B7606A334
+	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 10:27:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA8B7606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gBl/xhUz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gTuGlIr6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797935272; x=1829471272;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=SoA9RBYzpxXNigiBg5lC6cZOIJRhhGxGrqk9Wy/i0CQ=;
-  b=gBl/xhUz3zB1mGd+Dcmme3j5s849KY6f60nOjSqOKcO8DVgit9cLceon
-   CzSueLd7KjjhFzEXZhq7aXf/nTHK5+HPYCMG3+lIVRmZ/WTxvkM6tW40J
-   ZxtTw3quh6MWDhGRfe7XMecW6h2SYeOxOcTpVAbVVV8wPmgf4RznblfIT
-   5srA14ZuITXRwqwADWD+RQM+/D8H5etaHuaEhApti+nP7KQmdBrKICLF+
-   SRDhQRbsuU79L03XiLiR1piUjTn4vLavSNtVfWKLAM6NKz3m0n9Jvii1U
-   ncLJDIfHnGl2RVUIO4Dgz38mR9MuSLAIiX4bv7VXtCmtzZ7wUU7w258Pk
-   Q==;
-X-CSE-ConnectionGUID: J881/ZiUTC2YnC8wwEmp1g==
-X-CSE-MsgGUID: j4fKNEEUS5GsG28xjU4OVg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6951565"
+  t=1797935274; x=1829471274;
+  h=date:from:to:cc:subject:message-id;
+  bh=qAKCqCor9+E15C43SbaQ1EEGOCifguzkZsg2NTV9sMc=;
+  b=gTuGlIr6bUz3gT6aX2DD3IHscuRIS4X7R4g2Yb5HTWNPWsNoI0Iuk5pR
+   A9TlII3NGtHlL8uy6fmMPFqlqaNYtXsyVhyquxxNErIsNsBy6tRyC5D9S
+   O2fgQQjZVIPHIQrtvQSW/mnN3pcOp/DUh3vYnVQuepSNSsAj41xuNjWJ9
+   fAc2B6EDD6RQo01dchaHfI7crmlf+3FmGL8JhSxC5g1dD7VL+2S1bPKMB
+   w6xYAJuMChCw2ZpVAEWRh0FPthlswmdkzMit7uwRtbEaOLYtObLpSuLQX
+   BzkGgoukICrYss2vgBzoHJMxlbkBWjdOJyeptgClnegpiHWef3ZPmpD4Z
+   A==;
+X-CSE-ConnectionGUID: lPt5Kp9mRTqAIp75/8eb/A==
+X-CSE-MsgGUID: IVfeq+1nTpGQSr672eXd0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6951569"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6951565"
+   d="scan'208";a="6951569"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
   by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 02:27:51 -0800
-X-CSE-ConnectionGUID: DJZ41vszQzeUycHJF2HJCA==
-X-CSE-MsgGUID: aY1QdKtkQmOYLIwKwatcjg==
+X-CSE-ConnectionGUID: +whOGdjcTxmMod6mc9pcoQ==
+X-CSE-MsgGUID: WaUaNfmPS2aNp2Vnk3YHHw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19100396"
+   d="scan'208";a="19100400"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
   by fmviesa005.fm.intel.com with ESMTP; 22 Dec 2026 02:27:50 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfx5v-000000000mP-2rul;
+	id 1xfx5v-000000000mJ-2LPV;
 	Tue, 22 Dec 2026 10:27:47 +0000
-Date: Tue, 22 Dec 2026 11:27:02 +0100
+Date: Tue, 22 Dec 2026 11:26:59 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: security/apparmor/apparmorfs.c:552:20-28: WARNING
- opportunity for vmemdup_user
-Message-ID: <20261222112354.ZORZxCZr-lkp@intel.com>
+Subject: [brauner-github:pr/5 34/36] fs/tests/dcache_kunit.c:245:1-6:
+ Missing call to dput() at line 254.
+Message-ID: <20261222111835.vXybWhdf-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,145 +79,80 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: John Johansen <john.johansen@canonical.com>
+CC: Christian Brauner <christianvanbrauner@gmail.com>
+TO: Christian Brauner <brauner@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
-master
-head:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
-commit: 1bc94d09e1a94fe3f94cce025e0799dea24f2888 apparmor: fix error handli=
-ng for copy_from_user in policy_update
-date:   4 months ago
-:::::: branch date: 9 hours ago
-:::::: commit date: 4 months ago
-config: x86_64-randconfig-2100-20261222 (https://download.01.org/0day-ci/ar=
-chive/20261222/20261222112354.ZORZxCZr-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7=
-f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+tree:   https://github.com/brauner/linux.git pr/5
+head:   eb8a364b29488e6a63f6aef32c418ab142672f59
+commit: 9b80751ff02b403a83b29561efd8b0be84ea6314 [34/36] dcache: add KUnit tests for the reference count
+:::::: branch date: 17 hours ago
+:::::: commit date: 23 hours ago
+config: arm-randconfig-r2103-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222111835.vXybWhdf-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 1bc94d09e1a9 ("apparmor: fix error handling for copy_from_user in =
-policy_update")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261222112354.ZORZxCZr-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261222111835.vXybWhdf-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> security/apparmor/apparmorfs.c:552:20-28: WARNING opportunity for vmemdu=
-p_user
+>> fs/tests/dcache_kunit.c:245:1-6: Missing call to dput() at line 254.
 
-vim +552 security/apparmor/apparmorfs.c
+vim +245 fs/tests/dcache_kunit.c
 
-efede141dc86279 John Johansen 2026-08-02  524 =20
-c431011ab65fd4e Tetsuo Handa  2026-07-12  525 =20
-efede141dc86279 John Johansen 2026-08-02  526  #ifdef CONFIG_SECURITY_APPAR=
-MOR_COMPRESSED_POLICY
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  527  /**
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  528   * aa_get_data_from_com=
-pressed - common routine for getting compressed policy
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  529   * from user and get bo=
-th compressed and uncompressed version.
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  530   * @userbuf: user buffe=
-r to copy data from  (NOT NULL)
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  531   * @buffer_size: size o=
-f user buffer
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  532   * @pos: position write=
- is at in the file (NOT NULL)
-9e4c1ef73b4301c John Johansen 2026-07-29  533   * @compressed_data: Ptr on =
-compressed data. *compressed_data is allocated there
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  534   *
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  535   * Returns: kernel buff=
-er containing copy of user buffer data or an
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  536   *          ERR_PTR on =
-failure.
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  537   */
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  538  static struct aa_loadda=
-ta *aa_get_data_from_compressed(const char __user *userbuf,
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  539  						  size_t buffer_s=
-ize,
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  540  						  loff_t *pos,
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  541  						  char **compress=
-ed_data)
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  542  {
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  543  	struct aa_loaddata *da=
-ta;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  544  	zstd_frame_header head=
-er;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  545  	int error;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  546 =20
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  547  	if (!userbuf || !pos)
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  548  		return ERR_PTR(-EINVA=
-L);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  549  	if (*pos)
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  550  		return ERR_PTR(-ESPIP=
-E);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  551 =20
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01 @552  	*compressed_data =3D k=
-vmalloc(buffer_size, GFP_KERNEL);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  553  	if (!*compressed_data)
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  554  		return ERR_PTR(-ENOME=
-M);
-1bc94d09e1a94fe John Johansen 2026-07-01  555  	if (copy_from_user(*compres=
-sed_data, userbuf, buffer_size)) {
-1bc94d09e1a94fe John Johansen 2026-07-01  556  		error =3D -EFAULT;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  557  		goto fail;
-1bc94d09e1a94fe John Johansen 2026-07-01  558  	}
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  559  	error =3D zstd_get_fra=
-me_header(&header, *compressed_data, buffer_size);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  560  	if (error || header.fr=
-ameContentSize =3D=3D ZSTD_CONTENTSIZE_UNKNOWN ||
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  561  	    header.frameConten=
-tSize =3D=3D ZSTD_CONTENTSIZE_ERROR) {
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  562  		error =3D -EINVAL;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  563  		goto fail;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  564  	}
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  565 =20
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  566  	data =3D aa_loaddata_a=
-lloc(header.frameContentSize);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  567  	if (IS_ERR(data)) {
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  568  		error =3D PTR_ERR(dat=
-a);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  569  		goto fail;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  570  	}
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  571 =20
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  572  	// We then decompress =
-the data
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  573  	error =3D decompress_z=
-std(*compressed_data, buffer_size, data->data,
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  574  				header.frameContent=
-Size);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  575  	if (error)
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  576  		goto fail_decompress;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  577 =20
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  578  	data->size =3D header.=
-frameContentSize;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  579  	return data;
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  580 =20
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  581  fail_decompress:
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  582  	aa_put_i_loaddata(data=
-);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  583  fail:
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  584  	kvfree(*compressed_dat=
-a);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  585  	return ERR_PTR(error);
-17b5758bf35c7a1 Maxime B=C3=A9lair 2024-02-01  586 =20
+9b80751ff02b403 Christian Brauner 2026-12-18  208  
+9b80751ff02b403 Christian Brauner 2026-12-18  209  /*
+9b80751ff02b403 Christian Brauner 2026-12-18  210   * Test that every way to take a reference increments the count by one and
+9b80751ff02b403 Christian Brauner 2026-12-18  211   * that dput() decrements it by one.
+9b80751ff02b403 Christian Brauner 2026-12-18  212   */
+9b80751ff02b403 Christian Brauner 2026-12-18  213  static void dcache_test_count(struct kunit *test)
+9b80751ff02b403 Christian Brauner 2026-12-18  214  {
+9b80751ff02b403 Christian Brauner 2026-12-18  215  	struct vfsmount *mnt = test->priv;
+9b80751ff02b403 Christian Brauner 2026-12-18  216  	struct dentry *dentry, *found;
+9b80751ff02b403 Christian Brauner 2026-12-18  217  
+9b80751ff02b403 Christian Brauner 2026-12-18  218  	dentry = dcache_test_create(test, mnt->mnt_root, "count", S_IFREG | 0600);
+9b80751ff02b403 Christian Brauner 2026-12-18  219  	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
+9b80751ff02b403 Christian Brauner 2026-12-18  220  	KUNIT_EXPECT_FALSE(test, d_dead(dentry));
+9b80751ff02b403 Christian Brauner 2026-12-18  221  
+9b80751ff02b403 Christian Brauner 2026-12-18  222  	KUNIT_EXPECT_PTR_EQ(test, dget(dentry), dentry);
+9b80751ff02b403 Christian Brauner 2026-12-18  223  	KUNIT_EXPECT_EQ(test, d_count(dentry), 2);
+9b80751ff02b403 Christian Brauner 2026-12-18  224  
+9b80751ff02b403 Christian Brauner 2026-12-18  225  	KUNIT_EXPECT_TRUE(test, dcache_test_get_rcu(dentry));
+9b80751ff02b403 Christian Brauner 2026-12-18  226  	KUNIT_EXPECT_EQ(test, d_count(dentry), 3);
+9b80751ff02b403 Christian Brauner 2026-12-18  227  
+9b80751ff02b403 Christian Brauner 2026-12-18  228  	spin_lock(&dentry->d_lock);
+9b80751ff02b403 Christian Brauner 2026-12-18  229  	dget_dlock(dentry);
+9b80751ff02b403 Christian Brauner 2026-12-18  230  	spin_unlock(&dentry->d_lock);
+9b80751ff02b403 Christian Brauner 2026-12-18  231  	KUNIT_EXPECT_EQ(test, d_count(dentry), 4);
+9b80751ff02b403 Christian Brauner 2026-12-18  232  
+9b80751ff02b403 Christian Brauner 2026-12-18  233  	found = dcache_test_lookup(mnt->mnt_root, "count");
+9b80751ff02b403 Christian Brauner 2026-12-18  234  	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
+9b80751ff02b403 Christian Brauner 2026-12-18  235  	KUNIT_EXPECT_EQ(test, d_count(dentry), 5);
+9b80751ff02b403 Christian Brauner 2026-12-18  236  
+9b80751ff02b403 Christian Brauner 2026-12-18  237  	found = dget_parent(dentry);
+9b80751ff02b403 Christian Brauner 2026-12-18  238  	KUNIT_EXPECT_PTR_EQ(test, found, mnt->mnt_root);
+9b80751ff02b403 Christian Brauner 2026-12-18  239  	dput(found);
+9b80751ff02b403 Christian Brauner 2026-12-18  240  
+9b80751ff02b403 Christian Brauner 2026-12-18  241  	found = d_find_any_alias(d_inode(dentry));
+9b80751ff02b403 Christian Brauner 2026-12-18  242  	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
+9b80751ff02b403 Christian Brauner 2026-12-18  243  	KUNIT_EXPECT_EQ(test, d_count(dentry), 6);
+9b80751ff02b403 Christian Brauner 2026-12-18  244  
+9b80751ff02b403 Christian Brauner 2026-12-18 @245  	found = d_find_alias(d_inode(dentry));
+9b80751ff02b403 Christian Brauner 2026-12-18  246  	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
+9b80751ff02b403 Christian Brauner 2026-12-18  247  	KUNIT_EXPECT_EQ(test, d_count(dentry), 7);
+9b80751ff02b403 Christian Brauner 2026-12-18  248  
+9b80751ff02b403 Christian Brauner 2026-12-18  249  	for (int i = 6; i >= 0; i--) {
+9b80751ff02b403 Christian Brauner 2026-12-18  250  		dput(dentry);
+9b80751ff02b403 Christian Brauner 2026-12-18  251  		if (i)
+9b80751ff02b403 Christian Brauner 2026-12-18  252  			KUNIT_EXPECT_EQ(test, d_count(dentry), i);
+9b80751ff02b403 Christian Brauner 2026-12-18  253  	}
+9b80751ff02b403 Christian Brauner 2026-12-18 @254  }
+9b80751ff02b403 Christian Brauner 2026-12-18  255  
 
-:::::: The code at line 552 was first introduced by commit
-:::::: 17b5758bf35c7a113363cd7a350b7e6a251b80f4 apparmor: Initial support f=
-or compressed policies
-
-:::::: TO: Maxime B=C3=A9lair <maxime.belair@canonical.com>
-:::::: CC: John Johansen <john.johansen@canonical.com>
-
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
