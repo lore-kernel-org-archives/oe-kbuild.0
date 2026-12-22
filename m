@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917254;
-	b=rLW1AJmgEem/za1fKcJLqBMZwrWJiVom/G+psSZANl7d8Y59cvRkMS1pWMhthQdgIXXg
-	 6nnhSV96wJwRmCI/EXgqziv2686aPiEZb4u2gigdm8kWUgVtbIuBgTMVzSRKl/eUoxPLQ
-	 vFbJ5nrIY5/BuafLcnDtzgdco14kgcRTwqbo72GUYlNqyEo2M8613Kwm+0YvrnK/p2WWy
-	 AHEKNueXkcevsWAmoXWIUnClBRXDT6JSA7+1I2gqO7nMmWHSbYZu+Ud6fOITQvJg7sL/Q
-	 MCluFfchv+RBswhGim1gzZivU6CS8/LQRZTEw6O/ayzC5W5wY2d/UMEMc090THeHFxw==
+	t=1797917854;
+	b=SimJUGZP+20Pj+3hwysO6oO2R4Hs0bvztV6JIWHOM+wM4VSdPFv0mcwXuedMacn5cjWr
+	 y2ViBtpU02S1VaEuTngYowyAFqobnEiLYWYK1oDHPwO9EV4HjobZZsFZpLzyRt8mvEscZ
+	 cldLF9+zfvLWGPAWDvFR7r6w2SRHkKKPLs7fz/eIobaGO9HhXz31O+hHeelFo+TmEmCUP
+	 bJsaxbfQrt9cWjxYMPFiXIakvCHb+Y0vzCxzMnYqrNxEvBkJtY/MXvrWPczne5X2lY3/V
+	 bdPd7XMLrJfZn7xG/picz7po5xXZFeKxHBcw6oqFmWMDPpnxbJfF/ojKtiGxbVj6uLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917854;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mVh+bU11n17BSCJxx1TeNgCyhhgFkkMEI1aQyZA8RFg=;
-	b=vIeievhj5SuqHfaF/uOj/FRx5c3qsHdik8ocq18Fx+fiGkqXrMadWgtBcTKRe8Ym0Nvu
-	 bcJb/DJHBEbiBXkZ769NKDOTDSZqw8fuRm0VaIIdfO14ewtrzPLAT4R4gcQsGMrYj0YGg
-	 8g1ExoMDeVd63YUK9h3FMtrTc/gz0Cbjd+pQg8hRIV3NPQTxwEM3CVHWYU/+U6AQY3AUC
-	 8zFmlFhbBX5MDHPhpaFgnv3saY2DdBg5wRILjVgNsTMOhZcF6vTRJkTUFJNk7/R7CqRfK
-	 A3kBO9dKnVz4eTC2ltQa0k5J66h9jMKWfkgyuQGNuFKoZdYjJ0Nw9r5mGJ48ZTPVGqg==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=zI1VXR3ypMDUqxJt7jH1zbdZWMD7RMQv2FJUz7+J5DE=;
+	b=Vc0AEiD9CgNDTs0yarZpXlMoxN8MrBW+lvNrsXr5tqtMSiMqFoxErBLzOIxBwgvUKXvd
+	 spQajupejOqR/KulXhxlPiyxvK/8Z7nGEvgb0en+LEvcOFlfu0uW9Hgj6nHF4yCKv0sKH
+	 p4bPl5pOXPYxqEsSTgRlq9/ZncglO7HBD+tgzMLM2gnkgehsVLZ/jJJhxEQqv8v66Jz/r
+	 SjCoWHJ7z1uqIp903aoE47VvIzBqmarnNNTaPbYv82tSFqltRN7Yhafxh46IBZWvuDEa8
+	 QMjnfRu8zVUsCTAtuOdXPi92eabxS8RYpbqEFVT7J1O7ienU9X8QO/u25E/0S7ftRLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SIeNk1Fh;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DWdw6hCl;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0554F606A31A
-	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 05:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0554F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E83606A333
+	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 05:37:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E83606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SIeNk1Fh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DWdw6hCl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797917253; x=1829453253;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=mVh+bU11n17BSCJxx1TeNgCyhhgFkkMEI1aQyZA8RFg=;
-  b=SIeNk1FhUfVbfNlHqQL5axSrC/suCcoGE1CsG75v4e8EZ92cPi161bz1
-   JAcErlBegj/8YPBBp2Rhi5IF9I4tV53EwDGTnI+umazKc26FqOAnapiaw
-   Az0fi9Ku4src4gZFiRFgw8GdiOPctUfmF5gishPpBrbP2WaJsXcjzfvpB
-   9gj14dp3zikXsXqcGmjEQcqm77hCgqHDI6KxBGMr2HLbgGaXD4JFm9Qkr
-   YlDgD6X5UG00oolBzrYmZZPIVD2EGx4p95j+ATrSyGZXpni80XzPD4du9
-   oSNM2ePXBAhL2FJa7+4BJxTBCFQ6bLE7/OVUNjlD6VMa2VTr2jU8XnNsp
-   Q==;
-X-CSE-ConnectionGUID: UQWUZdFMSECgyDAPZguVEQ==
-X-CSE-MsgGUID: dNkTCR/aTSOsf+F1PIRdNA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6903178"
+  t=1797917854; x=1829453854;
+  h=date:from:to:cc:subject:message-id;
+  bh=sKDPg+rL2vez3Is3bKtdjEGEYIFGFoqnhFEov0eQiVA=;
+  b=DWdw6hClAb6A10rGTgmg/3+t4VtVrcKIiMurxGTyJag/YMQOBt/oU9bM
+   zhgndHQSidPQLP5eSA74JH2WaNBe4wrMI+wTfDOsZH0O1nypJKmV8NqwU
+   bQvwguC6pmkhZefXEvsuSvrE6XDJBhOmQS4+FHE+N7SE7ZsFbq8uE85B7
+   HnsHPcMLtJ6B0yrRK89nWPcxydIsw5LGwOYS5X3vFqTtW5yZbOpem+sd4
+   jjVS50dtF9EK7fZ7LUKTDJQpuMi+4VkHd5LMkcz7E9Ttuzuxk0asOaUUz
+   Zsc01/8pooZ66QavsSCIX1INyR7fLuguqDpOp34swcpYHATyOdNvOPl5I
+   w==;
+X-CSE-ConnectionGUID: b/oiNn/ZT4OT32YXlvVf/Q==
+X-CSE-MsgGUID: vz+lWwsZRaOIEVrpCL6JZw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="225653"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6903178"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:27:32 -0800
-X-CSE-ConnectionGUID: giXu0i+IRLqu0jJKBbV5Lg==
-X-CSE-MsgGUID: 4hAp2+0ESfqAdpM/d4U0KA==
+   d="scan'208";a="225653"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:37:33 -0800
+X-CSE-ConnectionGUID: 7ghyMnxuSpmUS4hDSqve5g==
+X-CSE-MsgGUID: A+TNgm3XQ3aVr2PFRLVnlg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18669436"
+   d="scan'208";a="19498392"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 21 Dec 2026 21:27:31 -0800
+  by fmviesa006.fm.intel.com with ESMTP; 21 Dec 2026 21:37:32 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfsPJ-000000000ff-0Skw;
-	Tue, 22 Dec 2026 05:27:29 +0000
-Date: Tue, 22 Dec 2026 06:26:44 +0100
+	id 1xfsZ0-000000000fl-0SKl;
+	Tue, 22 Dec 2026 05:37:30 +0000
+Date: Tue, 22 Dec 2026 06:37:24 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: clang: error: clang frontend command failed due to signal
- (use -v to see invocation)
-Message-ID: <20261222062216.cdCgPQ5G-lkp@intel.com>
+Subject: [android-common:android17-6.18 1/1]
+ include/linux/compiler_types.h:503:27: error: expression in static assertion
+ is not an integer
+Message-ID: <20261222062753.D8BZFb8W-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,226 +80,285 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
 
-::::::=20
-:::::: Manual check reason: "clang compiler bug"
-::::::=20
+:::::: 
+:::::: Manual check reason: "too many reports for this commit"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: llvm@lists.linux.dev
-BCC: lkp@intel.com
+TO: cros-kernel-buildreports@googlegroups.com
 
-CC: linux-kernel@vger.kernel.org
-TO: "Guan-Chun Wu" <409411716@gms.tku.edu.tw>
-CC: "Theodore Ts'o" <tytso@mit.edu>
-
-Hi Guan-Chun,
+Hi Isaac,
 
 FYI, the error/warning still remains.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
-master
-head:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
-commit: 3ca1d19c1971ac4f25478eafb741e726bf2d5954 ext4: improve str2hashbuf =
-by processing 4-byte chunks and removing function pointers
-date:   7 months ago
-:::::: branch date: 4 hours ago
-:::::: commit date: 7 months ago
-config: hexagon-randconfig-2000-20261222 (https://download.01.org/0day-ci/a=
-rchive/20261222/20261222062216.cdCgPQ5G-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 161=
-05a325d310780517beb33f5376a812e6c4bc2)
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261222/20261222062216.cdCgPQ5G-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android17-6.18
+head:   2f3e382098ef130bec6414b2defdd53252d32848
+commit: 06f8e52b34f38555bb820ac1cb1d9547a3c9c50a [1/1] ANDROID: GKI: Introduce GKI_HIDDEN_IOMMU_CONFIGS
+:::::: branch date: 11 hours ago
+:::::: commit date: 1 year, 5 months ago
+config: arm64-randconfig-2000-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222062753.D8BZFb8W-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222062753.D8BZFb8W-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 3ca1d19c1971 ("ext4: improve str2hashbuf by processing 4-byte chun=
-ks and removing function pointers")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261222062216.cdCgPQ5G-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261222062753.D8BZFb8W-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   PLEASE submit a bug report to https://github.com/llvm/llvm-project/issue=
-s/ and include the crash backtrace and dumped files.
-   Stack dump:
-   0.	Program arguments: clang -Wp,-MMD,fs/ext4/.hash.o.d -nostdinc -Iarch/=
-hexagon/include -I./arch/hexagon/include/generated -Iinclude -I./include -I=
-arch/hexagon/include/uapi -I./arch/hexagon/include/generated/uapi -Iinclude=
-/uapi -I./include/generated/uapi -include include/linux/compiler-version.h =
--include include/linux/kconfig.h -include include/linux/compiler_types.h -D=
-__KERNEL__ --target=3Dhexagon-linux-musl -fintegrated-as -Werror=3Dunknown-=
-warning-option -Werror=3Dignored-optimization-argument -Werror=3Doption-ign=
-ored -Werror=3Dunused-command-line-argument -fmacro-prefix-map=3D=3D -Wunde=
-f -DKBUILD_EXTRA_WARN1 -fshort-wchar -funsigned-char -fno-common -fno-PIE -=
-fno-strict-aliasing -std=3Dgnu11 -fms-anonymous-structs -Wno-gnu -Wno-micro=
-soft-anon-tag -G0 -fno-short-enums -mlong-calls -ffixed-r19 -DTHREADINFO_RE=
-G=3Dr19 -D__linux__ -fno-delete-null-pointer-checks -O2 -fno-stack-protecto=
-r -fno-omit-frame-pointer -fno-optimize-sibling-calls -ftrivial-auto-var-in=
-it=3Dzero -fexperimental-late-parse-attributes -fdiagnostics-show-inlining-=
-chain -fstrict-flex-arrays=3D3 -fno-strict-overflow -fno-stack-check -fno-b=
-uiltin-wcslen -Wall -Wextra -Wundef -Werror=3Dimplicit-function-declaration=
- -Werror=3Dimplicit-int -Werror=3Dreturn-type -Werror=3Dstrict-prototypes -=
-Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packe=
-d-member -Wmissing-declarations -Wmissing-prototypes -Wno-format-overflow-n=
-on-kprintf -Wno-format-truncation-non-kprintf -Wno-default-const-init-unsaf=
-e -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wno-unterminated=
--string-initialization -Wimplicit-fallthrough -Werror=3Ddate-time -Werror=
-=3Dincompatible-pointer-types -Wenum-conversion -Wunused -Wmissing-format-a=
-ttribute -Wmissing-include-dirs -Wunused-const-variable -Wno-missing-field-=
-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-=
-compare -Wno-unused-parameter -gsplit-dwarf -g -gdwarf-4 -fno-var-tracking =
--gz=3Dzlib -DRANDSTRUCT -frandomize-layout-seed-file=3D./scripts/basic/rand=
-struct.seed -fno-crash-diagnostics -Wno-error=3Dreturn-type -Wreturn-type -=
-funsigned-char -Wundef -falign-functions=3D64 -Ifs/ext4 -Ifs/ext4 -DKBUILD_=
-MODFILE=3D\"fs/ext4/ext4\" -DKBUILD_BASENAME=3D\"hash\" -DKBUILD_MODNAME=3D\=
-"ext4\" -D__KBUILD_MODNAME=3Dext4 -c -o fs/ext4/hash.o fs/ext4/hash.c
-   1.	<eof> parser at end of file
-   2.	Code generation
-   3.	Running pass 'Function Pass Manager' on module 'fs/ext4/hash.c'.
-   4.	Running pass 'Modulo Software Pipelining' on function '@ext4fs_dirhas=
-h'
-    #0 0x00005602acb517ca llvm::sys::PrintStackTrace(llvm::raw_ostream&, in=
-t) (clang-24+0x441b7ca)
-    #1 0x00005602acb4f3a4 llvm::sys::CleanupOnSignal(unsigned long) (clang-=
-24+0x44193a4)
-    #2 0x00005602aca77920 CrashRecoverySignalHandler(int) CrashRecoveryCont=
-ext.cpp:0:0
-    #3 0x00007fe2338f3d70 (/lib/x86_64-linux-gnu/libc.so.6+0x3fd70)
-    #4 0x00005602ac238927 llvm::ModuloScheduleExpander::generateProlog(unsi=
-gned int, llvm::MachineBasicBlock*, llvm::DenseMap<llvm::Register, llvm::Re=
-gister, llvm::DenseMapInfo<llvm::Register, void>, llvm::detail::DenseMapPai=
-r<llvm::Register, llvm::Register>>*, llvm::SmallVectorImpl<llvm::MachineBas=
-icBlock*>&) (clang-24+0x3b02927)
-    #5 0x00005602ac238ef9 llvm::ModuloScheduleExpander::generatePipelinedLo=
-op() (clang-24+0x3b02ef9)
-    #6 0x00005602ac1e3176 llvm::SwingSchedulerDAG::schedule() (clang-24+0x3=
-aad176)
-    #7 0x00005602ac1e434b (anonymous namespace)::MachinePipelinerImpl::swin=
-gModuloScheduler(llvm::MachineLoop&) MachinePipeliner.cpp:0:0
-    #8 0x00005602ac1e545c (anonymous namespace)::MachinePipelinerImpl::sche=
-duleLoop(llvm::MachineLoop&) MachinePipeliner.cpp:0:0
-    #9 0x00005602ac1e4581 (anonymous namespace)::MachinePipelinerImpl::sche=
-duleLoop(llvm::MachineLoop&) MachinePipeliner.cpp:0:0
-   #10 0x00005602ac1e582f runMachinePipeliner(llvm::MachineFunction&, llvm:=
-:function_ref<llvm::MachineLoopInfo const& ()>, llvm::function_ref<llvm::Li=
-veIntervals& ()>, llvm::function_ref<llvm::AAResults& ()>, llvm::function_r=
-ef<llvm::MachineOptimizationRemarkEmitter& ()>, llvm::function_ref<llvm::Re=
-gisterClassInfo& ()>, llvm::function_ref<llvm::MachineDominatorTree* ()>) M=
-achinePipeliner.cpp:0:0
-   #11 0x00005602ac1e59aa llvm::MachinePipelinerLegacy::runOnMachineFunctio=
-n(llvm::MachineFunction&) (clang-24+0x3aaf9aa)
-   #12 0x00005602abe8b3d4 llvm::MachineFunctionPass::runOnFunction(llvm::Fu=
-nction&) (clang-24+0x37553d4)
-   #13 0x00005602ac40fae9 llvm::FPPassManager::runOnFunction(llvm::Function=
-&) (clang-24+0x3cd9ae9)
-   #14 0x00005602ac40ff3c llvm::FPPassManager::runOnModule(llvm::Module&) (=
-clang-24+0x3cd9f3c)
-   #15 0x00005602ac410ace (anonymous namespace)::MPPassManager::runOnModule=
-(llvm::Module&) LegacyPassManager.cpp:0:0
-   #16 0x00005602ac4113fc llvm::legacy::PassManagerImpl::run(llvm::Module&)=
- (clang-24+0x3cdb3fc)
-   #17 0x00005602ae345859 runCodeGenPipelineLegacy(llvm::TargetMachine&, ll=
-vm::Module&, llvm::raw_pwrite_stream&, llvm::raw_pwrite_stream*, llvm::Code=
-GenFileType, bool, llvm::ModuleSummaryIndex const*, bool) RunCodeGen.cpp:0:0
-   #18 0x00005602ae345949 llvm::runCodeGenPipeline(llvm::TargetMachine&, ll=
-vm::Module&, llvm::raw_pwrite_stream&, llvm::raw_pwrite_stream*, llvm::Code=
-GenFileType, bool, bool, llvm::ModuleSummaryIndex const*, llvm::IntrusiveRe=
-fCntPtr<llvm::vfs::FileSystem>) (clang-24+0x5c0f949)
-   #19 0x00005602acf0e2de (anonymous namespace)::EmitAssemblyHelper::emitAs=
-sembly(clang::BackendAction, std::unique_ptr<llvm::raw_pwrite_stream, std::=
-default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) BackendU=
-til.cpp:0:0
-   #20 0x00005602acf0e7d4 clang::emitBackendOutput(clang::CompilerInstance&=
-, clang::CodeGenOptions&, llvm::Module*, clang::BackendAction, llvm::Intrus=
-iveRefCntPtr<llvm::vfs::FileSystem>, std::unique_ptr<llvm::raw_pwrite_strea=
-m, std::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) =
-(clang-24+0x47d87d4)
-   #21 0x00005602ad532869 clang::BackendConsumer::HandleTranslationUnit(cla=
-ng::ASTContext&) (clang-24+0x4dfc869)
-   #22 0x00005602aef484dc clang::ParseAST(clang::Sema&, bool, bool) (clang-=
-24+0x68124dc)
-   #23 0x00005602ad84cb5e clang::FrontendAction::Execute() (clang-24+0x5116=
-b5e)
-   #24 0x00005602ad7dc71e clang::CompilerInstance::ExecuteAction(clang::Fro=
-ntendAction&) (clang-24+0x50a671e)
-   #25 0x00005602ad90b1e8 clang::ExecuteCompilerInvocation(clang::CompilerI=
-nstance*) (clang-24+0x51d51e8)
-   #26 0x00005602a9740e60 cc1_main(llvm::ArrayRef<char const*>, char const*=
-, void*) (clang-24+0x100ae60)
-   #27 0x00005602a973a663 ExecuteCC1Tool(llvm::SmallVectorImpl<char const*>=
-&, llvm::ToolContext const&, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem=
->) driver.cpp:0:0
-   #28 0x00005602a973a6a7 int llvm::function_ref<int (llvm::SmallVectorImpl=
-<char const*>&)>::callback_fn<clang_main(int, char**, llvm::ToolContext con=
-st&)::'lambda'(llvm::SmallVectorImpl<char const*>&)>(long, llvm::SmallVecto=
-rImpl<char const*>&) driver.cpp:0:0
-   #29 0x00005602ad5b1e19 void llvm::function_ref<void ()>::callback_fn<cla=
-ng::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRe=
-f>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocato=
-r<char>>*, bool*) const::'lambda'()>(long) Job.cpp:0:0
-   #30 0x00005602aca77c53 llvm::CrashRecoveryContext::RunSafely(llvm::funct=
-ion_ref<void ()>) (clang-24+0x4341c53)
-   #31 0x00005602ad5b324c clang::driver::CC1Command::Execute(llvm::ArrayRef=
-<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::cha=
-r_traits<char>, std::allocator<char>>*, bool*) const (.part.0) Job.cpp:0:0
-   #32 0x00005602ad570429 clang::driver::Compilation::ExecuteCommand(clang:=
-:driver::Command const&, clang::driver::Command const*&, bool) const (clang=
--24+0x4e3a429)
-   #33 0x00005602ad572d56 clang::driver::Compilation::ExecuteJobs(clang::dr=
-iver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::C=
-ommand const*>>&, bool) const (clang-24+0x4e3cd56)
-   #34 0x00005602ad584cdc clang::driver::Driver::ExecuteCompilation(clang::=
-driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::C=
-ommand const*>>&) (clang-24+0x4e4ecdc)
-   #35 0x00005602a973d4cd clang_main(int, char**, llvm::ToolContext const&)=
- (clang-24+0x10074cd)
-   #36 0x00005602a96ee1fb main (clang-24+0xfb81fb)
-   #37 0x00007fe2338ddca8 (/lib/x86_64-linux-gnu/libc.so.6+0x29ca8)
-   #38 0x00007fe2338ddd65 __libc_start_main (/lib/x86_64-linux-gnu/libc.so.=
-6+0x29d65)
-   #39 0x00005602a973a0c1 _start (clang-24+0x10040c1)
->> clang: error: clang frontend command failed due to signal (use -v to see=
- invocation)
-   /bin/bash: line 1: 227476 Segmentation fault      clang -Wp,-MMD,fs/ext4=
-/.hash.o.d -nostdinc -Iarch/hexagon/include -I./arch/hexagon/include/genera=
-ted -Iinclude -I./include -Iarch/hexagon/include/uapi -I./arch/hexagon/incl=
-ude/generated/uapi -Iinclude/uapi -I./include/generated/uapi -include inclu=
-de/linux/compiler-version.h -include include/linux/kconfig.h -include inclu=
-de/linux/compiler_types.h -D__KERNEL__ --target=3Dhexagon-linux-musl -finte=
-grated-as -Werror=3Dunknown-warning-option -Werror=3Dignored-optimization-a=
-rgument -Werror=3Doption-ignored -Werror=3Dunused-command-line-argument -fm=
-acro-prefix-map=3D=3D -Wundef -DKBUILD_EXTRA_WARN1 -fshort-wchar -funsigned=
--char -fno-common -fno-PIE -fno-strict-aliasing -std=3Dgnu11 -fms-anonymous=
--structs -Wno-gnu -Wno-microsoft-anon-tag -G0 -fno-short-enums -mlong-calls=
- -ffixed-r19 -DTHREADINFO_REG=3Dr19 -D__linux__ -fno-delete-null-pointer-ch=
-ecks -O2 -fno-stack-protector -fno-omit-frame-pointer -fno-optimize-sibling=
--calls -ftrivial-auto-var-init=3Dzero -fexperimental-late-parse-attributes =
--fdiagnostics-show-inlining-chain -fstrict-flex-arrays=3D3 -fno-strict-over=
-flow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=3Di=
-mplicit-function-declaration -Werror=3Dimplicit-int -Werror=3Dreturn-type -=
-Werror=3Dstrict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-a=
-ddress -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-proto=
-types -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -=
-Wno-default-const-init-unsafe -Wno-type-limits -Wno-pointer-sign -Wcast-fun=
-ction-type -Wno-unterminated-string-initialization -Wimplicit-fallthrough -=
-Werror=3Ddate-time -Werror=3Dincompatible-pointer-types -Wenum-conversion -=
-Wunused -Wmissing-format-attribute -Wmissing-include-dirs -Wunused-const-va=
-riable -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-=
-enum-conversion -Wno-sign-compare -Wno-unused-parameter -gsplit-dwarf -g -g=
-dwarf-4 -fno-var-tracking -gz=3Dzlib -DRANDSTRUCT -frandomize-layout-seed-f=
-ile=3D./scripts/basic/randstruct.seed -fno-crash-diagnostics -Wno-error=3Dr=
-eturn-type -Wreturn-type -funsigned-char -Wundef -falign-functions=3D64 -If=
-s/ext4 -Ifs/ext4 -DKBUILD_MODFILE=3D'"fs/ext4/ext4"' -DKBUILD_BASENAME=3D'"=
-hash"' -DKBUILD_MODNAME=3D'"ext4"' -D__KBUILD_MODNAME=3Dext4 -c -o fs/ext4/=
-hash.o fs/ext4/hash.c
+         |             ^~~~
+   include/asm-generic/barrier.h:172:55: note: in expansion of macro '__smp_store_release'
+     172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+         |                                                       ^~~~~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c:51:2: note: in expansion of macro 'smp_store_release'
+      51 |  smp_store_release(&mm->iommu_mm, iommu_mm);
+         |  ^~~~~~~~~~~~~~~~~
+   arch/arm64/include/asm/barrier.h:155:13: error: invalid type argument of unary '*' (have 'int')
+     155 |     : "=Q" (*__p)    \
+         |             ^~~~
+   include/asm-generic/barrier.h:172:55: note: in expansion of macro '__smp_store_release'
+     172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+         |                                                       ^~~~~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c:51:2: note: in expansion of macro 'smp_store_release'
+      51 |  smp_store_release(&mm->iommu_mm, iommu_mm);
+         |  ^~~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c: At top level:
+   drivers/iommu/iommu-sva.c:68:19: error: redefinition of 'iommu_sva_bind_device'
+      68 | struct iommu_sva *iommu_sva_bind_device(struct device *dev, struct mm_struct *mm)
+         |                   ^~~~~~~~~~~~~~~~~~~~~
+   In file included from drivers/iommu/iommu-sva.c:8:
+   include/linux/iommu.h:1576:1: note: previous definition of 'iommu_sva_bind_device' was here
+    1576 | iommu_sva_bind_device(struct device *dev, struct mm_struct *mm)
+         | ^~~~~~~~~~~~~~~~~~~~~
+   In file included from include/linux/kernel.h:22,
+                    from arch/arm64/include/asm/cpufeature.h:26,
+                    from arch/arm64/include/asm/processor.h:39,
+                    from include/linux/sched.h:13,
+                    from arch/arm64/include/asm/mmu_context.h:14,
+                    from include/linux/mmu_context.h:5,
+                    from drivers/iommu/iommu-sva.c:5:
+   drivers/iommu/iommu-sva.c: In function 'iommu_sva_bind_device':
+   drivers/iommu/iommu-sva.c:114:33: error: 'struct mm_struct' has no member named 'iommu_mm'
+     114 |  list_for_each_entry(domain, &mm->iommu_mm->sva_domains, next) {
+         |                                 ^~
+   include/linux/container_of.h:19:26: note: in definition of macro 'container_of'
+      19 |  void *__mptr = (void *)(ptr);     \
+         |                          ^~~
+   include/linux/list.h:612:2: note: in expansion of macro 'list_entry'
+     612 |  list_entry((ptr)->next, type, member)
+         |  ^~~~~~~~~~
+   include/linux/list.h:770:13: note: in expansion of macro 'list_first_entry'
+     770 |  for (pos = list_first_entry(head, typeof(*pos), member); \
+         |             ^~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c:114:2: note: in expansion of macro 'list_for_each_entry'
+     114 |  list_for_each_entry(domain, &mm->iommu_mm->sva_domains, next) {
+         |  ^~~~~~~~~~~~~~~~~~~
+   In file included from arch/arm64/include/asm/processor.h:28,
+                    from include/linux/sched.h:13,
+                    from arch/arm64/include/asm/mmu_context.h:14,
+                    from include/linux/mmu_context.h:5,
+                    from drivers/iommu/iommu-sva.c:5:
+   drivers/iommu/iommu-sva.c:114:33: error: 'struct mm_struct' has no member named 'iommu_mm'
+     114 |  list_for_each_entry(domain, &mm->iommu_mm->sva_domains, next) {
+         |                                 ^~
+   include/linux/build_bug.h:78:56: note: in definition of macro '__static_assert'
+      78 | #define __static_assert(expr, msg, ...) _Static_assert(expr, msg)
+         |                                                        ^~~~
+   include/linux/container_of.h:20:2: note: in expansion of macro 'static_assert'
+      20 |  static_assert(__same_type(*(ptr), ((type *)0)->member) || \
+         |  ^~~~~~~~~~~~~
+   include/linux/container_of.h:20:16: note: in expansion of macro '__same_type'
+      20 |  static_assert(__same_type(*(ptr), ((type *)0)->member) || \
+         |                ^~~~~~~~~~~
+   include/linux/list.h:601:2: note: in expansion of macro 'container_of'
+     601 |  container_of(ptr, type, member)
+         |  ^~~~~~~~~~~~
+   include/linux/list.h:612:2: note: in expansion of macro 'list_entry'
+     612 |  list_entry((ptr)->next, type, member)
+         |  ^~~~~~~~~~
+   include/linux/list.h:770:13: note: in expansion of macro 'list_first_entry'
+     770 |  for (pos = list_first_entry(head, typeof(*pos), member); \
+         |             ^~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c:114:2: note: in expansion of macro 'list_for_each_entry'
+     114 |  list_for_each_entry(domain, &mm->iommu_mm->sva_domains, next) {
+         |  ^~~~~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c:114:33: error: 'struct mm_struct' has no member named 'iommu_mm'
+     114 |  list_for_each_entry(domain, &mm->iommu_mm->sva_domains, next) {
+         |                                 ^~
+   include/linux/build_bug.h:78:56: note: in definition of macro '__static_assert'
+      78 | #define __static_assert(expr, msg, ...) _Static_assert(expr, msg)
+         |                                                        ^~~~
+   include/linux/container_of.h:20:2: note: in expansion of macro 'static_assert'
+      20 |  static_assert(__same_type(*(ptr), ((type *)0)->member) || \
+         |  ^~~~~~~~~~~~~
+   include/linux/container_of.h:21:9: note: in expansion of macro '__same_type'
+      21 |         __same_type(*(ptr), void),   \
+         |         ^~~~~~~~~~~
+   include/linux/list.h:601:2: note: in expansion of macro 'container_of'
+     601 |  container_of(ptr, type, member)
+         |  ^~~~~~~~~~~~
+   include/linux/list.h:612:2: note: in expansion of macro 'list_entry'
+     612 |  list_entry((ptr)->next, type, member)
+         |  ^~~~~~~~~~
+   include/linux/list.h:770:13: note: in expansion of macro 'list_first_entry'
+     770 |  for (pos = list_first_entry(head, typeof(*pos), member); \
+         |             ^~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c:114:2: note: in expansion of macro 'list_for_each_entry'
+     114 |  list_for_each_entry(domain, &mm->iommu_mm->sva_domains, next) {
+         |  ^~~~~~~~~~~~~~~~~~~
+>> include/linux/compiler_types.h:503:27: error: expression in static assertion is not an integer
+     503 | #define __same_type(a, b) __builtin_types_compatible_p(typeof(a), typeof(b))
+         |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:78:56: note: in definition of macro '__static_assert'
+      78 | #define __static_assert(expr, msg, ...) _Static_assert(expr, msg)
+         |                                                        ^~~~
+   include/linux/container_of.h:20:2: note: in expansion of macro 'static_assert'
+      20 |  static_assert(__same_type(*(ptr), ((type *)0)->member) || \
+         |  ^~~~~~~~~~~~~
+   include/linux/container_of.h:20:16: note: in expansion of macro '__same_type'
+      20 |  static_assert(__same_type(*(ptr), ((type *)0)->member) || \
+         |                ^~~~~~~~~~~
+   include/linux/list.h:601:2: note: in expansion of macro 'container_of'
+     601 |  container_of(ptr, type, member)
+         |  ^~~~~~~~~~~~
+   include/linux/list.h:612:2: note: in expansion of macro 'list_entry'
+     612 |  list_entry((ptr)->next, type, member)
+         |  ^~~~~~~~~~
+   include/linux/list.h:770:13: note: in expansion of macro 'list_first_entry'
+     770 |  for (pos = list_first_entry(head, typeof(*pos), member); \
+         |             ^~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c:114:2: note: in expansion of macro 'list_for_each_entry'
+     114 |  list_for_each_entry(domain, &mm->iommu_mm->sva_domains, next) {
+         |  ^~~~~~~~~~~~~~~~~~~
+   In file included from include/linux/random.h:8,
+                    from include/linux/nodemask.h:94,
+                    from include/linux/numa.h:6,
+                    from include/linux/cpumask.h:17,
+                    from arch/arm64/include/asm/cpufeature.h:27,
+                    from arch/arm64/include/asm/processor.h:39,
+                    from include/linux/sched.h:13,
+                    from arch/arm64/include/asm/mmu_context.h:14,
+                    from include/linux/mmu_context.h:5,
+                    from drivers/iommu/iommu-sva.c:5:
+   drivers/iommu/iommu-sva.c:114:33: error: 'struct mm_struct' has no member named 'iommu_mm'
+     114 |  list_for_each_entry(domain, &mm->iommu_mm->sva_domains, next) {
+         |                                 ^~
+   include/linux/list.h:761:30: note: in definition of macro 'list_entry_is_head'
+     761 |  list_is_head(&pos->member, (head))
+         |                              ^~~~
+   drivers/iommu/iommu-sva.c:114:2: note: in expansion of macro 'list_for_each_entry'
+     114 |  list_for_each_entry(domain, &mm->iommu_mm->sva_domains, next) {
+         |  ^~~~~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c:135:29: error: 'struct mm_struct' has no member named 'iommu_mm'
+     135 |  list_add(&domain->next, &mm->iommu_mm->sva_domains);
+         |                             ^~
+   drivers/iommu/iommu-sva.c: At top level:
+   drivers/iommu/iommu-sva.c:161:6: error: redefinition of 'iommu_sva_unbind_device'
+     161 | void iommu_sva_unbind_device(struct iommu_sva *handle)
+         |      ^~~~~~~~~~~~~~~~~~~~~~~
+   In file included from drivers/iommu/iommu-sva.c:8:
+   include/linux/iommu.h:1581:20: note: previous definition of 'iommu_sva_unbind_device' was here
+    1581 | static inline void iommu_sva_unbind_device(struct iommu_sva *handle)
+         |                    ^~~~~~~~~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c: In function 'iommu_sva_unbind_device':
+   drivers/iommu/iommu-sva.c:164:45: error: 'struct mm_struct' has no member named 'iommu_mm'
+     164 |  struct iommu_mm_data *iommu_mm = domain->mm->iommu_mm;
+         |                                             ^~
+   drivers/iommu/iommu-sva.c: At top level:
+   drivers/iommu/iommu-sva.c:183:5: error: redefinition of 'iommu_sva_get_pasid'
+     183 | u32 iommu_sva_get_pasid(struct iommu_sva *handle)
+         |     ^~~~~~~~~~~~~~~~~~~
+   In file included from drivers/iommu/iommu-sva.c:8:
+   include/linux/iommu.h:1585:19: note: previous definition of 'iommu_sva_get_pasid' was here
+    1585 | static inline u32 iommu_sva_get_pasid(struct iommu_sva *handle)
+         |                   ^~~~~~~~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c:191:6: error: redefinition of 'mm_pasid_drop'
+     191 | void mm_pasid_drop(struct mm_struct *mm)
+         |      ^~~~~~~~~~~~~
+   In file included from drivers/iommu/iommu-sva.c:8:
+   include/linux/iommu.h:1597:20: note: previous definition of 'mm_pasid_drop' was here
+    1597 | static inline void mm_pasid_drop(struct mm_struct *mm) {}
+         |                    ^~~~~~~~~~~~~
+   drivers/iommu/iommu-sva.c: In function 'mm_pasid_drop':
+   drivers/iommu/iommu-sva.c:193:37: error: 'struct mm_struct' has no member named 'iommu_mm'
+     193 |  struct iommu_mm_data *iommu_mm = mm->iommu_mm;
+         |                                     ^~
 
---=20
+Kconfig warnings: (for reference only)
+   WARNING: unmet direct dependencies detected for USB_PHY
+   Depends on [n]: USB_SUPPORT [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_USB_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_JACK_INPUT_DEV
+   Depends on [n]: SOUND [=n] && SND [=n] && SND_JACK [=y]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for WEXT_PROC
+   Depends on [n]: NET [=y] && WIRELESS [=n] && PROC_FS [=y] && WEXT_CORE [=y]
+   Selected by [y]:
+   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
+   WARNING: unmet direct dependencies detected for SND_PCM_ELD
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for WEXT_PRIV
+   Depends on [n]: NET [=y] && WIRELESS [=n]
+   Selected by [y]:
+   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
+   WARNING: unmet direct dependencies detected for HVC_DRIVER
+   Depends on [n]: TTY [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_VIRTUAL_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for BALLOON_COMPACTION
+   Depends on [n]: COMPACTION [=n] && MEMORY_BALLOON [=y]
+   Selected by [y]:
+   - GKI_HIDDEN_MM_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_PCM_IEC958
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_SOC_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for IOMMU_SVA
+   Depends on [n]: IOMMU_SUPPORT [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_IOMMU_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for WIRELESS_EXT
+   Depends on [n]: NET [=y] && WIRELESS [=n]
+   Selected by [y]:
+   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
+   WARNING: unmet direct dependencies detected for WEXT_CORE
+   Depends on [n]: NET [=y] && WIRELESS [=n] && (CFG80211_WEXT [=n] || WIRELESS_EXT [=y])
+   Selected by [y]:
+   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
+   WARNING: unmet direct dependencies detected for SND_COMPRESS_ACCEL
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_JACK
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_VMASTER
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+
+
+vim +503 include/linux/compiler_types.h
+
+eb111869301e15b Rasmus Villemoes 2019-09-13  501  
+d15155824c50148 Will Deacon      2017-10-24  502  /* Are two types/vars the same type (ignoring qualifiers)? */
+d15155824c50148 Will Deacon      2017-10-24 @503  #define __same_type(a, b) __builtin_types_compatible_p(typeof(a), typeof(b))
+d15155824c50148 Will Deacon      2017-10-24  504  
+
+:::::: The code at line 503 was first introduced by commit
+:::::: d15155824c5014803d91b829736d249c500bdda6 linux/compiler.h: Split into compiler.h and compiler_types.h
+
+:::::: TO: Will Deacon <will.deacon@arm.com>
+:::::: CC: Ingo Molnar <mingo@kernel.org>
+
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
