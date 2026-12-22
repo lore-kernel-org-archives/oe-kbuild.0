@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935273;
-	b=QWl0GA3nh2QsPvf7Rr6AJFfUg31GpctqoIN3/i5xfm/m5KsP89QUGDyvcsiSyeqO3DH/
-	 xkNPSMLWMaF6MCESIkQGPOoPDXJgEvz5MlOKmqJjlbfb/UaIEcZj5MFkiLmgBM1BuZiOn
-	 TYEblfI/AZbuJ/y2IPgail/ZjesZ2DMJrle4mpDs2ynKwXVELLQCVRtZgO5zQXVO1M47G
-	 3APNuNvmLilA/rO1qbWrUMTt6L/f/waKuGdFkbh5lD1dNLKCk9QQc5HKK6IKjkAakuHaS
-	 o8YURWzKMGW/6Yg7doOBe5D0VbQfuHddHpwmTpe2uXEmCFyqTpLh1baUCV3xOycH/eQ==
+	t=1797935872;
+	b=rjADlUL8i8aVV2Xu3oHxSuhxaKPzPpL0DBZ1syuESerqfRNx+EMOkqKAxTonihhUxK0C
+	 JrNxJzqINRorK1abO8fJSpP0xnR/lOCIXNfHfQQuJYzsP7Ha412ZBcyenbuW/A6CIN9S3
+	 0XtXiENyMsgIKeSEiFLkzxw5ohsun5zctZ2sD4c1FHnu8MI29ScoheuUnfxZwBRYYNeku
+	 0Aj7U6EIFRkBs8fSoWPA3nG7atogdXdygvYSoyGp+DNkrEr3gKdejG/nqGuAp5qZBYpbq
+	 a1C5Rs+qV51RLj2Qn8Z27kUKgvB2jQteOfnLYEHQIbG/FJXrQovBcOKakIOonu2s1ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935872;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=qAKCqCor9+E15C43SbaQ1EEGOCifguzkZsg2NTV9sMc=;
-	b=cnErSK4irYHcAQupdxtdiDY230fNu9nlbvUGongnFtY45aXAMPgjsl/SSpP2QjYRVd9V
-	 c6pgakYxsixvuhApvw/mGE9a/GE/nDMjVnnX0VEX7tetf4bgTLTMy58hMl/poN6DTbfQy
-	 hO13hkuDohtYudj/1+Zd9LsY9VaATjYk1epdVls1B6bzoyUN+XH7Jj32i9ehUUUdZqQFK
-	 hHgRlZPKhLJAUgiRRbOdL1APG6X//0fR4IZhPkqQY/J2OdlKvjwaLC6UFh9Zr24H4HeTk
-	 8nHY4cZAZg25O5+6vX7Izb5CaReGTe0ntXF1R1uR2umV7p7AhdaYIwvQAL1Ocpzez/g==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+EelgmLg3RtSqv1Ho9v8ftOgL0jA0S5eGsOIOU2eJZ8=;
+	b=XmDOXvk1jrNT4MQN8A1qfGzIupAij5/F/pYE8XxJ8Z0c8SQSkrUCE5zXCLf7xEH//0ps
+	 y1BhfN0dHQiCeILfhlwCGf9FoldpKrK4pn0yrJmqcSsU1y6VEF8inV1JBKl8v/J64oLqN
+	 opn//pfBky4CFy1BmkuSOP7p0JjbXEhGLG61aj4ca5PAYDVoppWK2mzIpVg9uB5F0RSLh
+	 puyfGsAyOVBAy05bw/tzrJiQj+dHTwVkyUXNb/3UrRfgZwxYzltCyUe+CXTcZmLCSzF+t
+	 FHrGfDh4eL6vc2c5yLlqZEQUOFDRTqgvgnfmMMM8TGINKhue9SZld/ELn4zUWpB57Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gTuGlIr6;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lHKxDpZ2;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8B7606A334
-	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 10:27:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA8B7606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4FB606A31A
+	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 10:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD4FB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gTuGlIr6
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lHKxDpZ2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797935274; x=1829471274;
-  h=date:from:to:cc:subject:message-id;
-  bh=qAKCqCor9+E15C43SbaQ1EEGOCifguzkZsg2NTV9sMc=;
-  b=gTuGlIr6bUz3gT6aX2DD3IHscuRIS4X7R4g2Yb5HTWNPWsNoI0Iuk5pR
-   A9TlII3NGtHlL8uy6fmMPFqlqaNYtXsyVhyquxxNErIsNsBy6tRyC5D9S
-   O2fgQQjZVIPHIQrtvQSW/mnN3pcOp/DUh3vYnVQuepSNSsAj41xuNjWJ9
-   fAc2B6EDD6RQo01dchaHfI7crmlf+3FmGL8JhSxC5g1dD7VL+2S1bPKMB
-   w6xYAJuMChCw2ZpVAEWRh0FPthlswmdkzMit7uwRtbEaOLYtObLpSuLQX
-   BzkGgoukICrYss2vgBzoHJMxlbkBWjdOJyeptgClnegpiHWef3ZPmpD4Z
-   A==;
-X-CSE-ConnectionGUID: lPt5Kp9mRTqAIp75/8eb/A==
-X-CSE-MsgGUID: IVfeq+1nTpGQSr672eXd0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6951569"
+  t=1797935871; x=1829471871;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=+EelgmLg3RtSqv1Ho9v8ftOgL0jA0S5eGsOIOU2eJZ8=;
+  b=lHKxDpZ2Ms7u2WUUwQqUhuZnL/gFRTuRRd3PyldVXa8GFfw/gU4HGykE
+   zp0b5G/sYEXmEet/5vsQusru25+OoJV5LCZu2i/c3wQMwilN3NJ3uZISz
+   cx+W/VEezOOZg8l+jiWg6Gmqcr0O5ewtEpAielMn5MKnyGXsQv8sYPfpR
+   GfKTftHvapNLqqADXzMAZoMhjHbc00/lS1c5p4gVK6qfw6Vp3XuqPcvpx
+   vaurBg1js/mkO6cZljRBvRoO9JBcrXvziVauKHvk3eXPvUUSPsI1PGlAN
+   YGj+4lNTQSbHQeDxN4TKfP1CgpDuIepVKft2aTDSvlzlTMPPKYREOG1Ga
+   Q==;
+X-CSE-ConnectionGUID: 3BaaOIEuT6G8CY2Jodanfg==
+X-CSE-MsgGUID: NhBhr1fvTjq+kF26kKTZAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6901596"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6951569"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 02:27:51 -0800
-X-CSE-ConnectionGUID: +whOGdjcTxmMod6mc9pcoQ==
-X-CSE-MsgGUID: WaUaNfmPS2aNp2Vnk3YHHw==
+   d="scan'208";a="6901596"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 02:37:51 -0800
+X-CSE-ConnectionGUID: mY5052U7T/av6LIuHU3WBA==
+X-CSE-MsgGUID: jjt6YnAIRVOdX4b2ufIkOQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19100400"
+   d="scan'208";a="18788814"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 22 Dec 2026 02:27:50 -0800
+  by orviesa004.jf.intel.com with ESMTP; 22 Dec 2026 02:37:50 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfx5v-000000000mJ-2LPV;
-	Tue, 22 Dec 2026 10:27:47 +0000
-Date: Tue, 22 Dec 2026 11:26:59 +0100
+	id 1xfxFb-000000000md-3Szz;
+	Tue, 22 Dec 2026 10:37:47 +0000
+Date: Tue, 22 Dec 2026 11:37:32 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [brauner-github:pr/5 34/36] fs/tests/dcache_kunit.c:245:1-6:
- Missing call to dput() at line 254.
-Message-ID: <20261222111835.vXybWhdf-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: [linux-next:master 21791/23625]
+ drivers/pci/controller/pcie-mediatek-gen3.c:1209 mtk_pcie_setup() warn:
+ assigning (-22) to unsigned variable 'pcie->max_link_speed'
+Message-ID: <20261222113302.gRAUBTbp-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -79,80 +82,123 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: Christian Brauner <christianvanbrauner@gmail.com>
-TO: Christian Brauner <brauner@kernel.org>
+TO: Yanghan Ye <yyh94306@gmail.com>
+CC: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-tree:   https://github.com/brauner/linux.git pr/5
-head:   eb8a364b29488e6a63f6aef32c418ab142672f59
-commit: 9b80751ff02b403a83b29561efd8b0be84ea6314 [34/36] dcache: add KUnit tests for the reference count
-:::::: branch date: 17 hours ago
-:::::: commit date: 23 hours ago
-config: arm-randconfig-r2103-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222111835.vXybWhdf-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git=
+ master
+head:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
+commit: 78b62050105a27f8a7cef9834334b6ba0f2d2f0e [21791/23625] PCI: mediate=
+k-gen3: Fix inverted max-link-speed comparison
+:::::: branch date: 18 hours ago
+:::::: commit date: 5 days ago
+config: um-randconfig-2200-20261222 (https://download.01.org/0day-ci/archiv=
+e/20261222/20261222113302.gRAUBTbp-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+smatch: v0.5.0-9187-g5189e3fb
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261222111835.vXybWhdf-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261222113302.gRAUBTbp-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> fs/tests/dcache_kunit.c:245:1-6: Missing call to dput() at line 254.
+smatch warnings:
+drivers/pci/controller/pcie-mediatek-gen3.c:1209 mtk_pcie_setup() warn: ass=
+igning (-22) to unsigned variable 'pcie->max_link_speed'
 
-vim +245 fs/tests/dcache_kunit.c
+vim +1209 drivers/pci/controller/pcie-mediatek-gen3.c
 
-9b80751ff02b403 Christian Brauner 2026-12-18  208  
-9b80751ff02b403 Christian Brauner 2026-12-18  209  /*
-9b80751ff02b403 Christian Brauner 2026-12-18  210   * Test that every way to take a reference increments the count by one and
-9b80751ff02b403 Christian Brauner 2026-12-18  211   * that dput() decrements it by one.
-9b80751ff02b403 Christian Brauner 2026-12-18  212   */
-9b80751ff02b403 Christian Brauner 2026-12-18  213  static void dcache_test_count(struct kunit *test)
-9b80751ff02b403 Christian Brauner 2026-12-18  214  {
-9b80751ff02b403 Christian Brauner 2026-12-18  215  	struct vfsmount *mnt = test->priv;
-9b80751ff02b403 Christian Brauner 2026-12-18  216  	struct dentry *dentry, *found;
-9b80751ff02b403 Christian Brauner 2026-12-18  217  
-9b80751ff02b403 Christian Brauner 2026-12-18  218  	dentry = dcache_test_create(test, mnt->mnt_root, "count", S_IFREG | 0600);
-9b80751ff02b403 Christian Brauner 2026-12-18  219  	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
-9b80751ff02b403 Christian Brauner 2026-12-18  220  	KUNIT_EXPECT_FALSE(test, d_dead(dentry));
-9b80751ff02b403 Christian Brauner 2026-12-18  221  
-9b80751ff02b403 Christian Brauner 2026-12-18  222  	KUNIT_EXPECT_PTR_EQ(test, dget(dentry), dentry);
-9b80751ff02b403 Christian Brauner 2026-12-18  223  	KUNIT_EXPECT_EQ(test, d_count(dentry), 2);
-9b80751ff02b403 Christian Brauner 2026-12-18  224  
-9b80751ff02b403 Christian Brauner 2026-12-18  225  	KUNIT_EXPECT_TRUE(test, dcache_test_get_rcu(dentry));
-9b80751ff02b403 Christian Brauner 2026-12-18  226  	KUNIT_EXPECT_EQ(test, d_count(dentry), 3);
-9b80751ff02b403 Christian Brauner 2026-12-18  227  
-9b80751ff02b403 Christian Brauner 2026-12-18  228  	spin_lock(&dentry->d_lock);
-9b80751ff02b403 Christian Brauner 2026-12-18  229  	dget_dlock(dentry);
-9b80751ff02b403 Christian Brauner 2026-12-18  230  	spin_unlock(&dentry->d_lock);
-9b80751ff02b403 Christian Brauner 2026-12-18  231  	KUNIT_EXPECT_EQ(test, d_count(dentry), 4);
-9b80751ff02b403 Christian Brauner 2026-12-18  232  
-9b80751ff02b403 Christian Brauner 2026-12-18  233  	found = dcache_test_lookup(mnt->mnt_root, "count");
-9b80751ff02b403 Christian Brauner 2026-12-18  234  	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
-9b80751ff02b403 Christian Brauner 2026-12-18  235  	KUNIT_EXPECT_EQ(test, d_count(dentry), 5);
-9b80751ff02b403 Christian Brauner 2026-12-18  236  
-9b80751ff02b403 Christian Brauner 2026-12-18  237  	found = dget_parent(dentry);
-9b80751ff02b403 Christian Brauner 2026-12-18  238  	KUNIT_EXPECT_PTR_EQ(test, found, mnt->mnt_root);
-9b80751ff02b403 Christian Brauner 2026-12-18  239  	dput(found);
-9b80751ff02b403 Christian Brauner 2026-12-18  240  
-9b80751ff02b403 Christian Brauner 2026-12-18  241  	found = d_find_any_alias(d_inode(dentry));
-9b80751ff02b403 Christian Brauner 2026-12-18  242  	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
-9b80751ff02b403 Christian Brauner 2026-12-18  243  	KUNIT_EXPECT_EQ(test, d_count(dentry), 6);
-9b80751ff02b403 Christian Brauner 2026-12-18  244  
-9b80751ff02b403 Christian Brauner 2026-12-18 @245  	found = d_find_alias(d_inode(dentry));
-9b80751ff02b403 Christian Brauner 2026-12-18  246  	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
-9b80751ff02b403 Christian Brauner 2026-12-18  247  	KUNIT_EXPECT_EQ(test, d_count(dentry), 7);
-9b80751ff02b403 Christian Brauner 2026-12-18  248  
-9b80751ff02b403 Christian Brauner 2026-12-18  249  	for (int i = 6; i >= 0; i--) {
-9b80751ff02b403 Christian Brauner 2026-12-18  250  		dput(dentry);
-9b80751ff02b403 Christian Brauner 2026-12-18  251  		if (i)
-9b80751ff02b403 Christian Brauner 2026-12-18  252  			KUNIT_EXPECT_EQ(test, d_count(dentry), i);
-9b80751ff02b403 Christian Brauner 2026-12-18  253  	}
-9b80751ff02b403 Christian Brauner 2026-12-18 @254  }
-9b80751ff02b403 Christian Brauner 2026-12-18  255  
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1181 =20
+d5a4835b5ed05b1 Fan Fei                    2021-12-22  1182  static int mtk=
+_pcie_setup(struct mtk_gen3_pcie *pcie)
+d3bf75b579b980b Jianjun Wang               2021-04-20  1183  {
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1184  	int err, max_=
+speed;
+d3bf75b579b980b Jianjun Wang               2021-04-20  1185 =20
+d5a4835b5ed05b1 Fan Fei                    2021-12-22  1186  	err =3D mtk_p=
+cie_parse_port(pcie);
+d3bf75b579b980b Jianjun Wang               2021-04-20  1187  	if (err)
+d3bf75b579b980b Jianjun Wang               2021-04-20  1188  		return err;
+d3bf75b579b980b Jianjun Wang               2021-04-20  1189 =20
+ee9eabbe3f0f0c7 Lorenzo Bianconi           2024-07-03  1190  	/*
+ee9eabbe3f0f0c7 Lorenzo Bianconi           2024-07-03  1191  	 * Deassert t=
+he line in order to avoid unbalance in deassert_count
+ee9eabbe3f0f0c7 Lorenzo Bianconi           2024-07-03  1192  	 * counter si=
+nce the bulk is shared.
+ee9eabbe3f0f0c7 Lorenzo Bianconi           2024-07-03  1193  	 */
+98e87cc501c1018 Charles Han                2025-03-05  1194  	reset_control=
+_bulk_deassert(pcie->soc->phy_resets.num_resets,
+98e87cc501c1018 Charles Han                2025-03-05  1195  				    pcie->=
+phy_resets);
+1d565935e3b9ccc AngeloGioacchino Del Regno 2022-04-04  1196 =20
+d3bf75b579b980b Jianjun Wang               2021-04-20  1197  	/* Don't touc=
+h the hardware registers before power up */
+dc869a40d73ee6e Lorenzo Bianconi           2024-07-03  1198  	err =3D pcie-=
+>soc->power_up(pcie);
+d3bf75b579b980b Jianjun Wang               2021-04-20  1199  	if (err)
+d3bf75b579b980b Jianjun Wang               2021-04-20  1200  		return err;
+d3bf75b579b980b Jianjun Wang               2021-04-20  1201 =20
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1202  	err =3D of_pc=
+i_get_max_link_speed(pcie->dev->of_node);
+03f920936977b51 Hans Zhang                 2026-03-14  1203  	if (pcie_get_=
+link_speed(err) !=3D PCI_SPEED_UNKNOWN) {
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1204  		/* Get the m=
+aximum speed supported by the controller */
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1205  		max_speed =
+=3D mtk_pcie_get_controller_max_link_speed(pcie);
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1206 =20
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1207  		/* Set max_l=
+ink_speed only if the controller supports it */
+78b62050105a27f Yanghan Ye                 2026-12-10  1208  		if (max_spee=
+d >=3D 0 && err <=3D max_speed) {
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04 @1209  			pcie->max_l=
+ink_speed =3D err;
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1210  			dev_info(pc=
+ie->dev,
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1211  				 "maximum =
+controller link speed Gen%d, overriding to Gen%u",
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1212  				 max_speed=
+, pcie->max_link_speed);
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1213  		}
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1214  	}
+ade7da14954a5d1 AngeloGioacchino Del Regno 2024-11-04  1215 =20
+d3bf75b579b980b Jianjun Wang               2021-04-20  1216  	/* Try link u=
+p */
+d5a4835b5ed05b1 Fan Fei                    2021-12-22  1217  	err =3D mtk_p=
+cie_startup_port(pcie);
+d3bf75b579b980b Jianjun Wang               2021-04-20  1218  	if (err)
+d3bf75b579b980b Jianjun Wang               2021-04-20  1219  		goto err_set=
+up;
+d3bf75b579b980b Jianjun Wang               2021-04-20  1220 =20
+d3bf75b579b980b Jianjun Wang               2021-04-20  1221  	return 0;
+d3bf75b579b980b Jianjun Wang               2021-04-20  1222 =20
+d3bf75b579b980b Jianjun Wang               2021-04-20  1223  err_setup:
+d5a4835b5ed05b1 Fan Fei                    2021-12-22  1224  	mtk_pcie_powe=
+r_down(pcie);
+d3bf75b579b980b Jianjun Wang               2021-04-20  1225 =20
+d3bf75b579b980b Jianjun Wang               2021-04-20  1226  	return err;
+d3bf75b579b980b Jianjun Wang               2021-04-20  1227  }
+d3bf75b579b980b Jianjun Wang               2021-04-20  1228 =20
 
--- 
+:::::: The code at line 1209 was first introduced by commit
+:::::: ade7da14954a5d1003ceb316a230189c445ba357 PCI: mediatek-gen3: Add sup=
+port for setting max-link-speed limit
+
+:::::: TO: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.=
+com>
+:::::: CC: Krzysztof Wilczy=C5=84ski <kwilczynski@kernel.org>
+
+--=20
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
