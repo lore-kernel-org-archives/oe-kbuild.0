@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797919117;
-	b=s6RAfene0hxa6zM6AHHorPBnHpwusC6502eRzcN+uDyZMMjP/1R6Ywmo/7A/sz8IRdDs
-	 0FfAxlzT+7Tc2QpDoz5iatIKnj9Xu8VVIULyhRrUuZSYI1QpwMYl8vgXh5SxXkqsMK0tK
-	 0aMxLBmciqBTRxctl/7209Ml0TOGAbfBu11huRMCZY4dmK47FDdRJp4UM0QHwL9TKis6o
-	 B/FG0K8jOVl+g+/ox02nShdlkxaKNW4chsKEntRppWFl7qQZuFCVAYBB4ITMQQNBPUJim
-	 wzRK/aqHRZDAcPvRc7OZxr8LQMQWKS/EbdMKY28GKF84d5l11kWLrXSzxAqZnyVtuzg==
+	t=1797924700;
+	b=wQplqwo+Zm+U5DIX55tPM1XQDSuAWAkHSh3g4Zdvz/WBcyNkMTRdDjaZxlAZVAl1WZVJ
+	 DdPN/jwUpX5BRyMkxwvq7vmoPqNB4wMH11U2q0v/YtPWYXIOt021zbSYaMccAY6xSF640
+	 PGAiCVt7R4wRQdniFwA906f1UKAk6TXS7D1OvDnHG91TfMIbfmsoHLa7fjNOl9+/sce5O
+	 jTFzUYzyIi0R8+icnUTZYCZF08iOwYBiEM9lycfrvDaJxEqsFwq830YVf2PzLGhB+Qk49
+	 bKCkpN2P2oxUGub5tICZlgSg3465dJJ+zXT5aavwH3JTciw/QGPQuuiQYCEPdpEJEpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797919117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797924700;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=4lA3uZhcS1BvYFWxagMNM9b6cpWveK9Gg3o6lZiUic4=;
-	b=GbUPlKwMc6FDgJZRT4Lo3acydYi4mkh46PB6X9JZyljl3sR1AVIQe3BXxfQU6qg4r/OH
-	 SXI56ZjpJgMdEWUXSz7S5fN7xF9NOLuUKsryZ34ANU1X/xjurPxh+U1jldgw+LGtJqhq+
-	 cZ1ff9/qFNweCNxfg08LqyiuN2eDvzZPKmlf2+HDwcRGPzjT22FUp2cwq+KszkaQMiIGp
-	 ihvlFWFEhmDNfsVSc0pwjKzcx23QQTsGpNCnkUll/zkbjafMpIEeRc6D39lUvM9ocrkk8
-	 S/pmeAuzqi4eRDARpHqksxR+5NBHAsPGTYnRJGKMxRfYyLxEFNXvtAlh/9KjUsjGoRg==
+	bh=OpisrW7BUrzzgMl4kGqh7KkP5Bc5QZim+b0Sp4JPo1o=;
+	b=cr7EVYIC3v+Wkn9cqT79IWAW5mQxO+InBYBL4V2fNmi8yOdZeKqhczHSTV/jc3cbEPfX
+	 ZRc5b3osA+yIhuF+ugwB2f8QH+1aSd7F60Qxj67J/zdeE1Ce63/MUyH/4rWX+z9vCZJMC
+	 4QUu9LPiAJRuWoBUQeqxyg4s8zUdFtHNzjff1POmXplPgYOwMV0JBEAotIHnM7REaUX6Q
+	 Q7RMC4QtP85aewX+VzDSKKyTfT0mrDHHa4b7k57cqd5H4+BpR2llubkw+B6sTnAIasJl4
+	 WOP1NVMUZvYfVFG1TUEFjtHMyh6dajsYcOON4LhESWabfD3w33WsxnNqUyf0KmZsRLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m68qnlJE;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mvipRR8Q;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9899D606A31A
-	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 05:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9899D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C012B606A31A
+	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 07:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C012B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m68qnlJE
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mvipRR8Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797919117; x=1829455117;
+  t=1797924700; x=1829460700;
   h=date:from:to:cc:subject:message-id;
-  bh=4lA3uZhcS1BvYFWxagMNM9b6cpWveK9Gg3o6lZiUic4=;
-  b=m68qnlJEkuR0myz7YQ2g4k/w2t3l8ueo+sy6pkmK/lHSsPADpkzsS2mu
-   XgAFYnPudZs6KBn87uwfoOUcbekIiUTgWjw66tGi+1yXYYEPw2xhxmuvx
-   7SPHr43367Ke5rk/whBJutrw78ZHPABBTsKMvzZTsvf1vrqyRiLAgLHdG
-   dtWNvmsOPJ/HhdPMhzZBEyKZfxge03DJKd0Z7evksgVUhpmXOwhSWzQ1l
-   5u3RqYOwARwAw7ahoD6GxsvrstIaqr2WGpAwmXjhmaOCZWcnvQCgPe8Gb
-   /zYHIp+/9X3tDaIHiNd017QrfZ/C5u43w1qbYs28kOivAdSSGTwQ80eGo
-   A==;
-X-CSE-ConnectionGUID: 107dq1WXTAq6lfQQiHhDhQ==
-X-CSE-MsgGUID: RZqa1sn5RSqD9nM2o1uufg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6939925"
+  bh=OpisrW7BUrzzgMl4kGqh7KkP5Bc5QZim+b0Sp4JPo1o=;
+  b=mvipRR8Qy/DML3mR++i3PTBOUhzagwTRAe0bZYnLyYj585rS5SE0AbeD
+   aIhfL4WGNCAQ0Ii4xdS/TbUoJEhZp+stW3P4e1MFuOAy3thN1CiYO1beq
+   oAsGfqtyEDujpOzH1vF6fSYkTD2px7tsWcwRxC0YIxZ65yXDA2ShzzCIZ
+   kxzEhzuD5uhds2mPzlnoLfnwSOhM4fvZ06jitltAEyAzaCsKUoh5Cfae/
+   A9eKVRMJIFqnTxrVXRbUaqRcYMVdUiQtiZAsGFBNg9EIEWuddFUMqtpbG
+   LYeCqUwKDh8dkIyAqXn98ZVt+qPExhuAZtNjzLh95+re5QRAtg/u2flZC
+   Q==;
+X-CSE-ConnectionGUID: pWmo+6LmSkutamXZ7zfolQ==
+X-CSE-MsgGUID: rzMeJ2nLT4a09k/kutIpWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6910482"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6939925"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:58:36 -0800
-X-CSE-ConnectionGUID: W0WygnMpTiG/KGvbBGlzNA==
-X-CSE-MsgGUID: dIuUV/ZDS76BZ8lmPNV0ng==
+   d="scan'208";a="6910482"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 23:31:39 -0800
+X-CSE-ConnectionGUID: P4QcXJNUSsOwFU4WqmqRnQ==
+X-CSE-MsgGUID: Wm53CdavQLeGvfr8Phfd/Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="18727121"
+   d="scan'208";a="18908461"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 21 Dec 2026 21:58:35 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 21 Dec 2026 23:31:38 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfstM-000000000g7-43tN;
-	Tue, 22 Dec 2026 05:58:32 +0000
-Date: Tue, 22 Dec 2026 06:58:31 +0100
+	id 1xfuLQ-000000000hr-0Bwc;
+	Tue, 22 Dec 2026 07:31:36 +0000
+Date: Tue, 22 Dec 2026 08:30:41 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: fs/f2fs/iostat.c:339:2: error: call to
- '__compiletime_assert_610' declared with 'error' attribute: BUILD_BUG_ON
- failed: NR_PAGE_ORDERS > F2FS_IOSTAT_RD_FOLIO_ORDERS
-Message-ID: <20261222065721.5ZoCWgus-lkp@intel.com>
+Subject: [linux-next:master 7995/23625] arc-linux-ld:
+ zstd_decompress_block.c:undefined reference to `__st_r13_to_r19'
+Message-ID: <20261222082513.yIiZznNH-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -83,94 +82,113 @@ Precedence: list
 
 :::::: 
 :::::: Manual check reason: "too many reports for this commit"
-:::::: Manual check reason: "__compiletime_assert_NNN"
+:::::: Manual check reason: "only suspicious fbc files changed"
 :::::: 
 
 BCC: lkp@intel.com
-CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Hajime Tazaki <thehajime@gmail.com>
-CC: Johannes Berg <johannes.berg@intel.com>
-CC: Ricardo Koller <ricarkol@google.com>
+TO: Vineet Gupta <vgupta@kernel.org>
+CC: linux-snps-arc@lists.infradead.org
+CC: Arnd Bergmann <arnd@arndb.de>
 
-Hi Hajime,
-
-FYI, the error/warning still remains.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
-commit: 626ff2b34dbb7679b798f7a4962a8b3def695045 um: allow deselecting CONFIG_MMU
-date:   3 months ago
-:::::: branch date: 5 hours ago
-:::::: commit date: 3 months ago
-config: um-randconfig-2002-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222065721.5ZoCWgus-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222065721.5ZoCWgus-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+head:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
+commit: 2af7e26affe0d25e8461fefd340284a002c36e07 [7995/23625] ARC: stop linking libgcc
+:::::: branch date: 14 hours ago
+:::::: commit date: 4 weeks ago
+config: arc-randconfig-2007-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222082513.yIiZznNH-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 12.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222082513.yIiZznNH-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 626ff2b34dbb ("um: allow deselecting CONFIG_MMU")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261222065721.5ZoCWgus-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261222082513.yIiZznNH-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> fs/f2fs/iostat.c:339:2: error: call to '__compiletime_assert_610' declared with 'error' attribute: BUILD_BUG_ON failed: NR_PAGE_ORDERS > F2FS_IOSTAT_RD_FOLIO_ORDERS
-     339 |         BUILD_BUG_ON(NR_PAGE_ORDERS > F2FS_IOSTAT_RD_FOLIO_ORDERS);
-         |         ^
-   include/linux/build_bug.h:51:2: note: expanded from macro 'BUILD_BUG_ON'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^
-   include/linux/build_bug.h:40:37: note: expanded from macro 'BUILD_BUG_ON_MSG'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^
-   include/linux/compiler_types.h:702:2: note: expanded from macro 'compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^
-   include/linux/compiler_types.h:690:2: note: expanded from macro '_compiletime_assert'
-     690 |         __compiletime_assert(condition, msg, prefix, suffix)
-         |         ^
-   include/linux/compiler_types.h:683:4: note: expanded from macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^
-   <scratch space>:31:1: note: expanded from here
-      31 | __compiletime_assert_610
-         | ^
-   1 error generated.
-
-
-vim +339 fs/f2fs/iostat.c
-
-a4b6817625e71d5 Daeho Jeong  2021-08-20  332  
-521187439abfb3e Daeho Jeong  2021-08-19  333  int f2fs_init_iostat(struct f2fs_sb_info *sbi)
-521187439abfb3e Daeho Jeong  2021-08-19  334  {
-575f6f8ef2abe85 Zhan Xusheng 2026-06-23  335  	/*
-575f6f8ef2abe85 Zhan Xusheng 2026-06-23  336  	 * The f2fs_iostat tracepoint emits a fixed number of read folio order
-575f6f8ef2abe85 Zhan Xusheng 2026-06-23  337  	 * buckets; make sure every order fits so none is silently dropped.
-575f6f8ef2abe85 Zhan Xusheng 2026-06-23  338  	 */
-575f6f8ef2abe85 Zhan Xusheng 2026-06-23 @339  	BUILD_BUG_ON(NR_PAGE_ORDERS > F2FS_IOSTAT_RD_FOLIO_ORDERS);
-575f6f8ef2abe85 Zhan Xusheng 2026-06-23  340  
-521187439abfb3e Daeho Jeong  2021-08-19  341  	/* init iostat info */
-521187439abfb3e Daeho Jeong  2021-08-19  342  	spin_lock_init(&sbi->iostat_lock);
-a4b6817625e71d5 Daeho Jeong  2021-08-20  343  	spin_lock_init(&sbi->iostat_lat_lock);
-521187439abfb3e Daeho Jeong  2021-08-19  344  	sbi->iostat_enable = false;
-521187439abfb3e Daeho Jeong  2021-08-19  345  	sbi->iostat_period_ms = DEFAULT_IOSTAT_PERIOD_MS;
-a4b6817625e71d5 Daeho Jeong  2021-08-20  346  	sbi->iostat_io_lat = f2fs_kzalloc(sbi, sizeof(struct iostat_lat_info),
-a4b6817625e71d5 Daeho Jeong  2021-08-20  347  					GFP_KERNEL);
-a4b6817625e71d5 Daeho Jeong  2021-08-20  348  	if (!sbi->iostat_io_lat)
-a4b6817625e71d5 Daeho Jeong  2021-08-20  349  		return -ENOMEM;
-521187439abfb3e Daeho Jeong  2021-08-19  350  
-521187439abfb3e Daeho Jeong  2021-08-19  351  	return 0;
-521187439abfb3e Daeho Jeong  2021-08-19  352  }
-a4b6817625e71d5 Daeho Jeong  2021-08-20  353  
-
-:::::: The code at line 339 was first introduced by commit
-:::::: 575f6f8ef2abe8552af96e42c65d70964db53563 f2fs: don't drop the top folio order in the f2fs_iostat tracepoint
-
-:::::: TO: Zhan Xusheng <zhanxusheng1024@gmail.com>
-:::::: CC: Jaegeuk Kim <jaegeuk@kernel.org>
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_safecopyDstBeforeSrc':
+   zstd_decompress_block.c:(.text+0xe4): undefined reference to `__st_r13_to_r18'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0xe4): undefined reference to `__st_r13_to_r18'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x10a): undefined reference to `__ld_r13_to_r18_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x10a): undefined reference to `__ld_r13_to_r18_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_safecopy':
+   zstd_decompress_block.c:(.text+0x1c8): undefined reference to `__st_r13_to_r19'
+>> arc-linux-ld: zstd_decompress_block.c:(.text+0x1c8): undefined reference to `__st_r13_to_r19'
+>> arc-linux-ld: zstd_decompress_block.c:(.text+0x1e4): undefined reference to `__ld_r13_to_r19_ret'
+>> arc-linux-ld: zstd_decompress_block.c:(.text+0x1e4): undefined reference to `__ld_r13_to_r19_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_execSequenceEndSplitLitBuffer':
+   zstd_decompress_block.c:(.text+0x32c): undefined reference to `__st_r13_to_r22'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x32c): undefined reference to `__st_r13_to_r22'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x36c): undefined reference to `__ld_r13_to_r22_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x36c): undefined reference to `__ld_r13_to_r22_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_execSequenceEnd':
+   zstd_decompress_block.c:(.text+0x3e0): undefined reference to `__st_r13_to_r23'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3e0): undefined reference to `__st_r13_to_r23'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x424): undefined reference to `__ld_r13_to_r23_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x424): undefined reference to `__ld_r13_to_r23_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decodeLiteralsBlock':
+   zstd_decompress_block.c:(.text+0x4a0): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x4a0): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x4be): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x4be): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `BIT_initDStream':
+   zstd_decompress_block.c:(.text+0x8c8): undefined reference to `__st_r13_to_r15'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x8c8): undefined reference to `__st_r13_to_r15'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x8e8): undefined reference to `__ld_r13_to_r15_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x8e8): undefined reference to `__ld_r13_to_r15_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_initFseState':
+   zstd_decompress_block.c:(.text+0x9ac): undefined reference to `__st_r13_to_r15'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x9ac): undefined reference to `__st_r13_to_r15'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x9f0): undefined reference to `__ld_r13_to_r15_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x9f0): undefined reference to `__ld_r13_to_r15_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressSequencesLong_default.constprop.0':
+   zstd_decompress_block.c:(.text+0xa34): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0xa34): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x229c): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x229c): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressSequencesSplitLitBuffer_default.constprop.0':
+   zstd_decompress_block.c:(.text+0x22ac): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x22ac): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x31e6): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x31e6): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressSequences_default.constprop.0':
+   zstd_decompress_block.c:(.text+0x3244): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3244): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3902): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3902): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_buildFSETable_body_default.constprop.0':
+   zstd_decompress_block.c:(.text+0x3914): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3914): undefined reference to `__st_r13_to_r24'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x39a6): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x39a6): undefined reference to `__ld_r13_to_r24_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_buildSeqTable.constprop.0':
+   zstd_decompress_block.c:(.text+0x3adc): undefined reference to `__st_r13_to_r20'
+>> arc-linux-ld: zstd_decompress_block.c:(.text+0x3adc): undefined reference to `__st_r13_to_r20'
+>> arc-linux-ld: zstd_decompress_block.c:(.text+0x3b5e): undefined reference to `__ld_r13_to_r20_ret'
+>> arc-linux-ld: zstd_decompress_block.c:(.text+0x3b5e): undefined reference to `__ld_r13_to_r20_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decodeSeqHeaders':
+   zstd_decompress_block.c:(.text+0x3c40): undefined reference to `__st_r13_to_r21'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3c40): undefined reference to `__st_r13_to_r21'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3c5c): undefined reference to `__ld_r13_to_r21_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3c5c): undefined reference to `__ld_r13_to_r21_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressBlock_internal.part.0':
+   zstd_decompress_block.c:(.text+0x3dd4): undefined reference to `__st_r13_to_r22'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3dd4): undefined reference to `__st_r13_to_r22'
+>> arc-linux-ld: zstd_decompress_block.c:(.text+0x3e8a): undefined reference to `__ld_r13_to_r22'
+>> arc-linux-ld: zstd_decompress_block.c:(.text+0x3e8a): undefined reference to `__ld_r13_to_r22'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3f28): undefined reference to `__ld_r13_to_r22'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3f28): undefined reference to `__ld_r13_to_r22'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3f58): undefined reference to `__ld_r13_to_r22'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o:zstd_decompress_block.c:(.text+0x3f58): more undefined references to `__ld_r13_to_r22' follow
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressBlock_internal.part.0':
+   zstd_decompress_block.c:(.text+0x3f6e): undefined reference to `__ld_r13_to_r22_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3f6e): undefined reference to `__ld_r13_to_r22_ret'
+   arc-linux-ld: lib/zstd/decompress/zstd_decompress_block.o: in function `ZSTD_decompressBlock_deprecated':
+   zstd_decompress_block.c:(.text+0x3fdc): undefined reference to `__st_r13_to_r18'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x3fdc): undefined reference to `__st_r13_to_r18'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x4020): undefined reference to `__ld_r13_to_r18_ret'
+   arc-linux-ld: zstd_decompress_block.c:(.text+0x4020): undefined reference to `__ld_r13_to_r18_ret'
 
 -- 
 0-DAY CI Kernel Test Service
