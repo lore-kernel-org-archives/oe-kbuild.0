@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913531;
-	b=Qwy/1+fSYYI3bNQfyyBrI+/JBBvSKb0m/bnnjdahXMtQ0GPCnOkjrBXKLxheT8yhAIPU
-	 LdFe6BoEAUX2D5rM6eBxOa8RhrpDMP87M1bzUWqTYaONlCgPcIyazNd6mpvxXn+/4i+6B
-	 ZPTb/Nul5BOPzsLuvXQZsR9H5xNyb4f4LumvCxnVTDbg4il/X/UgCirp1jHFF52roz1gE
-	 hCXtIBVDQoQxrBx/ba0EzyloKHkXa7V4lUmtGnBe1xdmA4kIpRBXkPOuXTZDcFwkeQef7
-	 hrBudfACi51hY/Zbn1rOAr49OaNbrFEA8uVR4zFtZlI+Jhkfi2myQPIPWDL4j45UXkA==
+	t=1797916592;
+	b=GwFfbJHwsHQ4VS4P2Ro1SK20jjDRBzxeCKq0duJGzserP2saY+SDS1wDjMA8O7bIW3kd
+	 H0Au+ukaCVcKQbMkrZlpJ9i4jZvyGe6PdTRQ0+mhf7LgCpHgCKo2rX4unQedL5GZrG+1+
+	 yX7pyfjugQjhajSQgf++0NTBTOAig9te5h5cBb4hZFBRDCTR8JX2wMRxvnKldyswQsmnC
+	 4TFjTDGnP98PY668S8Q/e6TtqhgpUKNi+GFmoVcgQmllDG2w8A3+1ag2c7djeEfM3j5qk
+	 bXqDbmiVMhPIt6rRY09lp2+2LXeV2gTm6QfXuHc5fWmybcQh1PB7rjUjuWU9dejiZ9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916592;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=cI6B4aAP8LCBd55sWBg3gq1oN9r+EgmWUUP6xqPrOZc=;
-	b=QNU8wuDKf2YOxjkR1UEFgtznDV37mMJEjRxLn5qyRQpMNK4hYZVYpaBJhzIuGgY7YFsS
-	 xPnIeivDuTJb20KVCuALyP9fXGXSZuAEWMOEnNzKOngwNIAUwHxW5qtTHgzEufF9tp7n/
-	 qhe9u9Q6tOQGe8E65gHtCITN3xSK3J19OuGzdAxpEX6lEbWlip78WkSOtjBzW/zYmiF/e
-	 uOU06g78+rXOepWsv6twwauZA1s9OdgRKWgGGFrN6RuFbMoX/gDgKGynA99riCvx2h6B7
-	 PjMru3Ki9xQLYVcO4fLRoSDrnU5uzOgf+OmbfUwR6aYDdpG1+49Ix75sYN0NYiZO1ZA==
+	bh=tTxUILuCkP2GvnQNdnq5iq/cIfKpzL6/cixMPxhKGl8=;
+	b=bMUYRP2Fu+tI2O0jD5TftOV6iVqdvBhrgk1lXPKHvvfTaWxHNReenaGAAoVvmAKPKpwW
+	 +WDv+tJYFy4JKxPvX7NktqpeWoq3mFBb8YkYVUWn7qK6iZPsYVkCk7KzxhFG9h2hiHkzr
+	 dSbdnFKwYxbXdR1QqAhRPwePGiJyqX6M/noV7t1TuSGayk7OIF/HQeV7iV/2E3CW1sWLt
+	 H5J9SdxBwszxpCA+2PM41A/pCy/2aDmlQ0RZfGmBQ6OueDD+LvIcimPAtJNPnMmgSzVi2
+	 pl/vW8L/v3sWcJ+UowduWXknOTA50nIVzILjl1vJpQoYK5bGFNWefyyCPq20OrPak4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="ml/J0+9w";
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OpxKI0gT;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729BD606A692
-	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 04:25:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 729BD606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17115606A333
+	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 05:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17115606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ml/J0+9w
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OpxKI0gT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797913529; x=1829449529;
+  t=1797916592; x=1829452592;
   h=date:from:to:cc:subject:message-id;
-  bh=cI6B4aAP8LCBd55sWBg3gq1oN9r+EgmWUUP6xqPrOZc=;
-  b=ml/J0+9wuJXYTDlJgjtRaLiyxXYcH7UkpePgr1oBtKTGGdJYfQ7TMwZD
-   tqphxtou+WQqPeAJyjS9otN9uZ+Pdeavd7WL5cYIxVLlYyXhd2QurISq0
-   raJ5iROQ1elT+pEX2WAjsWqninAlSxFDX+iDr9WzKdkwr2EnX/jO31Sd0
-   BOa0xDdpV83epvG5ePT4xCooYDhEIt8w/dvVb1dFxFQLGguGtzVFfMhvc
-   lir9/S1JoniaJ3yJjXeHkpkz9BSJSy0wTFxQFI1X/POJXyrUZN+faJ5fd
-   4jjrr5LjjFIJapXCjoJFMC8UJ6Kk9bl4nkngMrmOC7UH3SPSXG0+1EUop
-   Q==;
-X-CSE-ConnectionGUID: 5hculJN8RY+AaDac04pjWQ==
-X-CSE-MsgGUID: 0a5/XvC1Tr+AOr3Sn19w/A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6870301"
+  bh=tTxUILuCkP2GvnQNdnq5iq/cIfKpzL6/cixMPxhKGl8=;
+  b=OpxKI0gTs3heOyEsQKBGy/f4fpMexLAPXA4VLZsH2nNm49detQ3E3LZS
+   diHv91ijaRDzWFBmsWU5E6bnv1Q9hQ9/cDEOKaKwLRsN4uFBpLJhiRsS6
+   rZgbPwe3AiYypU1HkbysTkyALxgtCH9PU7SZW8YHmOmAZN3ooVct6BlKo
+   APZIAW1CKL1jpWc+uEt6i1uXYQxNfcHgtWjBKew8EYmeLcjwECYjX2/3A
+   CHmcy7b3+hAzx483unhuql7TpspslK5crORI4LrInDt3xdke5sHuU1Mmq
+   PxaUyREec2yZX+HUr+xABo17upMklH5zN76mJemXBnKE+eyZT7c51ztPQ
+   A==;
+X-CSE-ConnectionGUID: TywUxTSXQQivWUZl68Show==
+X-CSE-MsgGUID: JjGT6hdYRqioMLI72LtAjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7031146"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6870301"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 20:25:27 -0800
-X-CSE-ConnectionGUID: 0x9cqS+4TrmQf3TpKmhYtg==
-X-CSE-MsgGUID: bHjH91ABRVyzq2/WIsb77g==
+   d="scan'208";a="7031146"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:16:31 -0800
+X-CSE-ConnectionGUID: 6ewLJCE7R0CAr5QcFQxdyw==
+X-CSE-MsgGUID: ww/RxgXKQFul9k0MUIZ1Og==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18718232"
+   d="scan'208";a="10524275"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 21 Dec 2026 20:25:25 -0800
+  by orviesa010.jf.intel.com with ESMTP; 21 Dec 2026 21:16:31 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfrRD-000000000eb-1oa4;
-	Tue, 22 Dec 2026 04:25:23 +0000
-Date: Tue, 22 Dec 2026 05:24:33 +0100
+	id 1xfsEe-000000000fR-3Vti;
+	Tue, 22 Dec 2026 05:16:28 +0000
+Date: Tue, 22 Dec 2026 06:16:11 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [linux-next:master 20/23625] include/linux/mm.h:3639:22:
- warning: pointer/integer type mismatch in conditional expression
-Message-ID: <20261222051949.InNj4WF1-lkp@intel.com>
+Subject: [linux-next:master 10607/23625]
+ include/scsi/scsi_dbg.h:34:7: error: use of undeclared identifier
+ 'VARIABLE_LENGTH_CMD'
+Message-ID: <20261222061300.WocWsJxT-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -85,171 +86,114 @@ Precedence: list
 :::::: 
 
 BCC: lkp@intel.com
+CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-TO: "Matthew Wilcox (Oracle)" <willy@infradead.org>
+TO: Nayeon Kim <nayeoni.kim@samsung.com>
+CC: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+CC: Bean Huo <beanhuo@micron.com>
 
-Hi Matthew,
+Hi Nayeon,
 
 FYI, the error/warning still remains.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
 head:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-commit: 2854902575ac6d6cfa97e1bf0f134b718d65b16b [20/23625] drm: Remove pagemap from ttm_tt.h header
-:::::: branch date: 11 hours ago
-:::::: commit date: 4 months ago
-config: openrisc-randconfig-2200-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222051949.InNj4WF1-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 12.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222051949.InNj4WF1-lkp@intel.com/reproduce)
+commit: 8bcfd8f647348963f8fe5259a1a3d70e5671b997 [10607/23625] scsi: ufs: rpmb: Return -EIO instead of SCSI result on failure
+:::::: branch date: 12 hours ago
+:::::: commit date: 3 weeks ago
+config: riscv-randconfig-2005-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222061300.WocWsJxT-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 16105a325d310780517beb33f5376a812e6c4bc2)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222061300.WocWsJxT-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261222051949.InNj4WF1-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261222061300.WocWsJxT-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/linux/pgtable.h:1376:34: note: in expansion of macro 'pud_val'
-    1376 |         return pud_val(pud_a) == pud_val(pud_b);
-         |                                  ^~~~~~~
-   include/linux/pgtable.h:1374:34: warning: parameter 'pud_a' set but not used [-Wunused-but-set-parameter]
-    1374 | static inline int pud_same(pud_t pud_a, pud_t pud_b)
-         |                            ~~~~~~^~~~~
-   include/linux/pgtable.h:1374:47: warning: parameter 'pud_b' set but not used [-Wunused-but-set-parameter]
-    1374 | static inline int pud_same(pud_t pud_a, pud_t pud_b)
-         |                                         ~~~~~~^~~~~
-   include/linux/pgtable.h: In function 'p4d_same':
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/linux/pgtable.h:1384:16: note: in expansion of macro 'p4d_val'
-    1384 |         return p4d_val(p4d_a) == p4d_val(p4d_b);
-         |                ^~~~~~~
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/linux/pgtable.h:1384:34: note: in expansion of macro 'p4d_val'
-    1384 |         return p4d_val(p4d_a) == p4d_val(p4d_b);
-         |                                  ^~~~~~~
-   include/linux/pgtable.h:1382:34: warning: parameter 'p4d_a' set but not used [-Wunused-but-set-parameter]
-    1382 | static inline int p4d_same(p4d_t p4d_a, p4d_t p4d_b)
-         |                            ~~~~~~^~~~~
-   include/linux/pgtable.h:1382:47: warning: parameter 'p4d_b' set but not used [-Wunused-but-set-parameter]
-    1382 | static inline int p4d_same(p4d_t p4d_a, p4d_t p4d_b)
-         |                                         ~~~~~~^~~~~
-   include/linux/pgtable.h: In function 'pgd_none_or_clear_bad':
-   include/linux/pgtable.h:1544:13: error: implicit declaration of function 'pgd_none'; did you mean 'pud_none'? [-Werror=implicit-function-declaration]
-    1544 |         if (pgd_none(*pgd))
-         |             ^~~~~~~~
-         |             pud_none
-   In file included from include/linux/export.h:5,
-                    from drivers/gpu/drm/ttm/tests/ttm_kunit_helpers.c:6:
-   include/linux/pgtable.h:1546:22: error: implicit declaration of function 'pgd_bad'; did you mean 'pud_bad'? [-Werror=implicit-function-declaration]
-    1546 |         if (unlikely(pgd_bad(*pgd))) {
-         |                      ^~~~~~~
-   include/linux/compiler.h:77:45: note: in definition of macro 'unlikely'
-      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
-         |                                             ^
-   include/linux/pgtable.h: In function 'pmd_none_or_clear_bad':
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopmd.h:52:50: note: in expansion of macro 'pud_val'
-      52 | #define pmd_val(x)                              (pud_val((x).pud))
-         |                                                  ^~~~~~~
-   arch/openrisc/include/asm/pgtable.h:186:27: note: in expansion of macro 'pmd_val'
-     186 | #define pmd_none(x)     (!pmd_val(x))
-         |                           ^~~~~~~
-   include/linux/pgtable.h:1577:13: note: in expansion of macro 'pmd_none'
-    1577 |         if (pmd_none(*pmd))
-         |             ^~~~~~~~
-   arch/openrisc/include/asm/page.h:50:29: error: request for member 'pgd' in something not a structure or union
-      50 | #define pgd_val(x)      ((x).pgd)
-         |                             ^
-   include/linux/compiler.h:77:45: note: in definition of macro 'unlikely'
-      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
-         |                                             ^
-   include/asm-generic/pgtable-nop4d.h:40:50: note: in expansion of macro 'pgd_val'
-      40 | #define p4d_val(x)                              (pgd_val((x).pgd))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopud.h:48:50: note: in expansion of macro 'p4d_val'
-      48 | #define pud_val(x)                              (p4d_val((x).p4d))
-         |                                                  ^~~~~~~
-   include/asm-generic/pgtable-nopmd.h:52:50: note: in expansion of macro 'pud_val'
-      52 | #define pmd_val(x)                              (pud_val((x).pud))
-         |                                                  ^~~~~~~
-   arch/openrisc/include/asm/pgtable.h:187:27: note: in expansion of macro 'pmd_val'
-     187 | #define pmd_bad(x)      ((pmd_val(x) & (~PAGE_MASK)) != _KERNPG_TABLE)
-         |                           ^~~~~~~
-   include/linux/pgtable.h:1579:22: note: in expansion of macro 'pmd_bad'
-    1579 |         if (unlikely(pmd_bad(*pmd))) {
-         |                      ^~~~~~~
-   In file included from arch/openrisc/include/asm/pgalloc.h:20,
-                    from arch/openrisc/include/asm/io.h:18,
-                    from include/linux/io.h:12,
-                    from include/linux/iosys-map.h:10,
-                    from include/drm/ttm/ttm_resource.h:31,
-                    from include/drm/ttm/ttm_device.h:31,
-                    from drivers/gpu/drm/ttm/tests/ttm_kunit_helpers.h:9,
-                    from drivers/gpu/drm/ttm/tests/ttm_kunit_helpers.c:10:
-   include/linux/mm.h: In function 'p4d_alloc':
->> include/linux/mm.h:3639:22: warning: pointer/integer type mismatch in conditional expression
-    3639 |                 NULL : p4d_offset(pgd, address);
-         |                      ^
-   arch/openrisc/include/asm/pgalloc.h: In function 'pmd_populate':
-   arch/openrisc/include/asm/page.h:54:25: error: incompatible types when initializing type 'int' using type 'pgd_t'
-      54 | #define __pgd(x)        ((pgd_t) { (x) })
-         |                         ^
-   arch/openrisc/include/asm/pgalloc.h:34:9: note: in expansion of macro 'set_pmd'
-      34 |         set_pmd(pmd, __pmd(_KERNPG_TABLE +
-         |         ^~~~~~~
-   include/asm-generic/pgtable-nop4d.h:41:60: note: in expansion of macro '__pgd'
-      41 | #define __p4d(x)                                ((p4d_t) { __pgd(x) })
-         |                                                            ^~~~~
-   include/asm-generic/pgtable-nopud.h:49:60: note: in expansion of macro '__p4d'
-      49 | #define __pud(x)                                ((pud_t) { __p4d(x) })
-         |                                                            ^~~~~
-   include/asm-generic/pgtable-nopmd.h:53:60: note: in expansion of macro '__pud'
-      53 | #define __pmd(x)                                ((pmd_t) { __pud(x) } )
-         |                                                            ^~~~~
-   arch/openrisc/include/asm/pgalloc.h:34:22: note: in expansion of macro '__pmd'
-      34 |         set_pmd(pmd, __pmd(_KERNPG_TABLE +
-         |                      ^~~~~
-   cc1: some warnings being treated as errors
+   In file included from drivers/ufs/core/ufs-rpmb.c:22:
+>> include/scsi/scsi_dbg.h:34:7: error: use of undeclared identifier 'VARIABLE_LENGTH_CMD'
+      34 |         case VARIABLE_LENGTH_CMD:
+         |              ^~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:35:7: error: use of undeclared identifier 'MAINTENANCE_IN'
+      35 |         case MAINTENANCE_IN:
+         |              ^~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:36:7: error: use of undeclared identifier 'MAINTENANCE_OUT'
+      36 |         case MAINTENANCE_OUT:
+         |              ^~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:37:7: error: use of undeclared identifier 'PERSISTENT_RESERVE_IN'
+      37 |         case PERSISTENT_RESERVE_IN:
+         |              ^~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:38:7: error: use of undeclared identifier 'PERSISTENT_RESERVE_OUT'
+      38 |         case PERSISTENT_RESERVE_OUT:
+         |              ^~~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:39:7: error: use of undeclared identifier 'SERVICE_ACTION_IN_12'
+      39 |         case SERVICE_ACTION_IN_12:
+         |              ^~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:40:7: error: use of undeclared identifier 'SERVICE_ACTION_OUT_12'
+      40 |         case SERVICE_ACTION_OUT_12:
+         |              ^~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:41:7: error: use of undeclared identifier 'SERVICE_ACTION_BIDIRECTIONAL'
+      41 |         case SERVICE_ACTION_BIDIRECTIONAL:
+         |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:42:7: error: use of undeclared identifier 'SERVICE_ACTION_IN_16'
+      42 |         case SERVICE_ACTION_IN_16:
+         |              ^~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:43:7: error: use of undeclared identifier 'SERVICE_ACTION_OUT_16'
+      43 |         case SERVICE_ACTION_OUT_16:
+         |              ^~~~~~~~~~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:44:7: error: use of undeclared identifier 'EXTENDED_COPY'
+      44 |         case EXTENDED_COPY:
+         |              ^~~~~~~~~~~~~
+>> include/scsi/scsi_dbg.h:45:7: error: use of undeclared identifier 'RECEIVE_COPY_RESULTS'
+      45 |         case RECEIVE_COPY_RESULTS:
+         |              ^~~~~~~~~~~~~~~~~~~~
+   12 errors generated.
 
 
-vim +3639 include/linux/mm.h
+vim +/VARIABLE_LENGTH_CMD +34 include/scsi/scsi_dbg.h
 
-f949286c668aed5 Mike Rapoport   2019-12-04  3634  
-c2febafc67734a6 Kiryl Shutsemau 2017-03-09  3635  static inline p4d_t *p4d_alloc(struct mm_struct *mm, pgd_t *pgd,
-c2febafc67734a6 Kiryl Shutsemau 2017-03-09  3636  		unsigned long address)
-c2febafc67734a6 Kiryl Shutsemau 2017-03-09  3637  {
-c2febafc67734a6 Kiryl Shutsemau 2017-03-09  3638  	return (unlikely(pgd_none(*pgd)) && __p4d_alloc(mm, pgd, address)) ?
-c2febafc67734a6 Kiryl Shutsemau 2017-03-09 @3639  		NULL : p4d_offset(pgd, address);
-c2febafc67734a6 Kiryl Shutsemau 2017-03-09  3640  }
-c2febafc67734a6 Kiryl Shutsemau 2017-03-09  3641  
+2dd951ecd511756 Hannes Reinecke 2015-01-08  19  
+2dd951ecd511756 Hannes Reinecke 2015-01-08  20  #ifdef CONFIG_SCSI_CONSTANTS
+2dd951ecd511756 Hannes Reinecke 2015-01-08  21  extern bool scsi_opcode_sa_name(int, int, const char **, const char **);
+^1da177e4c3f415 Linus Torvalds  2005-04-16  22  extern const char *scsi_sense_key_string(unsigned char);
+319c440e4e4599a Damien Le Moal  2026-09-08  23  extern const char *scsi_extd_sense_format(const struct scsi_sense_hdr *sshdr,
+319c440e4e4599a Damien Le Moal  2026-09-08  24  					  const char **fmt);
+2dd951ecd511756 Hannes Reinecke 2015-01-08  25  extern const char *scsi_mlreturn_string(int);
+2dd951ecd511756 Hannes Reinecke 2015-01-08  26  extern const char *scsi_hostbyte_string(int);
+2dd951ecd511756 Hannes Reinecke 2015-01-08  27  #else
+2dd951ecd511756 Hannes Reinecke 2015-01-08  28  static inline bool
+2dd951ecd511756 Hannes Reinecke 2015-01-08  29  scsi_opcode_sa_name(int cmd, int sa,
+2dd951ecd511756 Hannes Reinecke 2015-01-08  30  		    const char **cdb_name, const char **sa_name)
+2dd951ecd511756 Hannes Reinecke 2015-01-08  31  {
+2dd951ecd511756 Hannes Reinecke 2015-01-08  32  	*cdb_name = NULL;
+2dd951ecd511756 Hannes Reinecke 2015-01-08  33  	switch (cmd) {
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @34  	case VARIABLE_LENGTH_CMD:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @35  	case MAINTENANCE_IN:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @36  	case MAINTENANCE_OUT:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @37  	case PERSISTENT_RESERVE_IN:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @38  	case PERSISTENT_RESERVE_OUT:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @39  	case SERVICE_ACTION_IN_12:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @40  	case SERVICE_ACTION_OUT_12:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @41  	case SERVICE_ACTION_BIDIRECTIONAL:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @42  	case SERVICE_ACTION_IN_16:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @43  	case SERVICE_ACTION_OUT_16:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @44  	case EXTENDED_COPY:
+2dd951ecd511756 Hannes Reinecke 2015-01-08 @45  	case RECEIVE_COPY_RESULTS:
+2dd951ecd511756 Hannes Reinecke 2015-01-08  46  		*sa_name = NULL;
+2dd951ecd511756 Hannes Reinecke 2015-01-08  47  		return true;
+2dd951ecd511756 Hannes Reinecke 2015-01-08  48  	default:
+2dd951ecd511756 Hannes Reinecke 2015-01-08  49  		return false;
+2dd951ecd511756 Hannes Reinecke 2015-01-08  50  	}
+2dd951ecd511756 Hannes Reinecke 2015-01-08  51  }
+2dd951ecd511756 Hannes Reinecke 2015-01-08  52  
 
-:::::: The code at line 3639 was first introduced by commit
-:::::: c2febafc67734a62196c1b9dfba926412d4077ba mm: convert generic code to 5-level paging
+:::::: The code at line 34 was first introduced by commit
+:::::: 2dd951ecd511756f405ae9324db87bb0159f6225 scsi: Conditionally compile in constants.c
 
-:::::: TO: Kirill A. Shutemov <kirill.shutemov@linux.intel.com>
-:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+:::::: TO: Hannes Reinecke <hare@suse.de>
+:::::: CC: Christoph Hellwig <hch@lst.de>
 
 -- 
 0-DAY CI Kernel Test Service
