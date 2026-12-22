@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944533;
-	b=TMJVoL77dztQfrNa1y1vzKHF854Qw2CPhXwUggqknaeVMhLFMOyfYzXR+noV9t//u+tp
-	 w3YIjC1ntxeHq1OEph7FJ9ySWUrhpsQb10v4uQ10AMLAQIhWB4szTCX7pediEZj4eWjUm
-	 VVGQ44xRqKSMk6gyAyRkx5DFAepwoD+NzQNs3A23Gh5Rn/tFKMAhstqBlxe4XxCMMgxqb
-	 1qmxul9RBxG1fCYdhbPQM1ehRZjfm7HdbBQizhdkM09eQSQX1CmiYv9agW/MbjTHcrywn
-	 mLTvTFIyEdgm1tSR3L/Pq/nU13U4aWiuhAgTN7RqBHms3ntwqbLWU0ecug8P/cdc4PQ==
+	t=1797951267;
+	b=05TwT8jyvIydXx6C4+DwBRr9T72sMqhZDlPo5wOq2L+2X25NnuQqaXcpEimD+u0fFuyt
+	 K9Zy+0u3P0sliehlB9gTTBqycS5dlageoprvhLAdltTuIXnAv5bg3b41UA2b3xSZa+y0U
+	 hcl+w3fAMGsajuqaW9HXDB/fAML4dKNKnmsmm6I4ks30Dd5jao0mQmNs8atF2twi6QMxo
+	 OOX1uuPwLjbhCe3mSJSDVj6qw16lqHeaC/RGhcJfUfLorO1TinlC0tVj82/XIN2K11jXL
+	 RE6G2/9RE5z7b+kVC+mGSDxQtisPxJCOi1h8L/r5PfE80T1nDXanjH6pHDybSmtgaQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951267;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=Cp2Rgme+QlBXeKoUxehGoRxkH19G0ze0O58RyEW8n54=;
-	b=xVcAIMwiRF92DaoaiwvFdrjTIECQHUzHDU+80t08TPcw3ZSN1aNITSxfVlDbXGFt+EWV
-	 KGzPRy5p4Orfov77q9N9L7SEx9E+2acT7N/rEyy8BwmGueKUC3MJkoAw/JKFSIWCISC1D
-	 hoBza9y1fSdAlN+oMDKgigfKD/+f6QAQJhYsDtINaTJw+RM8cicvEyC/LosWLVAkeJhAq
-	 VW9VAjyA0LtawlxqV02L92bms9/cG6ezITlqW+u8JYhbn7ogTPbo4FvrSt78SX71qFamO
-	 Cex3d1sHulXGIL6BMn1U1yUOQaajdopqowssBVPUADiw9Haj1fgG/Un4RDUfu84TOLw==
+	bh=0uriryB392+jx5pOJqJAu8T1YZj41UNJ+ZpOw3QpVeE=;
+	b=SwBODRbroK1sJTEAFZUO8eOZhiL4O6DuS+hxPmEX9FwWr8dwr5YbC5bvQBAv+17+5svx
+	 nzgBRidK5jC/6WvCbpf1DvveccmBhTaCp1xS9i0n3+lk7dBCr5zBkKAOX73XrBptTDpaU
+	 b1CierzEOaR34goW4TYyDGgieHNBkXrqmZG7JiOS/17+Z/rTdEwiTsZ7xDGZfQpMshbyP
+	 RCOP1vW5bNB5s8WTkhvG6vHOP0iFKOPK1Z0bvdPPvFfPKvx7n1wh/ANdBS84cXSARf8/T
+	 yYj+k+z2I+y55jkBV/AO3L6K3sycmgp18CVPS+PBSSS3VSwRTDntEbw3sXG9+WDhUHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZemguXTG;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nmv6jzTr;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA3D2606A31A
-	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 13:02:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA3D2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDCEA606A31A
+	for <oe-kbuild@lists.linux.dev>; Tue, 22 Dec 2026 14:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDCEA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZemguXTG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nmv6jzTr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797944533; x=1829480533;
+  t=1797951267; x=1829487267;
   h=date:from:to:cc:subject:message-id;
-  bh=Cp2Rgme+QlBXeKoUxehGoRxkH19G0ze0O58RyEW8n54=;
-  b=ZemguXTGNdssE1+FXKChLYUFy+YfIHkviasS8XKl5tYTKj+kfZIQobXy
-   AVC+Z3P5LP+14sJUVWOyL1eap8xeJWo2N9i5kwl7eokOoP5Nw9cVZ+My4
-   9Bwi6birU0+eCR6LZsVg3dJpNd6fv5rnsBADf5kBL5lZc5EcxrRghSV4+
-   yLw28b2pZwqaia/K87KPYoR/85hwdq4kCvBZd259JWWeBMqXTNPs+68K6
-   GqxHkrKdlTvmuTFulN+/yjAAgknzW5RbPHfXCgd6MLt7UF03VtkkHYOT6
-   Z6r4TJEROyzUkreNO2o+S1ec1vJXNoA0GpJ87lGwgxGKRCOUYN1QBnmKM
-   w==;
-X-CSE-ConnectionGUID: MSc8RxOVQiaeQ1FBB6onhA==
-X-CSE-MsgGUID: Ve6YoAKQR2+z4wjrUXqodQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6950931"
+  bh=hvDDgGLok/PqtCkPKFeHU2ttHRKSeOwHSCIytPMiQ4A=;
+  b=Nmv6jzTrsDROMS5vkB8q+vFGLX8Gw4lCaGBFRVWMdg7sqzss903lC4G/
+   Y9srmDNuCKQiVIQ6iwGjncz7bcQLv4n+NDGe/cf8TnAwI+QsQj2sumAA/
+   q6AJUYGs6MbqXBMLp1pt1B3uE5zyZOkiinA5qxZyzOKmRSnbtxHv0rh9+
+   mep15PAILW/T9UhoYi7vbEUp2is3UGtFhTn1Ge1d5XWYzEY/+JMV509WJ
+   xR1WHQmIh/+CfaihMo/WDfrsWUikTORcX2vaeBNUqjCByrpLczIuqjrS5
+   H7CITg88Um3qqXagTNSriurfvCBP2mcqMNQt0nWZY8DS2Or7UpbG7Exv8
+   Q==;
+X-CSE-ConnectionGUID: jwMLqLg1TJiKyNevLH4slA==
+X-CSE-MsgGUID: e9fyhIY2T0OqOHlz0TQrgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="1019886"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6950931"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:02:12 -0800
-X-CSE-ConnectionGUID: YGjNkX4PTY2iFvai9qFSQw==
-X-CSE-MsgGUID: 5gYqhTEXTnWFHdcA/BdJkQ==
+   d="scan'208";a="1019886"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 06:54:26 -0800
+X-CSE-ConnectionGUID: JS5m3gNYQ5qwppIJgCx/Rg==
+X-CSE-MsgGUID: FFZaWk9jRYuAENQzHO+VNg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="16799562"
+   d="scan'208";a="19233369"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 22 Dec 2026 05:02:05 -0800
+  by orviesa007.jf.intel.com with ESMTP; 22 Dec 2026 06:54:24 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfzVC-000000000qo-3TPr;
-	Tue, 22 Dec 2026 13:02:02 +0000
-Date: Tue, 22 Dec 2026 14:01:55 +0100
+	id 1xg1Fu-000000000u3-0CHi;
+	Tue, 22 Dec 2026 14:54:22 +0000
+Date: Tue, 22 Dec 2026 15:53:46 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: fuse_mnt.c:46:49: error: parameter 6 ('flags') has
- incomplete type
-Message-ID: <20261222135309.l3LAlK1d-lkp@intel.com>
+Subject: Makefile:66: exec selftests: skipping binfmt_misc_bpf, needs
+ clang, bpftool, vmlinux BTF and libbpf
+Message-ID: <20261222155148.BpBaPiyp-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,67 +81,114 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
+:::::: Manual check reason: "low confidence bisect report"
 :::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "only suspicious fbc files changed"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Luis Henriques <luis@igalia.com>
-CC: Miklos Szeredi <mszeredi@redhat.com>
-CC: Amir Goldstein <amir73il@gmail.com>
+TO: Sasha Levin <sashal@kernel.org>
+CC: Kees Cook <kees@kernel.org>
 
-Hi Luis,
+Hi Sasha,
 
 FYI, the error/warning still remains.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
-commit: 1ee5d3698ee66fa1cf2ed0b874caa8dcd59c6c7f selftests/fuse: convert fusectl test to fuse3
+commit: b36b990c50b1f581b9a7f35ae256f5542415fa69 selftests/exec: report the skipped binfmt_misc_bpf test on stderr
 date:   10 weeks ago
-:::::: branch date: 12 hours ago
+:::::: branch date: 14 hours ago
 :::::: commit date: 10 weeks ago
-config: s390-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261222/20261222135309.l3LAlK1d-lkp@intel.com/config)
-compiler: s390x-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222135309.l3LAlK1d-lkp@intel.com/reproduce)
+config: i386-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261222/20261222155148.BpBaPiyp-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222155148.BpBaPiyp-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 1ee5d3698ee6 ("selftests/fuse: convert fusectl test to fuse3")
+| Fixes: b36b990c50b1 ("selftests/exec: report the skipped binfmt_misc_bpf test on stderr")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261222135309.l3LAlK1d-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261222155148.BpBaPiyp-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   fuse_mnt.c:46:30: warning: 'enum fuse_readdir_flags' declared inside parameter list will not be visible outside of this definition or declaration
-      46 |                         enum fuse_readdir_flags flags)
-         |                              ^~~~~~~~~~~~~~~~~~
->> fuse_mnt.c:46:49: error: parameter 6 ('flags') has incomplete type
-      46 |                         enum fuse_readdir_flags flags)
-         |                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
-   fuse_mnt.c: In function 'test_readdir':
->> fuse_mnt.c:51:35: error: 'FUSE_FILL_DIR_DEFAULTS' undeclared (first use in this function)
-      51 |         filler(buf, ".", NULL, 0, FUSE_FILL_DIR_DEFAULTS);
-         |                                   ^~~~~~~~~~~~~~~~~~~~~~
-   fuse_mnt.c:51:35: note: each undeclared identifier is reported only once for each function it appears in
->> fuse_mnt.c:51:9: error: too many arguments to function 'filler'
-      51 |         filler(buf, ".", NULL, 0, FUSE_FILL_DIR_DEFAULTS);
-         |         ^~~~~~
-   fuse_mnt.c:52:9: error: too many arguments to function 'filler'
-      52 |         filler(buf, "..", NULL, 0, FUSE_FILL_DIR_DEFAULTS);
-         |         ^~~~~~
-   fuse_mnt.c:53:9: error: too many arguments to function 'filler'
-      53 |         filler(buf, test_path + 1, NULL, 0, FUSE_FILL_DIR_DEFAULTS);
-         |         ^~~~~~
-   fuse_mnt.c: At top level:
->> fuse_mnt.c:138:20: error: initialization of 'int (*)(const char *, struct stat *)' from incompatible pointer type 'int (*)(const char *, struct stat *, struct fuse_file_info *)' [-Wincompatible-pointer-types]
-     138 |         .getattr = test_getattr,
-         |                    ^~~~~~~~~~~~
-   fuse_mnt.c:138:20: note: (near initialization for 'memfd_ops.getattr')
->> fuse_mnt.c:143:21: error: initialization of 'int (*)(const char *, off_t)' {aka 'int (*)(const char *, long int)'} from incompatible pointer type 'int (*)(const char *, off_t,  struct fuse_file_info *)' {aka 'int (*)(const char *, long int,  struct fuse_file_info *)'} [-Wincompatible-pointer-types]
-     143 |         .truncate = test_truncate,
-         |                     ^~~~~~~~~~~~~
-   fuse_mnt.c:143:21: note: (near initialization for 'memfd_ops.truncate')
+>> Makefile:66: exec selftests: skipping binfmt_misc_bpf, needs clang, bpftool, vmlinux BTF and libbpf
+   make[1]: *** [Makefile:117: tools/testing/selftests/hid/tools/sbin/bpftool] Error 2
+   make[1]: Target 'all' not remade because of errors.
+   Makefile:60: warning: overriding recipe for target 'emit_tests'
+   ../lib.mk:182: warning: ignoring old recipe for target 'emit_tests'
+   make[1]: *** No targets specified and no makefile found.  Stop.
+   make[1]: Circular tools/testing/selftests/rseq/param_test <- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_compare_twice <- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_compare_twice <- tools/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid <- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid <- tools/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid <- tools/testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid_compare_twice <- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid_compare_twice <- tools/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid_compare_twice <- tools/testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid_compare_twice <- tools/testing/selftests/rseq/param_test_mm_cid_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- tools/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- tools/testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- tools/testing/selftests/rseq/param_test_mm_cid_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- tools/testing/selftests/rseq/syscall_errors_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/testing/selftests/rseq/param_test_mm_cid_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/testing/selftests/rseq/syscall_errors_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/testing/selftests/rseq/legacy_check dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testing/selftests/rseq/param_test_mm_cid_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testing/selftests/rseq/syscall_errors_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testing/selftests/rseq/legacy_check dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testing/selftests/rseq/slice_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/testing/selftests/rseq/param_test_mm_cid_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/testing/selftests/rseq/syscall_errors_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/testing/selftests/rseq/legacy_check dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/testing/selftests/rseq/slice_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/testing/selftests/rseq/check_optimized dependency dropped.
+
+
+vim +66 Makefile
+
+3812b8c5c5d5272 Masahiro Yamada 2019-02-22  59  
+066b7ed9558087a Michal Marek    2014-07-04  60  # Beautify output
+066b7ed9558087a Michal Marek    2014-07-04  61  # ---------------------------------------------------------------------------
+066b7ed9558087a Michal Marek    2014-07-04  62  #
+8962b6b475bddc0 Masahiro Yamada 2022-12-23  63  # Most of build commands in Kbuild start with "cmd_". You can optionally define
+8962b6b475bddc0 Masahiro Yamada 2022-12-23  64  # "quiet_cmd_*". If defined, the short log is printed. Otherwise, no log from
+8962b6b475bddc0 Masahiro Yamada 2022-12-23  65  # that command is printed by default.
+066b7ed9558087a Michal Marek    2014-07-04 @66  #
+8962b6b475bddc0 Masahiro Yamada 2022-12-23  67  # e.g.)
+8962b6b475bddc0 Masahiro Yamada 2022-12-23  68  #    quiet_cmd_depmod = DEPMOD  $(MODLIB)
+8962b6b475bddc0 Masahiro Yamada 2022-12-23  69  #          cmd_depmod = $(srctree)/scripts/depmod.sh $(DEPMOD) $(KERNELRELEASE)
+066b7ed9558087a Michal Marek    2014-07-04  70  #
+066b7ed9558087a Michal Marek    2014-07-04  71  # A simple variant is to prefix commands with $(Q) - that's useful
+066b7ed9558087a Michal Marek    2014-07-04  72  # for commands that shall be hidden in non-verbose mode.
+066b7ed9558087a Michal Marek    2014-07-04  73  #
+8962b6b475bddc0 Masahiro Yamada 2022-12-23  74  #    $(Q)$(MAKE) $(build)=scripts/basic
+066b7ed9558087a Michal Marek    2014-07-04  75  #
+6ae4b9868a8f723 Masahiro Yamada 2022-12-23  76  # If KBUILD_VERBOSE contains 1, the whole command is echoed.
+6ae4b9868a8f723 Masahiro Yamada 2022-12-23  77  # If KBUILD_VERBOSE contains 2, the reason for rebuilding is printed.
+066b7ed9558087a Michal Marek    2014-07-04  78  #
+^1da177e4c3f415 Linus Torvalds  2005-04-16  79  # To put more focus on warnings, be less verbose as default
+^1da177e4c3f415 Linus Torvalds  2005-04-16  80  # Use 'make V=1' to see the full commands
+^1da177e4c3f415 Linus Torvalds  2005-04-16  81  
+
+:::::: The code at line 66 was first introduced by commit
+:::::: 066b7ed9558087a7957a1128f27d7a3462ff117f kbuild: Do not print the build directory with make -s
+
+:::::: TO: Michal Marek <mmarek@suse.cz>
+:::::: CC: Michal Marek <mmarek@suse.cz>
 
 -- 
 0-DAY CI Kernel Test Service
