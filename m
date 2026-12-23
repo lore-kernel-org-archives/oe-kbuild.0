@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037132;
-	b=DxBNF23FbdCKpMlafBeLrKRkxati6ZV6ley6S3qbX/uimv1tepA/7sPGApnUpne6D5Rg
-	 5+GEWb7rgEGwyGRjRgaJ8D7fj0yYB6+IOyRsxIj+Ns98Gfj2F6YELsGBaRKNO+MSkmwG0
-	 ovwJKGrGXvh67YNbIu2+zS+zILe+NMe26hJSLKwvnI3pbJO3FISlXTJbcy3kV2W9UIYaH
-	 eebXCFKJRrBB9TYRF0B6B41RLCsjvi4MbhKCE+rLhDioOSc7n1SpE6zm+qWqdxunNp/++
-	 Y31T0L5rJ1fwg2KOhC/TVh37zxK6pYLG0ZQLO3Syqe8VUi6fput/yeTpw7dDdxHDlAw==
+	t=1798042715;
+	b=xbT/purzlBv9aS86E4x1PcvE86cR4bon2JtwrjWbZdY6vO46chxlFIAHkPe8rq28y/RY
+	 If05GBmBFqjusA9FQatodHXuoTNKV8oWFHsYem9pe+swBk9owZZWWlJkwsK8gf8XLRn/S
+	 6/uoQnFWSbM4bGjWiZ0EMd1tqRYh2NyIPYdtyFjC7SWc6otbbRF/n3fl3XBINj0XxPWdy
+	 xRru+PUesrWmhebKSXJ+RMJVsUevl+PxthSClpmRwlnq83oQ7ayivWOaSCKIuzCIW02Pq
+	 s4ahs0479QPP6O4tCJPFeJdU0S19I2XyWFXxZ3Uz1oTxZL0dsKQ9AsJ6h5VNQrwDiBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042715;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=w8QMpqzz7kgPUrn/FXb1pxM64KrFoJj7nEVwCzF3a3Q=;
-	b=BydxGwsuFwEBKNMBYp+mS2KPkIx1oML8btrIHLG3hODPVMFdsIEyG49bL3Hb5UUflu8N
-	 6aTB05xJhoWnKWkf7vuSWlBePTHmx3VSUHY0a+pkhBErQPsjGxgnqOwggIpSx/We5AE+G
-	 h3thh4XdacQLa79NDkhFczylg3E8dWsEgwtNw4tY2LJ6efbb+lAz9WUGw6tDujej53Lg2
-	 r0t28J4jUMUqs85iR8UfAEg9YH7Q2SARAq57NQ0qRDkhY2WLfUdZ5CJlTybiBdor3ADBe
-	 GHMtKEZqZb+q2ut52E+tpyd36sxhT0eeetbeA+ToqOdklISvdYmBb1fSQ65QQIlUVFw==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=zZmFsxkl9B2XIkLp4zl8sgZMCoN9DhBlps3UGq1wdaE=;
+	b=3jaIWeNc+Pp3odsPWYAlATS6hPzkwJZejA0M7/NdRiWszvTLGelZ0G+wndkcna1wC+2O
+	 4SDf4fbrRkb98gIZNdki7k8lprJJQQSIRa1Th9hMah9GHejxWPVw+lsauhY5znwo9rZi/
+	 fBv/+OqcsPD5wTO/MOrNO0/knzCU9aDamLJid/c84uru5qIVLyk1RBZsfQEPdwP+Ow1C8
+	 3Hc2jH/iiJWhCJyBvRpZ4hT466cZset0wWbBWS1DznoA6czhjIm30JuJBev8OofWGkD0G
+	 yubR0rervTmrO5J+h7w6VXpFx2aQ4WTtNTqpaOEnGDYOPlnThyvz6a4pa/S86uCANcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=khl7b5CQ;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n06LsTzP;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5517606A31A
-	for <oe-kbuild@lists.linux.dev>; Wed, 23 Dec 2026 14:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5517606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB8C606A31A
+	for <oe-kbuild@lists.linux.dev>; Wed, 23 Dec 2026 16:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB8C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=khl7b5CQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n06LsTzP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798037132; x=1829573132;
-  h=date:from:to:cc:subject:message-id;
-  bh=S6nnOwZpADhRgHBuB4mT2uEe5PtdlYvIhpt6PA+84hg=;
-  b=khl7b5CQtzsfn6l2wMcMMftPwL1/jxsUXHzg98pXsy+NlfKCPSTiLI1Q
-   vAW9hOs3JAYgP+itG1HNNQBXuZfeR6L9j+X9zz2qhRQdJ9B50fGCT7uvG
-   GYDOUKXNaRpoSW+AZxHtWFMEJe6xGzMVF1YF7gFw1kyUHu4etxfujClt/
-   vdEOHpkzo6uY6XWnAawNg9pSdeamy6NQBMEehOJxyj27d8eX3zMNy9oMJ
-   1svLeo0q2hdkVmUGvz0r4JzEsTBZn2kEPFq543u2gV6rkCW5c7XA4eFnx
-   8IiO74td+4H2+JPKQ8wveV/wReOGMp3kS2pV0M0ihmKgcYkXd5AQxulUk
-   A==;
-X-CSE-ConnectionGUID: wHVRNFk/Te+n2TQ3UQwmUQ==
-X-CSE-MsgGUID: 7JpjC5QFRAqmCKzoOZ28aA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="242449"
+  t=1798042716; x=1829578716;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=zZmFsxkl9B2XIkLp4zl8sgZMCoN9DhBlps3UGq1wdaE=;
+  b=n06LsTzPv4I79c2vlh6ehj+oi/xE8g0SYgX/uJVJo9Y5PLivYMn9Sv+U
+   94Ub9OXN3keE405IyUr2YOO4P+QVelFNpvdlN38yj0QAkyb97/64rLF0J
+   L9RzH9yA7/cUTVhRrea9YIWeEbOgoCi0KXzY7rz983gz++vyEI437TGBX
+   KcA6WX3SjArb15uTkkkW0uNqihDZF88ykdXrhFxeF5y/gnftCFxPV8v/Y
+   a9X1zpYiVGtjF0+usqnQ8dSG+fmhHluEMVkyf+ICeYbsSA5LWwZ2DS92u
+   DhDc5jg9TfYQRl510PZtq8XJ+mNftJMXvHw3ErfCrKBgJaCEi9oEE77Y0
+   g==;
+X-CSE-ConnectionGUID: Ee7MSA9AQseyRM9wDtRB0Q==
+X-CSE-MsgGUID: d2Yhm8FtRA6Y8Y7Wau45/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7049735"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="242449"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:45:31 -0800
-X-CSE-ConnectionGUID: 3BT4q0nYRe6CeoGbVORAHw==
-X-CSE-MsgGUID: sbCVXWmlTHyYu4C45J912w==
+   d="scan'208";a="7049735"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:18:35 -0800
+X-CSE-ConnectionGUID: Kv2f2kf/RYOv53i2zvRVdA==
+X-CSE-MsgGUID: lZAp8QWSSv2F44npkSsv9A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="20011757"
+   d="scan'208";a="20989897"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 23 Dec 2026 06:45:30 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 23 Dec 2026 08:18:33 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgNaq-000000001LP-1ivl;
-	Wed, 23 Dec 2026 14:45:28 +0000
-Date: Wed, 23 Dec 2026 15:45:17 +0100
+	id 1xgP2t-000000001O7-0Rnb;
+	Wed, 23 Dec 2026 16:18:31 +0000
+Date: Wed, 23 Dec 2026 17:17:41 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: include/linux/kasan-checks.h:38:27: warning: 'sk' may be
- used uninitialized
-Message-ID: <20261223154314.phh7uRvw-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: Re: [PATCH RESEND v4] ARM: npcm: Add CPU hotplug callbacks for kexec
+ support
+Message-ID: <20261223171135.Y8kbZoE2-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,153 +78,76 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-
-:::::: 
-:::::: Manual check reason: "likely FALSE maybe-used-uninitialized warning on old compiler"
-:::::: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
+In-Reply-To: <20261222015316.1546428-1-william@wkennington.com>
+References: <20261222015316.1546428-1-william@wkennington.com>
+TO: "William A. Kennington III" <william@wkennington.com>
+TO: Andrew Jeffery <andrew@codeconstruct.com.au>
+TO: Avi Fishman <avifishman70@gmail.com>
+TO: Tomer Maimon <tmaimon77@gmail.com>
+TO: Tali Perry <tali.perry1@gmail.com>
+TO: Russell King <linux@armlinux.org.uk>
+CC: Patrick Venture <venture@google.com>
+CC: Nancy Yuen <yuenn@google.com>
+CC: Benjamin Fair <benjaminfair@google.com>
+CC: openbmc@lists.ozlabs.org
+CC: linux-arm-kernel@lists.infradead.org
 CC: linux-kernel@vger.kernel.org
-TO: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-CC: "Harry Yoo (Meta)" <harry@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   204d9a62039b78714199e4e77b03d07618af1f3e
-commit: 191d6b10514ac985fbb24fd62f588c091c58e121 mm, slab: deprecate CONFIG_SLUB_TINY and reduce its Kconfig effects
-date:   4 weeks ago
-:::::: branch date: 18 hours ago
-:::::: commit date: 4 weeks ago
-config: um-randconfig-2003-20261222 (https://download.01.org/0day-ci/archive/20261223/20261223154314.phh7uRvw-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223154314.phh7uRvw-lkp@intel.com/reproduce)
+Hi William,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on soc/for-next]
+[also build test WARNING on linus/master v7.4 next-20261221]
+[cannot apply to arm/for-next arm/fixes]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/William-A-Kennington-III/ARM-npcm-Add-CPU-hotplug-callbacks-for-kexec-support/20261222-015316
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git for-next
+patch link:    https://lore.kernel.org/r/20261222015316.1546428-1-william%40wkennington.com
+patch subject: [PATCH RESEND v4] ARM: npcm: Add CPU hotplug callbacks for kexec support
+:::::: branch date: 2 days ago
+:::::: commit date: 2 days ago
+config: arm-randconfig-r2108-20261223 (https://download.01.org/0day-ci/archive/20261223/20261223171135.Y8kbZoE2-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 12.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 191d6b10514a ("mm, slab: deprecate CONFIG_SLUB_TINY and reduce its Kconfig effects")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261223154314.phh7uRvw-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261223171135.Y8kbZoE2-lkp@intel.com/
 
-Note: it may well be a FALSE warning. FWIW you are at least aware of it now.
-http://gcc.gnu.org/wiki/Better_Uninitialized_Warnings
+cocci warnings: (new ones prefixed by >>)
+>> arch/arm/mach-npcm/platsmp.c:108:14-35: WARNING: opportunity for ARRAY_END
 
-All warnings (new ones prefixed by >>):
+vim +108 arch/arm/mach-npcm/platsmp.c
 
-   In file included from include/asm-generic/rwonce.h:26,
-                    from ./arch/x86/include/generated/asm/rwonce.h:1,
-                    from include/linux/compiler.h:391,
-                    from include/linux/array_size.h:5,
-                    from include/linux/kernel.h:16,
-                    from fs/btrfs/ioctl.c:6:
-   In function 'instrument_copy_from_user_before',
-       inlined from '_inline_copy_from_user' at include/linux/uaccess.h:184:2,
-       inlined from 'copy_from_user' at include/linux/uaccess.h:222:9,
-       inlined from 'btrfs_ioctl_tree_search' at fs/btrfs/ioctl.c:1627:6:
->> include/linux/kasan-checks.h:38:27: warning: 'sk' may be used uninitialized [-Wmaybe-uninitialized]
-      38 | #define kasan_check_write __kasan_check_write
-   include/linux/instrumented.h:146:9: note: in expansion of macro 'kasan_check_write'
-     146 |         kasan_check_write(to, n);
-         |         ^~~~~~~~~~~~~~~~~
-   include/linux/kasan-checks.h: In function 'btrfs_ioctl_tree_search':
-   include/linux/kasan-checks.h:20:6: note: by argument 1 of type 'const volatile void *' to '__kasan_check_write' declared here
-      20 | bool __kasan_check_write(const volatile void *p, unsigned int size);
-         |      ^~~~~~~~~~~~~~~~~~~
-   fs/btrfs/ioctl.c:1620:39: note: 'sk' declared here
-    1620 |         struct btrfs_ioctl_search_key sk;
-         |                                       ^~
-   In function 'instrument_copy_from_user_before',
-       inlined from '_inline_copy_from_user' at include/linux/uaccess.h:184:2,
-       inlined from 'copy_from_user' at include/linux/uaccess.h:222:9,
-       inlined from 'btrfs_ioctl_set_fslabel' at fs/btrfs/ioctl.c:4115:6:
->> include/linux/kasan-checks.h:38:27: warning: 'label' may be used uninitialized [-Wmaybe-uninitialized]
-      38 | #define kasan_check_write __kasan_check_write
-   include/linux/instrumented.h:146:9: note: in expansion of macro 'kasan_check_write'
-     146 |         kasan_check_write(to, n);
-         |         ^~~~~~~~~~~~~~~~~
-   include/linux/kasan-checks.h: In function 'btrfs_ioctl_set_fslabel':
-   include/linux/kasan-checks.h:20:6: note: by argument 1 of type 'const volatile void *' to '__kasan_check_write' declared here
-      20 | bool __kasan_check_write(const volatile void *p, unsigned int size);
-         |      ^~~~~~~~~~~~~~~~~~~
-   fs/btrfs/ioctl.c:4109:14: note: 'label' declared here
-    4109 |         char label[BTRFS_LABEL_SIZE];
-         |              ^~~~~
-   In function 'instrument_copy_from_user_before',
-       inlined from '_inline_copy_from_user' at include/linux/uaccess.h:184:2,
-       inlined from 'copy_from_user' at include/linux/uaccess.h:222:9,
-       inlined from 'btrfs_ioctl_set_features' at fs/btrfs/ioctl.c:4256:6:
->> include/linux/kasan-checks.h:38:27: warning: 'flags' may be used uninitialized [-Wmaybe-uninitialized]
-      38 | #define kasan_check_write __kasan_check_write
-   include/linux/instrumented.h:146:9: note: in expansion of macro 'kasan_check_write'
-     146 |         kasan_check_write(to, n);
-         |         ^~~~~~~~~~~~~~~~~
-   include/linux/kasan-checks.h: In function 'btrfs_ioctl_set_features':
-   include/linux/kasan-checks.h:20:6: note: by argument 1 of type 'const volatile void *' to '__kasan_check_write' declared here
-      20 | bool __kasan_check_write(const volatile void *p, unsigned int size);
-         |      ^~~~~~~~~~~~~~~~~~~
-   fs/btrfs/ioctl.c:4248:42: note: 'flags' declared here
-    4248 |         struct btrfs_ioctl_feature_flags flags[2];
-         |                                          ^~~~~
-   In function 'instrument_copy_from_user_before',
-       inlined from '_inline_copy_from_user' at include/linux/uaccess.h:184:2,
-       inlined from 'copy_from_user' at include/linux/uaccess.h:222:9,
-       inlined from 'btrfs_ioctl_encoded_write.constprop' at fs/btrfs/ioctl.c:4502:7:
->> include/linux/kasan-checks.h:38:27: warning: 'args' may be used uninitialized [-Wmaybe-uninitialized]
-      38 | #define kasan_check_write __kasan_check_write
-   include/linux/instrumented.h:146:9: note: in expansion of macro 'kasan_check_write'
-     146 |         kasan_check_write(to, n);
-         |         ^~~~~~~~~~~~~~~~~
-   include/linux/kasan-checks.h: In function 'btrfs_ioctl_encoded_write.constprop':
-   include/linux/kasan-checks.h:20:6: note: by argument 1 of type 'const volatile void *' to '__kasan_check_write' declared here
-      20 | bool __kasan_check_write(const volatile void *p, unsigned int size);
-         |      ^~~~~~~~~~~~~~~~~~~
-   fs/btrfs/ioctl.c:4462:44: note: 'args' declared here
-    4462 |         struct btrfs_ioctl_encoded_io_args args;
-         |                                            ^~~~
-   In function 'instrument_copy_from_user_before',
-       inlined from '_inline_copy_from_user' at include/linux/uaccess.h:184:2,
-       inlined from 'copy_from_user' at include/linux/uaccess.h:222:9,
-       inlined from 'btrfs_ioctl_tree_search_v2' at fs/btrfs/ioctl.c:1659:6:
->> include/linux/kasan-checks.h:38:27: warning: 'args' may be used uninitialized [-Wmaybe-uninitialized]
-      38 | #define kasan_check_write __kasan_check_write
-   include/linux/instrumented.h:146:9: note: in expansion of macro 'kasan_check_write'
-     146 |         kasan_check_write(to, n);
-         |         ^~~~~~~~~~~~~~~~~
-   include/linux/kasan-checks.h: In function 'btrfs_ioctl_tree_search_v2':
-   include/linux/kasan-checks.h:20:6: note: by argument 1 of type 'const volatile void *' to '__kasan_check_write' declared here
-      20 | bool __kasan_check_write(const volatile void *p, unsigned int size);
-         |      ^~~~~~~~~~~~~~~~~~~
-   fs/btrfs/ioctl.c:1650:43: note: 'args' declared here
-    1650 |         struct btrfs_ioctl_search_args_v2 args;
-         |                                           ^~~~
-
-
-vim +/sk +38 include/linux/kasan-checks.h
-
-7d8ad890dad00f Marco Elver     2019-07-11  31  
-7d8ad890dad00f Marco Elver     2019-07-11  32  /*
-7d8ad890dad00f Marco Elver     2019-07-11  33   * kasan_check_*: Only available when the particular compilation unit has KASAN
-7d8ad890dad00f Marco Elver     2019-07-11  34   * instrumentation enabled. May be used in header files.
-7d8ad890dad00f Marco Elver     2019-07-11  35   */
-7d8ad890dad00f Marco Elver     2019-07-11  36  #ifdef __SANITIZE_ADDRESS__
-7d8ad890dad00f Marco Elver     2019-07-11  37  #define kasan_check_read __kasan_check_read
-7d8ad890dad00f Marco Elver     2019-07-11 @38  #define kasan_check_write __kasan_check_write
-64f8ebaf115bcd Andrey Ryabinin 2016-05-20  39  #else
-b5f6e0fc7d60e0 Marco Elver     2019-07-11  40  static inline bool kasan_check_read(const volatile void *p, unsigned int size)
-b5f6e0fc7d60e0 Marco Elver     2019-07-11  41  {
-b5f6e0fc7d60e0 Marco Elver     2019-07-11  42  	return true;
-b5f6e0fc7d60e0 Marco Elver     2019-07-11  43  }
-b5f6e0fc7d60e0 Marco Elver     2019-07-11  44  static inline bool kasan_check_write(const volatile void *p, unsigned int size)
-b5f6e0fc7d60e0 Marco Elver     2019-07-11  45  {
-b5f6e0fc7d60e0 Marco Elver     2019-07-11  46  	return true;
-b5f6e0fc7d60e0 Marco Elver     2019-07-11  47  }
-64f8ebaf115bcd Andrey Ryabinin 2016-05-20  48  #endif
-64f8ebaf115bcd Andrey Ryabinin 2016-05-20  49  
-
-:::::: The code at line 38 was first introduced by commit
-:::::: 7d8ad890dad00f6cd64bfb44d9be4fceb10cf819 mm/kasan: introduce __kasan_check_{read,write}
-
-:::::: TO: Marco Elver <elver@google.com>
-:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+94160556b49645d William A. Kennington III 2026-12-22  105  
+94160556b49645d William A. Kennington III 2026-12-22  106  static void npcm7xx_cpu_die(unsigned int cpu)
+94160556b49645d William A. Kennington III 2026-12-22  107  {
+94160556b49645d William A. Kennington III 2026-12-22 @108  	u64 *stack = npcm7xx_cpu_die_stack +
+94160556b49645d William A. Kennington III 2026-12-22  109  		     ARRAY_SIZE(npcm7xx_cpu_die_stack);
+94160556b49645d William A. Kennington III 2026-12-22  110  
+94160556b49645d William A. Kennington III 2026-12-22  111  	local_fiq_disable();
+94160556b49645d William A. Kennington III 2026-12-22  112  
+94160556b49645d William A. Kennington III 2026-12-22  113  	asm volatile("mov\tsp, %0\n\t"
+94160556b49645d William A. Kennington III 2026-12-22  114  		     "mov\tfp, #0\n\t"
+94160556b49645d William A. Kennington III 2026-12-22  115  		     "bx\t%1"
+94160556b49645d William A. Kennington III 2026-12-22  116  		     :
+94160556b49645d William A. Kennington III 2026-12-22  117  		     : "r" (stack), "r" (npcm7xx_cpu_reset)
+94160556b49645d William A. Kennington III 2026-12-22  118  		     : "memory");
+94160556b49645d William A. Kennington III 2026-12-22  119  
+94160556b49645d William A. Kennington III 2026-12-22  120  	unreachable();
+94160556b49645d William A. Kennington III 2026-12-22  121  }
+94160556b49645d William A. Kennington III 2026-12-22  122  
 
 -- 
 0-DAY CI Kernel Test Service
