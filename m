@@ -1,74 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798090496;
-	b=LuFbs0tFAjojXOe16fZa/Nejiy+89Zzec7SsXvfwvMCIrDmYp0RwIXn1P/6QAho+/oLh
-	 sZZeS5LKqZmv7vFdAdu73RORWH6Kwc0IM227Lud3ae97PvV7niLwa/Vr3ZrGxtSvDo6cU
-	 ygg/TTI9HmElME0Od6hsJaRK3OvyQI3XdRbyG8H3clB5m6rF7EaiIFOrwN14mUB4vahAK
-	 pEv85vNPsGkjOu9AAv8/18k1Nrj130GDGMzvCLzo6GtJe19HnFp8HBL5yYyc5zySU0a9b
-	 l8ZU/2kzYdoFgl1jdHcSm1MrTe440yd7f1yfSgBojyNQvmSSH62OR5ClCe/i1ULEY7A==
+	t=1798090497;
+	b=2TRXcFeq/8mhlzFrRLwieNIFxq/ro9f3UxztVYmBqKYj0eGa8qByvmno842mttrKwpG3
+	 vyxjnesGEc+Fmp9q645iqk7Xoz3KEDPwBgfgFifLLA1xriUopVvavhI3YsHRM6zhXJQFd
+	 5ZSg7TeLIJPEbnMN6PI/U8oqnCWKg4ldJXzbKyTNSsAoPpeInBiwCLvwftGbCO8d47rQa
+	 z7xEC7PjJGTPeMIHA6G8YVsv5kt+TPUGR2mXfKVUpSWLTjUaBHqFBvI9m8rRFcykRmcNA
+	 qn5UThhqoHoHsdVBhVECBw4RAQPlG+iiUl7NviVSCGNqvE2L+GFL7oQRHtj040YNAhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798090497;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=y4FcmxWqafBjSYursPx3v/LVGP2iBYMqNFWbjStNFnk=;
-	b=SRvCrElFIt/ho0lgOGspHTwXkvc32BNx7is8LTgmuqQfYZt9c8W8wbL3esxxyFdJcJP2
-	 945B7V7SbftvVqPxCRftwfkQdlAsbFlhoWbQGFwctl2BvmzDj07sUM+6D4lEMihceel8T
-	 VXahca55/duz6UB99HVhVIMS9D4mAW+s1iok2K/ZVAEHo+3fWnHaMmDw2UYndAvAMZdxm
-	 G9cG2rURWosIzXV1p8T+2IrIjGAFix9jrxM12eQeoxzN0wP0M8qnmkuuTGfzj0lafdwiy
-	 QjAvh/9fvHtyFXnF5+loGNumj5V7i9qQ+0ZSc59JBAmn+2UIkRC4m3f/S2QfcXSiSRA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=2CXzCvkEE6HbFq+VJUkcq894U0iyE+ow9eEAzqDqWao=;
+	b=Qvjg3LdGQ80RBfpZBPb0PdpClHprkB8JJ32jIQ+m6pAhjhxrA9MjWjLmlH+ie10a2YnT
+	 iK4Z5oWwzpzW+uKSEKJyf7X/eoDGLG89E9iPuYh7g8UsMGoiJYH6VE3lbRH8qmJQy9UbC
+	 vA82nOgTd3fk82PxW5UlsiAYO052khPA9BOu6oJrk1BypSTJnpK0M9SrjrTzsw6Pk7oNk
+	 QCQNqaUVDUlZ/1HvU7I+xIQPYaiR4kPKVgC785hizoHc3UyWAqkMzcUqFnG7fXA0C/HLi
+	 cY9ynyOWJFSfp3ecSSTSGrKlvyTArJt39qfOHiM4hAuD1WDtZ2TXTnx3v/wtcP+bYOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LDn6Gj7g;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=igj4V2n4;
 	arc=none smtp.remote-ip=192.198.163.16
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0AE6606A31A
-	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 05:34:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0AE6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6130B606A333
+	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 05:34:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6130B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LDn6Gj7g
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=igj4V2n4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798090495; x=1829626495;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=y4FcmxWqafBjSYursPx3v/LVGP2iBYMqNFWbjStNFnk=;
-  b=LDn6Gj7gPVrebiF94kiK7UjRelhTvkfKrYuMZSMdwQF/W9IMxk6eupkn
-   8kDTMNwprfcJ3Q06ZRHMkkDS+aY4yYsHXLRLRotJeHA+GMhXbP+BgwWdX
-   RU/ztcGyRVFX7f5qStibv8wxPJCUG+LsU+3BPcvKX7D7wG0qT3G9ezIRS
-   LPEawBQQnsEvdnRZSwfZnGvkf4IAMyZ89EcZsr7qFtFckw4hYOSQ368L9
-   VqFHMpDO6OXi0BsByoNRLRMpP9iBpydg+3cmLyjGMp8ucrcK0vvchnHvb
-   QNDY5+jlZ8H92p4wVY/1I7MiD5FNpSQa2LN34/W+av7oFrzdXt1aCVojc
-   w==;
-X-CSE-ConnectionGUID: Vv+arycDTsOQQRqiypKuvg==
-X-CSE-MsgGUID: P3Bwf+UUQG2TEXrkWTpsGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7227296"
+  t=1798090496; x=1829626496;
+  h=date:from:to:cc:subject:message-id;
+  bh=2CXzCvkEE6HbFq+VJUkcq894U0iyE+ow9eEAzqDqWao=;
+  b=igj4V2n4Fea2NJ0ywHBShCf+pl2XOgnP29wb4EaDjbnVYJEmAL0Ha9CK
+   HuZq/9s/qwlCCWgXOsFyboJT1Bn3stL1O1OrhM+pQ0R7Zh1tC9SObRdxH
+   ca50580TY2MtMFakTQqsyHeJ+ylCmeTCm79EgOXrykrypr+dfHNOICtJ0
+   Hi6MkDfEzyp+KcInbnZ+2T3Lq/9yCiLJQ+hbhSOdtc1g8VSu/e2Nd5cRO
+   ulQwNsenqL6yVSfCK2w3WMW2EKlHiPGyCbHFGW9A4VWQ06zzjONhXiZEX
+   kg20GvoilURJ9s8c1xfp5fu7Jg3PekfMJw6kmaXa3300YIg85cveZpHuX
+   A==;
+X-CSE-ConnectionGUID: soH1UCR/QvuXNen0v2p0Tw==
+X-CSE-MsgGUID: 50wy9nhlT3aICSjDaUDbhg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7227298"
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7227296"
+   d="scan'208";a="7227298"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
   by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 21:34:55 -0800
-X-CSE-ConnectionGUID: W6yX1KE+Qu+s+h8JOAQBCw==
-X-CSE-MsgGUID: aJmP5z6USQK8wwfCz6d48g==
+X-CSE-ConnectionGUID: 4nP1sho9SKWrSngjr/l4nA==
+X-CSE-MsgGUID: XHWdkH8CSxuHb/JNimy7Ww==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="20144523"
+   d="scan'208";a="20144525"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
   by fmviesa010.fm.intel.com with ESMTP; 23 Dec 2026 21:34:54 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgbTY-000000001iB-0D5A;
+	id 1xgbTY-000000001iD-0PeN;
 	Thu, 24 Dec 2026 05:34:52 +0000
-Date: Thu, 24 Dec 2026 06:34:49 +0100
+Date: Thu, 24 Dec 2026 06:34:35 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
-Message-ID: <20261224063404.DRP7Q6M3-lkp@intel.com>
+Subject: [axboe:io_uring-7.5 5/8] WARNING: modpost: vmlinux: section
+ mismatch in reference: pc87360_init_device+0x268 (section: .text) ->
+ __set_fixmap (section: .init.text)
+Message-ID: <20261224063214.p9u2whug-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -77,53 +80,734 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "loongarch: modpost section mismatch, likely toolchain issue"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
-TO: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-TO: Carlos Maiolino <cem@kernel.org>
-TO: linux-xfs@vger.kernel.org
-CC: linux-fsdevel@vger.kernel.org
-CC: linux-kernel@vger.kernel.org
+TO: Matyas Hurtik <matyas.hurtik@cdn77.com>
+CC: Jens Axboe <axboe@kernel.dk>
 
-Hi Ruofan,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on xfs-linux/for-next]
-[also build test ERROR on linus/master v7.4 next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Ruofan-Zhu/xfs-dispatch-zoned-write-completions-from-the-ioend/20261224-010207
-base:   https://git.kernel.org/pub/scm/fs/xfs/xfs-linux.git for-next
-patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40alibaba-inc.com
-patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
-:::::: branch date: 12 hours ago
-:::::: commit date: 12 hours ago
-config: mips-malta_kvm_defconfig (https://download.01.org/0day-ci/archive/20261224/20261224063404.DRP7Q6M3-lkp@intel.com/config)
-compiler: mips-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224063404.DRP7Q6M3-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git io_uring-7.5
+head:   e7b9098db8b18fb4371855c8917f11a6a042a2d6
+commit: 71f49a5d95abc275d5e88a1b4c475d39e5ddd4d2 [5/8] io_uring: retry running local task_work when a push gets in the way
+:::::: branch date: 26 hours ago
+:::::: commit date: 26 hours ago
+config: loongarch-randconfig-2003-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224063214.p9u2whug-lkp@intel.com/config)
+compiler: loongarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224063214.p9u2whug-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261224063404.DRP7Q6M3-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261224063214.p9u2whug-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All warnings (new ones prefixed by >>, old ones prefixed by <<):
 
->> ERROR: modpost: fs/xfs/xfs.ko: symbol 'xfs_zoned_end_io' undefined!
->> ERROR: modpost: fs/xfs/xfs.ko: symbol 'xfs_open_zone_put' undefined!
+WARNING: modpost: vmlinux: section mismatch in reference: wq_sysfs_prep_attrs+0x3c (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: wq_sysfs_prep_attrs+0xa0 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __alloc_workqueue+0x178 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sched_tick+0x104 (section: .text) -> kyber_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sysctl_jiffies_to_clock_t+0x8 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: filemap_page_mkwrite+0xe0 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __generic_file_write_iter+0x3c (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmap_zero_prepare+0x14 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fault_dirty_shared_page+0x80 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __se_sys_lseek+0x58 (section: .text) -> kyber_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sys_llseek+0x80 (section: .text) -> kyber_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __fput+0x2b8 (section: .text) -> kyber_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fifo_pipe_write+0xd4 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __do_sys_fsmount+0x3bc (section: .text) -> kyber_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: open_detached_copy+0x170 (section: .text) -> kyber_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dump_flush_skip+0x120 (section: .text) -> kyber_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: show_map_vma+0xb8 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: show_map_vma+0xd4 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: show_map_vma+0x15c (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: show_map_vma+0x178 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: show_map_vma+0x194 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: proc_vma_page_mkwrite+0x88 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: render_cap_t+0x38 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: kernfs_vma_page_mkwrite+0x8c (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ext4_page_mkwrite+0xb0 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ntfs_compress_write+0x184 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fuse_page_mkwrite+0x38 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fuse_open+0x184 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __fuse_copy_file_range+0x364 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fuse_file_fallocate+0x27c (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: udf_page_mkwrite+0xe4 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: txCommit+0x2b0 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nilfs_page_mkwrite+0x388 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __gfs2_punch_hole+0x260 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gfs2_file_write_iter+0x1b8 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __gfs2_fallocate+0x224 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __gfs2_fallocate+0x2cc (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gfs2_page_mkwrite+0x24c (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gfs2_page_mkwrite+0x2f4 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: do_sync+0x2e0 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gfs2_set_dqblk+0x214 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gfs2_jdesc_check+0xb0 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: f2fs_vm_page_mkwrite+0x258 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: keyctl_keyring_clear+0xb4 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: rsa_dec+0x1c4 (section: .text) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: rsassa_pkcs1_sign+0x14c (section: .text) -> bfq_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: software_key_eds_op+0x314 (section: .text) -> bfq_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: blkdev_write_iter+0x154 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __blk_mq_update_nr_hw_queues+0x30c (section: .text) -> iolatency_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bsg_ioctl+0x27c (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mpi_mulm+0x1c (section: .text) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: devm_pinctrl_dev_release+0x8 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: unregister_framebuffer+0xfc (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fb_deferred_io_mkwrite+0x48 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fb_release+0x58 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fb_open+0xf4 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: acpi_enable_gpe+0xc (section: .text) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: _regmap_raw_read+0x158 (section: .text) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scsi_track_queue_full+0x68 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scsi_ioctl+0x368 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scsi_handle_queue_ramp_up+0xc8 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scsi_alloc_sdev+0x41c (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sas_sdev_configure+0xf0 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sas_change_queue_depth+0x7c (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ata_scsi_dev_config+0x254 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ata_std_sched_eh+0x50 (section: .text) -> iolatency_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ata_change_queue_depth+0x138 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mptscsih_change_queue_depth+0x74 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vfio_basic_config_write+0x248 (section: .text) -> kyber_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sl811_cs_release+0x54 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: uas_sdev_configure+0x124 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ast_vhub_irq.part.0+0xec (section: .text) -> bfq_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ltc2947_probe+0x14 (section: .text) -> .LVL247 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ltc2947_probe+0x18 (section: .text) -> .LVL248 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ltc2947_probe+0x48 (section: .text) -> .LVL250 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ltc2947_probe+0x4c (section: .text) -> .LVL233 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_autodiv+0xac (section: .text) -> __set_fixmap (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_crit_store+0xcc (section: .text) -> .LVL52 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_max_store+0x30 (section: .text) -> .LBB165 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_min_store+0x30 (section: .text) -> .LBB166 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_update_device+0x78 (section: .text) -> .LVL56 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_update_device+0x7c (section: .text) -> .LBI169 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_update_device+0x88 (section: .text) -> .LBB169 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_show+0x30 (section: .text) -> .LBB171 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_show+0x30 (section: .text) -> .LBI172 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_status_show+0x30 (section: .text) -> .LBB172 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_min_show+0x60 (section: .text) -> .LBB175 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_div_show+0x30 (section: .text) -> .LBI176 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_status_show+0x2c (section: .text) -> .LBB176 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_crit_alarm_show+0x2c (section: .text) -> .LBB178 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_max_alarm_show+0x2c (section: .text) -> .LVL54 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_min_alarm_show+0x2c (section: .text) -> .LVL57 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_crit_show+0x2c (section: .text) -> .LVL69 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_crit_show+0x30 (section: .text) -> early_ioremap (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_max_show+0x2c (section: .text) -> .LVL69 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_min_show+0x2c (section: .text) -> .LVL69 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_min_show+0x30 (section: .text) -> fixrange_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_status_show+0x2c (section: .text) -> .LVL69 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_input_show+0x2c (section: .text) -> .LVL69 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x210 (section: .text) -> .LBB148 (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x268 (section: .text) -> __set_fixmap (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x28c (section: .text) -> .LBB158 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x2a8 (section: .text) -> .LBI159 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x2cc (section: .text) -> .LBB159 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x388 (section: .text) -> .LVL46 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x394 (section: .text) -> .LBI150 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x3d0 (section: .text) -> .LBB150 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x3ec (section: .text) -> .LBI153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x478 (section: .text) -> .LBB153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x4d0 (section: .text) -> .LVL41 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x4d4 (section: .text) -> .LBI155 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x4e0 (section: .text) -> .LBB155 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x528 (section: .text) -> .LBB157 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x578 (section: .text) -> .LVL40 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x57c (section: .text) -> .LVL43 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_init_device+0x66c (section: .text) -> arch_zone_limits_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_probe+0x108 (section: .text) -> populate_kernel_pte (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_probe+0x270 (section: .text) -> .LBB111 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_probe+0x278 (section: .text) -> .LBB116 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_probe+0x294 (section: .text) -> .LBI117 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_probe+0x2cc (section: .text) -> .LBB117 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_probe+0x364 (section: .text) -> arch_zone_limits_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87360_probe+0x378 (section: .text) -> .LBB119 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tc74_probe+0xa0 (section: .text) -> sysctl_init_bases (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tc74_probe+0xa4 (section: .text) -> file_caps_disable (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: via686a_probe+0x50 (section: .text) -> setup_print_fatal_signals (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: via686a_probe+0x6c (section: .text) -> init_signal_sysctls (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_show+0x54 (section: .text) -> init_overflow_sysctl (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_store+0x2c (section: .text) -> init_overflow_sysctl (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_get_debugfs_dir+0x38 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_get_debugfs_dir+0x3c (section: .text) -> .LVL1801 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_get_debugfs_dir+0x58 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_get_debugfs_dir+0x5c (section: .text) -> .LVL1822 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_remove_pec+0xc (section: .text) -> .LVL1814 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pec_store+0x14 (section: .text) -> .LBB8486 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pec_show+0x14 (section: .text) -> .LBI8487 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_show_label+0x10 (section: .text) -> .LBB8487 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_debugfs_ops_vout_command_open+0xc (section: .text) -> .LBI8488 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_debugfs_ops_vout_command_open+0x18 (section: .text) -> .LBB8488 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_debugfs_ops_status_open+0x18 (section: .text) -> .LBI8489 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_debugfs_revision_ops_open+0x8 (section: .text) -> .LBB8489 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_debugfs_ops_open+0x8 (section: .text) -> .LBB8489 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_attribute+0x64 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_attribute+0x80 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_label+0x24 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_label+0x28 (section: .text) -> .LVL1826 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_label+0x78 (section: .text) -> .LBI8491 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_label+0x170 (section: .text) -> .LBI8493 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_label+0x184 (section: .text) -> .LBB8493 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_boolean+0x58 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_boolean+0x9c (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_boolean+0xd4 (section: .text) -> .LBI8494 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_boolean+0xe4 (section: .text) -> .LBB8366 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_boolean+0xe8 (section: .text) -> .LBB8494 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_sensor+0x24 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_sensor+0x154 (section: .text) -> .LBI8495 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_sensor+0x190 (section: .text) -> .LBB8495 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_sensor+0x1b4 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_sensor+0x20c (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_sensor+0x210 (section: .text) -> .LBI8497 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_sensor+0x238 (section: .text) -> .LBB8497 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_wait+0x4c (section: .text) -> workqueue_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_set_samples+0x94 (section: .text) -> .LBI8498 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_get_fan_rate_device+0x10 (section: .text) -> .LBB8498 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_show_samples+0x44 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_read_smbus_i2c_block_data+0xb4 (section: .text) -> .LBI8499 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_read_smbus_i2c_block_data+0xb8 (section: .text) -> .LBB8499 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_read_smbus_i2c_block_data+0x184 (section: .text) -> workqueue_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_debugfs_block_read+0x74 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_debugfs_block_read+0x78 (section: .text) -> .LBI8500 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_debugfs_block_read+0xa8 (section: .text) -> .LBB8500 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_check_byte_register+0x10 (section: .text) -> .LBI8368 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_check_word_register+0x10 (section: .text) -> .LBB8373 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_limit_attrs+0xfc (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_sensor_attrs_one+0x88 (section: .text) -> .LBB8495 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_sensor_attrs_one+0xb8 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_irq_setup+0x54 (section: .text) -> .LBI8499 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_init_debugfs+0x7c (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_init_debugfs+0x9c (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_init_debugfs+0xcc (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_init_debugfs+0x14c (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_fan_ctrl.isra.0+0x8c (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_fan_ctrl.isra.0+0x12c (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_fan_ctrl.isra.0+0x188 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_fan_attributes+0xfc (section: .text) -> .LBB8495 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_add_fan_attributes+0x138 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_show_sensor+0x58 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_thermal_get_temp+0x88 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_init_common+0x100 (section: .text) -> .LVL1767 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_do_probe+0x9c (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_do_probe+0xe8 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_do_probe+0x100 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_do_probe+0x268 (section: .text) -> .LBI8374 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_do_probe+0x294 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_do_probe+0x354 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_do_probe+0x3a0 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_do_probe+0x4a8 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_regulator_get_voltage+0x8c (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pmbus_get_fan_rate_cached+0x44 (section: .text) -> .LBB8477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_interrupt+0x5c (section: .text) -> .LBI2206 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_interrupt+0x60 (section: .text) -> .LBB2206 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_interrupt+0x64 (section: .text) -> .LBB2208 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_interrupt+0x68 (section: .text) -> .LVL447 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_interrupt+0x70 (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_interrupt+0x7c (section: .text) -> .LBB2237 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_interrupt+0x8c (section: .text) -> .LBB2238 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dbg_version_open+0x14 (section: .text) -> .LVL468 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dbg_sensors_show+0x24 (section: .text) -> .LBB2175 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dbg_sensors_show+0x54 (section: .text) -> .LBB2182 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dbg_sensors_show+0x9c (section: .text) -> .LBI2176 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_mC_to_hw.part.0+0xe8 (section: .text) -> .LBI2178 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_mC_to_hw.part.0+0xf0 (section: .text) -> .LBB2178 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_mC_to_hw.part.0+0xfc (section: .text) -> .LBI2183 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_register+0x90 (section: .text) -> .LBB2153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_register+0xec (section: .text) -> .LBI2186 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_register+0x130 (section: .text) -> .LBB2186 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x128 (section: .text) -> .LVL437 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x130 (section: .text) -> .LBI2191 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x134 (section: .text) -> .LBB2191 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x140 (section: .text) -> .LVL433 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x150 (section: .text) -> .LBB2196 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x154 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x15c (section: .text) -> .LVL472 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x190 (section: .text) -> .LBI2164 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x23c (section: .text) -> .LBI2191 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_irq_state.part.0.isra.0+0x240 (section: .text) -> .LBI2166 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_trips+0x90 (section: .text) -> .LVL425 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_trips+0x94 (section: .text) -> .LBB2201 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_trips+0x1bc (section: .text) -> .LBB2202 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_trips+0x1c8 (section: .text) -> .LBI2191 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_trips+0x1d0 (section: .text) -> .LBB2202 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_trips+0x1d4 (section: .text) -> .LVL440 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_trips+0x1dc (section: .text) -> .LBI2191 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe_common+0xc0 (section: .text) -> .LBI2245 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe_common+0x1f0 (section: .text) -> .LBI2247 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe_common+0x1f4 (section: .text) -> .LBB2247 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe_common+0x1f8 (section: .text) -> .LBI2253 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe_common+0x2f4 (section: .text) -> .LBI2254 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe+0x44 (section: .text) -> .LVL482 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe+0x48 (section: .text) -> .LBI2266 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe+0x50 (section: .text) -> .LVL391 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x84 (section: .text) -> .LBI2191 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x90 (section: .text) -> .LBI2269 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x94 (section: .text) -> .LBB2269 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0xd4 (section: .text) -> .LVL486 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0xe0 (section: .text) -> .LBI2274 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x110 (section: .text) -> .LBB2274 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x114 (section: .text) -> .LBI2281 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x11c (section: .text) -> .LBB2281 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x1c0 (section: .text) -> .LBI2282 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x1e0 (section: .text) -> .LBB2282 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x324 (section: .text) -> .LBB2283 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x32c (section: .text) -> .LVL496 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x338 (section: .text) -> .LVL478 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration_legacy+0x9c (section: .text) -> .LBB2274 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration_legacy+0xa0 (section: .text) -> .LBI2286 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: compute_intercept_slope+0xb4 (section: .text) -> .LBI2288 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_calibrate_nvmem+0x10 (section: .text) -> .LVL477 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: get_temp_common+0x30 (section: .text) -> .LBB2313 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: get_temp_common+0x44 (section: .text) -> .LBI2303 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: loongson2_thermal_probe+0x1c4 (section: .text) -> dma_contiguous_reserve (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ep93xx_wdt_probe+0x2c (section: .text) -> init_clocksource_sysfs (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ep93xx_wdt_probe+0xf4 (section: .text) -> init_clocksource_sysfs (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ep93xx_wdt_probe+0x158 (section: .text) -> boot_override_clocksource (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ep93xx_wdt_probe+0x160 (section: .text) -> boot_override_clock (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: mtk_wdt_probe+0x2e0 (section: .text) -> ctx (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: mtk_wdt_isr+0x94 (section: .text) -> __setup_str_cgroup_favordynmods_setup (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: mtk_wdt_isr+0x98 (section: .text) -> __setup_str_enable_cgroup_debug (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: toprgu_reset_update+0x3c (section: .text) -> __setup_str_cgroup_disable (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: toprgu_reset_update+0x40 (section: .text) -> __setup_cgroup_favordynmods_setup (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_set_timeout+0x28 (section: .text) -> .L2614 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_set_timeout+0xb0 (section: .text) -> .LVL4353 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_start+0x2c (section: .text) -> .LVL4354 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_start+0x6c (section: .text) -> .LVL4356 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x28 (section: .text) -> .LVL4359 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x2c (section: .text) -> .LVL4362 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x5c (section: .text) -> .LVL4378 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x60 (section: .text) -> .LVL4379 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x84 (section: .text) -> .LVL4359 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x88 (section: .text) -> .LVL4380 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x94 (section: .text) -> .LVL4307 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x98 (section: .text) -> .LVL4308 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0xf0 (section: .text) -> .LVL4311 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0xf4 (section: .text) -> .LVL4312 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0xfc (section: .text) -> .LVL4311 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x100 (section: .text) -> .LVL4319 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x108 (section: .text) -> .LVL4320 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x10c (section: .text) -> .LVL4321 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x140 (section: .text) -> .LVL4324 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x144 (section: .text) -> .LVL4325 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x190 (section: .text) -> .LVL4359 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x194 (section: .text) -> .LVL4327 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x1a0 (section: .text) -> .LVL4329 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_probe+0x1a4 (section: .text) -> .LVL4331 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: find_edac_pci_by_dev+0x28 (section: .text) -> event_trace_enable.isra.0 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_free_ctl_info+0x28 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_add_device+0x24 (section: .text) -> .LBI5746 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_add_device+0x38 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_add_device+0x74 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_add_device+0x80 (section: .text) -> .LBI5748 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_add_device+0x148 (section: .text) -> .LBI5750 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_add_device+0x194 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_workq_function+0x14 (section: .text) -> .LVL2402 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_workq_function+0x2c (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_workq_function+0x30 (section: .text) -> .LBB5754 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_workq_function+0x34 (section: .text) -> .LBI5759 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_del_device+0x18 (section: .text) -> .LBI5761 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_del_device+0x28 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_del_device+0xb0 (section: .text) -> .LBI5763 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_del_device+0xb4 (section: .text) -> .LBB5763 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_release_generic_ctl+0x2c (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_release_generic_ctl+0x34 (section: .text) -> .LBI5764 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_release_generic_ctl+0x38 (section: .text) -> .LBB5764 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_generic_check+0x20 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_generic_check+0x2c (section: .text) -> .LBI5766 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x2c (section: .text) -> .LBB5766 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x40 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x64 (section: .text) -> .LBI5771 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x74 (section: .text) -> .LBB5771 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x80 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0xf8 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x120 (section: .text) -> .LBB5771 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x12c (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x168 (section: .text) -> .LVL2411 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x188 (section: .text) -> .LFB7026 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_ctl_info+0x18c (section: .text) -> early_enable_events (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_create_generic_ctl+0x24 (section: .text) -> .LBB5775 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_create_generic_ctl+0x7c (section: .text) -> .LBB5776 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_create_generic_ctl+0xb0 (section: .text) -> .LVL2416 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_create_generic_ctl+0xc0 (section: .text) -> .LFB7026 (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_create_generic_ctl+0xc4 (section: .text) -> event_trace_enable_again (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: edac_pci_alloc_index+0xc (section: .text) -> .LBB5778 (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_rb_report+0x3c0 (section: .text) -> .L14 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_rb_report+0x3c4 (section: .text) -> .L775 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_rb_report+0x3e4 (section: .text) -> .L15 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_soc_add+0x38 (section: .text) -> .L776 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0xa0 (section: .text) -> ftrace_test_event_filter (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0xbc (section: .text) -> .Lpcadd_hi142 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0xd0 (section: .text) -> .Lpcadd_hi143 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0xd4 (section: .text) -> .Lpcadd_hi144 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x124 (section: .text) -> .Lpcadd_hi145 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x128 (section: .text) -> .Lpcadd_hi146 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x140 (section: .text) -> .Lpcadd_hi147 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x158 (section: .text) -> .Lpcadd_hi148 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x16c (section: .text) -> .Lpcadd_hi149 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x184 (section: .text) -> .Lpcadd_hi150 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x188 (section: .text) -> .Lpcadd_hi151 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x190 (section: .text) -> .Lpcadd_hi152 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x194 (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x19c (section: .text) -> .Lpcadd_hi154 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x1a8 (section: .text) -> .Lpcadd_hi155 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x1ac (section: .text) -> .Lpcadd_hi156 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x1b4 (section: .text) -> .Lpcadd_hi157 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x208 (section: .text) -> .Lpcadd_hi158 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x214 (section: .text) -> .Lpcadd_hi159 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x218 (section: .text) -> .Lpcadd_hi160 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x220 (section: .text) -> .Lpcadd_hi161 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xgene_edac_pmd_l1_check+0x224 (section: .text) -> .Lpcadd_hi162 (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: mmc_decode_ext_csd+0x814 (section: .text) -> page_writeback_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_select_powerclass.isra.0+0xec (section: .text) -> .LVL1224 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_select_hs400+0x98 (section: .text) -> .LVL1227 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_select_hs400+0x9c (section: .text) -> .LBI4783 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_select_hs400+0x12c (section: .text) -> .LBB4783 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_select_hs400es+0xc8 (section: .text) -> .LVL1229 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_select_hs400es+0x114 (section: .text) -> .LBI4785 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_select_hs400es+0x118 (section: .text) -> .LBB4785 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_init_card+0x114 (section: .text) -> .LVL1230 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_init_card+0x11c (section: .text) -> kswapd_run (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_wait_for_app_cmd+0x5c (section: .text) -> kyber_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_app_send_scr+0x7c (section: .text) -> kyber_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_app_sd_status+0x74 (section: .text) -> kyber_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_regulator_set_vqmmc+0x150 (section: .text) -> kswapd_stop (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_regulator_set_vqmmc2+0x40 (section: .text) -> .LVL3155 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_regulator_get_supply+0x34 (section: .text) -> kswapd_run (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_regulator_get_supply+0x38 (section: .text) -> .LVL3145 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mmc_regulator_get_supply+0x48 (section: .text) -> .LVL3141 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sdricoh_pcmcia_detach+0x8c (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufshcd_change_queue_depth+0x20 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufshcd_lu_init+0x278 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_probe+0x20 (section: .text) -> .Lpcadd_hi70 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_init_common+0x3c (section: .text) -> .Lpcadd_hi71 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_init_common+0x7c (section: .text) -> .Lpcadd_hi72 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_init_common+0xb4 (section: .text) -> .Lpcadd_hi73 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_init_common+0xbc (section: .text) -> .Lpcadd_hi74 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_init_common+0x138 (section: .text) -> .Lpcadd_hi379 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hi3670_init+0x38 (section: .text) -> .Lpcadd_hi380 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hi3670_init+0x40 (section: .text) -> .Lpcadd_hi381 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hi3660_init+0x38 (section: .text) -> .Lpcadd_hi382 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x10 (section: .text) -> .Lpcadd_hi383 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x2a4 (section: .text) -> .Lpcadd_hi384 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x2a8 (section: .text) -> .Lpcadd_hi385 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x2c0 (section: .text) -> .Lpcadd_hi386 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x380 (section: .text) -> .Lpcadd_hi387 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x384 (section: .text) -> .Lpcadd_hi388 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x388 (section: .text) -> .Lpcadd_hi389 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x394 (section: .text) -> .Lpcadd_hi390 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x398 (section: .text) -> .Lpcadd_hi391 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x420 (section: .text) -> .Lpcadd_hi392 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x42c (section: .text) -> .Lpcadd_hi393 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x484 (section: .text) -> .Lpcadd_hi394 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_link_startup_pre_change+0x488 (section: .text) -> .Lpcadd_hi395 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_pwr_change_pre_change+0xa4 (section: .text) -> .Lpcadd_hi396 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_hisi_pwr_change_pre_change+0xa8 (section: .text) -> cgroup_memory (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_transport_supplier_put+0x28 (section: .text) -> .LBI1631 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_transport_supplier_put+0x2c (section: .text) -> .LBB1631 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_transport_supplier_put+0x80 (section: .text) -> .LBI1631 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_transport_supplier_put+0xa8 (section: .text) -> cma_drop_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_transport_supplier_get+0x38 (section: .text) -> cma_drop_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_remove+0x44 (section: .text) -> .LBI1632 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_remove+0x48 (section: .text) -> .LBB1632 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_available+0x40 (section: .text) -> cma_drop_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_available+0x90 (section: .text) -> .LBI1634 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_available+0x94 (section: .text) -> .LBB1634 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_available+0xb8 (section: .text) -> .LBB1636 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_available+0xbc (section: .text) -> .LVL343 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_available+0xc0 (section: .text) -> .LVL344 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_available+0xc4 (section: .text) -> .LVL345 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_available+0xc8 (section: .text) -> .LVL352 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x3c (section: .text) -> .LVL353 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x50 (section: .text) -> cma_drop_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0xac (section: .text) -> cma_new_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0xec (section: .text) -> .LBI1632 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x118 (section: .text) -> .LVL343 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x1f0 (section: .text) -> .LVL343 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x248 (section: .text) -> cma_new_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x270 (section: .text) -> .LBI1632 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x2c0 (section: .text) -> .LVL343 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x2cc (section: .text) -> .LVL343 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x2f0 (section: .text) -> need_page_owner (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_probe+0x2fc (section: .text) -> early_page_owner_param (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: refcount_inc_not_zero+0x58 (section: .text) -> .LBI1631 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: refcount_inc_not_zero+0x74 (section: .text) -> .LBI1631 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: refcount_inc_not_zero+0x94 (section: .text) -> .LBI1631 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_finalize_message+0x24 (section: .text) -> .LVL20 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_finalize_message+0x8c (section: .text) -> pageowner_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_vio_complete_cb+0x5c (section: .text) -> .LBI1631 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_virtio_probe+0x68 (section: .text) -> cma_drop_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_virtio_probe+0xd8 (section: .text) -> .LBI1631 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_setup+0xbc (section: .text) -> .LBI1631 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_setup+0x1b4 (section: .text) -> cma_new_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_setup+0x260 (section: .text) -> .LBI1634 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_setup+0x270 (section: .text) -> .LVL343 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_chan_setup+0x27c (section: .text) -> .LVL343 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_uevent+0x18 (section: .text) -> .LBB2234 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: protocol_id_show+0x1c (section: .text) -> .LVL701 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_protocol_device_unrequest+0x30 (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_protocol_device_unrequest+0x34 (section: .text) -> .LBI2240 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_protocol_device_unrequest+0x3c (section: .text) -> .LBB2240 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_protocol_device_unrequest+0x9c (section: .text) -> .LVL690 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_protocol_device_unrequest+0xb4 (section: .text) -> .LBI2253 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_child_dev_find_get+0xc0 (section: .text) -> .LVL667 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_release_resources+0x24 (section: .text) -> .LVL671 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_release_resources+0x28 (section: .text) -> .LVL676 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_release_resources+0x4c (section: .text) -> .LVL693 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_release+0x4c (section: .text) -> .LVL710 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_release+0x50 (section: .text) -> .LVL716 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_release+0x6c (section: .text) -> .LVL710 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_release+0x70 (section: .text) -> .LVL719 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_destroy+0x44 (section: .text) -> .LVL720 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_destroy+0x48 (section: .text) -> .LVL721 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_destroy+0x4c (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_destroy+0x58 (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_destroy+0x5c (section: .text) -> cma_declare_contiguous_nid (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_create+0xa0 (section: .text) -> .LVL710 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_create+0xf4 (section: .text) -> .LVL710 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_create+0x114 (section: .text) -> .LVL671 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_create+0x248 (section: .text) -> .LVL730 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_create+0x24c (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_create+0x250 (section: .text) -> .LVL733 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_create+0x258 (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_device_create+0x25c (section: .text) -> cma_reserve_early (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_driver_register+0xc8 (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_driver_register+0xd4 (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_driver_register+0x13c (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_driver_register+0x148 (section: .text) -> .LBB2236 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_debugfs_common_setup+0x270 (section: .text) -> .Lpcadd_hi16 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_probe+0xe8 (section: .text) -> .Lpcadd_hi10 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_probe+0x188 (section: .text) -> .Lpcadd_hi8 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_devm_notifier_unregister+0x14 (section: .text) -> init_page_alloc_tagging (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_event_handler_get_ops+0x188 (section: .text) -> current_pfn_pool (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_event_handler_get_ops+0x18c (section: .text) -> __setup_str_setup_early_mem_profiling (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: __scmi_event_handler_get_ops+0x238 (section: .text) -> __setup_setup_early_mem_profiling (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_open+0x48 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_open+0x4c (section: .text) -> .LVL430 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_open+0x5c (section: .text) -> .LVL429 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_open+0xa0 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_open+0x114 (section: .text) -> .LVL429 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_open+0x158 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_open+0x1b0 (section: .text) -> init_fs_stat_sysctls (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_open+0x1f4 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_receive+0x104 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_receive+0x1b8 (section: .text) -> init_fs_stat_sysctls (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_xfer_raw_get_init+0x7c (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_xfer_raw_get_init+0x12c (section: .text) -> init_fs_stat_sysctls (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_queue_init+0x3c (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_queue_init+0x9c (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x120 (section: .text) -> .LBB610 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x124 (section: .text) -> .LBB619 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x150 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x154 (section: .text) -> .LBB620 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x19c (section: .text) -> .LBB622 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x1a0 (section: .text) -> .LBB623 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x1b4 (section: .text) -> .LBB630 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x1b8 (section: .text) -> .LBB640 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x230 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x234 (section: .text) -> .LBB642 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x2b8 (section: .text) -> .LBB645 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_message_report.part.0+0x2bc (section: .text) -> .LBB657 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x94 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x98 (section: .text) -> .LBB658 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0xd4 (section: .text) -> .LBB659 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0xd8 (section: .text) -> .LBB660 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0xdc (section: .text) -> .LBB666 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x118 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x11c (section: .text) -> .LBB704 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x15c (section: .text) -> .LBB708 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x198 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x1d8 (section: .text) -> init_fs_stat_sysctls (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x220 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x280 (section: .text) -> .LVL114 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x304 (section: .text) -> .LBB800 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x308 (section: .text) -> .LBB810 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_setup+0x30c (section: .text) -> .LBB812 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_do_xfer_raw_start+0x70 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_do_xfer_raw_start+0x1f4 (section: .text) -> .LBB987 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_do_xfer_raw_start+0x260 (section: .text) -> .LBB993 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_do_xfer_raw_start+0x264 (section: .text) -> .LBB994 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_do_xfer_raw_start+0x288 (section: .text) -> .LBB995 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_common_write+0x3c (section: .text) -> .LBB996 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_init+0x50 (section: .text) -> .LBB1091 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_mode_init+0x78 (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_error_report+0x68 (section: .text) -> .LVL429 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_raw_error_report+0xac (section: .text) -> .LVL428 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: imx_scu_irq_get_status+0x10 (section: .text) -> set_dhash_entries (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qcom_scm_iommu_secure_ptbl_size+0x20 (section: .text) -> set_ihash_entries (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: set_download_mode+0x18 (section: .text) -> .LBB6028 (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: sh_cmt_setup_channel+0x370 (section: .text) -> initramfs_options_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sh_cmt_setup+0x70 (section: .text) -> initramfs_options_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ssb_host_pcmcia_remove+0x2c (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ssb_host_pcmcia_probe+0x174 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vhost_scsi_handle_vq+0x650 (section: .text) -> .Lpcadd_hi73 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vhost_scsi_handle_vq+0x690 (section: .text) -> .Lpcadd_hi74 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vhost_scsi_handle_vq+0x698 (section: .text) -> aio_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vhost_scsi_handle_vq+0x6f0 (section: .text) -> .Lpcadd_hi76 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vhost_scsi_handle_vq+0x6f4 (section: .text) -> .Lpcadd_hi77 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vhost_scsi_handle_vq+0x6fc (section: .text) -> .LPFE4739 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: comedi_pcmcia_disable+0x20 (section: .text) -> ioc_init (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: apci2200_auto_attach+0x80 (section: .text) -> filelock_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: db2k_ai_insn_read+0x174 (section: .text) -> iomap_ioend_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: db2k_ai_insn_read+0x194 (section: .text) -> iomap_dio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mio_cs_auto_attach+0x28 (section: .text) -> proc_mem_force_table (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: mio_cs_auto_attach+0x74 (section: .text) -> __setup_str_early_proc_mem_force_override (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: mio_cs_auto_attach+0xa8 (section: .text) -> __setup_early_proc_mem_force_override (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: test0+0xe0 (section: .text) -> proc_stat_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: test0+0xf4 (section: .text) -> .Lpcadd_hi1 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: cb_gpib_config+0x40 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: cb_gpib_remove+0x30 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pop_gpib_event_nolock+0xac (section: .text) -> .Lpcadd_hi182 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: push_gpib_event_nolock+0x84 (section: .text) -> .Lpcadd_hi183 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: push_gpib_event_nolock+0x9c (section: .text) -> proc_sys_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: push_gpib_event_nolock+0xa8 (section: .text) -> parse_kcore (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: push_gpib_event_nolock+0xc0 (section: .text) -> parse_kcore (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: push_gpib_event_nolock+0xd4 (section: .text) -> __register_sysctl_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: push_gpib_event_nolock+0x154 (section: .text) -> proc_sys_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ines_gpib_config+0x40 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ines_gpib_remove+0x30 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ni_usb_read+0xa0 (section: .text) -> ext4_init_pending (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ni_usb_read+0xb8 (section: .text) -> .Lpcadd_hi12 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ni_usb_read+0x124 (section: .text) -> configfs_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ni_usb_read+0x1e4 (section: .text) -> sysfs_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: iio_read_channel_info+0x78 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: iio_ev_value_show+0xb0 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_accel_gesture_tap_maxtomin_time_show+0x68 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bma220_i2c_probe+0x48 (section: .text) -> init_nls_cp852 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bma220_i2c_probe+0x70 (section: .text) -> init_nls_cp852 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bma220_i2c_probe+0x74 (section: .text) -> exit_nls_cp852 (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_accel_gesture_tap_maxtomin_time_show+0x74 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pac1921_read_shunt_resistor+0x78 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: axi_dac_ext_info_get+0x118 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_accel_gesture_tap_wait_dur_show+0xe0 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_accel_gesture_tap_wait_timeout_show+0xc4 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: store_eeprom_show+0x70 (section: .text) -> deadline_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nvmem_device_match+0x3c (section: .text) -> crypto_sha1_mod_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x10c (section: .text) -> blk_dev_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x12c (section: .text) -> .Lpcadd_hi206 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x164 (section: .text) -> .Lpcadd_hi207 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x178 (section: .text) -> .Lpcadd_hi208 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x18c (section: .text) -> .Lpcadd_hi209 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u8_show+0x90 (section: .text) -> .Lpcadd_hi210 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u8_show+0xa4 (section: .text) -> .Lpcadd_hi211 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_array_u64_store+0xb0 (section: .text) -> .Lpcadd_hi212 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u64_store+0xa4 (section: .text) -> .Lpcadd_hi213 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u8_store+0x24 (section: .text) -> .Lpcadd_hi214 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u8_store+0xa8 (section: .text) -> blk_dev_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_workqueue_execute_end+0xc (section: .data) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_mm_filemap_add_to_page_cache+0xc (section: .data) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __SCK__tp_func_regmap_hw_read_done+0x0 (section: .data) -> deadline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __SCK__tp_func_ata_std_sched_eh+0x0 (section: .data) -> iolatency_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ltc2947_driver+0x18 (section: .data) -> .LVL235 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ltc2947_driver+0x68 (section: .data) -> .LBI899 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ntc_thermistor_driver+0x0 (section: .data) -> .Lpcadd_hi1 (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: ntc_thermistor_driver+0x2c (section: .data) -> fixrange_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ntc_thermistor_driver+0x64 (section: .data) -> .Lpcadd_hi10 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_name+0x0 (section: .data) -> .LBB121 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_alarms_temp+0x0 (section: .data) -> .LVL9 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pwm+0x0 (section: .data) -> .LVL11 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pwm+0x14 (section: .data) -> populate_kernel_pte (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_min+0x28 (section: .data) -> .LBI104 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_div+0x0 (section: .data) -> .LBB104 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_status+0x0 (section: .data) -> .LBB106 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_status+0x14 (section: .data) -> .LBI107 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_status+0x28 (section: .data) -> .LBB107 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_input+0x28 (section: .data) -> .LBB109 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_fault+0x0 (section: .data) -> .LBI112 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_crit_alarm+0x14 (section: .data) -> .LBB114 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_max_alarm+0x14 (section: .data) -> .LVL7 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_max_alarm+0x28 (section: .data) -> .LBI123 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_crit+0x28 (section: .data) -> .LBI125 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: therm_input+0x0 (section: .data) -> __set_fixmap (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: therm_input+0x14 (section: .data) -> .LVL48 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: therm_input+0x28 (section: .data) -> .LVL62 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_alarms_in+0x0 (section: .data) -> .LVL64 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_vrm+0x0 (section: .data) -> .LVL66 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_cpu0_vid+0x0 (section: .data) -> fixrange_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_alarm+0x0 (section: .data) -> .LVL27 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_alarm+0x14 (section: .data) -> .LVL29 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_alarm+0x28 (section: .data) -> .LVL38 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_alarm+0x3c (section: .data) -> fixrange_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_alarm+0x50 (section: .data) -> .LVL45 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_alarm+0x64 (section: .data) -> .LVL44 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_alarm+0xa0 (section: .data) -> populate_kernel_pte (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_alarm+0xb4 (section: .data) -> .LVL1 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_max_alarm+0xc8 (section: .data) -> .LVL2 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0x0 (section: .data) -> .LVL3 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0x14 (section: .data) -> .LVL4 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0x28 (section: .data) -> .LVL12 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0x3c (section: .data) -> .LVL5 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0x50 (section: .data) -> .LVL13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0x78 (section: .data) -> populate_kernel_pte (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0x8c (section: .data) -> .LBB112 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0xa0 (section: .data) -> .LBB123 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0xb4 (section: .data) -> .LBB125 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_min_alarm+0xc8 (section: .data) -> __set_fixmap (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_temp5_alarm+0x0 (section: .data) -> init_umh_sysctls (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_driver+0x4 (section: .data) -> .LBB2144 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mtk_wdt_driver+0x14 (section: .data) -> __setup_enable_cgroup_debug (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_driver+0x0 (section: .data) -> .L2619 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: jz4740_wdt_driver+0x2c (section: .data) -> .LVL4340 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0x4 (section: .data) -> .LBI8135 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0xc (section: .data) -> .LBI8134 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0x18 (section: .data) -> .LBI8133 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0x24 (section: .data) -> .LBI8124 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0x2c (section: .data) -> .LBI8123 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x4 (section: .data) -> .LBI8138 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x10 (section: .data) -> .LVL1831 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x14 (section: .data) -> .LVL1832 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x18 (section: .data) -> setup_zone_pageset (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x38 (section: .data) -> .LBI8137 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_manufacturer_name+0x8 (section: .data) -> __free_pages_core (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_read_total_busy+0x8 (section: .data) -> .LBI8105 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_spm_lvl+0xc (section: .data) -> .LBI8106 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: virtio_scmi_driver+0x50 (section: .data) -> .LBB1617 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_virtio_driver+0x2c (section: .data) -> .LBI1622 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_virtio_supplier+0x18 (section: .data) -> .LBB1622 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_attributes_attrs+0x0 (section: .data) -> .LBI2223 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_device_attributes_attrs+0x4 (section: .data) -> .LBB2223 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: rzn1_clocksource+0x38 (section: .data) -> nsfs_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev+0x0 (section: .data) -> proc_stat_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_qcom_glink_cmd_signal+0x8 (section: .data) -> .Lpcadd_hi34 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_qcom_glink_cmd_read_notif+0x8 (section: .data) -> .Lpcadd_hi36 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_qcom_glink_cmd_close_ack+0x8 (section: .data) -> .Lpcadd_hi37 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_qcom_glink_cmd_version+0x1c (section: .data) -> ext4_init_pageio (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nvmem_mutex+0x18 (section: .data) -> crypto_sha1_mod_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qnm_apss_noc+0x50 (section: .data) -> ecrdsa_mod_fini (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xm_pcie+0x50 (section: .data) -> asymmetric_key_cleanup (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qnm_video_mvp+0x50 (section: .data) -> ecrdsa_mod_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qnm_video_eva+0x50 (section: .data) -> asymmetric_key_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcm_sn8+0x0 (section: .data) -> .LVL99 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcm_sn5+0x0 (section: .data) -> .LVL94 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcm_sn4+0x0 (section: .data) -> .LVL97 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcm_sn3+0x0 (section: .data) -> setup_bdev_allow_write_mounted (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qnoc_driver+0x14 (section: .data) -> blkdev_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcm_sn14+0x0 (section: .data) -> init_bio (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: scmi_dbg_raw_mode_reset_write+0x84 (section: .text.unlikely) -> .LVL76 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1b58 (section: __ex_table) -> .LLST66 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x1b58 references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1b60 (section: __ex_table) -> .LVUS66 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x1b60 references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1b84 (section: __ex_table) -> .LLRL67 (section: .debug_rnglists)
+ERROR: modpost: __ex_table+0x1b84 references non-executable section '.debug_rnglists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1b88 (section: __ex_table) -> .LLST68 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x1b88 references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1b90 (section: __ex_table) -> .LASF336 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1b90 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1b94 (section: __ex_table) -> .LASF337 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1b94 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1b9c (section: __ex_table) -> .LASF338 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1b9c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1ba0 (section: __ex_table) -> .LASF339 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1ba0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1ba8 (section: __ex_table) -> .LASF340 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1ba8 references non-executable section '.debug_str'
 
 -- 
 0-DAY CI Kernel Test Service
