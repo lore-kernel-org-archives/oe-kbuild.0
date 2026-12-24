@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798089897;
-	b=OuukD0KcO6t2DKQh/k0v6NsEZ3U5loTxjUNxTUUkowjXby7Y8LQyAj6MARnda3u9sFdj
-	 53tckKcUpsYHrBHaSNDhS86Vjq/Bdv8+M4B30FExNSW4Aqfl+3WeABKUG0MakJDW1vLH3
-	 9gf4igo0uUGIO4u4cSYhDaN2HFekT7+hbT94yrRsZd32hPjZmfza4rZhlr4fAdRXNq6x/
-	 Nnpj/FbcVcgn4bdH2V++PIptFU9XpSEBLt/yXgTxYeFvhbHN+nHUhFSqr+Njw+YIJDNst
-	 TZa19SpcftqYRSM5Uo5xnPmY347lCfh49CNAjZxB5VLQdZzJwPqOLj1jpq5vJ7Tg+bw==
+	t=1798090496;
+	b=LuFbs0tFAjojXOe16fZa/Nejiy+89Zzec7SsXvfwvMCIrDmYp0RwIXn1P/6QAho+/oLh
+	 sZZeS5LKqZmv7vFdAdu73RORWH6Kwc0IM227Lud3ae97PvV7niLwa/Vr3ZrGxtSvDo6cU
+	 ygg/TTI9HmElME0Od6hsJaRK3OvyQI3XdRbyG8H3clB5m6rF7EaiIFOrwN14mUB4vahAK
+	 pEv85vNPsGkjOu9AAv8/18k1Nrj130GDGMzvCLzo6GtJe19HnFp8HBL5yYyc5zySU0a9b
+	 l8ZU/2kzYdoFgl1jdHcSm1MrTe440yd7f1yfSgBojyNQvmSSH62OR5ClCe/i1ULEY7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798089897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798090496;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=zR6jLI/q59x2D57lMgj0GW6sFiDf/EjYKJYe+nq113U=;
-	b=Gv+oTn8hdPm5a8i8DpArNF5bdJjHWBSgrcZ+oRGKMPpR3kbDNg7W3js/ebRq+E92bVfc
-	 VFsNTSU2Jh65nUNzuSL/3MGTPE+nBNgGXkZW3bGcMMDUleY87cS4N/LL7kDzMJXB1HKgC
-	 +29pQ/MmPYUZzKk10LJ5nQvceBcwxOiPZz9olIf9H/OVvJbpZEqby5fd7pvzo70iUhkzg
-	 6duwueVq4V3R3enKLsBOpqXjwd/BRTJFnlavnP7nHB3BhydzsMxjfaSXLi0HlFjD4WlB7
-	 JybaEuldcBlTrJTQpL//5rzq1PyJoJ5BUXb5wBtxeaQsZss+GcXeIzIon6k2i6U+G3A==
+	bh=y4FcmxWqafBjSYursPx3v/LVGP2iBYMqNFWbjStNFnk=;
+	b=SRvCrElFIt/ho0lgOGspHTwXkvc32BNx7is8LTgmuqQfYZt9c8W8wbL3esxxyFdJcJP2
+	 945B7V7SbftvVqPxCRftwfkQdlAsbFlhoWbQGFwctl2BvmzDj07sUM+6D4lEMihceel8T
+	 VXahca55/duz6UB99HVhVIMS9D4mAW+s1iok2K/ZVAEHo+3fWnHaMmDw2UYndAvAMZdxm
+	 G9cG2rURWosIzXV1p8T+2IrIjGAFix9jrxM12eQeoxzN0wP0M8qnmkuuTGfzj0lafdwiy
+	 QjAvh/9fvHtyFXnF5+loGNumj5V7i9qQ+0ZSc59JBAmn+2UIkRC4m3f/S2QfcXSiSRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EeueD5xM;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LDn6Gj7g;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D1C3606A31A
-	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 05:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D1C3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0AE6606A31A
+	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 05:34:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0AE6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EeueD5xM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LDn6Gj7g
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798089896; x=1829625896;
+  t=1798090495; x=1829626495;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=wrOzI4FywE0KjSX1CERlMccemQUbmKdxD2+aHC9XTiQ=;
-  b=EeueD5xM+DlSkQ9nWpMz4UctzjXHMnr58dNP6VTdnKi3t28khGdhiVrU
-   cOeVIX5ZHdDdjyCtiaNFU+GmpKZtoLFXbxytxDsDb2AncPCsxPHCKK9S7
-   6pf/3urm6ICLBeUo6on4VApb0F8OnK6LYAUGDo/fIeosmje6iptfLntdH
-   lvXnteVoFVk6UE1TwPW1PXOWJ0s8bEXAJWFJ6KzlyfvkqOz5x/4djqnw6
-   rV5BdLllEjlb2j13orrwlOq55v4J5DC89SNK3p2oQfIBRZqX18fUPW70I
-   4dXmcOQ0GleUY6TgXHFl8dzChqwesyCesjWLLXTrBiSNtlkqgWH2Batpg
+  bh=y4FcmxWqafBjSYursPx3v/LVGP2iBYMqNFWbjStNFnk=;
+  b=LDn6Gj7gPVrebiF94kiK7UjRelhTvkfKrYuMZSMdwQF/W9IMxk6eupkn
+   8kDTMNwprfcJ3Q06ZRHMkkDS+aY4yYsHXLRLRotJeHA+GMhXbP+BgwWdX
+   RU/ztcGyRVFX7f5qStibv8wxPJCUG+LsU+3BPcvKX7D7wG0qT3G9ezIRS
+   LPEawBQQnsEvdnRZSwfZnGvkf4IAMyZ89EcZsr7qFtFckw4hYOSQ368L9
+   VqFHMpDO6OXi0BsByoNRLRMpP9iBpydg+3cmLyjGMp8ucrcK0vvchnHvb
+   QNDY5+jlZ8H92p4wVY/1I7MiD5FNpSQa2LN34/W+av7oFrzdXt1aCVojc
    w==;
-X-CSE-ConnectionGUID: lvRb1c3HT/+FAUOTmBlv9Q==
-X-CSE-MsgGUID: 2kLRxStJTAGAZJedzgUTug==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="250593"
+X-CSE-ConnectionGUID: Vv+arycDTsOQQRqiypKuvg==
+X-CSE-MsgGUID: P3Bwf+UUQG2TEXrkWTpsGA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7227296"
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="250593"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 21:24:55 -0800
-X-CSE-ConnectionGUID: qoMjo0WhSXW+3M7KwhJNAg==
-X-CSE-MsgGUID: 8Mg1KaGhTR22BgN/rIE+wg==
+   d="scan'208";a="7227296"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 21:34:55 -0800
+X-CSE-ConnectionGUID: W6yX1KE+Qu+s+h8JOAQBCw==
+X-CSE-MsgGUID: aJmP5z6USQK8wwfCz6d48g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19357523"
+   d="scan'208";a="20144523"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 23 Dec 2026 21:24:55 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 23 Dec 2026 21:34:54 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgbJr-000000001i3-3xu0;
-	Thu, 24 Dec 2026 05:24:51 +0000
-Date: Thu, 24 Dec 2026 06:24:00 +0100
+	id 1xgbTY-000000001iB-0D5A;
+	Thu, 24 Dec 2026 05:34:52 +0000
+Date: Thu, 24 Dec 2026 06:34:49 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
 Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
-Message-ID: <20261224061525.UDn3g54U-lkp@intel.com>
+Message-ID: <20261224063404.DRP7Q6M3-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -111,21 +111,19 @@ patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40
 patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
 :::::: branch date: 12 hours ago
 :::::: commit date: 12 hours ago
-config: arm-randconfig-2004-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224061525.UDn3g54U-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224061525.UDn3g54U-lkp@intel.com/reproduce)
+config: mips-malta_kvm_defconfig (https://download.01.org/0day-ci/archive/20261224/20261224063404.DRP7Q6M3-lkp@intel.com/config)
+compiler: mips-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224063404.DRP7Q6M3-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261224061525.UDn3g54U-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261224063404.DRP7Q6M3-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-   arm-linux-gnueabi-ld: fs/xfs/xfs_ioend.o: in function `xfs_end_io':
-   xfs_ioend.c:(.text+0x172): undefined reference to `xfs_open_zone_put'
->> arm-linux-gnueabi-ld: xfs_ioend.c:(.text+0x1b2): undefined reference to `xfs_zoned_end_io'
->> arm-linux-gnueabi-ld: xfs_ioend.c:(.text+0x1f6): undefined reference to `xfs_open_zone_put'
+>> ERROR: modpost: fs/xfs/xfs.ko: symbol 'xfs_zoned_end_io' undefined!
+>> ERROR: modpost: fs/xfs/xfs.ko: symbol 'xfs_open_zone_put' undefined!
 
 -- 
 0-DAY CI Kernel Test Service
