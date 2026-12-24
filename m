@@ -1,75 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140731;
-	b=vZt789BPFxXu5IuZUZsHgS4s0Q6dgRPc4xomrvtiDF7iq7G2OTEfm0P/uM6hgLlgjXmf
-	 vmXH+KYo+5MgAcYBfP+QHRI6AHsTBGVKJXstFDBjy70MUW41zcWExadq1YsOe6JOGt6yh
-	 S4bGiUfrpaJmGGRR+JXkpouuuy7QYrcGTtIcooZ2Bb+LL0XAQ8jNY4cWg2iDS87zuWnlb
-	 r/erKpkOlaY2wMM1428LW3gretecqVtzikpYpN15IEBN/jfYIKjiXv0Ko0mk2fO7tl++N
-	 pNt7AYuTYfBeenkivSYOVRmm2WljvO/hzF72Ddh2I5V0IQsBa7Ei4wnFhDtzjmr9xLg==
+	t=1798140732;
+	b=JtjxJ7mPAGklAy6qAsvAXgnd5oN32oETW/NK2K5S35wlHA/KvcJAsw7Vb6yXzmmNW1GX
+	 euelOQBNcTzWrpmrbTN0m14T2myo6f772vWDgDFCJytPZdH9vTCtELUZXwM7EhY2UNjjX
+	 eRVT2/n8PCbIZb8D0oH/hYZKFGWkOzCkZdq6XD3WxjK4phnwICsR5fMSFqgznXNsGlTYd
+	 FSNvy3soNdMBcVKrk1hfRC0yBjKfAk8Bn0eTpZ51Dom3fdy1VxZhYS9xH+3Q5OhYcynLg
+	 eCoLC0vX6d3IWnLpNgOx7o8LJmdSiTx217O/R4t5nyeWkFlQQlaVgN5W8x98xmn1Mcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798140732;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=yDWpJt6Twy+HNnrQVC9eqC3TfINEPJaSXG0ZPuWf2+w=;
-	b=4/fMMY5NiLfij9PF9pAKL+2aONAV4nrQc99CrNCNitl7vb/M7zA+Myil5kWvZH30KmY4
-	 +rRg3zgg6szogzvJKg6ldaZ9ZUPJQYdzUT6aSDXjGzP8ICCv/+TC+vWlsgtV6zDm2Bs3G
-	 /Ce9NpzfXDOPG61ZMeEZ+q2GLdmuUPKew8dwE7d7K4nVoQGOCeqgc5D1OSPlt/y34hZom
-	 diXz3a2HpE4UFBaQMFjHqjl9wlqNkewoJEhEoTi7hlA58LhIvJqB67WbJ+JFWTXy3Qs/R
-	 nV8Ub7t84bouN5lofbQ5C9bymUf6+wkOAaP9QWTn8ET3U61fIM1ngfVaZiwXLKafjvw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=edote9a1GzPWQc6g6QpeM+McHWERIMZctd29PNwxx68=;
+	b=LRtpBO5w9Je/MHzzwhBLj0Jye2YVBHAbVgYsW1wxZxv+sOuz/Ck987CvBtH16AVuzak8
+	 8+XiliKm8YQBcIAkgtSLKoosRs95xSfq4bOzUyhVxgflFk2+wW+EMVTYfKnfv3wxTKOaO
+	 tRRPr5rKvD+1W7ti3iIG9XzqvJvnsvZGARGi5T9Zlxp62imAYLeGH98MjwogWrNeWtMdO
+	 kkL+j0E4vZzO+Gey7N+gJYWZDe/JsVc5Yy/OUlNIo3rK2Gy4tLQb0HITLAxVYpcPfa65q
+	 bioeyXCkqZw6ZpxBzrRwsAQW0+SSdTaox6RJx4ehLoU8XHaNAu9SH1wWOkN5eh7oEGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M8IXOTsW;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QdUXAyyu;
 	arc=none smtp.remote-ip=192.198.163.7
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0BD606A31A
-	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 19:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA0BD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557FB606A320
+	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 19:32:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 557FB606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M8IXOTsW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QdUXAyyu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798140730; x=1829676730;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=yDWpJt6Twy+HNnrQVC9eqC3TfINEPJaSXG0ZPuWf2+w=;
-  b=M8IXOTsWXv4q99SVpmy3j2BoZRtpXxn2mHqQ+LAylPiK2Z8qCjHIIeuE
-   QduxDF+eNibpR4960EXaW2/iYnQLwUxlqlrCQn1Vf5EMlH86CwULmqba/
-   /hsKHV93PvlutoFpLzK0OVe2JFCnC7zMgJCM+BYfID7iaCk9JKJv162rA
-   ngPAroZsE55pT6vpw2Hg9YN8/FL5dYMlPD0BbEBc2+DxsFrIQoZMQBv+9
-   e/2yov7rSZSUb5wKLEmrZkL7A1O1CsNZN3ajSPF2h9gZwEkQfK3oQtUSg
-   l8bJUGsS4JpLK66fAoKFRUgwhlKsUhhNzJb7zYp+Ar67I8Fabh+F0wIHW
-   Q==;
-X-CSE-ConnectionGUID: KUEcgx4qS/G6PPDIUpWawQ==
-X-CSE-MsgGUID: D+LUn1O7Q5GoQVWyv+pJGQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7110421"
+  t=1798140732; x=1829676732;
+  h=date:from:to:cc:subject:message-id;
+  bh=edote9a1GzPWQc6g6QpeM+McHWERIMZctd29PNwxx68=;
+  b=QdUXAyyuJJp1jlEqse/T3PyiQqi5G742fEAZDtRUjBxMsT0ceg3Wwgmr
+   4XZ2sCy1xJnbLfAplJSON1/Vp+DFoqBaYtmLP62Q1X75AnxcmLMqtpA01
+   E2XZWobOLsFpG+ciGsRXlutAp3mk79VUBQDRrDklK53e0HFyVdM0H4FfD
+   aaGiRmUXh8u9CPbmzdmAB5wtwguam2Fo6IqNDzUpme5AqV7euekUN6+0D
+   K3GS8spvyRaHe8V6oQ6gyY1pDPIqqJtjS2vcT/BFTEsAX7YHZ9GlgJuL/
+   tn6SSgQAZhLfQSVKL3qhUQRri8rc6fhvZNpf1+xbDtbSwyiQtgZNNctxO
+   g==;
+X-CSE-ConnectionGUID: vb+iULa0SxWl/7DoaukIqw==
+X-CSE-MsgGUID: 8h95MO+ASDiewALYGsan3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7110422"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7110421"
+   d="scan'208";a="7110422"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
   by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 11:32:10 -0800
-X-CSE-ConnectionGUID: hFgjui5oRM+yFLAyaOc+Gg==
-X-CSE-MsgGUID: Ua85NKb8SyO+ac+7yf/0ig==
+X-CSE-ConnectionGUID: ncIw3PjdRAOQCdHT+LLWTQ==
+X-CSE-MsgGUID: Un6NUiADTCmohTPMjVqj7Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="19613211"
+   d="scan'208";a="19613213"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
   by fmviesa004.fm.intel.com with ESMTP; 24 Dec 2026 11:32:08 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgoXm-000000001wt-0Ftw;
+	id 1xgoXm-000000001wv-0UBl;
 	Thu, 24 Dec 2026 19:32:06 +0000
-Date: Thu, 24 Dec 2026 20:31:15 +0100
+Date: Thu, 24 Dec 2026 20:31:16 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH v20 net-next 3/5] dt-bindings: net: dsa: motorcomm: merge
- yt9224 into yt921x schema
-Message-ID: <20261224202129.rolUVvYs-lkp@intel.com>
+Subject: include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse:
+ sparse: Trying to use reserved word 'typeof' as identifier
+Message-ID: <20261224202214.G1EsZoKT-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -78,291 +79,883 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "low confidence static check first_new_problem: include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'typeof' as identifier"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261222071251.3430711-4-kyle.switch@motor-comm.com>
-References: <20261222071251.3430711-4-kyle.switch@motor-comm.com>
-TO: Kyle Switch <kyle.switch@motor-comm.com>
-TO: andrew@lunn.ch
-TO: olteanv@gmail.com
-TO: davem@davemloft.net
-TO: edumazet@google.com
-TO: kuba@kernel.org
-TO: pabeni@redhat.com
-TO: mmyangfl@gmail.com
-TO: horms@kernel.org
-TO: linux@armlinux.org.uk
-TO: netdev@vger.kernel.org
-TO: linux-kernel@vger.kernel.org
-CC: devicetree@vger.kernel.org
-CC: krzk+dt@kernel.org
-CC: conor+dt@kernel.org
-CC: david.laight.linux@gmail.com
-CC: ming.xu@motor-comm.com
-CC: xiaolin.xu@motor-comm.com
-CC: jianmin.wang@motor-comm.com
-CC: wei.zhang@gl-inet.com
-CC: sijia.huang@gl-inet.com
-CC: robh@kernel.org
-CC: willemb@google.com
-CC: mail@tioan.org
+CC: linux-kernel@vger.kernel.org
+TO: Christoph Hellwig <hch@lst.de>
+CC: Andrew Morton <akpm@linux-foundation.org>
+CC: Linux Memory Management List <linux-mm@kvack.org>
 
-Hi Kyle,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on net-next/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Kyle-Switch/net-dsa-motorcomm-initialize-dsa_switch-based-on-chipid/20261222-151247
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261222071251.3430711-4-kyle.switch%40motor-comm.com
-patch subject: [PATCH v20 net-next 3/5] dt-bindings: net: dsa: motorcomm: merge yt9224 into yt921x schema
-:::::: branch date: 3 days ago
-:::::: commit date: 3 days ago
-config: nios2-allnoconfig (https://download.01.org/0day-ci/archive/20261224/20261224202129.rolUVvYs-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224202129.rolUVvYs-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: 769d603fc44f896e7f61de7f0cdb8b78d46bc8c8 raid6: hide internals
+date:   7 months ago
+:::::: branch date: 2 hours ago
+:::::: commit date: 7 months ago
+config: powerpc64-randconfig-r2308-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224202214.G1EsZoKT-lkp@intel.com/config)
+compiler: powerpc64-linux-gcc (GCC) 15.3.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224202214.G1EsZoKT-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 769d603fc44f ("raid6: hide internals")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261224202129.rolUVvYs-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261224202214.G1EsZoKT-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
->> Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml:288:7: [error] no new line character at the end of file (new-line-at-end-of-file)
+sparse warnings: (new ones prefixed by >>)
+   include/linux/preempt.h:515:20: sparse: sparse: got preempt_model_preemptible
+   include/linux/preempt.h:518:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/preempt.h:518:1: sparse: sparse: got }
+   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
+   include/linux/cpumask_types.h:9:57: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/cpumask_types.h:9:57: sparse: sparse: got }
+   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/atomic.h, include/linux/llist.h, include/linux/smp_types.h, include/linux/sched.h, ...):
+   include/linux/atomic/atomic-arch-fallback.h:2127:1: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2127:1: sparse: sparse: got raw_atomic_try_cmpxchg
+   include/linux/atomic/atomic-arch-fallback.h:2140:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2140:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2140:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2142:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2142:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2142:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2144:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2144:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2174:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2174:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2174:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2176:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2176:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2176:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2178:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2178:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2207:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2207:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2207:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2209:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2209:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2209:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2211:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2211:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2237:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2237:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2237:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2239:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2239:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2239:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2241:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2241:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2262:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2262:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2282:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2282:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2302:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2302:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2329:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2329:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2356:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2356:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2382:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2382:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2405:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2405:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2435:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2435:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2458:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2458:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2479:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2479:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2500:9: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2500:12: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2500:12: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2503:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2503:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2505:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2505:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2505:16: sparse: sparse: got true
+   include/linux/atomic/atomic-arch-fallback.h:2507:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2507:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2528:9: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2528:12: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2528:12: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2531:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2531:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2533:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2533:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2533:16: sparse: sparse: got true
+   include/linux/atomic/atomic-arch-fallback.h:2535:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2535:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2564:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2564:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2584:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2584:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2604:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2604:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2604:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got !
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in nested declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got volatile
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'const' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got *
+>> include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'typeof' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2606:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2606:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2609:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2609:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2613:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2613:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2630:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2630:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got !
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2651:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2651:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2654:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2654:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2673:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2673:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2696:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2696:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2696:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2700:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2700:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2721:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2721:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2721:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2727:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2727:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2747:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2747:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2747:16: sparse: sparse: got arch_atomic64_add_return_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2753:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2753:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2776:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2776:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2799:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2799:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2799:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2803:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2803:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2824:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2824:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2824:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2830:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2830:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2850:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2850:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2850:16: sparse: sparse: got arch_atomic64_fetch_add_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2856:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2856:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2879:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2879:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2896:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2896:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2919:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2919:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2919:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2923:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2923:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2944:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2944:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2944:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2950:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2950:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2970:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2970:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2970:16: sparse: sparse: got arch_atomic64_sub_return_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2976:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2976:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2999:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2999:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3022:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3022:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3022:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:3026:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:3026:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3047:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3047:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3047:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:3053:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:3053:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3073:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3073:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3073:16: sparse: sparse: got arch_atomic64_fetch_sub_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:3079:1: sparse: sparse: Expected ; at the end of type declaration
+--
+   include/linux/preempt.h:515:20: sparse: sparse: got preempt_model_preemptible
+   include/linux/preempt.h:518:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/preempt.h:518:1: sparse: sparse: got }
+   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
+   include/linux/cpumask_types.h:9:57: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/cpumask_types.h:9:57: sparse: sparse: got }
+   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/atomic.h, include/linux/llist.h, include/linux/smp_types.h, include/linux/sched.h, ...):
+   include/linux/atomic/atomic-arch-fallback.h:2127:1: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2127:1: sparse: sparse: got raw_atomic_try_cmpxchg
+   include/linux/atomic/atomic-arch-fallback.h:2140:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2140:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2140:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2142:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2142:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2142:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2144:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2144:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2174:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2174:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2174:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2176:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2176:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2176:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2178:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2178:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2207:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2207:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2207:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2209:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2209:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2209:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2211:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2211:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2237:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2237:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2237:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2239:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2239:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2239:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2241:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2241:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2262:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2262:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2282:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2282:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2302:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2302:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2329:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2329:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2356:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2356:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2382:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2382:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2405:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2405:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2435:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2435:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2458:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2458:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2479:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2479:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2500:9: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2500:12: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2500:12: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2503:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2503:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2505:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2505:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2505:16: sparse: sparse: got true
+   include/linux/atomic/atomic-arch-fallback.h:2507:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2507:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2528:9: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2528:12: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2528:12: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2531:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2531:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2533:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2533:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2533:16: sparse: sparse: got true
+   include/linux/atomic/atomic-arch-fallback.h:2535:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2535:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2564:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2564:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2584:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2584:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2604:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2604:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2604:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got !
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in nested declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got volatile
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'const' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got *
+>> include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'typeof' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2606:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2606:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2609:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2609:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2613:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2613:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2630:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2630:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got !
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2651:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2651:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2654:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2654:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2673:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2673:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2696:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2696:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2696:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2700:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2700:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2721:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2721:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2721:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2727:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2727:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2747:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2747:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2747:16: sparse: sparse: got arch_atomic64_add_return_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2753:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2753:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2776:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2776:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2799:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2799:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2799:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2803:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2803:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2824:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2824:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2824:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2830:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2830:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2850:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2850:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2850:16: sparse: sparse: got arch_atomic64_fetch_add_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2856:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2856:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2879:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2879:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2896:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2896:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2919:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2919:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2919:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2923:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2923:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2944:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2944:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2944:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2950:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2950:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2970:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2970:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2970:16: sparse: sparse: got arch_atomic64_sub_return_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2976:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2976:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2999:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2999:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3022:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3022:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3022:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:3026:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:3026:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3047:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3047:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3047:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:3053:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:3053:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3073:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3073:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3073:16: sparse: sparse: got arch_atomic64_fetch_sub_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:3079:1: sparse: sparse: Expected ; at the end of type declaration
+--
+   include/linux/preempt.h:515:20: sparse: sparse: got preempt_model_preemptible
+   include/linux/preempt.h:518:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/preempt.h:518:1: sparse: sparse: got }
+   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
+   include/linux/cpumask_types.h:9:57: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/cpumask_types.h:9:57: sparse: sparse: got }
+   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/atomic.h, include/linux/llist.h, include/linux/smp_types.h, include/linux/sched.h, ...):
+   include/linux/atomic/atomic-arch-fallback.h:2127:1: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2127:1: sparse: sparse: got raw_atomic_try_cmpxchg
+   include/linux/atomic/atomic-arch-fallback.h:2140:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2140:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2140:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2142:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2142:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2142:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2144:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2144:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2174:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2174:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2174:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2176:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2176:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2176:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2178:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2178:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2207:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2207:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2207:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2209:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2209:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2209:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2211:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2211:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2237:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2237:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2237:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2239:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2239:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2239:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2241:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2241:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2262:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2262:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2282:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2282:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2302:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2302:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2329:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2329:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2356:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2356:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2382:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2382:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2405:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2405:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2435:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2435:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2458:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2458:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2479:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2479:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2500:9: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2500:12: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2500:12: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2503:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2503:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2505:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2505:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2505:16: sparse: sparse: got true
+   include/linux/atomic/atomic-arch-fallback.h:2507:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2507:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2528:9: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2528:12: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2528:12: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2531:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2531:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2533:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2533:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2533:16: sparse: sparse: got true
+   include/linux/atomic/atomic-arch-fallback.h:2535:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2535:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2564:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2564:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2584:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2584:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2604:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2604:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2604:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got !
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in nested declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got volatile
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'const' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got *
+>> include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'typeof' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2606:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2606:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2609:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2609:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2613:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2613:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2630:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2630:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got !
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2651:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2651:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2654:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2654:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2673:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2673:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2696:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2696:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2696:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2700:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2700:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2721:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2721:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2721:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2727:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2727:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2747:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2747:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2747:16: sparse: sparse: got arch_atomic64_add_return_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2753:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2753:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2776:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2776:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2799:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2799:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2799:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2803:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2803:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2824:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2824:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2824:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2830:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2830:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2850:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2850:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2850:16: sparse: sparse: got arch_atomic64_fetch_add_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2856:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2856:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2879:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2879:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2896:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2896:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2919:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2919:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2919:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2923:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2923:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2944:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2944:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2944:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2950:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2950:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2970:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2970:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2970:16: sparse: sparse: got arch_atomic64_sub_return_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2976:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2976:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2999:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2999:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3022:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3022:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3022:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:3026:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:3026:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3047:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3047:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3047:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:3053:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:3053:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3073:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3073:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3073:16: sparse: sparse: got arch_atomic64_fetch_sub_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:3079:1: sparse: sparse: Expected ; at the end of type declaration
+--
+   include/linux/preempt.h:515:20: sparse: sparse: got preempt_model_preemptible
+   include/linux/preempt.h:518:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/preempt.h:518:1: sparse: sparse: got }
+   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
+   include/linux/cpumask_types.h:9:57: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/cpumask_types.h:9:57: sparse: sparse: got }
+   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/atomic.h, include/linux/llist.h, include/linux/smp_types.h, include/linux/sched.h, ...):
+   include/linux/atomic/atomic-arch-fallback.h:2127:1: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2127:1: sparse: sparse: got raw_atomic_try_cmpxchg
+   include/linux/atomic/atomic-arch-fallback.h:2140:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2140:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2140:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2142:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2142:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2142:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2144:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2144:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2174:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2174:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2174:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2176:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2176:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2176:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2178:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2178:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2207:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2207:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2207:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2209:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2209:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2209:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2211:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2211:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2237:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2237:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2237:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2239:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2239:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2239:16: sparse: sparse: got __builtin_expect
+   include/linux/atomic/atomic-arch-fallback.h:2241:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2241:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2262:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2262:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2282:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2282:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2302:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2302:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2329:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2329:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2356:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2356:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2382:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2382:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2405:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2405:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2435:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2435:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2458:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2458:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2479:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2479:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2500:9: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2500:12: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2500:12: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2503:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2503:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2505:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2505:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2505:16: sparse: sparse: got true
+   include/linux/atomic/atomic-arch-fallback.h:2507:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2507:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2528:9: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2528:12: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2528:12: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2531:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2531:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2533:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2533:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2533:16: sparse: sparse: got true
+   include/linux/atomic/atomic-arch-fallback.h:2535:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2535:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2564:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2564:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2584:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2584:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2604:13: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2604:13: sparse: sparse: got (
+   include/linux/atomic/atomic-arch-fallback.h:2604:9: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got !
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in nested declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got volatile
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'const' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got *
+>> include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Trying to use reserved word 'typeof' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2605:23: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2606:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2606:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2609:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2609:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2613:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2613:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2630:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2630:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ) in function declarator
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got !
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'if' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Trying to use reserved word 'do' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got {
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2650:17: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2651:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2651:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2654:9: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2654:9: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2673:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2673:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2696:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2696:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2696:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2700:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2700:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2721:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2721:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2721:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2727:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2727:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2747:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2747:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2747:16: sparse: sparse: got arch_atomic64_add_return_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2753:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2753:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2776:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2776:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2799:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2799:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2799:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2803:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2803:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2824:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2824:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2824:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2830:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2830:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2850:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2850:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2850:16: sparse: sparse: got arch_atomic64_fetch_add_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2856:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2856:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2879:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2879:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2896:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2896:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2919:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2919:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2919:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2923:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2923:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2944:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2944:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2944:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:2950:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2950:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2970:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:2970:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:2970:16: sparse: sparse: got arch_atomic64_sub_return_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:2976:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2976:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:2999:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:2999:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3022:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3022:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3022:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:3026:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:3026:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3047:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3047:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3047:16: sparse: sparse: got ret
+   include/linux/atomic/atomic-arch-fallback.h:3053:1: sparse: sparse: Expected ; at the end of type declaration
+   include/linux/atomic/atomic-arch-fallback.h:3053:1: sparse: sparse: got }
+   include/linux/atomic/atomic-arch-fallback.h:3073:9: sparse: sparse: Trying to use reserved word 'return' as identifier
+   include/linux/atomic/atomic-arch-fallback.h:3073:16: sparse: sparse: Expected ; at end of declaration
+   include/linux/atomic/atomic-arch-fallback.h:3073:16: sparse: sparse: got arch_atomic64_fetch_sub_relaxed
+   include/linux/atomic/atomic-arch-fallback.h:3079:1: sparse: sparse: Expected ; at the end of type declaration
 
-vim +288 Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+vim +/typeof +2605 include/linux/atomic/atomic-arch-fallback.h
 
-a9dff2b5f72b5ec David Yang  2025-10-17   68  
-a9dff2b5f72b5ec David Yang  2025-10-17   69  examples:
-a9dff2b5f72b5ec David Yang  2025-10-17   70    - |
-a9dff2b5f72b5ec David Yang  2025-10-17   71      #include <dt-bindings/gpio/gpio.h>
-5f28f63c5d1984f David Yang  2026-08-31   72      #include <dt-bindings/leds/common.h>
-a9dff2b5f72b5ec David Yang  2025-10-17   73  
-a9dff2b5f72b5ec David Yang  2025-10-17   74      mdio {
-a9dff2b5f72b5ec David Yang  2025-10-17   75          #address-cells = <1>;
-a9dff2b5f72b5ec David Yang  2025-10-17   76          #size-cells = <0>;
-a9dff2b5f72b5ec David Yang  2025-10-17   77  
-a9dff2b5f72b5ec David Yang  2025-10-17   78          switch@1d {
-a9dff2b5f72b5ec David Yang  2025-10-17   79              compatible = "motorcomm,yt9215";
-a9dff2b5f72b5ec David Yang  2025-10-17   80              /* default 0x1d, alternate 0x0 */
-a9dff2b5f72b5ec David Yang  2025-10-17   81              reg = <0x1d>;
-a9dff2b5f72b5ec David Yang  2025-10-17   82              reset-gpios = <&tlmm 39 GPIO_ACTIVE_LOW>;
-a9dff2b5f72b5ec David Yang  2025-10-17   83  
-a9dff2b5f72b5ec David Yang  2025-10-17   84              mdio {
-a9dff2b5f72b5ec David Yang  2025-10-17   85                  #address-cells = <1>;
-a9dff2b5f72b5ec David Yang  2025-10-17   86                  #size-cells = <0>;
-a9dff2b5f72b5ec David Yang  2025-10-17   87  
-a9dff2b5f72b5ec David Yang  2025-10-17   88                  sw_phy0: phy@0 {
-a9dff2b5f72b5ec David Yang  2025-10-17   89                      reg = <0x0>;
-a9dff2b5f72b5ec David Yang  2025-10-17   90                  };
-a9dff2b5f72b5ec David Yang  2025-10-17   91  
-a9dff2b5f72b5ec David Yang  2025-10-17   92                  sw_phy1: phy@1 {
-a9dff2b5f72b5ec David Yang  2025-10-17   93                      reg = <0x1>;
-a9dff2b5f72b5ec David Yang  2025-10-17   94                  };
-a9dff2b5f72b5ec David Yang  2025-10-17   95  
-a9dff2b5f72b5ec David Yang  2025-10-17   96                  sw_phy2: phy@2 {
-a9dff2b5f72b5ec David Yang  2025-10-17   97                      reg = <0x2>;
-a9dff2b5f72b5ec David Yang  2025-10-17   98                  };
-a9dff2b5f72b5ec David Yang  2025-10-17   99  
-a9dff2b5f72b5ec David Yang  2025-10-17  100                  sw_phy3: phy@3 {
-a9dff2b5f72b5ec David Yang  2025-10-17  101                      reg = <0x3>;
-a9dff2b5f72b5ec David Yang  2025-10-17  102                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  103  
-a9dff2b5f72b5ec David Yang  2025-10-17  104                  sw_phy4: phy@4 {
-a9dff2b5f72b5ec David Yang  2025-10-17  105                      reg = <0x4>;
-a9dff2b5f72b5ec David Yang  2025-10-17  106                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  107              };
-a9dff2b5f72b5ec David Yang  2025-10-17  108  
-a9dff2b5f72b5ec David Yang  2025-10-17  109              mdio-external {
-a9dff2b5f72b5ec David Yang  2025-10-17  110                  #address-cells = <1>;
-a9dff2b5f72b5ec David Yang  2025-10-17  111                  #size-cells = <0>;
-a9dff2b5f72b5ec David Yang  2025-10-17  112  
-a9dff2b5f72b5ec David Yang  2025-10-17  113                  phy1: phy@b {
-a9dff2b5f72b5ec David Yang  2025-10-17  114                      reg = <0xb>;
-a9dff2b5f72b5ec David Yang  2025-10-17  115                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  116              };
-a9dff2b5f72b5ec David Yang  2025-10-17  117  
-a9dff2b5f72b5ec David Yang  2025-10-17  118              ethernet-ports {
-a9dff2b5f72b5ec David Yang  2025-10-17  119                  #address-cells = <1>;
-a9dff2b5f72b5ec David Yang  2025-10-17  120                  #size-cells = <0>;
-a9dff2b5f72b5ec David Yang  2025-10-17  121  
-a9dff2b5f72b5ec David Yang  2025-10-17  122                  ethernet-port@0 {
-a9dff2b5f72b5ec David Yang  2025-10-17  123                      reg = <0>;
-a9dff2b5f72b5ec David Yang  2025-10-17  124                      label = "lan1";
-a9dff2b5f72b5ec David Yang  2025-10-17  125                      phy-mode = "internal";
-a9dff2b5f72b5ec David Yang  2025-10-17  126                      phy-handle = <&sw_phy0>;
-5f28f63c5d1984f David Yang  2026-08-31  127  
-5f28f63c5d1984f David Yang  2026-08-31  128                      leds {
-5f28f63c5d1984f David Yang  2026-08-31  129                          #address-cells = <1>;
-5f28f63c5d1984f David Yang  2026-08-31  130                          #size-cells = <0>;
-5f28f63c5d1984f David Yang  2026-08-31  131  
-5f28f63c5d1984f David Yang  2026-08-31  132                          led@0 {
-5f28f63c5d1984f David Yang  2026-08-31  133                              reg = <0>;
-5f28f63c5d1984f David Yang  2026-08-31  134                              color = <LED_COLOR_ID_WHITE>;
-5f28f63c5d1984f David Yang  2026-08-31  135                              function = LED_FUNCTION_LAN;
-5f28f63c5d1984f David Yang  2026-08-31  136                              default-state = "keep";
-5f28f63c5d1984f David Yang  2026-08-31  137                          };
-5f28f63c5d1984f David Yang  2026-08-31  138  
-5f28f63c5d1984f David Yang  2026-08-31  139                          led@1 {
-5f28f63c5d1984f David Yang  2026-08-31  140                              reg = <1>;
-5f28f63c5d1984f David Yang  2026-08-31  141                              color = <LED_COLOR_ID_AMBER>;
-5f28f63c5d1984f David Yang  2026-08-31  142                              function = LED_FUNCTION_LAN;
-5f28f63c5d1984f David Yang  2026-08-31  143                              default-state = "keep";
-5f28f63c5d1984f David Yang  2026-08-31  144                          };
-5f28f63c5d1984f David Yang  2026-08-31  145                      };
-a9dff2b5f72b5ec David Yang  2025-10-17  146                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  147  
-a9dff2b5f72b5ec David Yang  2025-10-17  148                  ethernet-port@1 {
-a9dff2b5f72b5ec David Yang  2025-10-17  149                      reg = <1>;
-a9dff2b5f72b5ec David Yang  2025-10-17  150                      label = "lan2";
-a9dff2b5f72b5ec David Yang  2025-10-17  151                      phy-mode = "internal";
-a9dff2b5f72b5ec David Yang  2025-10-17  152                      phy-handle = <&sw_phy1>;
-a9dff2b5f72b5ec David Yang  2025-10-17  153                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  154  
-a9dff2b5f72b5ec David Yang  2025-10-17  155                  ethernet-port@2 {
-a9dff2b5f72b5ec David Yang  2025-10-17  156                      reg = <2>;
-a9dff2b5f72b5ec David Yang  2025-10-17  157                      label = "lan3";
-a9dff2b5f72b5ec David Yang  2025-10-17  158                      phy-mode = "internal";
-a9dff2b5f72b5ec David Yang  2025-10-17  159                      phy-handle = <&sw_phy2>;
-a9dff2b5f72b5ec David Yang  2025-10-17  160                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  161  
-a9dff2b5f72b5ec David Yang  2025-10-17  162                  ethernet-port@3 {
-a9dff2b5f72b5ec David Yang  2025-10-17  163                      reg = <3>;
-a9dff2b5f72b5ec David Yang  2025-10-17  164                      label = "lan4";
-a9dff2b5f72b5ec David Yang  2025-10-17  165                      phy-mode = "internal";
-a9dff2b5f72b5ec David Yang  2025-10-17  166                      phy-handle = <&sw_phy3>;
-a9dff2b5f72b5ec David Yang  2025-10-17  167                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  168  
-a9dff2b5f72b5ec David Yang  2025-10-17  169                  ethernet-port@4 {
-a9dff2b5f72b5ec David Yang  2025-10-17  170                      reg = <4>;
-a9dff2b5f72b5ec David Yang  2025-10-17  171                      label = "lan5";
-a9dff2b5f72b5ec David Yang  2025-10-17  172                      phy-mode = "internal";
-a9dff2b5f72b5ec David Yang  2025-10-17  173                      phy-handle = <&sw_phy4>;
-a9dff2b5f72b5ec David Yang  2025-10-17  174                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  175  
-a9dff2b5f72b5ec David Yang  2025-10-17  176                  /* CPU port */
-a9dff2b5f72b5ec David Yang  2025-10-17  177                  ethernet-port@8 {
-a9dff2b5f72b5ec David Yang  2025-10-17  178                      reg = <8>;
-a9dff2b5f72b5ec David Yang  2025-10-17  179                      phy-mode = "2500base-x";
-a9dff2b5f72b5ec David Yang  2025-10-17  180                      ethernet = <&eth0>;
-a9dff2b5f72b5ec David Yang  2025-10-17  181  
-a9dff2b5f72b5ec David Yang  2025-10-17  182                      fixed-link {
-a9dff2b5f72b5ec David Yang  2025-10-17  183                          speed = <2500>;
-a9dff2b5f72b5ec David Yang  2025-10-17  184                          full-duplex;
-a9dff2b5f72b5ec David Yang  2025-10-17  185                      };
-a9dff2b5f72b5ec David Yang  2025-10-17  186                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  187  
-a9dff2b5f72b5ec David Yang  2025-10-17  188                  /* if external phy is connected to a MAC */
-a9dff2b5f72b5ec David Yang  2025-10-17  189                  ethernet-port@9 {
-a9dff2b5f72b5ec David Yang  2025-10-17  190                      reg = <9>;
-a9dff2b5f72b5ec David Yang  2025-10-17  191                      label = "wan";
-a9dff2b5f72b5ec David Yang  2025-10-17  192                      phy-mode = "rgmii-id";
-a9dff2b5f72b5ec David Yang  2025-10-17  193                      phy-handle = <&phy1>;
-a9dff2b5f72b5ec David Yang  2025-10-17  194                  };
-a9dff2b5f72b5ec David Yang  2025-10-17  195              };
-a9dff2b5f72b5ec David Yang  2025-10-17  196          };
-a9dff2b5f72b5ec David Yang  2025-10-17  197      };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  198  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  199    - |
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  200      mdio {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  201          #address-cells = <1>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  202          #size-cells = <0>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  203  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  204          switch@1d {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  205              compatible = "motorcomm,yt9224";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  206              /* default 0x1d, alternate 0x0 */
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  207              reg = <0x1d>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  208  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  209              mdio {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  210                  #address-cells = <1>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  211                  #size-cells = <0>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  212  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  213                  sw_phy4: phy@4 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  214                      reg = <0x4>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  215                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  216  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  217                  sw_phy5: phy@5 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  218                      reg = <0x5>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  219                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  220  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  221                  sw_phy6: phy@6 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  222                      reg = <0x6>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  223                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  224  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  225                  sw_phy7: phy@7 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  226                      reg = <0x7>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  227                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  228              };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  229  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  230              ethernet-ports {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  231                  #address-cells = <1>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  232                  #size-cells = <0>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  233  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  234                  /* SerDes port 0 */
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  235                  ethernet-port@0 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  236                      reg = <0>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  237                      label = "wan";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  238                      phy-mode = "2500base-x";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  239  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  240                      fixed-link {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  241                          speed = <2500>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  242                          full-duplex;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  243                      };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  244                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  245  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  246                  /* Internal PHY ports 4-7 */
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  247                  ethernet-port@4 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  248                      reg = <4>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  249                      label = "lan1";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  250                      phy-mode = "internal";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  251                      phy-handle = <&sw_phy4>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  252                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  253  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  254                  ethernet-port@5 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  255                      reg = <5>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  256                      label = "lan2";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  257                      phy-mode = "internal";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  258                      phy-handle = <&sw_phy5>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  259                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  260  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  261                  ethernet-port@6 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  262                      reg = <6>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  263                      label = "lan3";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  264                      phy-mode = "internal";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  265                      phy-handle = <&sw_phy6>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  266                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  267  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  268                  ethernet-port@7 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  269                      reg = <7>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  270                      label = "lan4";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  271                      phy-mode = "internal";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  272                      phy-handle = <&sw_phy7>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  273                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  274  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  275                  /* SerDes port 8, CPU port */
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  276                  ethernet-port@8 {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  277                      reg = <8>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  278                      phy-mode = "usxgmii";
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  279                      ethernet = <&eth0>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  280  
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  281                      fixed-link {
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  282                          speed = <5000>;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  283                          full-duplex;
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  284                      };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  285                  };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  286              };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22  287          };
-f2c8bf8db4f4f84 Kyle Switch 2026-12-22 @288      };
+9257959a6e5b4fc include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2585  
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2586  /**
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2587   * raw_atomic64_read_acquire() - atomic load with acquire ordering
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2588   * @v: pointer to atomic64_t
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2589   *
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2590   * Atomically loads the value of @v with acquire ordering.
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2591   *
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2592   * Safe to use in noinstr code; prefer atomic64_read_acquire() elsewhere.
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2593   *
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2594   * Return: The value loaded from @v.
+ad8110706f38117 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2595   */
+37f8173dd84936e include/linux/atomic-arch-fallback.h        Peter Zijlstra 2020-01-24  2596  static __always_inline s64
+9257959a6e5b4fc include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2597  raw_atomic64_read_acquire(const atomic64_t *v)
+37f8173dd84936e include/linux/atomic-arch-fallback.h        Peter Zijlstra 2020-01-24  2598  {
+1d78814d41701c2 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2599  #if defined(arch_atomic64_read_acquire)
+1d78814d41701c2 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2600  	return arch_atomic64_read_acquire(v);
+1d78814d41701c2 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2601  #else
+dc1b4df09acdca7 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2022-02-07  2602  	s64 ret;
+dc1b4df09acdca7 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2022-02-07  2603  
+dc1b4df09acdca7 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2022-02-07  2604  	if (__native_word(atomic64_t)) {
+dc1b4df09acdca7 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2022-02-07 @2605  		ret = smp_load_acquire(&(v)->counter);
+dc1b4df09acdca7 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2022-02-07  2606  	} else {
+9257959a6e5b4fc include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2607  		ret = raw_atomic64_read(v);
+dc1b4df09acdca7 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2022-02-07  2608  		__atomic_acquire_fence();
+dc1b4df09acdca7 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2022-02-07  2609  	}
+dc1b4df09acdca7 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2022-02-07  2610  
+dc1b4df09acdca7 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2022-02-07  2611  	return ret;
+37f8173dd84936e include/linux/atomic-arch-fallback.h        Peter Zijlstra 2020-01-24  2612  #endif
+1d78814d41701c2 include/linux/atomic/atomic-arch-fallback.h Mark Rutland   2023-06-05  2613  }
+37f8173dd84936e include/linux/atomic-arch-fallback.h        Peter Zijlstra 2020-01-24  2614  
+
+:::::: The code at line 2605 was first introduced by commit
+:::::: dc1b4df09acdca7a89806b28f235cd6d8dcd3d24 atomics: Fix atomic64_{read_acquire,set_release} fallbacks
+
+:::::: TO: Mark Rutland <mark.rutland@arm.com>
+:::::: CC: Peter Zijlstra <peterz@infradead.org>
 
 -- 
 0-DAY CI Kernel Test Service
