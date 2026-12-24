@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130171;
-	b=A6o6Nh3x6x07hYga+9wTpwf2NhBBPJOxSS304byQ37RYKCfhVuF6PNWav8j43j3F5Kx+
-	 u3k79lPW8rGhVict+R+Hub9sOzZz+7+nG6Wc+d8MEMDQruDdIi1TX9ohF3YxXHKDs6sUN
-	 FzF56s15jMVoW76+fMtm6O7vYm0+d0et/Wgb93eO0eV1+/sD1fKO2hetO/y0bIDC+Wdpq
-	 5+Lr8/1UNRBLdfDJ8XHMicbWMGAtssbSKeXDK5lknPSlW21qLyGZQnF4lXGnBgvtyPvxL
-	 vlgSy7plyxGs9R+RY1zEgaxgDtNLl8+f9qCfzWOqXm7roK2IqP4OkpH6IzZEC/k90Ng==
+	t=1798131427;
+	b=P1qCSbX6t0qntGKtDDeezV/gyG6bJmo0cAeahZOg2u2ytlEY7p1YTPt1UNOQEMpI41hh
+	 rIK4WvUfEmSnjewVC6hTgsUePRDaBZ2fOWNcakMWENq9CKY8XwckZUAioLdwcxFwCvCa1
+	 HlU4u7OUTauQhGCYBjuzByVi07w3ELMdrYhkVWYkHu39JF4k/y9m0IrYjehnNbIhXoxYN
+	 f4eJhBiubh9Jcezesbr3CfMClHaoPXgRZgLdprx40xBNQ53C3GDsblkdoYxsRQg8m3Ij3
+	 N3XiaCozXAZ1HOkb54FSJSN1KBu7Ekf3a9/3U/w5UVu58m0/pQg+8S0qrKbdrsfTejg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131427;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=VySes7WkIuUSZtS0TkeH2ohu6t1n/3Nk7bkjWcbY2nk=;
-	b=hmVyr46HOkTFqziqRrgOWg7b2qYdUEg+DM6trGEoDUniZp/NUID2JassI5rySIH2hx8g
-	 iew66eDOzqOpc63fw1WAt69gnJ5XISXg7jJHHr+zvst+9TD02kF3Xr71BvUdNLwO+Wbuf
-	 ZRknKAZzH7CzXG7MaZYOGZEkFaphbPml6fsAPbYK3azFnETH9mT+rjC+BBhxpL9kx0ZDq
-	 1dB6hOlszZM2lU00KPfnx8nKqSfmDEHlMjA9s+9shI3vMzPIt1O7lAZ8R3RorMQFmEixr
-	 ZftHtrxta5N806qsEwr92FVZtnRSZ8GRAzPgMLVc5KtfLGuKvI14e69AlLA38leuR2w==
+	bh=wE2cfbkLdgd9hSmorsfu1Z/7MvStDB9m04+BNptvOIw=;
+	b=m+RWALnPPJQMttNYOBVGZDsHOb6QZ4SpHkyA34cj1fxV2c5ZjrxwJQ62TRw4sMmezsla
+	 C3bmKMNNzBZNOyWg3VhiD3mNDLcd8dav13quBAYTiKJD/sLEufkb+MIBFgvSv82P4GNTJ
+	 tEKmFkjX/u04Cv2l9ssBhtU+KcXJll+fwG3rrjQEAlRjmWNWnan1EqkPIvV5NvKjR6BfS
+	 3qIpKe16P/KjvBe77T+zUqO+lScWaxgQ8Hk9ccEMJOymsr5/7RvdgvpoJurA69dfnhc2m
+	 hoCC2HTYh1TjbTOn6Ak0NBzFdWDvf6Qq/YdPnTTte9u7Irq5iGthDVW+1/Tqe9XTnoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NQirL+L1;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="kO/6iOl/";
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A7E606A31A
-	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 16:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A7E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D64F606A31A
+	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 16:57:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D64F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NQirL+L1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kO/6iOl/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798130171; x=1829666171;
+  t=1798131427; x=1829667427;
   h=date:from:to:cc:subject:message-id;
-  bh=VySes7WkIuUSZtS0TkeH2ohu6t1n/3Nk7bkjWcbY2nk=;
-  b=NQirL+L1bs04tKGwSbsPveIzJS36CZipHcedW4XSSVyfig2LfgSKLtSt
-   PWD/sk7glQeL1aufkWbWOBWkrjNj671coVNGMW2AyAUWchXD5GAuin5X5
-   b68rsutDK1eCB3iJB2NIpDVYSznsRr0kqztl1HuJFjSpFH3xBMF29L/6e
-   qnugbZmkg1Gw/kIc6QOsUWlPpNjI0WWOhyd4okOoNdrVNw5cM3EdMXaG8
-   r/IaGlDpgpYFGCy4t0bRnVMc0kmC14PQkQ8/6PKkks45XJwrxs7Jck2jz
-   A5tbWr2+KhZqO9Bso1ovzSrnSRYC99K18J/uPa7F4m5eHGbio+JYCLmkn
-   Q==;
-X-CSE-ConnectionGUID: qB8tt7z1TXuaYeuQ5DSl0Q==
-X-CSE-MsgGUID: popKkxhoQtu+LInn+n2/Qg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7211755"
+  bh=wE2cfbkLdgd9hSmorsfu1Z/7MvStDB9m04+BNptvOIw=;
+  b=kO/6iOl/YmeI4JjefdTz0h/EONFg0MJ+W4yWmA8stKbQ+819pblkl7Hf
+   OxhWPRm+3wSBMw5wt8quIVcOyBXdxLbWWWmiR7nAnaHAmslBt1uIEubS4
+   RMVTnoXbru3b4xFA8jm2IFhZXc+NTygrOWN05hQcz/tiMRyL3OVk4PHCs
+   E2TlXEINmHJEYqwRFhlwGQ2JpcaUHGMjFVE8fUnw/cDePyHxEdkG3IP5r
+   7Z5eYNXuShDlQHbDp8lB4ew9RjdSN4F9W1RWyKxWIna/vCuVH2+jNMMrN
+   k9/xky3/+5d6riAxNZiZUb7s+aSPEklcRP9ZqUNFhNPd+5KCLkasnefnu
+   w==;
+X-CSE-ConnectionGUID: WwypyIrHTEqEi++i5qJkvQ==
+X-CSE-MsgGUID: it6F4v1STRyF35wQR/T8+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7261604"
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7211755"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 08:36:10 -0800
-X-CSE-ConnectionGUID: XXiB2q8FS3ySGdAUsG555w==
-X-CSE-MsgGUID: suOo6SHQSJ+dBB6GRDDIvQ==
+   d="scan'208";a="7261604"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 08:57:06 -0800
+X-CSE-ConnectionGUID: qdQEPakuQ3ib4t4fAJsjmQ==
+X-CSE-MsgGUID: CWgil1vfS6mwNyTS05wF4g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="19283260"
+   d="scan'208";a="19587350"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 24 Dec 2026 08:36:08 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 24 Dec 2026 08:57:06 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xglnP-000000001tv-0dEp;
-	Thu, 24 Dec 2026 16:36:03 +0000
-Date: Thu, 24 Dec 2026 17:35:44 +0100
+	id 1xgm7j-000000001uL-20DM;
+	Thu, 24 Dec 2026 16:57:03 +0000
+Date: Thu, 24 Dec 2026 17:56:59 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: [axboe:io_uring-7.5 7/8] WARNING: modpost: vmlinux: section
- mismatch in reference: create_worker+0x54 (section: .text) -> ioc_exit
- (section: .exit.text)
-Message-ID: <20261224173035.Nj7a1VUq-lkp@intel.com>
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c:1333:4-22:
+ opportunity for str_true_false(ring -> use_doorbell)
+Message-ID: <20261224175106.rtGCHssQ-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,229 +80,102 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-:::::: 
-:::::: Manual check reason: "loongarch: modpost section mismatch, likely toolchain issue"
-:::::: 
-
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Yun Wang <arsenova@a7snv.com>
-CC: Jens Axboe <axboe@kernel.dk>
-CC: Pavel Begunkov <asml.silence@gmail.com>
+CC: linux-kernel@vger.kernel.org
+TO: Frank Min <Frank.Min@amd.com>
+CC: Alex Deucher <alexander.deucher@amd.com>
+CC: Hawking Zhang <Hawking.Zhang@amd.com>
+CC: Likun Gao <Likun.Gao@amd.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git io_uring-7.5
-head:   e7b9098db8b18fb4371855c8917f11a6a042a2d6
-commit: 70cd010f372233edf428b085b96a17b889ca88f0 [7/8] io_uring/loop: check task_work_pending() before sleeping in io_loop_wait()
-:::::: branch date: 2 days ago
-:::::: commit date: 2 days ago
-config: loongarch-randconfig-2003-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224173035.Nj7a1VUq-lkp@intel.com/config)
-compiler: loongarch64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224173035.Nj7a1VUq-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   19ccdec18fd37b0d8444f1eccf231f2e344450a2
+commit: 461bdf6ca72cfb85c18f0ac5c0a8750bc02db629 drm/amdgpu: Add sdma v8 ip block
+date:   4 weeks ago
+:::::: branch date: 14 hours ago
+:::::: commit date: 4 weeks ago
+config: um-randconfig-r2103-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224175106.rtGCHssQ-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 64c41754d504403311cc333e8aa322736fb3e8c3)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 461bdf6ca72c ("drm/amdgpu: Add sdma v8 ip block")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261224173035.Nj7a1VUq-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261224175106.rtGCHssQ-lkp@intel.com/
 
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
+cocci warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c:1333:4-22: opportunity for str_true_false(ring -> use_doorbell)
 
-WARNING: modpost: vmlinux: section mismatch in reference: release_resource+0x20 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: remove_resource+0x20 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: adjust_resource+0x28 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: devm_request_resource+0x60 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: insert_resource_expand_to_fit+0x30 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __request_region+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __request_region+0x180 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __release_region+0x4c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: release_child_resources+0x20 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: request_resource_conflict+0x24 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: allocate_resource+0x74 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: allocate_resource+0x160 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: insert_resource_conflict+0x24 (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: create_worker+0x54 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __cond_resched_rwlock_write+0x64 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: torture_rwlock_write_lock+0x18 (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: register_trace_event+0xc4 (section: .text) -> ioc_exit (section: .exit.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: parse_probe_arg_imm+0x90 (section: .text) -> ioc_exit (section: .exit.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: vmpressure_register_event+0x60 (section: .text) -> ioc_exit (section: .exit.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: __fput+0x1bc (section: .text) -> ioc_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: get_anon_bdev+0x30 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: unregister_binfmt+0x20 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __register_binfmt+0x30 (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: mnt_alloc_group_id+0x2c (section: .text) -> ioc_exit (section: .exit.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: do_eventfd+0x2d4 (section: .text) -> ioc_exit (section: .exit.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: proc_alloc_inum+0x30 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: proc_register+0x138 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: remove_proc_entry+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __remove_proc_subtree+0x150 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: remove_proc_subtree+0x3c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: proc_remove+0x24 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_es_insert_extent+0x14c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_es_cache_extent+0xbc (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_es_remove_extent+0xa8 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_clear_inode_es+0x2c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_remove_pending+0x24 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_es_insert_delayed_extent+0x16c (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: ext4_wait_for_tail_page_commit+0x110 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_mb_new_inode_pa+0x330 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_mb_discard_group_preallocations+0x2d8 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_mb_release_context+0x2fc (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_discard_preallocations+0xb4 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ext4_init_journal_params+0x48 (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: ext4_sync_fs+0x10c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: add_transaction_credits+0x190 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: start_this_handle+0x26c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_wait_updates+0xc0 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_lock_updates+0x38 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_lock_updates+0xa0 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_unlock_updates+0x54 (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_stop+0x190 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: journal_unmap_buffer+0x54 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_commit_transaction+0x110 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_commit_transaction+0x180 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_commit_transaction+0x1b8 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_commit_transaction+0x2d0 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_commit_transaction+0x3f0 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_commit_transaction+0x5b8 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_commit_transaction+0x6d8 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_commit_transaction+0x8c8 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_commit_transaction+0x140c (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: jbd2_log_do_checkpoint+0x174 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __jbd2_log_wait_for_space+0xa4 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __jbd2_log_wait_for_space+0x148 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __jbd2_log_wait_for_space+0x174 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __jbd2_log_wait_for_space+0x17c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_clear_err+0x20 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_ack_err+0x20 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_fc_begin_commit+0x94 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_start_commit+0x2c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: kjournald2+0x94 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: kjournald2+0x128 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: kjournald2+0x194 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: kjournald2+0x208 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_abort+0x38 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_mark_journal_empty+0xf4 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_destroy+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_destroy+0xf0 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_destroy+0x204 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_log_start_commit+0x28 (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: __jbd2_journal_force_commit+0x70 (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: jbd2_complete_transaction+0x7c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __jbd2_fc_end_commit+0x44 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_next_log_block+0x2c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_flush+0x38 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_flush+0x64 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_flush+0x15c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_update_sb_log_tail+0xfc (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __jbd2_update_log_tail+0x88 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: jbd2_journal_load+0x284 (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: ntfs_look_free_mft+0xb0 (section: .text) -> iolatency_exit (section: .exit.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: send_forget_request+0xd4 (section: .text) -> iolatency_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: udf_reconfigure+0x50 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: f2fs_ioc_reserve_dev_alias+0x480 (section: .text) -> iolatency_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: f2fs_fill_super+0x9d4 (section: .text) -> kyber_exit (section: .exit.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: move_data_block+0x3a8 (section: .text) -> deadline_init (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: __allocate_data_block+0xec (section: .text) -> deadline_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: do_write_block+0x78 (section: .text) -> deadline_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __destroy_extent_node+0x74 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __shrink_extent_tree+0x134 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __update_extent_tree_range+0x1b8 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __drop_extent_tree+0x44 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: f2fs_init_read_extent_tree+0x19c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: efivarfs_fill_super+0x110 (section: .text) -> kyber_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: efivar_init+0x168 (section: .text) -> kyber_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: efivar_entry_delete+0x48 (section: .text) -> kyber_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: efivar_entry_size+0x4c (section: .text) -> kyber_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: efivar_entry_get+0x44 (section: .text) -> kyber_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: efivar_entry_set_get_size+0xa0 (section: .text) -> kyber_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: efivar_entry_set_get_size+0xf8 (section: .text) -> kyber_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: keyring_destroy+0x2c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: keyring_instantiate+0x50 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: key_free_user_ns+0x20 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: asymmetric_lookup_restriction.part.0+0x3c (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: blk_alloc_queue+0xb0 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: blk_mq_alloc_rq_map+0x58 (section: .text) -> deadline_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: blk_alloc_ext_minor+0x28 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bsg_register_queue+0xf0 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bfq_handle_burst+0x110 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bfq_handle_burst+0x144 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bfq_handle_burst+0x174 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __bfq_get_bfqq_handle_split+0x120 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: trigger_custom_fallback_store+0x2c (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: trigger_async_request_store+0x2c (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: trigger_request_store+0x2c (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __test_firmware_config_init+0x2c (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: upload_register_store+0x38 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: config_name_store+0x4c (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ida_alloc_min.constprop.0+0x14 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ida_alloc.constprop.0+0x14 (section: .text) -> ioc_exit (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: AA_wlock+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: AA_wlock+0x24 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rlock_AA2+0x24 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rlock_AA3+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rlock_ABBA1+0x4c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rlock_chaincache_ABBA1+0x7c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rlock_ABBA3+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rlock_ABBA3+0x4c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBA_wlock+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBA_wlock+0x1c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBA_wlock+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBA_wlock+0x4c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCA_wlock+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCA_wlock+0x1c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCA_wlock+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCA_wlock+0x4c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCA_wlock+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCA_wlock+0x7c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCABC_wlock+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCABC_wlock+0x1c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCABC_wlock+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCABC_wlock+0x4c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCABC_wlock+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCABC_wlock+0x7c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCDDA_wlock+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCDDA_wlock+0x1c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCDDA_wlock+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCDDA_wlock+0x4c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCDDA_wlock+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCDDA_wlock+0x7c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCDDA_wlock+0xa0 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABBCCDDA_wlock+0xac (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBDDA_wlock+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBDDA_wlock+0x1c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBDDA_wlock+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBDDA_wlock+0x4c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBDDA_wlock+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBDDA_wlock+0x7c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBDDA_wlock+0xa0 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBDDA_wlock+0xac (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBCDA_wlock+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBCDA_wlock+0x1c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBCDA_wlock+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBCDA_wlock+0x4c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBCDA_wlock+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBCDA_wlock+0x7c (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBCDA_wlock+0xa0 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ABCDBCDA_wlock+0xac (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: double_unlock_wlock+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_123+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_123+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_123+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_132+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_132+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_132+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_213+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_213+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_213+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_231+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_231+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_231+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_312+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_312+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_312+0x70 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_321+0x10 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_321+0x40 (section: .text) -> iolatency_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: W1R2_W2R3_W3R1_321+0x70 (section: .text) -> iolatency_init (section: .init.text)
+vim +1333 drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
+
+461bdf6ca72cfb8 Frank Min 2026-04-13  1303  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1304  static int sdma_v8_0_sw_init(struct amdgpu_ip_block *ip_block)
+461bdf6ca72cfb8 Frank Min 2026-04-13  1305  {
+461bdf6ca72cfb8 Frank Min 2026-04-13  1306  	struct amdgpu_ring *ring;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1307  	int r, i;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1308  	struct amdgpu_device *adev = ip_block->adev;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1309  	uint32_t reg_count = ARRAY_SIZE(sdma_reg_list_8_0);
+461bdf6ca72cfb8 Frank Min 2026-04-13  1310  	uint32_t *ptr;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1311  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1312  	/* SDMA trap event */
+461bdf6ca72cfb8 Frank Min 2026-04-13  1313  	r = amdgpu_irq_add_id(adev, SOC_V2_0_IH_CLIENTID_GFX,
+461bdf6ca72cfb8 Frank Min 2026-04-13  1314  			      GFX_13_0_1__SRCID__SDMA_TRAP,
+461bdf6ca72cfb8 Frank Min 2026-04-13  1315  			      &adev->sdma.trap_irq);
+461bdf6ca72cfb8 Frank Min 2026-04-13  1316  	if (r)
+461bdf6ca72cfb8 Frank Min 2026-04-13  1317  		return r;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1318  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1319  	/* SDMA user fence event */
+461bdf6ca72cfb8 Frank Min 2026-04-13  1320  	r = amdgpu_irq_add_id(adev, SOC_V2_0_IH_CLIENTID_GFX,
+461bdf6ca72cfb8 Frank Min 2026-04-13  1321  			      GFX_13_0_1__SRCID__SDMA_FENCE,
+461bdf6ca72cfb8 Frank Min 2026-04-13  1322  			      &adev->sdma.fence_irq);
+461bdf6ca72cfb8 Frank Min 2026-04-13  1323  	if (r)
+461bdf6ca72cfb8 Frank Min 2026-04-13  1324  		return r;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1325  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1326  	for (i = 0; i < adev->sdma.num_instances; i++) {
+461bdf6ca72cfb8 Frank Min 2026-04-13  1327  		ring = &adev->sdma.instance[i].ring;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1328  		ring->use_doorbell = true;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1329  		ring->me = i;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1330  		ring->no_user_submission = adev->sdma.no_user_submission;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1331  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1332  		DRM_DEBUG("SDMA %d use_doorbell being set to: [%s]\n", i,
+461bdf6ca72cfb8 Frank Min 2026-04-13 @1333  				ring->use_doorbell?"true":"false");
+461bdf6ca72cfb8 Frank Min 2026-04-13  1334  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1335  		ring->doorbell_index =
+461bdf6ca72cfb8 Frank Min 2026-04-13  1336  			(adev->doorbell_index.sdma_engine[i] << 1); // get DWORD offset
+461bdf6ca72cfb8 Frank Min 2026-04-13  1337  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1338  		ring->vm_hub = AMDGPU_GFXHUB(0);
+461bdf6ca72cfb8 Frank Min 2026-04-13  1339  		r = amdgpu_sdma_ring_init(adev, ring, i, "sdma%d", i);
+461bdf6ca72cfb8 Frank Min 2026-04-13  1340  		if (r)
+461bdf6ca72cfb8 Frank Min 2026-04-13  1341  			return r;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1342  	}
+461bdf6ca72cfb8 Frank Min 2026-04-13  1343  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1344  	adev->sdma.supported_reset =
+461bdf6ca72cfb8 Frank Min 2026-04-13  1345  		amdgpu_get_soft_full_reset_mask(&adev->sdma.instance[0].ring);
+461bdf6ca72cfb8 Frank Min 2026-04-13  1346  	adev->sdma.supported_reset |= AMDGPU_RESET_TYPE_PER_QUEUE;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1347  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1348  	r = amdgpu_sdma_sysfs_reset_mask_init(adev);
+461bdf6ca72cfb8 Frank Min 2026-04-13  1349  	if (r)
+461bdf6ca72cfb8 Frank Min 2026-04-13  1350  		return r;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1351  	/* Allocate memory for SDMA IP Dump buffer */
+461bdf6ca72cfb8 Frank Min 2026-04-13  1352  	ptr = kcalloc(adev->sdma.num_instances * reg_count, sizeof(uint32_t), GFP_KERNEL);
+461bdf6ca72cfb8 Frank Min 2026-04-13  1353  	if (ptr)
+461bdf6ca72cfb8 Frank Min 2026-04-13  1354  		adev->sdma.ip_dump = ptr;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1355  	else
+461bdf6ca72cfb8 Frank Min 2026-04-13  1356  		DRM_ERROR("Failed to allocated memory for SDMA IP Dump\n");
+461bdf6ca72cfb8 Frank Min 2026-04-13  1357  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1358  	switch (amdgpu_ip_version(adev, SDMA0_HWIP, 0)) {
+461bdf6ca72cfb8 Frank Min 2026-04-13  1359  	case IP_VERSION(8, 0, 1):
+461bdf6ca72cfb8 Frank Min 2026-04-13  1360  		if ((adev->sdma.instance[0].fw_version >= 7836028) && !adev->sdma.disable_uq)
+461bdf6ca72cfb8 Frank Min 2026-04-13  1361  			adev->userq_funcs[AMDGPU_HW_IP_DMA] = &userq_mes_funcs;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1362  		break;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1363  	default:
+461bdf6ca72cfb8 Frank Min 2026-04-13  1364  		break;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1365  	}
+461bdf6ca72cfb8 Frank Min 2026-04-13  1366  
+461bdf6ca72cfb8 Frank Min 2026-04-13  1367  	return r;
+461bdf6ca72cfb8 Frank Min 2026-04-13  1368  }
+461bdf6ca72cfb8 Frank Min 2026-04-13  1369  
 
 -- 
 0-DAY CI Kernel Test Service
