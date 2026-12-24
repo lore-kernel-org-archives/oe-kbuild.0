@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105261;
-	b=Sp80r8NRN5li3PNQOZfAkbDaGzSWiwpqE53e6qFhWQg9yDSNi4Xk5L/cn1AojwwTa207
-	 +mbOrfnt8ttk1ay9FHSE9F99Dfs4cI6aBWJhf1UJyC3+5SvHD+2vpZKmkV6TA0u+OnR0v
-	 2ECHYpZAPl+Q2Z4ZbNasRxS/Wz3NnR8oTaAz0IyKyjUJVFp8Q0cTM+DeEcyWx+/m+zdKe
-	 t9/ouA/kdX+sH8nmncRtmmA9nsg73uGUzxlgUJ21gQhzBuiyzDo2UKjBygNY5WbOFcmd9
-	 zCGN7v9N8+IFyNuXXy2iLkUH4o4dNvoF9GvApAeQQg6/+4Ea6YVF+PteueXLjXxdMog==
+	t=1798107181;
+	b=v0MSYwa9gBb3iWk8/l0Um4tLN+aylwMa3ChaX6em3Xz4KpOTRVFl9sESZi9RFPn9Os7I
+	 SxMDmptqsdMCDmU+FaPe2cfxsf1/5oadKjhfR5Qz+B58jtonwAyskjUwlukYy1sQp5JJu
+	 0jeLCUB8pP0h6DDuM5gUtd8M2gLve5nlPPI9hzbJ+hnfRJNy5B+MAa/DMij7FbuAGODRV
+	 M9mKw7S5kkQ70JSKIE6bmWdT2FeVpvZKuhccOzIheCIRnYc1wQ7m1gwBrWFBvaUUYg9e2
+	 Wqk4VjNqJqb4ajDOFVyGWecHorUFa/sTX2+L3vOrX3y5qSsplFQl8ewaQ7zr05uJlWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107181;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=O148kazXC1iSdHreR1jtuYol6wJ64EjYohbPf74haXQ=;
-	b=DO0fxH6Yhb4Bktakz44D6cjEcugO6/ZS+TgPtlzOXWgLkVbiCyIlV2RHoq57f+sFxJJz
-	 oMp8PCAI5RVJh6aPwrNjSJQRZo6OdoyQKhLW8BqmA59Qt9lMbymKhijWnOXrYU4Hlg3SH
-	 VucWthg3IGeHZfFi/0ANa97i3biEirXi2ShdfODE4MY8lO3RZlZ8AjUyR+mrpBrAx5wg1
-	 2/7IX+eOnCxOSAdKWx2GzAuNG1Ewam6aTfEPhRP9Q9T5iMkhAYuUS0Ew3C133uvgd15qB
-	 TC5nmeI4LQBuQTPc35XObAi9f7haG4EKt7lNrytnKIt6CiQhvZB9NFVhOtDsRwKZ7vg==
+	bh=vUAF94t2JIwL3psGDj5r/8P5Qn6YYwiqeB9y929LGac=;
+	b=o5Wnt4u0tbvsJUycsC435hH1PNoNKY4NNW1EODzJhriIdqLXriAqsoma3qE30BhTQYSP
+	 NGBVcJ0cvxrBXr4EJe4L1DxUeSroVOYvTGSGa/b2GyuEusBvyGQAg0M0gZ8KuEbqUxrjh
+	 1p50xHQjHgB9/ZhsAmY36zZvyWk1hPeF82nzGFfiOYXJ6ppFqqYEk1V8GflyC1FjSDKlM
+	 L0YbjM1Xbf4ehTXfBtmOvc8qeqcAcVOIoWKd8eUAt3UVo+76QZMoumw7k8cybTM5e638r
+	 CAPquiNM5mkLStBco7r8d5OFitFLHSLPADcSEyr1Crs3YoFcCgv5jXLg2LrD1SIqD6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oHJweZH2;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jd4xxfnM;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290DD606A31A
-	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 09:40:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 290DD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84799606A31A
+	for <oe-kbuild@lists.linux.dev>; Thu, 24 Dec 2026 10:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84799606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oHJweZH2
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jd4xxfnM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798105260; x=1829641260;
+  t=1798107181; x=1829643181;
   h=date:from:to:cc:subject:message-id;
-  bh=O148kazXC1iSdHreR1jtuYol6wJ64EjYohbPf74haXQ=;
-  b=oHJweZH218QyxjC8Xfx9tQtiYxOuvXIU6dMuOh/0saW05g0/k7qVxbyH
-   0nt4KOHp6gORiWyM32yeLn3jt0V/8oA2qI8vgVUqgPcpAYZcADvdWDO/O
-   OmE+7j7xfVZbP95BqicmqhsuEAYb08vJMnwUnumRCADx27fjW51Zs2j6R
-   /Rgu8FCxrhNWvJ5itjAQIuiuz5aaDl9gTn6SvzelHgvaKkPN2+aFKLVUH
-   sI8lqL7up63GEXkSk3CgQ10RhNoCDVHKn8POVMkT+QarMBAG+AFebYV2Y
-   sD9GzIGG3gGPzktJoIwQDBHjCVyILTaVgWKE/xmnTUHcXn8ja1no3ocJN
-   A==;
-X-CSE-ConnectionGUID: aOKXR1Q3TaKawz4k/Hpscw==
-X-CSE-MsgGUID: wiHkdrrbTVutKrnf06yESg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7215394"
+  bh=vUAF94t2JIwL3psGDj5r/8P5Qn6YYwiqeB9y929LGac=;
+  b=jd4xxfnMnuOW0ittXWzAKUwQxWZD/kPduIvBzvINFJv/LDCHj7QXyD1r
+   8p/ihrjlz9H0ZKOO/F8EQB5aveBwJYrB1Xm+mrDb9hA705PCWbbe3s3aM
+   8WrelVKujlhcsc9EadE187gDN0OTU4lWNzpzx7rqzAGEqxfIrPlL983Sk
+   fKqVHUJcU6oe8Oak9efvbSQhFCHjQ9S1EC64rVJ0p1tycWSznMQbupwqo
+   9vgmN+py2y0y55f0hnI2GZWEi+hbwswfjW4IvrSHA5Xe9Sju8yQaZIVJl
+   iFWgv8lPamux0SQwwOtqYFQw7DvIIKniPj5aSVA5J9oBCXHqusn57vluF
+   w==;
+X-CSE-ConnectionGUID: uge7FM/zRpOqfQp6pYVDVQ==
+X-CSE-MsgGUID: FAB9OWX3SMijaBipJb8wBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7246510"
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7215394"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 01:41:00 -0800
-X-CSE-ConnectionGUID: YNTvQaaLSimeMwwhfjfAvA==
-X-CSE-MsgGUID: kj2VqnUpRWepsdVWDXqLHQ==
+   d="scan'208";a="7246510"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 02:13:00 -0800
+X-CSE-ConnectionGUID: QuXhzZx8Q/OwVUZygt/8EQ==
+X-CSE-MsgGUID: wQC1StlgSUyDkcNVQwBj/Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="19210486"
+   d="scan'208";a="19385323"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 24 Dec 2026 01:40:58 -0800
+  by orviesa003.jf.intel.com with ESMTP; 24 Dec 2026 02:12:58 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgfJf-000000001mN-3u4x;
-	Thu, 24 Dec 2026 09:40:55 +0000
-Date: Thu, 24 Dec 2026 10:40:47 +0100
+	id 1xgfoe-000000001mz-2F6D;
+	Thu, 24 Dec 2026 10:12:56 +0000
+Date: Thu, 24 Dec 2026 11:12:07 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/crypto/dwc-spacc/spacc_manager.c:257:4-10: preceding
- lock on line 302
-Message-ID: <20261224103817.XyWs7PT7-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: arch/sh/include/asm/uaccess_32.h:182:1: error: impossible
+ constraint in 'asm'
+Message-ID: <20261224110643.LMvFQgoO-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -80,139 +80,211 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
+:::::: 
+:::::: Manual check reason: "too many reports for this commit"
+:::::: 
+
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Pavitrakumar Managutte <pavitrakumarm@vayavyalabs.com>
-CC: Herbert Xu <herbert@gondor.apana.org.au>
+TO: Florian Fuchs <fuchsfl@gmail.com>
+CC: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 
-Hi Pavitrakumar,
+Hi Florian,
 
-First bad commit (maybe != root cause):
+FYI, the error/warning still remains.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   19ccdec18fd37b0d8444f1eccf231f2e344450a2
-commit: d8ec34c9e3f3e0b711f8f91e7f21865395835690 crypto: spacc - Add SPAcc Kconfig and Makefile
-date:   3 weeks ago
-:::::: branch date: 6 hours ago
-:::::: commit date: 3 weeks ago
-config: um-randconfig-r2103-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224103817.XyWs7PT7-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 64c41754d504403311cc333e8aa322736fb3e8c3)
+commit: 8b5dba9ea4a3f5ed994f03d6ca7686c49491b426 sh: uaccess: Require offsettable operands for 64-bit user access
+date:   3 months ago
+:::::: branch date: 7 hours ago
+:::::: commit date: 3 months ago
+config: sh-randconfig-r2304-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224110643.LMvFQgoO-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 10.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224110643.LMvFQgoO-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: d8ec34c9e3f3 ("crypto: spacc - Add SPAcc Kconfig and Makefile")
+| Fixes: 8b5dba9ea4a3 ("sh: uaccess: Require offsettable operands for 64-bit user access")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261224103817.XyWs7PT7-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261224110643.LMvFQgoO-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/crypto/dwc-spacc/spacc_manager.c:257:4-10: preceding lock on line 302
+All errors (new ones prefixed by >>):
 
-vim +257 drivers/crypto/dwc-spacc/spacc_manager.c
+   In file included from arch/sh/include/asm/uaccess.h:77,
+                    from include/linux/uaccess.h:13,
+                    from drivers/gpu/drm/drm_property.c:24:
+   drivers/gpu/drm/drm_property.c: In function 'drm_mode_getproperty_ioctl':
+>> arch/sh/include/asm/uaccess_32.h:182:1: error: impossible constraint in 'asm'
+     181 | ({ \
+         | ~~~~
+     182 | __asm__ __volatile__( \
+         | ^~~~~~~~~~~~~~~~~~~~~~~
+     183 |  "1:\n\t" \
+         |  ~~~~~~~~~~
+     184 |  "mov.l %R1,%2\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~~
+     185 |  "mov.l %S1,%T2\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~~~
+     186 |  "2:\n" \
+         |  ~~~~~~~~
+     187 |  ".section .fixup,\"ax\"\n" \
+         |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     188 |  "3:\n\t" \
+         |  ~~~~~~~~~~
+     189 |  "mov.l 4f,%0\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~
+     190 |  "jmp @%0\n\t" \
+         |  ~~~~~~~~~~~~~~~
+     191 |  " mov %3,%0\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~
+     192 |  ".balign 4\n" \
+         |  ~~~~~~~~~~~~~~~
+     193 |  "4: .long 2b\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~
+     194 |  ".previous\n" \
+         |  ~~~~~~~~~~~~~~~
+     195 |  ".section __ex_table,\"a\"\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     196 |  ".long 1b, 3b\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~~
+     197 |  ".previous" \
+         |  ~~~~~~~~~~~~~
+     198 |  : "=r" (retval) \
+         |  ~~~~~~~~~~~~~~~~~
+     199 |  : "r" (val), "o" (__m(addr)), "i" (-EFAULT), "0" (retval) \
+         |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     200 |         : "memory"); })
+         |         ~~~~~~~~~~~~~~~
+   arch/sh/include/asm/uaccess_32.h:136:3: note: in expansion of macro '__put_user_u64'
+     136 |   __put_user_u64(x, ptr, retval);  \
+         |   ^~~~~~~~~~~~~~
+   arch/sh/include/asm/uaccess.h:72:3: note: in expansion of macro '__put_user_size'
+      72 |   __put_user_size(__pu_val, __pu_addr, (size), \
+         |   ^~~~~~~~~~~~~~~
+   arch/sh/include/asm/uaccess.h:20:26: note: in expansion of macro '__put_user_check'
+      20 | #define put_user(x,ptr)  __put_user_check((x), (ptr), sizeof(*(ptr)))
+         |                          ^~~~~~~~~~~~~~~~
+   drivers/gpu/drm/drm_property.c:485:7: note: in expansion of macro 'put_user'
+     485 |       put_user(property->values[i], values_ptr + i)) {
+         |       ^~~~~~~~
+--
+   In file included from arch/sh/include/asm/uaccess.h:77,
+                    from include/linux/uaccess.h:13,
+                    from drm_property.c:24:
+   drm_property.c: In function 'drm_mode_getproperty_ioctl':
+>> arch/sh/include/asm/uaccess_32.h:182:1: error: impossible constraint in 'asm'
+     181 | ({ \
+         | ~~~~
+     182 | __asm__ __volatile__( \
+         | ^~~~~~~~~~~~~~~~~~~~~~~
+     183 |  "1:\n\t" \
+         |  ~~~~~~~~~~
+     184 |  "mov.l %R1,%2\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~~
+     185 |  "mov.l %S1,%T2\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~~~
+     186 |  "2:\n" \
+         |  ~~~~~~~~
+     187 |  ".section .fixup,\"ax\"\n" \
+         |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     188 |  "3:\n\t" \
+         |  ~~~~~~~~~~
+     189 |  "mov.l 4f,%0\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~
+     190 |  "jmp @%0\n\t" \
+         |  ~~~~~~~~~~~~~~~
+     191 |  " mov %3,%0\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~
+     192 |  ".balign 4\n" \
+         |  ~~~~~~~~~~~~~~~
+     193 |  "4: .long 2b\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~
+     194 |  ".previous\n" \
+         |  ~~~~~~~~~~~~~~~
+     195 |  ".section __ex_table,\"a\"\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     196 |  ".long 1b, 3b\n\t" \
+         |  ~~~~~~~~~~~~~~~~~~~~
+     197 |  ".previous" \
+         |  ~~~~~~~~~~~~~
+     198 |  : "=r" (retval) \
+         |  ~~~~~~~~~~~~~~~~~
+     199 |  : "r" (val), "o" (__m(addr)), "i" (-EFAULT), "0" (retval) \
+         |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     200 |         : "memory"); })
+         |         ~~~~~~~~~~~~~~~
+   arch/sh/include/asm/uaccess_32.h:136:3: note: in expansion of macro '__put_user_u64'
+     136 |   __put_user_u64(x, ptr, retval);  \
+         |   ^~~~~~~~~~~~~~
+   arch/sh/include/asm/uaccess.h:72:3: note: in expansion of macro '__put_user_size'
+      72 |   __put_user_size(__pu_val, __pu_addr, (size), \
+         |   ^~~~~~~~~~~~~~~
+   arch/sh/include/asm/uaccess.h:20:26: note: in expansion of macro '__put_user_check'
+      20 | #define put_user(x,ptr)  __put_user_check((x), (ptr), sizeof(*(ptr)))
+         |                          ^~~~~~~~~~~~~~~~
+   drm_property.c:485:7: note: in expansion of macro 'put_user'
+     485 |       put_user(property->values[i], values_ptr + i)) {
+         |       ^~~~~~~~
 
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  232  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  233  int spacc_process_jb(struct spacc_device *spacc, unsigned long *lock_flag)
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  234  {
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  235  	int tail;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  236  	int ret = 0;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  237  	struct spacc_job *job;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  238  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  239  	/* checks for jobs in the buffer */
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  240  	while (spacc->jb_head != spacc->jb_tail) {
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  241  		tail = spacc->jb_tail;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  242  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  243  		if (spacc->job_buffer[tail].active) {
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  244  			ret = spacc_packet_enqueue_ddt_ex
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  245  			      (spacc, 0, spacc->job_buffer[tail].job_idx,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  246  			       spacc->job_buffer[tail].src,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  247  			       spacc->job_buffer[tail].dst,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  248  			       spacc->job_buffer[tail].proc_sz,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  249  			       spacc->job_buffer[tail].aad_offset,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  250  			       spacc->job_buffer[tail].pre_aad_sz,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  251  			       spacc->job_buffer[tail].post_aad_sz,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  252  			       spacc->job_buffer[tail].iv_offset,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  253  			       spacc->job_buffer[tail].prio,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  254  			       spacc->job_buffer[tail].aad_copy, lock_flag);
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  255  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  256  			if (ret == -EBUSY)
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20 @257  				return -EBUSY;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  258  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  259  			spacc->job_buffer[tail].active = 0;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  260  			job = (ret != 0)
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  261  			      ? &spacc->job[spacc->job_buffer[tail].job_idx]
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  262  			      : NULL;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  263  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  264  			/*
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  265  			 * Consume this slot and advance jb_tail before
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  266  			 * dropping the lock for the callback, so the ring is
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  267  			 * left consistent. A concurrent spacc_process_jb()
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  268  			 * entering during job->cb() then sees this slot
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  269  			 * already claimed and starts from the next one.
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  270  			 * Advancing after re-acquiring the lock would skip
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  271  			 * past whatever the other caller processed meanwhile,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  272  			 * stranding a live job.
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  273  			 */
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  274  			tail++;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  275  			if (tail == SPACC_MAX_JOB_BUFFERS)
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  276  				tail = 0;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  277  			spacc->jb_tail = tail;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  278  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  279  			if (job) {
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  280  				job->job_err = ret;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  281  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  282  				if (spacc->autodetect) {
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  283  					/*
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  284  					 * pairs with smp_load_acquire() in
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  285  					 * spacc_check_modes().
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  286  					 */
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  287  					smp_store_release(&job->job_done, 1);
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  288  					wake_up(&job->waitq);
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  289  				} else if (job->cb) {
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  290  					spacc_callback cb = job->cb;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  291  					void *cbdata = job->cbdata;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  292  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  293  					/*
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  294  					 * jb_tail was advanced above and the
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  295  					 * lock is about to be dropped, so this
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  296  					 * job slot may be recycled while the
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  297  					 * callback runs.
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  298  					 */
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  299  					spin_unlock_irqrestore(&spacc->lock,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  300  							       *lock_flag);
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  301  					cb(spacc, cbdata);
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20 @302  					spin_lock_irqsave(&spacc->lock,
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  303  							  *lock_flag);
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  304  				} else {
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  305  					/*
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  306  					 * pairs with smp_load_acquire() in
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  307  					 * the waiters that open
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  308  					 * a job without a callback.
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  309  					 */
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  310  					smp_store_release(&job->job_done, 1);
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  311  					wake_up(&job->waitq);
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  312  				}
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  313  			}
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  314  			continue;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  315  		}
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  316  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  317  		/* inactive slot: just step over it */
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  318  		tail++;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  319  		if (tail == SPACC_MAX_JOB_BUFFERS)
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  320  			tail = 0;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  321  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  322  		spacc->jb_tail = tail;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  323  	}
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  324  
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  325  	return 0;
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  326  }
-cdf4b51dd892a6c Pavitrakumar Managutte 2026-11-20  327  
 
-:::::: The code at line 257 was first introduced by commit
-:::::: cdf4b51dd892a6cf98b64a0f00266a65d481a96f crypto: spacc - Add SPAcc ahash support
+vim +/asm +182 arch/sh/include/asm/uaccess_32.h
 
-:::::: TO: Pavitrakumar Managutte <pavitrakumarm@vayavyalabs.com>
-:::::: CC: Herbert Xu <herbert@gondor.apana.org.au>
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  178  
+0fb19dcb64ec4b include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  179  #if defined(CONFIG_CPU_LITTLE_ENDIAN)
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  180  #define __put_user_u64(val,addr,retval) \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  181  ({ \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10 @182  __asm__ __volatile__( \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  183  	"1:\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  184  	"mov.l	%R1,%2\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  185  	"mov.l	%S1,%T2\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  186  	"2:\n" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  187  	".section	.fixup,\"ax\"\n" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  188  	"3:\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  189  	"mov.l	4f,%0\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  190  	"jmp	@%0\n\t" \
+0fb19dcb64ec4b include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  191  	" mov	%3,%0\n\t" \
+0fb19dcb64ec4b include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  192  	".balign	4\n" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  193  	"4:	.long	2b\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  194  	".previous\n" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  195  	".section	__ex_table,\"a\"\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  196  	".long	1b, 3b\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  197  	".previous" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  198  	: "=r" (retval) \
+8b5dba9ea4a3f5 arch/sh/include/asm/uaccess_32.h Florian Fuchs 2026-07-16  199  	: "r" (val), "o" (__m(addr)), "i" (-EFAULT), "0" (retval) \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  200          : "memory"); })
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  201  #else
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  202  #define __put_user_u64(val,addr,retval) \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  203  ({ \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  204  __asm__ __volatile__( \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  205  	"1:\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  206  	"mov.l	%S1,%2\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  207  	"mov.l	%R1,%T2\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  208  	"2:\n" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  209  	".section	.fixup,\"ax\"\n" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  210  	"3:\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  211  	"mov.l	4f,%0\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  212  	"jmp	@%0\n\t" \
+0fb19dcb64ec4b include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  213  	" mov	%3,%0\n\t" \
+0fb19dcb64ec4b include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  214  	".balign	4\n" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  215  	"4:	.long	2b\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  216  	".previous\n" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  217  	".section	__ex_table,\"a\"\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  218  	".long	1b, 3b\n\t" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  219  	".previous" \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  220  	: "=r" (retval) \
+8b5dba9ea4a3f5 arch/sh/include/asm/uaccess_32.h Florian Fuchs 2026-07-16  221  	: "r" (val), "o" (__m(addr)), "i" (-EFAULT), "0" (retval) \
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  222          : "memory"); })
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  223  #endif
+9b01bd9ee64088 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  224  
+
+:::::: The code at line 182 was first introduced by commit
+:::::: 9b01bd9ee6408846c0553c03fb4b864353a845c9 sh: Split out uaccess.h in to _32 and _64 variants.
+
+:::::: TO: Paul Mundt <lethal@linux-sh.org>
+:::::: CC: Paul Mundt <lethal@linux-sh.org>
 
 -- 
 0-DAY CI Kernel Test Service
