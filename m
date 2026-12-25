@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798190860;
-	b=BZFgmbsaRoln2Fe5I9K3/2i1Pu1vzFpyz8nZlz1uNrzEddfkMupSsmdO7etFsW6CWidb
-	 T2aEZgCSE15QbhYbOcQ0h38pM3cea+cOtq7XzqtJalVHoLYivun/X1X7hCJ2AZT5k1fDZ
-	 FGSQphqfBvMmCkL+MhzLbkltZ0Bjc2bsEMeWUdiVJILdBBGIV3EPVDe6Zka/YrIWD8Ksu
-	 K7is167zs1u8VQbfpXaBJY65V3zsIDh0Fa/dPeOLN1JVfkEyEoPh2vTQ6KEjbz/pUS+Py
-	 h52XTChNeQi5477x41rOOjOmk8C6VC0Hsnz76Z1SvgcaEiBvQFszux7OMdF3/Mg2OKQ==
+	t=1798191462;
+	b=oP/usaf7loz7R34TUQHY3/ZrzpwA+VNuVEJf/N4A1TvSMJCSBoCiRaVHQieC50GCE2rz
+	 2Z0x7jFPC5CVbcgLPUzgGfS+w7Y3owx9foiI2QmTiFPj7B32SsjQVInvOhZTHMy8ym02b
+	 LdrcQkBZSVmbo4sOHpByWxDyEji0cZUNSqXd2bGpNUPgB1BqHT2Va8DHgCKPlJCD9ZviS
+	 1tvWLF0qttEV7S9QdortqxA93RxgWLY4kK0jGt12jMMMCdiNO5nr/P9FIiL4PgBFpdLMf
+	 37MRkiWSc/TA/pasksNlyLsrmOEGRHP4+V8286Fxw9J4k7NOA2B3VAcUhDZLQImdIkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798190860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798191462;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=8kAKg2vuDybfPRixck408mucYuYxcGFMUfO/QSyDvtQ=;
-	b=AJj162J9FYepEb0K97HpCXG6P9SGa2FZ93JC29ckxX6LqMo6xDJ+gPkFk9fYZpNW+9fk
-	 zVgalP+x9VO/Pcf69HcaKHk9m7DH8igKq96zwnFpx3vBbhvoBaXPcH54lhcQ02AvIwI7q
-	 gsQrZr5191nziFu01qi9jJEa2Bwc9UH1mdyeghJt8AHYbtgSpNqe2cIBdLlyRdXf3LLah
-	 Y9KuLvW5PkRqGjW6xNac3KnxGEsUvLl0LWE+nNMWolkUyWAgpXPwwz1LzZ7obtT45B3oZ
-	 vUrLMKX0VP6BKxVdR8wtvuQd8niOXswNHqyPFXKnif3LqQLUytt35Vq80IObQqO0/Zg==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=aZvCXpsnOKy7/anwaRE+8U/KlSV99BtZd5CLXLPfqJc=;
+	b=aGRcpIgeunjVD8cBvTmAOHob1NMk+ZT0nR8nLdqeZlCMAPkLBx+nA6cLaS1jdv17Gdbh
+	 gLvul9I75W/oSo5Uxwj5uFddOb9b2hJXkYRJkw++KwhM1SOA3KId6YGOX5VUQQuts6mqq
+	 Jh3He4gXoBrBae5pDSyx/e8IVcgUBb6StwqtWO5PH9v4vgXyETrZfYDyznwsdrr1vyhns
+	 bN6vzL+2kWMIsTuUd1dkSIG3YYETv7tuEIGNqNLbjBgbwVKVWaihYT3rUCr0nnV2o+y6z
+	 zJyKMQL2bZDt3WA/Ruu9VS/8Ac1wthOD7kpQUpBRSIcjQ/poCgkC3ocNszFwm3pj1Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AEAd1Ldd;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KUjsAn9t;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA666606A31A
-	for <oe-kbuild@lists.linux.dev>; Fri, 25 Dec 2026 09:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA666606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E4A606A31A
+	for <oe-kbuild@lists.linux.dev>; Fri, 25 Dec 2026 09:37:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6E4A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AEAd1Ldd
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KUjsAn9t
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798190859; x=1829726859;
-  h=date:from:to:cc:subject:message-id;
-  bh=8kAKg2vuDybfPRixck408mucYuYxcGFMUfO/QSyDvtQ=;
-  b=AEAd1LddE6BxTkU+AQS2VF7x23Y+0pBx+grCfKboPrM5dhjMQPFhhF7/
-   nEmdRUFrwk4g6lChQiRUX9Zusa6fpcrnVOFRgUSn5wbraF20f+PF4qKpB
-   I/CF1RPbxb/tgbO5npc/i8VgC+Knjbg9j66gh9TWpqBhWmsb07ezGLsdA
-   kHHLL6Ojq1c5kJjsCVFWvWOK0Glcp/n4N4PwjB6nD4uvUNPy2cp31M4vS
-   VHhjPihGnJkwNYhi+56pEsYH/WT2QotBiy599iYx19/5WuAhLrvMRb3JE
-   5gB+jPfUs9zzX9e8pGqGXm7fv23/2tvFC0s4ZBg/KeH3Gd1hZF0Y6YBtj
-   A==;
-X-CSE-ConnectionGUID: mSdy92OQRpqQfZ10sFYhew==
-X-CSE-MsgGUID: 3VBQFx69S8af04FdiFuqoA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7339029"
+  t=1798191462; x=1829727462;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=aZvCXpsnOKy7/anwaRE+8U/KlSV99BtZd5CLXLPfqJc=;
+  b=KUjsAn9tuwE6B4s62zNGpudIi5xAZYeribahJoK07L49vKAJRK6Yeskb
+   oJbRpif31nqq4TSXfTdqQ1IQ7w1aL0Bax3jX+3igl8M/v7TdfyncSiX7n
+   P+7HT4xzQM0stIZXfahtWXbRViYkSw1Wmg+E2dfimL7xGQA6YeVKtJmOE
+   8G1/9jDm4+VsGQ6sxU3+FeccLAtE1S21/WoNaExe1QF9amt5TIwk04vC7
+   LTsEs91Dv9GXc25MmOnvsRWZHDDN6JZ9bxGFxS/mnJmqhfjFt/JdU9IxO
+   9zrqwpe+4a0twYLn0P+L9LaVqCs2jg8HoyRpi4VqMQMcQEZWlHQ5HHbu9
+   w==;
+X-CSE-ConnectionGUID: zDaMEQgdTG+knSjhnGKBJw==
+X-CSE-MsgGUID: sXpnR3d4SAW5IgVDRCHlEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7135811"
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7339029"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 01:27:39 -0800
-X-CSE-ConnectionGUID: If+nXwphSgWEpmqc19CLJA==
-X-CSE-MsgGUID: Vp9nu178R1eNsIM1UvDDYQ==
+   d="scan'208";a="7135811"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 01:37:41 -0800
+X-CSE-ConnectionGUID: YvX8DJ3iQHO+zqqqL09TfQ==
+X-CSE-MsgGUID: JvoUY5QmTuSlm7AqDtQ7pg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="19593016"
+   d="scan'208";a="11280358"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 25 Dec 2026 01:27:39 -0800
+  by orviesa010.jf.intel.com with ESMTP; 25 Dec 2026 01:37:40 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xh1aK-000000002IL-304C;
-	Fri, 25 Dec 2026 09:27:36 +0000
-Date: Fri, 25 Dec 2026 10:26:54 +0100
+	id 1xh1k0-000000002Id-3wYn;
+	Fri, 25 Dec 2026 09:37:36 +0000
+Date: Fri, 25 Dec 2026 10:37:35 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: [miquelraynal:macronix/upstreaming/spi-mem-cycles 33/84]
- ERROR: modpost: drivers/spi/spi-dw.ko: symbol 'spi_mem_op_is_dtr' undefined!
-Message-ID: <20261225101716.CcDJJci6-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: Re: [PATCH 2/2] perf: Fix use-after-free of ctx->task in
+ perf_event_addr_filters_apply()
+Message-ID: <20261225102649.CaTWQeSV-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,37 +78,140 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-:::::: 
-:::::: Manual check reason: "too many reports for this commit"
-:::::: 
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
-CC: llvm@lists.linux.dev
 CC: oe-kbuild-all@lists.linux.dev
-TO: Miquel Raynal <miquel.raynal@bootlin.com>
+In-Reply-To: <20261224142827.762700-3-tristmd@gmail.com>
+References: <20261224142827.762700-3-tristmd@gmail.com>
+TO: Tristan Madani <tristmd@gmail.com>
+TO: Peter Zijlstra <peterz@infradead.org>
+TO: Ingo Molnar <mingo@redhat.com>
+TO: Arnaldo Carvalho de Melo <acme@kernel.org>
+TO: Namhyung Kim <namhyung@kernel.org>
+CC: Mark Rutland <mark.rutland@arm.com>
+CC: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+CC: Jiri Olsa <jolsa@kernel.org>
+CC: Ian Rogers <irogers@google.com>
+CC: Adrian Hunter <adrian.hunter@intel.com>
+CC: James Clark <james.clark@linaro.org>
+CC: Mathieu Poirier <mathieu.poirier@linaro.org>
+CC: linux-perf-users@vger.kernel.org
+CC: linux-kernel@vger.kernel.org
+CC: stable@vger.kernel.org
+CC: Tristan Madani <tristan@talencesecurity.com>
 
-tree:   https://github.com/miquelraynal/linux-0day.git macronix/upstreaming/spi-mem-cycles
-head:   f3ae4ecf33642ae2cfbdf230fab1a66d39f74d44
-commit: e9afd83c342cc120318521fb53f182df9b16e17e [33/84] spi: dw-core: Consume dummy cycles directly
-:::::: branch date: 18 hours ago
-:::::: commit date: 18 hours ago
-config: riscv-randconfig-2000-20261224 (https://download.01.org/0day-ci/archive/20261225/20261225101716.CcDJJci6-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225101716.CcDJJci6-lkp@intel.com/reproduce)
+Hi Tristan,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on perf-tools-next/perf-tools-next]
+[also build test WARNING on tip/perf/core perf-tools/perf-tools linus/master acme/perf/core v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Tristan-Madani/perf-Fix-use-after-free-of-ctx-task-in-perf_install_in_context/20261224-142826
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git perf-tools-next
+patch link:    https://lore.kernel.org/r/20261224142827.762700-3-tristmd%40gmail.com
+patch subject: [PATCH 2/2] perf: Fix use-after-free of ctx->task in perf_event_addr_filters_apply()
+:::::: branch date: 19 hours ago
+:::::: commit date: 19 hours ago
+config: riscv-randconfig-2200-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225102649.CaTWQeSV-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261225101716.CcDJJci6-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261225102649.CaTWQeSV-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+New smatch warnings:
+kernel/events/core.c:12085 perf_event_addr_filters_apply() warn: mixing irq and irqsave
 
-ERROR: modpost: drivers/spi/spi-amlogic-spifc-a1.ko: symbol 'spi_mem_compat_dummy_buswidth' undefined!
-ERROR: modpost: drivers/spi/spi-bcm-qspi.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
->> ERROR: modpost: drivers/spi/spi-dw.ko: symbol 'spi_mem_op_is_dtr' undefined!
->> ERROR: modpost: drivers/spi/spi-dw.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
+Old smatch warnings:
+arch/riscv/include/asm/atomic.h:218 arch_atomic_fetch_add_unless() warn: inconsistent indenting
+
+vim +12085 kernel/events/core.c
+
+375637bc524952f Alexander Shishkin 2016-04-27  12046  
+375637bc524952f Alexander Shishkin 2016-04-27  12047  /*
+375637bc524952f Alexander Shishkin 2016-04-27  12048   * Update event's address range filters based on the
+375637bc524952f Alexander Shishkin 2016-04-27  12049   * task's existing mappings, if any.
+375637bc524952f Alexander Shishkin 2016-04-27  12050   */
+375637bc524952f Alexander Shishkin 2016-04-27  12051  static void perf_event_addr_filters_apply(struct perf_event *event)
+375637bc524952f Alexander Shishkin 2016-04-27  12052  {
+375637bc524952f Alexander Shishkin 2016-04-27  12053  	struct perf_addr_filters_head *ifh = perf_event_addr_filters(event);
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12054  	struct perf_event_context *ctx = event->ctx;
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12055  	struct task_struct *task;
+375637bc524952f Alexander Shishkin 2016-04-27  12056  	struct perf_addr_filter *filter;
+375637bc524952f Alexander Shishkin 2016-04-27  12057  	struct mm_struct *mm = NULL;
+375637bc524952f Alexander Shishkin 2016-04-27  12058  	unsigned int count = 0;
+375637bc524952f Alexander Shishkin 2016-04-27  12059  	unsigned long flags;
+375637bc524952f Alexander Shishkin 2016-04-27  12060  
+375637bc524952f Alexander Shishkin 2016-04-27  12061  	/*
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12062  	 * Reload ctx->task under ctx::lock and take a reference.
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12063  	 * perf_event_context_sched_out() can swap ctx->task without
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12064  	 * ctx::mutex when contexts are clones, and the original task
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12065  	 * can exit and be freed.  get_task_mm() below would then read
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12066  	 * freed memory.
+375637bc524952f Alexander Shishkin 2016-04-27  12067  	 */
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12068  	raw_spin_lock_irq(&ctx->lock);
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12069  	task = ctx->task;
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12070  	if (task == TASK_TOMBSTONE) {
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12071  		raw_spin_unlock_irq(&ctx->lock);
+375637bc524952f Alexander Shishkin 2016-04-27  12072  		return;
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12073  	}
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12074  	get_task_struct(task);
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12075  	raw_spin_unlock_irq(&ctx->lock);
+375637bc524952f Alexander Shishkin 2016-04-27  12076  
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12077  	if (ifh->nr_file_filters) {
+b89a05b21f46150 Baptiste Lepers    2021-09-06  12078  		mm = get_task_mm(task);
+375637bc524952f Alexander Shishkin 2016-04-27  12079  		if (!mm)
+375637bc524952f Alexander Shishkin 2016-04-27  12080  			goto restart;
+375637bc524952f Alexander Shishkin 2016-04-27  12081  
+d8ed45c5dcd455f Michel Lespinasse  2020-06-08  12082  		mmap_read_lock(mm);
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12083  	}
+375637bc524952f Alexander Shishkin 2016-04-27  12084  
+375637bc524952f Alexander Shishkin 2016-04-27 @12085  	raw_spin_lock_irqsave(&ifh->lock, flags);
+375637bc524952f Alexander Shishkin 2016-04-27  12086  	list_for_each_entry(filter, &ifh->list, entry) {
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12087  		if (filter->path.dentry) {
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12088  			/*
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12089  			 * Adjust base offset if the filter is associated to a
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12090  			 * binary that needs to be mapped:
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12091  			 */
+c60f83b813e5b25 Alexander Shishkin 2019-02-15  12092  			event->addr_filter_ranges[count].start = 0;
+c60f83b813e5b25 Alexander Shishkin 2019-02-15  12093  			event->addr_filter_ranges[count].size = 0;
+375637bc524952f Alexander Shishkin 2016-04-27  12094  
+c60f83b813e5b25 Alexander Shishkin 2019-02-15  12095  			perf_addr_filter_apply(filter, mm, &event->addr_filter_ranges[count]);
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12096  		} else {
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12097  			event->addr_filter_ranges[count].start = filter->offset;
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12098  			event->addr_filter_ranges[count].size  = filter->size;
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12099  		}
+375637bc524952f Alexander Shishkin 2016-04-27  12100  
+375637bc524952f Alexander Shishkin 2016-04-27  12101  		count++;
+375637bc524952f Alexander Shishkin 2016-04-27  12102  	}
+375637bc524952f Alexander Shishkin 2016-04-27  12103  
+375637bc524952f Alexander Shishkin 2016-04-27  12104  	event->addr_filters_gen++;
+375637bc524952f Alexander Shishkin 2016-04-27  12105  	raw_spin_unlock_irqrestore(&ifh->lock, flags);
+375637bc524952f Alexander Shishkin 2016-04-27  12106  
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12107  	if (ifh->nr_file_filters) {
+d8ed45c5dcd455f Michel Lespinasse  2020-06-08  12108  		mmap_read_unlock(mm);
+375637bc524952f Alexander Shishkin 2016-04-27  12109  
+375637bc524952f Alexander Shishkin 2016-04-27  12110  		mmput(mm);
+52a44f83fc2d64a Alexander Shishkin 2019-03-29  12111  	}
+375637bc524952f Alexander Shishkin 2016-04-27  12112  
+375637bc524952f Alexander Shishkin 2016-04-27  12113  restart:
+23be0a2f6b7bc33 Tristan Madani     2026-12-24  12114  	put_task_struct(task);
+767ae08678c2c79 Alexander Shishkin 2016-09-06  12115  	perf_event_stop(event, 1);
+375637bc524952f Alexander Shishkin 2016-04-27  12116  }
+375637bc524952f Alexander Shishkin 2016-04-27  12117  
 
 -- 
 0-DAY CI Kernel Test Service
