@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798221177;
-	b=0SUKTrsw9Bpho/hW4/BoKgS1oGxCPwSP9hk8empvvUHXRGVw8qvqgqj8EXMQv+Biurwt
-	 fbG3HRHanjBHIMgRqKxXD4I+GyjKkZAGXiMrfubXMfZ6c8e/dDaF1ek/OSZe35tygXg0H
-	 cCG9yy+sPtwP748/EkwxaaYCzzYsRCFwfwPZVF7tepEp3mDbmkPAE5wkhOG0gOpyLDvxy
-	 oAqdfBOurxhjU/kizypUFLd7sFpB9Zu9gIzFjgGVMbog6ZycPFkm+LgFrIfQvH+BBQ6bF
-	 Al1gio0SGFLMzS5KJmxNC35+6wqAj/iwrx3XmE9e8aPRedk7FjRXvfZzoX9HHphCNzw==
+	t=1798224238;
+	b=GU4i8ceJ1BmHxP9T+kbV0pq8la4TGU66eCxL0tZo/HGYZfXVbM7vY4pV8snVVIQ2D4Ie
+	 ySzr58hNmjhRe5Eraorc7kYl3U1JOMwFNGRyMoQL5u2PaqtBP7SGZb9XnxBPjACuzK7VW
+	 46rJlaLU3OfgaMATmJXe+M6KqFn78HPKdqd12r4Pc9WaXaKl/OchBSYH4fLqhy5Nn8+iL
+	 dS3lsUV/J33lUHhsL8OzhIYPICsNU+Nhw8+79SIy0tj/t/vTEOEvti5LlMmsY7GK0RMsg
+	 K+AUweXJXZ4qwja/BHW2Mp+hy6QVEIgVtY5Z0i7+k6XZjpAm7O143SHOXIJe5WL9Y6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798221177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798224238;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=9uumBIqMAervUkRHeK66XNgSPE3ER+5wBke73k4Agw0=;
-	b=nrCh+W6uI7G2rzW+XAl2y24X+96KXpCgNlwwRFNgGgLfgHEmLGScnPv+yvHrvECXDlAM
-	 35D83kQPnhMzg//HyiQFSxp0g199lUCy6X/cazeYuhwJmKi9zob1WGXhC+h/VZfTIII5o
-	 umZk0Sq0uvdt7wSmQTjY8MRaucJBZ6kZyGjmv6+2JjODUytnUKa6s1oAx83qtL1QrqYEV
-	 7P8ZdEXUWPVkvMnCbfI5XjcydDaOfZH3qkDdXcrsF8WWKTrVm607wBSPhXNajbuIkyYoj
-	 dX2eQdxW+rLu2h82snmRpK3sSPO5zY54nDbfbkWI3bzpe4gb4+jLZ0i1tomks/8mUCw==
+	bh=3k4VBUpnH4CoZK9h2I+Yvp/YceVKSwSp0nIzAUHE0l4=;
+	b=r4xrwdST2xMdW7msLPM5/3Yf7PvsCmcHG3MGgWbx/uveWGxqUkD/FADrO2908buqSTfZ
+	 Dcc6vYTFHqXDP+CsSle7qQ7M7YjO95B7lQ604C1NFwsSrDkY4nPdMpHkaaN776eq6RtJ0
+	 d95nNZSG18M0Nd2O5eZdWBQWukT5APXvY9EjDar6D3i6kg/dxwEWnx1z4f2EBXFkh24Bg
+	 TOYfecT9JYXIbEsCwHW+0YY1i1PDSklHlJV2Lik6j24rGDNEHOytoduwlu0b707e9xb5U
+	 D1Qiqbxdnjb/9htLhd03tGRssQuaed78VKYejWJPYoxssBpp5ILwP7IGOi1QNjO2AGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="mh+k/kPg";
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kf4mx09+;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041FC606A31A
-	for <oe-kbuild@lists.linux.dev>; Fri, 25 Dec 2026 17:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 041FC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55349606A339
+	for <oe-kbuild@lists.linux.dev>; Fri, 25 Dec 2026 18:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55349606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mh+k/kPg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kf4mx09+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798221176; x=1829757176;
+  t=1798224237; x=1829760237;
   h=date:from:to:cc:subject:message-id;
-  bh=9uumBIqMAervUkRHeK66XNgSPE3ER+5wBke73k4Agw0=;
-  b=mh+k/kPgCgzwkLQMFRuVDZaWemRvs6eWaag9XLLihSKB/l8CRqKFB4oj
-   zHnNPzBzS8ht79oYTXrIyc8HevnHCDI+zMXDt0mfZSonyYIyHxL5WJXEC
-   a6kkkMT9G9e7suGNwmjXCPbKMzhmJxAft7DrKpVIaYYrPk85iZesoT5xq
-   VP2XrZT2JjL2NmdGiHDB1NoWno85F853/+19DkM9lUmrONnlYfz14pk68
-   Nt7piV9Fq9jQ9c+qGQeL88m0YDEV5FU6hiB5QvCJeI+CTxFUcjqAjQKya
-   Q/KulH+Kg4MxaHPazA1h15N1nYvUaX2E13GeZNQx1Z0N8auSj8saIM6xM
-   Q==;
-X-CSE-ConnectionGUID: 2iz2yt78Sjewpuvex+thBQ==
-X-CSE-MsgGUID: uTv4EatKSpWriP/Ca/FYHw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7352438"
+  bh=3k4VBUpnH4CoZK9h2I+Yvp/YceVKSwSp0nIzAUHE0l4=;
+  b=kf4mx09+cWTw689SWZMyxZ7RREbfCZsDpQxYbTO24RAL3uEzltmdAOui
+   389hveQzsZdpSQY4zzNvSjpHh8Zr5w8aEhZzujeV0WtaqvR9qYsZt+7mB
+   a7NzVJO6N0kB92CQu47Y61DZMjxjznU4Z6LrU8C7JrVjJx1zwnPyblsx1
+   p39MEWRmIzo0+o/2TL3kTVvPSbk+YVwFVRaZKzmgFiMD+jSFWmSxZSSDI
+   EBkAFo5eEf+NnihJdSaInvE2cYQ7BkWVVosLmuCxcqgPyEbOUqqKdTmjx
+   PyVBznpqHaAcnvsVue8j8emZfchdyhQVcKgA/sGBcrRTiOjBV+YjO/t63
+   w==;
+X-CSE-ConnectionGUID: ASC8c3f5QneNfe2UVO40/A==
+X-CSE-MsgGUID: 6u44leIDRV+Wx9pmORQZVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7259263"
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7352438"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 09:52:55 -0800
-X-CSE-ConnectionGUID: RARrWwceTe+ikJ3EDU4M2Q==
-X-CSE-MsgGUID: 3RiPAEsURjiuFmLXKaqQxg==
+   d="scan'208";a="7259263"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 10:43:57 -0800
+X-CSE-ConnectionGUID: YirIrO+rRzatBmmNQJ/k+w==
+X-CSE-MsgGUID: oDdviEzvS16wSQVWVo73+A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="21409502"
+   d="scan'208";a="19840270"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 25 Dec 2026 09:52:53 -0800
+  by orviesa002.jf.intel.com with ESMTP; 25 Dec 2026 10:43:55 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xh9TH-000000002XL-2PPC;
-	Fri, 25 Dec 2026 17:52:51 +0000
-Date: Fri, 25 Dec 2026 18:51:56 +0100
+	id 1xhAGe-000000002YV-2ZuQ;
+	Fri, 25 Dec 2026 18:43:52 +0000
+Date: Fri, 25 Dec 2026 19:43:44 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [linkinjeon-ntfs:ntfs-next 10/11] fs/ntfs/index.c:1065
- ntfs_index_lookup() warn: variable dereferenced before check 'icx->actx' (see
- line 939)
-Message-ID: <20261225184937.Y5xPK9Ai-lkp@intel.com>
+Subject: [paragon-software-group-ntfs3:master 37/43]
+ fs/ntfs3/attrib.c:1212 attr_data_get_block_locked() error: we previously
+ assumed 'new' could be null (see line 982)
+Message-ID: <20261225193655.6jf32c37-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -86,232 +86,474 @@ reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-CC: Namjae Jeon <linkinjeon@kernel.org>
-CC: Baolin Liu <liubaolin@kylinos.cn>
+CC: ntfs3@lists.linux.dev
+TO: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git ntfs-next
-head:   2e776dbff0f60554ee49924e7b1937578d0b31a9
-commit: d1245691d9dbf6e3c596f67a4c47f1800d0af0af [10/11] ntfs: validate collation rule of view indexes
-:::::: branch date: 13 hours ago
-:::::: commit date: 16 hours ago
-config: sparc64-randconfig-2200-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225184937.Y5xPK9Ai-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+tree:   https://github.com/Paragon-Software-Group/linux-ntfs3.git master
+head:   3399c2334823973959d41809a8a1b1d467f75ff9
+commit: bc059fdd8e3bc5fc5439cbc30ee95c5969ef1631 [37/43] fs/ntfs3: support fiemap for compressed files
+:::::: branch date: 32 hours ago
+:::::: commit date: 32 hours ago
+config: m68k-randconfig-2200-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225193655.6jf32c37-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 8.5.0
 smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261225184937.Y5xPK9Ai-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261225193655.6jf32c37-lkp@intel.com/
 
 smatch warnings:
-fs/ntfs/index.c:1065 ntfs_index_lookup() warn: variable dereferenced before check 'icx->actx' (see line 939)
+fs/ntfs3/attrib.c:1212 attr_data_get_block_locked() error: we previously assumed 'new' could be null (see line 982)
 
-vim +1065 fs/ntfs/index.c
+vim +/new +1212 fs/ntfs3/attrib.c
 
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   884  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   885  /*
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   886   * ntfs_index_lookup - find a key in an index and return its index entry
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   887   * @key:	key for which to search in the index
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   888   * @key_len:	length of @key in bytes
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   889   * @icx:	context describing the index and the returned entry
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   890   *
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   891   * Before calling ntfs_index_lookup(), @icx must have been obtained from a
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   892   * call to ntfs_index_ctx_get().
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   893   *
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   894   * Look for the @key in the index specified by the index lookup context @icx.
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   895   * ntfs_index_lookup() walks the contents of the index looking for the @key.
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   896   *
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   897   * If the @key is found in the index, 0 is returned and @icx is setup to
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   898   * describe the index entry containing the matching @key.  @icx->entry is the
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   899   * index entry and @icx->data and @icx->data_len are the index entry data and
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   900   * its length in bytes, respectively.
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   901   *
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   902   * If the @key is not found in the index, -ENOENT is returned and
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   903   * @icx is setup to describe the index entry whose key collates immediately
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   904   * after the search @key, i.e. this is the position in the index at which
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   905   * an index entry with a key of @key would need to be inserted.
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   906   *
-9365c4a1357e2a Namjae Jeon  2026-10-13   907   * If the index cannot be searched, a negative error code other than -ENOENT
-9365c4a1357e2a Namjae Jeon  2026-10-13   908   * is returned and @icx does not describe a valid index entry.
-9365c4a1357e2a Namjae Jeon  2026-10-13   909   *
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   910   * When finished with the entry and its data, call ntfs_index_ctx_put() to free
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   911   * the context and other associated resources.
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   912   *
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   913   * If the index entry was modified, call ntfs_index_entry_mark_dirty() before
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   914   * the call to ntfs_index_ctx_put() to ensure that the changes are written
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   915   * to disk.
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   916   */
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   917  int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_context *icx)
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   918  {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   919  	s64 old_vcn, vcn;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   920  	struct ntfs_inode *ni = icx->idx_ni;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   921  	struct super_block *sb = ni->vol->sb;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   922  	struct index_root *ir;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   923  	struct index_entry *ie;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   924  	struct index_block *ib = NULL;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   925  	struct attr_record *a;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   926  	int err = 0;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   927  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   928  	ntfs_debug("Entering\n");
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   929  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   930  	if (!key) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   931  		ntfs_error(sb, "key: %p  key_len: %d", key, key_len);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   932  		return -EINVAL;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   933  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   934  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   935  	ir = ntfs_ir_lookup(ni, icx->name, icx->name_len, &icx->actx);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   936  	if (!ir)
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   937  		return -EIO;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   938  
-d1245691d9dbf6 Ruofan Zhu   2026-12-24  @939  	a = icx->actx->attr;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   940  	if (ntfs_index_root_inconsistent(ni->vol, a, ir, ni->mft_no)) {
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   941  		err = -EIO;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   942  		ntfs_error(sb, "Index root in inode %llu is corrupt.",
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   943  			   (unsigned long long)ni->mft_no);
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   944  		goto err_out;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   945  	}
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   946  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   947  	icx->block_size = le32_to_cpu(ir->index_block_size);
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   948  	if (!is_power_of_2(icx->block_size) ||
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   949  	    icx->block_size > PAGE_SIZE) {
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   950  		err = -EOPNOTSUPP;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   951  		ntfs_error(sb, "Invalid index block size (%u) in inode %llu.",
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   952  			   icx->block_size,
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   953  			   (unsigned long long)ni->mft_no);
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   954  		goto err_out;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   955  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   956  	if (icx->block_size < NTFS_BLOCK_SIZE) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   957  		err = -EINVAL;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   958  		ntfs_error(sb,
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   959  			"Index block size (%d) is smaller than the sector size (%d)",
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   960  			icx->block_size, NTFS_BLOCK_SIZE);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   961  		goto err_out;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   962  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   963  
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   964  	if (icx->name_len == 4 &&
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   965  	    !memcmp(icx->name, I30, 4 * sizeof(__le16)) &&
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   966  	    (ir->type != AT_FILE_NAME ||
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   967  	     ir->collation_rule != COLLATION_FILE_NAME)) {
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   968  		err = -EIO;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   969  		ntfs_error(sb, "Invalid $I30 index root in inode %llu.",
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   970  			   (unsigned long long)ni->mft_no);
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   971  		goto err_out;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   972  	}
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   973  	if (icx->name_len == 2 &&
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   974  	    (!memcmp(icx->name, reparse_index_name, 2 * sizeof(__le16)) ||
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   975  	     !memcmp(icx->name, objid_index_name, 2 * sizeof(__le16))) &&
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   976  	    (ir->type || ir->collation_rule != COLLATION_NTOFS_ULONGS)) {
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   977  		err = -EIO;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   978  		ntfs_error(sb, "Invalid view index root in inode %llu.",
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   979  			   (unsigned long long)ni->mft_no);
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   980  		goto err_out;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   981  	}
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   982  
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   983  	if (ntfs_index_entries_inconsistent(ni->vol, &ir->index,
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   984  					    icx->block_size,
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   985  					    ir->collation_rule,
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   986  					    ni->mft_no)) {
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   987  		err = -EIO;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   988  		ntfs_error(sb, "Index entries in inode %llu are corrupt.",
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   989  			   (unsigned long long)ni->mft_no);
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   990  		goto err_out;
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   991  	}
-d1245691d9dbf6 Ruofan Zhu   2026-12-24   992  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   993  	if (ni->vol->cluster_size <= icx->block_size)
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   994  		icx->vcn_size_bits = ni->vol->cluster_size_bits;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   995  	else
-15b7bc4067bf07 Hyunchul Lee 2026-09-18   996  		icx->vcn_size_bits = NTFS_BLOCK_SIZE_BITS;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   997  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   998  	icx->cr = ir->collation_rule;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13   999  	if (!ntfs_is_collation_rule_supported(icx->cr)) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1000  		err = -EOPNOTSUPP;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1001  		ntfs_error(sb, "Unknown collation rule 0x%x",
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1002  				(unsigned int)le32_to_cpu(icx->cr));
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1003  		goto err_out;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1004  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1005  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1006  	old_vcn = VCN_INDEX_ROOT_PARENT;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1007  	err = ntfs_ie_lookup(key, key_len, icx, &ir->index, &vcn, &ie);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1008  	if (err == -ERANGE || err == -EINVAL)
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1009  		goto err_out;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1010  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1011  	icx->ir = ir;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1012  	if (err != -EAGAIN) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1013  		icx->is_in_root = true;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1014  		icx->parent_vcn[icx->pindex] = old_vcn;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1015  		goto done;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1016  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1017  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1018  	/* Child node present, descend into it. */
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1019  	icx->ia_ni = ntfs_ia_open(icx, ni);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1020  	if (!icx->ia_ni) {
-9365c4a1357e2a Namjae Jeon  2026-10-13  1021  		err = -EIO;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1022  		goto err_out;
-1e9ea7e04472d4 Namjae Jeon  2025-12-30  1023  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1024  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1025  	ib = kvzalloc(icx->block_size, GFP_NOFS);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1026  	if (!ib) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1027  		err = -ENOMEM;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1028  		goto err_out;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1029  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1030  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1031  descend_into_child_node:
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1032  	icx->parent_vcn[icx->pindex] = old_vcn;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1033  	if (ntfs_icx_parent_inc(icx)) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1034  		err = -EIO;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1035  		goto err_out;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1036  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1037  	old_vcn = vcn;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1038  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1039  	ntfs_debug("Descend into node with s64 %lld.\n", vcn);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1040  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1041  	if (ntfs_ib_read(icx, vcn, ib)) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1042  		err = -EIO;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1043  		goto err_out;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1044  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1045  	err = ntfs_ie_lookup(key, key_len, icx, &ib->index, &vcn, &ie);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1046  	if (err != -EAGAIN) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1047  		if (err == -EINVAL || err == -ERANGE)
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1048  			goto err_out;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1049  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1050  		icx->is_in_root = false;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1051  		icx->ib = ib;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1052  		icx->parent_vcn[icx->pindex] = vcn;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1053  		goto done;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1054  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1055  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1056  	if ((ib->index.flags & NODE_MASK) == LEAF_NODE) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1057  		ntfs_error(icx->idx_ni->vol->sb,
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1058  			"Index entry with child node found in a leaf node in inode 0x%llx.\n",
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1059  			(unsigned long long)ni->mft_no);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1060  		goto err_out;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1061  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1062  
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1063  	goto descend_into_child_node;
-1e9ea7e04472d4 Namjae Jeon  2025-12-30  1064  err_out:
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13 @1065  	if (icx->actx) {
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1066  		ntfs_attr_put_search_ctx(icx->actx);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1067  		icx->actx = NULL;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1068  	}
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1069  	kvfree(ib);
-1e9ea7e04472d4 Namjae Jeon  2025-12-30  1070  	if (!err)
-1e9ea7e04472d4 Namjae Jeon  2025-12-30  1071  		err = -EIO;
-1e9ea7e04472d4 Namjae Jeon  2025-12-30  1072  	return err;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1073  done:
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1074  	icx->entry = ie;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1075  	icx->data = (u8 *)ie + offsetof(struct index_entry, key);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1076  	icx->data_len = le16_to_cpu(ie->key_length);
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1077  	ntfs_debug("Done.\n");
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1078  	return err;
-0a8ac0c1fa0b99 Namjae Jeon  2026-02-13  1079  
+10d7c95af043b45 Konstantin Komarov 2026-02-16   954  
+10d7c95af043b45 Konstantin Komarov 2026-02-16   955  /*
+10d7c95af043b45 Konstantin Komarov 2026-02-16   956   * attr_data_get_block_locked - Helper for attr_data_get_block.
+10d7c95af043b45 Konstantin Komarov 2026-02-16   957   */
+10d7c95af043b45 Konstantin Komarov 2026-02-16   958  int attr_data_get_block_locked(struct ntfs_inode *ni, CLST vcn, CLST clen,
+10d7c95af043b45 Konstantin Komarov 2026-02-16   959  			       CLST *lcn, CLST *len, bool *new, bool zero,
+10d7c95af043b45 Konstantin Komarov 2026-02-16   960  			       void **res, bool no_da)
+10d7c95af043b45 Konstantin Komarov 2026-02-16   961  {
+10d7c95af043b45 Konstantin Komarov 2026-02-16   962  	int err = 0;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   963  	struct ntfs_sb_info *sbi = ni->mi.sbi;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   964  	struct runs_tree *run = &ni->file.run;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   965  	struct runs_tree *run_da = &ni->file.run_da;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   966  	bool da = sbi->options->delalloc && !no_da;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   967  	u8 cluster_bits;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   968  	struct ATTRIB *attr, *attr_b;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   969  	struct ATTR_LIST_ENTRY *le, *le_b;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   970  	struct mft_inode *mi, *mi_b;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   971  	CLST hint, svcn, to_alloc, evcn1, next_svcn, asize, end, vcn0;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   972  	CLST alloc, evcn;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   973  	unsigned fr;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   974  	u64 total_size, total_size0;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   975  	int step;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   976  
+10d7c95af043b45 Konstantin Komarov 2026-02-16   977  again:
+ea25564bf05743d Konstantin Komarov 2026-10-08   978  	if (!run_lookup_entry_da(run, da ? run_da : NULL, vcn, lcn, len))
+a8b0c9fc3a2dba0 Konstantin Komarov 2023-11-24   979  		*len = 0;
+a8b0c9fc3a2dba0 Konstantin Komarov 2023-11-24   980  
+a8b0c9fc3a2dba0 Konstantin Komarov 2023-11-24   981  	if (*len) {
+bc059fdd8e3bc5f Konstantin Komarov 2026-11-19   982  		if (*lcn != SPARSE_LCN || !new) {
+bc059fdd8e3bc5f Konstantin Komarov 2026-11-19   983  			if (!is_compressed(ni) ||
+bc059fdd8e3bc5f Konstantin Komarov 2026-11-19   984  			    (run_lookup_entry_cmpr(&ni->file.run, vcn, lcn,
+bc059fdd8e3bc5f Konstantin Komarov 2026-11-19   985  						   len) &&
+bc059fdd8e3bc5f Konstantin Komarov 2026-11-19   986  			     *len && (*lcn != SPARSE_LCN || !new))) {
+a8b0c9fc3a2dba0 Konstantin Komarov 2023-11-24   987  				goto out; /* normal way without allocation. */
+bc059fdd8e3bc5f Konstantin Komarov 2026-11-19   988  			}
+bc059fdd8e3bc5f Konstantin Komarov 2026-11-19   989  		}
+a8b0c9fc3a2dba0 Konstantin Komarov 2023-11-24   990  		if (clen > *len)
+a8b0c9fc3a2dba0 Konstantin Komarov 2023-11-24   991  			clen = *len;
+a8b0c9fc3a2dba0 Konstantin Komarov 2023-11-24   992  	}
+a8b0c9fc3a2dba0 Konstantin Komarov 2023-11-24   993  
+10d7c95af043b45 Konstantin Komarov 2026-02-16   994  	cluster_bits = sbi->cluster_bits;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   995  	step = 0;
+10d7c95af043b45 Konstantin Komarov 2026-02-16   996  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13   997  	le_b = NULL;
+be310476e8868eb Konstantin Komarov 2026-07-30   998  	attr_b = ni_find_attr(ni, NULL, &le_b, ATTR_DATA, ni->file.ads.name,
+be310476e8868eb Konstantin Komarov 2026-07-30   999  			      ni->file.ads.len, NULL, &mi_b);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1000  	if (!attr_b) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1001  		err = -ENOENT;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1002  		goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1003  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1004  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1005  	if (!attr_b->non_res) {
+099ef9ab9203dff Konstantin Komarov 2025-12-26  1006  		u32 data_size = le32_to_cpu(attr_b->res.data_size);
+456189f9c714dee Michael Bommarito  2026-07-11  1007  
+456189f9c714dee Michael Bommarito  2026-07-11  1008  		/*
+456189f9c714dee Michael Bommarito  2026-07-11  1009  		 * A resident attribute is copied into a single page below
+456189f9c714dee Michael Bommarito  2026-07-11  1010  		 * (alloc_page() + memcpy()) and mapped as a one-page
+456189f9c714dee Michael Bommarito  2026-07-11  1011  		 * IOMAP_INLINE extent by ntfs_iomap_begin().  mi_enum_attr()
+456189f9c714dee Michael Bommarito  2026-07-11  1012  		 * only bounds the resident value length against the MFT record
+456189f9c714dee Michael Bommarito  2026-07-11  1013  		 * size, so a corrupted volume whose records are larger than a
+456189f9c714dee Michael Bommarito  2026-07-11  1014  		 * page can report data_size > PAGE_SIZE; copying that many bytes
+456189f9c714dee Michael Bommarito  2026-07-11  1015  		 * would overflow the single destination page.  Reject it.
+456189f9c714dee Michael Bommarito  2026-07-11  1016  		 */
+456189f9c714dee Michael Bommarito  2026-07-11  1017  		if (data_size > PAGE_SIZE) {
+456189f9c714dee Michael Bommarito  2026-07-11  1018  			err = -EINVAL;
+456189f9c714dee Michael Bommarito  2026-07-11  1019  			goto out;
+456189f9c714dee Michael Bommarito  2026-07-11  1020  		}
+456189f9c714dee Michael Bommarito  2026-07-11  1021  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1022  		*lcn = RESIDENT_LCN;
+099ef9ab9203dff Konstantin Komarov 2025-12-26  1023  		*len = data_size;
+be310476e8868eb Konstantin Komarov 2026-07-30  1024  		if (res) {
+be310476e8868eb Konstantin Komarov 2026-07-30  1025  			*res = NULL;
+be310476e8868eb Konstantin Komarov 2026-07-30  1026  			if (data_size) {
+be310476e8868eb Konstantin Komarov 2026-07-30  1027  				struct page *page = alloc_page(GFP_KERNEL);
+70d3855594cf6e8 Mihai Brodschi     2026-05-11  1028  				if (!page) {
+099ef9ab9203dff Konstantin Komarov 2025-12-26  1029  					err = -ENOMEM;
+be310476e8868eb Konstantin Komarov 2026-07-30  1030  					goto out;
+be310476e8868eb Konstantin Komarov 2026-07-30  1031  				}
+be310476e8868eb Konstantin Komarov 2026-07-30  1032  
+70d3855594cf6e8 Mihai Brodschi     2026-05-11  1033  				*res = page_address(page);
+70d3855594cf6e8 Mihai Brodschi     2026-05-11  1034  				memcpy(*res, resident_data(attr_b), data_size);
+70d3855594cf6e8 Mihai Brodschi     2026-05-11  1035  			}
+099ef9ab9203dff Konstantin Komarov 2025-12-26  1036  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1037  		goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1038  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1039  
+c1e0ab3789215a3 Konstantin Komarov 2022-05-13  1040  	asize = le64_to_cpu(attr_b->nres.alloc_size) >> cluster_bits;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1041  	if (vcn >= asize) {
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1042  		if (new) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1043  			err = -EINVAL;
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1044  		} else {
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1045  			*len = 1;
+c61326967728392 Konstantin Komarov 2025-12-26  1046  			*lcn = EOF_LCN;
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1047  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1048  		goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1049  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1050  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1051  	svcn = le64_to_cpu(attr_b->nres.svcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1052  	evcn1 = le64_to_cpu(attr_b->nres.evcn) + 1;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1053  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1054  	attr = attr_b;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1055  	le = le_b;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1056  	mi = mi_b;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1057  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1058  	if (le_b && (vcn < svcn || evcn1 <= vcn)) {
+be310476e8868eb Konstantin Komarov 2026-07-30  1059  		attr = ni_find_attr(ni, attr_b, &le, ATTR_DATA,
+be310476e8868eb Konstantin Komarov 2026-07-30  1060  				    ni->file.ads.name, ni->file.ads.len, &vcn,
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1061  				    &mi);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1062  		if (!attr) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1063  			err = -EINVAL;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1064  			goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1065  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1066  		svcn = le64_to_cpu(attr->nres.svcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1067  		evcn1 = le64_to_cpu(attr->nres.evcn) + 1;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1068  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1069  
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1070  	/* Load in cache actual information. */
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1071  	err = attr_load_runs(attr, ni, run, NULL);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1072  	if (err)
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1073  		goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1074  
+69943484b95267c Konstantin Komarov 2024-06-03  1075  	/* Check for compressed frame. */
+9a2d6a40b8a1a6f Konstantin Komarov 2024-07-18  1076  	err = attr_is_frame_compressed(ni, attr_b, vcn >> NTFS_LZNT_CUNIT,
+e2705dd3d16d100 Konstantin Komarov 2024-10-08  1077  				       &hint, run);
+69943484b95267c Konstantin Komarov 2024-06-03  1078  	if (err)
+69943484b95267c Konstantin Komarov 2024-06-03  1079  		goto out;
+69943484b95267c Konstantin Komarov 2024-06-03  1080  
+69943484b95267c Konstantin Komarov 2024-06-03  1081  	if (hint) {
+69943484b95267c Konstantin Komarov 2024-06-03  1082  		/* if frame is compressed - don't touch it. */
+69943484b95267c Konstantin Komarov 2024-06-03  1083  		*lcn = COMPRESSED_LCN;
+9a2d6a40b8a1a6f Konstantin Komarov 2024-07-18  1084  		/* length to the end of frame. */
+9a2d6a40b8a1a6f Konstantin Komarov 2024-07-18  1085  		*len = NTFS_LZNT_CLUSTERS - (vcn & (NTFS_LZNT_CLUSTERS - 1));
+9a2d6a40b8a1a6f Konstantin Komarov 2024-07-18  1086  		err = 0;
+69943484b95267c Konstantin Komarov 2024-06-03  1087  		goto out;
+69943484b95267c Konstantin Komarov 2024-06-03  1088  	}
+69943484b95267c Konstantin Komarov 2024-06-03  1089  
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1090  	if (!*len) {
+5569b3c5259b26e Konstantin Komarov 2026-05-22  1091  		if (run_lookup_entry_da(run, da ? run_da : NULL, vcn, lcn,
+5569b3c5259b26e Konstantin Komarov 2026-05-22  1092  					len)) {
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1093  			if (*lcn != SPARSE_LCN || !new)
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1094  				goto ok; /* Slow normal way without allocation. */
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1095  
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1096  			if (clen > *len)
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1097  				clen = *len;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1098  		} else if (!new) {
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1099  			/* Here we may return -ENOENT.
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1100  			 * In any case caller gets zero length. */
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1101  			goto ok;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1102  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1103  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1104  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1105  	if (!is_attr_ext(attr_b)) {
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1106  		/* The code below only for sparsed or compressed attributes. */
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1107  		err = -EINVAL;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1108  		goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1109  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1110  
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1111  	vcn0 = vcn;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1112  	to_alloc = clen;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1113  	fr = (sbi->record_size - le32_to_cpu(mi->mrec->used) + 8) / 3 + 1;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1114  	/* Allocate frame aligned clusters.
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1115  	 * ntfs.sys usually uses 16 clusters per frame for sparsed or compressed.
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1116  	 * ntfs3 uses 1 cluster per frame for new created sparsed files. */
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1117  	if (attr_b->nres.c_unit) {
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1118  		CLST clst_per_frame = 1u << attr_b->nres.c_unit;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1119  		CLST cmask = ~(clst_per_frame - 1);
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1120  
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1121  		/* Get frame aligned vcn and to_alloc. */
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1122  		vcn = vcn0 & cmask;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1123  		to_alloc = ((vcn0 + clen + clst_per_frame - 1) & cmask) - vcn;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1124  		if (fr < clst_per_frame)
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1125  			fr = clst_per_frame;
+4ef75fe998262d1 Konstantin Komarov 2026-10-07  1126  		if (vcn != vcn0 || clen < to_alloc)
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1127  			zero = true;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1128  
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1129  		/* Check if 'vcn' and 'vcn0' in different attribute segments. */
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1130  		if (vcn < svcn || evcn1 <= vcn) {
+9a2d6a40b8a1a6f Konstantin Komarov 2024-07-18  1131  			struct ATTRIB *attr2;
+9a2d6a40b8a1a6f Konstantin Komarov 2024-07-18  1132  			/* Load runs for truncated vcn. */
+be310476e8868eb Konstantin Komarov 2026-07-30  1133  			attr2 = ni_find_attr(ni, attr_b, &le_b, ATTR_DATA,
+be310476e8868eb Konstantin Komarov 2026-07-30  1134  					     ni->file.ads.name,
+be310476e8868eb Konstantin Komarov 2026-07-30  1135  					     ni->file.ads.len, &vcn, &mi);
+9a2d6a40b8a1a6f Konstantin Komarov 2024-07-18  1136  			if (!attr2) {
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1137  				err = -EINVAL;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1138  				goto out;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1139  			}
+9a2d6a40b8a1a6f Konstantin Komarov 2024-07-18  1140  			evcn1 = le64_to_cpu(attr2->nres.evcn) + 1;
+9a2d6a40b8a1a6f Konstantin Komarov 2024-07-18  1141  			err = attr_load_runs(attr2, ni, run, NULL);
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1142  			if (err)
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1143  				goto out;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1144  		}
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1145  
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1146  		if (vcn0 < svcn || evcn1 <= vcn0) {
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1147  			struct ATTRIB *attr2;
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1148  
+be310476e8868eb Konstantin Komarov 2026-07-30  1149  			attr2 = ni_find_attr(ni, attr_b, &le_b, ATTR_DATA,
+be310476e8868eb Konstantin Komarov 2026-07-30  1150  					     ni->file.ads.name,
+be310476e8868eb Konstantin Komarov 2026-07-30  1151  					     ni->file.ads.len, &vcn0, &mi);
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1152  			if (!attr2) {
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1153  				err = -EINVAL;
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1154  				goto out;
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1155  			}
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1156  			err = attr_load_runs(attr2, ni, run, NULL);
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1157  			if (err)
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1158  				goto out;
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1159  		}
+d7ea8495fd307b5 Deepanshu Kartikey 2026-03-19  1160  
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1161  		da = false; /* no delalloc for compressed file. */
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1162  	}
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1163  
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1164  	if (vcn + to_alloc > asize)
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1165  		to_alloc = asize - vcn;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1166  
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1167  	if (da) {
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1168  		CLST rlen1, rlen2;
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1169  		if (!ntfs_check_free_space(sbi, to_alloc, 0, true)) {
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1170  			err = ni_allocate_da_blocks_locked(ni);
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1171  			if (err)
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1172  				goto out;
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1173  			/* Layout of records may be changed. Start again without 'da'. */
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1174  			da = false;
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1175  			goto again;
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1176  		}
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1177  
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1178  		/* run_add_entry consolidates existed ranges. */
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1179  		rlen1 = run_len(run_da);
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1180  		if (!run_add_entry(run_da, vcn, SPARSE_LCN, to_alloc, false)) {
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1181  			err = -ENOMEM;
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1182  			goto out;
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1183  		}
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1184  		rlen2 = run_len(run_da);
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1185  
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1186  		/* new added delay clusters = rlen2 - rlen1. */
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1187  		ntfs_add_da(sbi, rlen2 - rlen1);
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1188  		*len = to_alloc;
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1189  		*lcn = DELALLOC_LCN;
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1190  		goto ok;
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1191  	}
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1192  
+e8b8e97f91b80f0 Kari Argillander   2021-08-03  1193  	/* Get the last LCN to allocate from. */
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1194  	hint = 0;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1195  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1196  	if (vcn > evcn1) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1197  		if (!run_add_entry(run, evcn1, SPARSE_LCN, vcn - evcn1,
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1198  				   false)) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1199  			err = -ENOMEM;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1200  			goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1201  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1202  	} else if (vcn && !run_lookup_entry(run, vcn - 1, &hint, NULL, NULL)) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1203  		hint = -1;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1204  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1205  
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1206  	/* Allocate and zeroout new clusters. */
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1207  	err = attr_allocate_clusters(sbi, run, run_da, vcn, hint + 1, to_alloc,
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1208  				     zero ? ALLOCATE_ZERO : ALLOCATE_ONE_FR,
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1209  				     len, fr, lcn, len);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1210  	if (err)
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1211  		goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13 @1212  	*new = true;
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1213  	step = 1;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1214  
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1215  	end = vcn + *len;
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1216  	/* Save 'total_size0' to restore if error. */
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1217  	total_size0 = le64_to_cpu(attr_b->nres.total_size);
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1218  	total_size = total_size0 + ((u64)*len << cluster_bits);
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1219  
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1220  	if (vcn != vcn0) {
+ec67e8d61eb40a4 Slawomir Stepien   2026-07-15  1221  		if (vcn0 >= end) {
+ec67e8d61eb40a4 Slawomir Stepien   2026-07-15  1222  			err = -ENOSPC;
+ec67e8d61eb40a4 Slawomir Stepien   2026-07-15  1223  			goto undo1;
+ec67e8d61eb40a4 Slawomir Stepien   2026-07-15  1224  		}
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1225  		if (!run_lookup_entry(run, vcn0, lcn, len, NULL)) {
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1226  			err = -EINVAL;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1227  			goto out;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1228  		}
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1229  		if (*lcn == SPARSE_LCN) {
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1230  			/* Internal error. Should not happened. */
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1231  			WARN_ON(1);
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1232  			err = -EINVAL;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1233  			goto out;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1234  		}
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1235  		/* Check case when vcn0 + len overlaps new allocated clusters. */
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1236  		if (vcn0 + *len > end)
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1237  			*len = end - vcn0;
+c380b52f6c5702c Konstantin Komarov 2022-10-07  1238  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1239  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1240  repack:
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1241  	err = mi_pack_runs(mi, attr, run, max(end, evcn1) - svcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1242  	if (err)
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1243  		goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1244  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1245  	attr_b->nres.total_size = cpu_to_le64(total_size);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1246  	inode_set_bytes(&ni->vfs_inode, total_size);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1247  	ni->ni_flags |= NI_FLAG_UPDATE_PARENT;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1248  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1249  	mi_b->dirty = true;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1250  	mark_inode_dirty(&ni->vfs_inode);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1251  
+e8b8e97f91b80f0 Kari Argillander   2021-08-03  1252  	/* Stored [vcn : next_svcn) from [vcn : end). */
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1253  	next_svcn = le64_to_cpu(attr->nres.evcn) + 1;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1254  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1255  	if (end <= evcn1) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1256  		if (next_svcn == evcn1) {
+e8b8e97f91b80f0 Kari Argillander   2021-08-03  1257  			/* Normal way. Update attribute and exit. */
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1258  			goto ok;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1259  		}
+e8b8e97f91b80f0 Kari Argillander   2021-08-03  1260  		/* Add new segment [next_svcn : evcn1 - next_svcn). */
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1261  		if (!ni->attr_list.size) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1262  			err = ni_create_attr_list(ni);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1263  			if (err)
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1264  				goto undo1;
+e8b8e97f91b80f0 Kari Argillander   2021-08-03  1265  			/* Layout of records is changed. */
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1266  			le_b = NULL;
+be310476e8868eb Konstantin Komarov 2026-07-30  1267  			attr_b = ni_find_attr(ni, NULL, &le_b, ATTR_DATA,
+be310476e8868eb Konstantin Komarov 2026-07-30  1268  					      ni->file.ads.name,
+be310476e8868eb Konstantin Komarov 2026-07-30  1269  					      ni->file.ads.len, NULL, &mi_b);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1270  			if (!attr_b) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1271  				err = -ENOENT;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1272  				goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1273  			}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1274  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1275  			attr = attr_b;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1276  			le = le_b;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1277  			mi = mi_b;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1278  			goto repack;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1279  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1280  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1281  
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1282  	/*
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1283  	 * The code below may require additional cluster (to extend attribute list)
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1284  	 * and / or one MFT record
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1285  	 * It is too complex to undo operations if -ENOSPC occurs deep inside
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1286  	 * in 'ni_insert_nonresident'.
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1287  	 * Return in advance -ENOSPC here if there are no free cluster and no free MFT.
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1288  	 */
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1289  	if (!ntfs_check_free_space(sbi, 1, 1, false)) {
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1290  		/* Undo step 1. */
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1291  		err = -ENOSPC;
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1292  		goto undo1;
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1293  	}
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1294  
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1295  	step = 2;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1296  	svcn = evcn1;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1297  
+e8b8e97f91b80f0 Kari Argillander   2021-08-03  1298  	/* Estimate next attribute. */
+be310476e8868eb Konstantin Komarov 2026-07-30  1299  	attr = ni_find_attr(ni, attr, &le, ATTR_DATA, ni->file.ads.name,
+be310476e8868eb Konstantin Komarov 2026-07-30  1300  			    ni->file.ads.len, &svcn, &mi);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1301  
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1302  	if (!attr) {
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1303  		/* Insert new attribute segment. */
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1304  		goto ins_ext;
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1305  	}
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1306  
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1307  	/* Try to update existed attribute segment. */
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1308  	alloc = bytes_to_cluster(sbi, le64_to_cpu(attr_b->nres.alloc_size));
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1309  	evcn = le64_to_cpu(attr->nres.evcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1310  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1311  	if (end < next_svcn)
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1312  		end = next_svcn;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1313  	while (end > evcn) {
+e8b8e97f91b80f0 Kari Argillander   2021-08-03  1314  		/* Remove segment [svcn : evcn). */
+78ab59fee07f224 Konstantin Komarov 2021-08-31  1315  		mi_remove_attr(NULL, mi, attr);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1316  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1317  		if (!al_remove_le(ni, le)) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1318  			err = -EINVAL;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1319  			goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1320  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1321  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1322  		if (evcn + 1 >= alloc) {
+e8b8e97f91b80f0 Kari Argillander   2021-08-03  1323  			/* Last attribute segment. */
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1324  			evcn1 = evcn + 1;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1325  			goto ins_ext;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1326  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1327  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1328  		if (ni_load_mi(ni, le, &mi)) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1329  			attr = NULL;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1330  			goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1331  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1332  
+be310476e8868eb Konstantin Komarov 2026-07-30  1333  		attr = mi_find_attr(ni, mi, NULL, ATTR_DATA, ni->file.ads.name,
+be310476e8868eb Konstantin Komarov 2026-07-30  1334  				    ni->file.ads.len, &le->id);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1335  		if (!attr) {
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1336  			err = -EINVAL;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1337  			goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1338  		}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1339  		svcn = le64_to_cpu(attr->nres.svcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1340  		evcn = le64_to_cpu(attr->nres.evcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1341  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1342  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1343  	if (end < svcn)
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1344  		end = svcn;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1345  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1346  	err = attr_load_runs(attr, ni, run, &end);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1347  	if (err)
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1348  		goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1349  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1350  	evcn1 = evcn + 1;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1351  	attr->nres.svcn = cpu_to_le64(next_svcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1352  	err = mi_pack_runs(mi, attr, run, evcn1 - next_svcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1353  	if (err)
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1354  		goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1355  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1356  	le->vcn = cpu_to_le64(next_svcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1357  	ni->attr_list.dirty = true;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1358  	mi->dirty = true;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1359  	next_svcn = le64_to_cpu(attr->nres.evcn) + 1;
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1360  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1361  ins_ext:
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1362  	if (evcn1 > next_svcn) {
+be310476e8868eb Konstantin Komarov 2026-07-30  1363  		err = ni_insert_nonresident(ni, ATTR_DATA, ni->file.ads.name,
+be310476e8868eb Konstantin Komarov 2026-07-30  1364  					    ni->file.ads.len, run, next_svcn,
+be310476e8868eb Konstantin Komarov 2026-07-30  1365  					    evcn1 - next_svcn, attr_b->flags,
+be310476e8868eb Konstantin Komarov 2026-07-30  1366  					    &attr, &mi, NULL);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1367  		if (err)
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1368  			goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1369  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1370  ok:
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1371  	run_truncate_around(run, vcn);
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1372  out:
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1373  	if (err && step > 1) {
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1374  		/* Too complex to restore. */
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1375  		_ntfs_bad_inode(&ni->vfs_inode);
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1376  	}
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1377  
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1378  	return err;
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1379  
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1380  undo1:
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1381  	/* Undo step1. */
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1382  	attr_b->nres.total_size = cpu_to_le64(total_size0);
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1383  	inode_set_bytes(&ni->vfs_inode, total_size0);
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1384  
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1385  	if (run_deallocate_ex(sbi, run, vcn, *len, NULL, false, run_da) ||
+10d7c95af043b45 Konstantin Komarov 2026-02-16  1386  	    !run_add_entry(run, vcn, SPARSE_LCN, *len, false) ||
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1387  	    mi_pack_runs(mi, attr, run, max(end, evcn1) - svcn)) {
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1388  		_ntfs_bad_inode(&ni->vfs_inode);
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1389  	}
+910013f7c7ba9fb Konstantin Komarov 2022-10-07  1390  	goto out;
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1391  }
+be71b5cba2e6485 Konstantin Komarov 2021-08-13  1392  
 
-:::::: The code at line 1065 was first introduced by commit
-:::::: 0a8ac0c1fa0b99a5b29002bc7f232ed7eafddef0 ntfs: update directory operations
+:::::: The code at line 1212 was first introduced by commit
+:::::: be71b5cba2e6485e8959da7a9f9a44461a1bb074 fs/ntfs3: Add attrib operations
 
-:::::: TO: Namjae Jeon <linkinjeon@kernel.org>
-:::::: CC: Namjae Jeon <linkinjeon@kernel.org>
+:::::: TO: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+:::::: CC: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 
 -- 
 0-DAY CI Kernel Test Service
