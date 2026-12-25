@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798198846;
-	b=U8PgDC07qz9FIy1l2Uqw3rZln4e/N5hvKESgzY4R+8c6f9KwF5Fn5GyhHxzGd1sGuDLi
-	 isDzTLDjUOSDCQwPR2ZRUjfvpSi6KLJFtoY1lly0D8XBX90N5XXCQPNIBvXnJWdqJ1yjT
-	 sKuwqdhe4rlH3MS3VYA0X9VHhUxAHc4VfGvXQ4uh1mTnzH+zeRKP+MrTiANl92ChVsc3/
-	 KT9OtN9qbMxddc/DkRBBx1LPRHsCvrneAYCtQFeD4V4hZ081L9IVcc+CVSL0GaAn8Ne8K
-	 /Onagaho9IfZCfZmsRPPTFnvJb33yHMU7xIRXSYRGEh2hA25pqTwOvbEuDpWJyJHH0g==
+	t=1798200707;
+	b=pJj+F+cBaDyLKwAIfzWWOAF/cc3wkzELM/DpxY6Qvd1XcsECKn4qA3c7Z3Crx+WPK/f9
+	 QrwYtiT/axqDZ7OffPqf3yQalNuOQBucQij4Mlpf3yjOMxpetIjZQHK2GkTLMk/fjT+Rl
+	 WIq2PJVF3/stHGqxLpquFNfnj54n4JD5Zc5fRkuP0ffOjK0+lwUpsSYQDT5fujfJqoWCY
+	 aXeHkUq+lmoH25kzeD/RPC6ebP6y6UL0AnWrlZhPtENhaxriH5QhPzN9FzQOKwFpow7Nr
+	 9ukg7BC9CJcBRmyX01xr2IyAC1DClq7XTdETjl0U3WiLbw0KqViK+FIj3Pjs2rwnb1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798198846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798200707;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=S98cpq9UnzXYuyWKXRv8HCafZEySHT4CrZW89Y8gnKE=;
-	b=yh8wlqBuHIBjMuesTEexSiraIIP20VDq4kcXiwjx98FiKBIt0akCKByRYqKDrnmGd3KA
-	 d9L0snYZfgCz9jhR2rHavtaxn4QCytGpZSFB82Q58aQ1vBMKLJpnROWYv15MOO5Uhty/Q
-	 ZrEhwq5ai6RK+cYnMj/KohQXYMsQwrk0qBfLQuHuiTRIT4vwXzv2tjti5J13gvYYKHAPP
-	 VEHUfL694b+4mK0ACdbYITMCbB895ABDOkZ+NWC5iZnIYsS0aP60E3jKtL2hMsaJin40c
-	 c2PAYS8zjRfZqaFdbQXr8uWUAbGIIlFSpH145lxIsf3Loi/hkxG2zUOiMQnrFWGPBDQ==
+	bh=E6mNusxUYv3LT96347VGfFlBujBwt/FsANg3tQEiCfY=;
+	b=jFU6d87xTA6Fj5Nl4zccb89Q78uPmgp3NvlZyY8iNijEfkUa93A7ryGgE8Lmeg8uwPl5
+	 WkUCBzFernjpZo0mw9taDBv51s/lEGaQOiuHJXZ8lKrblc4TgCRa29GTABSC957szvzYC
+	 TnNfb5K5CGHIlMDniy0z2VtRq8BrM9poJoIfayrbZn7liRObS6A2if9lGvfX+aFSbJ7jM
+	 yO/Mq5QgQi5hp43513+n1ACI0LF8tF7UAFwbdPe0r+YoyXZucbAA43M1pdlkhY1ndTDyZ
+	 XgbwydRBOk3ZCyyncTCiHThLoYAVy2NEZXeG2N3iEyVgx7WkroK+ovqQLhN4rwu+XfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F7spT3uE;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GecYpyu3;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2DC9606A31A
-	for <oe-kbuild@lists.linux.dev>; Fri, 25 Dec 2026 11:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2DC9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCA4606A31F
+	for <oe-kbuild@lists.linux.dev>; Fri, 25 Dec 2026 12:11:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCA4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F7spT3uE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GecYpyu3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798198845; x=1829734845;
+  t=1798200705; x=1829736705;
   h=date:from:to:cc:subject:message-id;
-  bh=S98cpq9UnzXYuyWKXRv8HCafZEySHT4CrZW89Y8gnKE=;
-  b=F7spT3uEIf89krFGRqs+0oMa+AdePAS1nevKTaA0FfkTx8vB94lxPnEC
-   sHOrT13BjlqP+K92poUZWtviqYjg9xnTimbpKxCYfxyerPSdE3LA+0DE/
-   0NE0ILEKxGifUwbb3v9ck+OFV78cDmies0nczQZASct5j7rufxXuCrbtJ
-   VU5FGlyY8Fp8jSDybq91Y5C+ejifp6tbdZfKoGc7JJeH2HaTyGrUqeU8L
-   LwVOp8V0IGVMez4KJKlqz8w6Ch5AjFWdV9XLp4tUvUFU2mObIQp6eZFXX
-   fqD75yPqQdjA8G97EwA4mVairIKSKw+65inROCOa9RB+1L8w5qtOcJ/YB
-   A==;
-X-CSE-ConnectionGUID: AsfmgaD7Rz6x841F+VkoJA==
-X-CSE-MsgGUID: 0f1lTNy+Q1+k+Uft2wO1FA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7271266"
+  bh=E6mNusxUYv3LT96347VGfFlBujBwt/FsANg3tQEiCfY=;
+  b=GecYpyu3peKYzGnPPzrbWCZ7G5yQ9z85cQCS6+OPpgrFioFXMOI8KEAY
+   HjxfyNJuzDZtXKSEfHamW2bwzvlrKVW0iwWE8ACjs62LTd/vW862K/wOP
+   Ybhrm4KRq5bzYrTLdknYhiUUKTWHaZHzdAst6NX3Bdg9IrpETXDrJbgF7
+   1wPX5XjEMC5K+bxOJE3868vnH9mBzb8LYFDIqvAchL1rUEzoDbuKorKRs
+   MiQjnR8HYsViog6nC6qmOD/Yh91fApViH48O6dO5Wna7Wnydm8Pa3Z0Qp
+   2ggnzdWgmLf8mZQgTHcjgWkuhUNV20uScTsGg8GJbTEYpYLST6WHkfTaQ
+   g==;
+X-CSE-ConnectionGUID: YltptybjSbK/doa5+TmyEg==
+X-CSE-MsgGUID: 5qI41XaVTzu+fluH+0xGrw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7282231"
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7271266"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 03:40:44 -0800
-X-CSE-ConnectionGUID: CtA5cVIGSRylAwT3vI8ktw==
-X-CSE-MsgGUID: WNsG4wG4Ts6seVMTPwXI8g==
+   d="scan'208";a="7282231"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 04:11:45 -0800
+X-CSE-ConnectionGUID: N+nm5r28SuC1IdI7zRIJkg==
+X-CSE-MsgGUID: vRMLk0fDQqGjytp3oQsi6g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="19479026"
+   d="scan'208";a="16546795"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 25 Dec 2026 03:40:42 -0800
+  by fmviesa003.fm.intel.com with ESMTP; 25 Dec 2026 04:11:44 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xh3f6-000000002M3-1AXq;
-	Fri, 25 Dec 2026 11:40:40 +0000
-Date: Fri, 25 Dec 2026 12:40:15 +0100
+	id 1xh497-000000002Mp-3ov9;
+	Fri, 25 Dec 2026 12:11:41 +0000
+Date: Fri, 25 Dec 2026 13:11:08 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: include/linux/spinlock_up.h:42:9: sparse: sparse: Trying to
- use reserved word 'return' as identifier
-Message-ID: <20261225123141.RDeCJrqC-lkp@intel.com>
+Subject: [axboe:wait-lock 12/13] WARNING: modpost: vmlinux: section
+ mismatch in reference: fan_min_show+0x20 (section: .text) ->
+ __acpi_unmap_table (section: .init.text)
+Message-ID: <20261225130915.0dWqHIVx-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,862 +82,512 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
-:::::: Manual check reason: "low confidence static check first_new_problem: include/linux/spinlock_up.h:42:9: sparse: sparse: Trying to use reserved word 'return' as identifier"
+:::::: Manual check reason: "loongarch: modpost section mismatch, likely toolchain issue"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Christoph Hellwig <hch@lst.de>
-CC: Andrew Morton <akpm@linux-foundation.org>
-CC: Linux Memory Management List <linux-mm@kvack.org>
+TO: Jens Axboe <axboe@kernel.dk>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 769d603fc44f896e7f61de7f0cdb8b78d46bc8c8 raid6: hide internals
-date:   7 months ago
-:::::: branch date: 18 hours ago
-:::::: commit date: 7 months ago
-config: powerpc-randconfig-r2304-20261224 (https://download.01.org/0day-ci/archive/20261225/20261225123141.RDeCJrqC-lkp@intel.com/config)
-compiler: powerpc-linux-gcc (GCC) 9.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225123141.RDeCJrqC-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git wait-lock
+head:   e5aff28c5ce060d2fcf33cc27cbc33f5a0e52632
+commit: 43dd015c649943667da15e24a48f44bf7a31139a [12/13] exit: split release_task() into a locked and an unlocked part
+:::::: branch date: 3 days ago
+:::::: commit date: 3 days ago
+config: loongarch-randconfig-2003-20261223 (https://download.01.org/0day-ci/archive/20261225/20261225130915.0dWqHIVx-lkp@intel.com/config)
+compiler: loongarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225130915.0dWqHIVx-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 769d603fc44f ("raid6: hide internals")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261225123141.RDeCJrqC-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261225130915.0dWqHIVx-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   include/linux/cpumask.h:884:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:884:1: sparse: sparse: got }
-   include/linux/cpumask.h:898:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:898:1: sparse: sparse: got }
-   include/linux/cpumask.h:911:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:911:1: sparse: sparse: got }
-   include/linux/cpumask.h:924:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:924:1: sparse: sparse: got }
-   include/linux/cpumask.h:935:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:935:1: sparse: sparse: got }
-   include/linux/cpumask.h:972:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:972:1: sparse: sparse: got }
-   include/linux/cpumask.h:987:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:987:1: sparse: sparse: got }
-   include/linux/cpumask.h:999:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:999:1: sparse: sparse: got }
-   include/linux/cpumask.h:1011:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1011:1: sparse: sparse: got }
-   include/linux/cpumask.h:1021:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1021:1: sparse: sparse: got }
-   include/linux/cpumask.h:1079:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1079:1: sparse: sparse: got }
-   include/linux/cpumask.h:1085:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1085:1: sparse: sparse: got }
-   include/linux/cpumask.h:1090:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/cpumask.h:1090:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1090:16: sparse: sparse: got true
-   include/linux/cpumask.h:1091:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1091:1: sparse: sparse: got }
-   include/linux/cpumask.h:1097:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/cpumask.h:1097:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1097:16: sparse: sparse: got true
-   include/linux/cpumask.h:1098:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1098:1: sparse: sparse: got }
-   include/linux/cpumask.h:1115:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1115:1: sparse: sparse: got }
-   include/linux/cpumask.h:1118:1: sparse: sparse: Trying to use reserved word 'if' as identifier
-   include/linux/cpumask.h:1118:1: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1118:1: sparse: sparse: got free_cpumask_var
-   include/linux/cpumask.h:1118:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1118:1: sparse: sparse: got }
-   include/linux/cpumask.h:1165:44: sparse: sparse: Expected ) in function declarator
-   include/linux/cpumask.h:1165:44: sparse: sparse: got online
-   include/linux/cpumask.h:1166:46: sparse: sparse: Expected ) in function declarator
-   include/linux/cpumask.h:1166:46: sparse: sparse: got possible
-   include/linux/cpumask.h:1267:29: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1267:29: sparse: sparse: got cpu_online
-   include/linux/cpumask.h:1270:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1270:1: sparse: sparse: got }
-   include/linux/cpumask.h:1275:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1275:1: sparse: sparse: got }
-   include/linux/cpumask.h:1280:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1280:1: sparse: sparse: got }
-   include/linux/cpumask.h:1285:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1285:1: sparse: sparse: got }
-   include/linux/cpumask.h:1290:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1290:1: sparse: sparse: got }
-   include/linux/cpumask.h:1295:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1295:1: sparse: sparse: got }
-   include/linux/cpumask.h:1331:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1331:1: sparse: sparse: got }
-   include/linux/cpumask.h:1355:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1355:1: sparse: sparse: got }
-   include/linux/cpumask.h:1377:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1377:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/smp.h:18:15: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:18:15: sparse: sparse: got *
-   include/linux/smp.h:25:25: sparse: sparse: expected ; at end of declaration
-   include/linux/smp.h:25:25: sparse: sparse: Expected } at end of specifier
-   include/linux/smp.h:25:25: sparse: sparse: got func
-   include/linux/smp.h:27:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:27:1: sparse: sparse: got }
-   include/linux/smp.h:50:57: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:50:57: sparse: sparse: got func
-   include/linux/smp.h:53:44: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:53:44: sparse: sparse: got cond_func
-   include/linux/smp.h:70:48: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:70:48: sparse: sparse: got func
-   include/linux/smp.h:73:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:73:1: sparse: sparse: got }
-   include/linux/smp.h:95:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:95:1: sparse: sparse: got }
-   include/linux/smp.h:107:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:107:1: sparse: sparse: got }
-   include/linux/smp.h:201:57: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:201:57: sparse: sparse: got func
-   include/linux/smp.h:217:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:217:1: sparse: sparse: got }
-   include/linux/smp.h:224:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:224:1: sparse: sparse: got }
-   include/linux/smp.h:238:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:238:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/spinlock_up.h:29:51: sparse: sparse: Expected ) in function declarator
-   include/linux/spinlock_up.h:29:51: sparse: sparse: got *
-   include/linux/spinlock_up.h:33:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:33:1: sparse: sparse: got }
-   include/linux/spinlock_up.h:39:13: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:39:13: sparse: sparse: got ->
->> include/linux/spinlock_up.h:42:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/spinlock_up.h:42:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:42:16: sparse: sparse: got oldval
-   include/linux/spinlock_up.h:43:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:43:1: sparse: sparse: got }
-   include/linux/spinlock_up.h:48:13: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:48:13: sparse: sparse: got ->
-   include/linux/spinlock_up.h:49:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:49:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/rseq_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/workqueue_types.h:17:23: sparse: sparse: expected ; at end of declaration
-   include/linux/workqueue_types.h:17:23: sparse: sparse: Expected } at end of specifier
-   include/linux/workqueue_types.h:17:23: sparse: sparse: got data
-   include/linux/workqueue_types.h:23:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/workqueue_types.h:23:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: expected ; at end of declaration
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: Expected } at end of specifier
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: got unwind_mask
-   include/linux/unwind_deferred_types.h:40:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/unwind_deferred_types.h:40:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec8.c: note: in included file (through arch/powerpc/include/asm/switch_to.h):
-   include/linux/sched.h:923:41: sparse: sparse: expected ; at end of declaration
-   include/linux/sched.h:923:41: sparse: sparse: Expected } at end of specifier
-   include/linux/sched.h:923:41: sparse: sparse: got *
-   include/linux/sched.h:924:41: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:924:41: sparse: sparse: got *
-   include/linux/sched.h:925:41: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:925:41: sparse: sparse: got cpus_mask
-   include/linux/sched.h:977:60: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:977:60: sparse: sparse: got :
-   include/linux/sched.h:978:66: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:978:66: sparse: sparse: got :
-   include/linux/sched.h:979:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:979:55: sparse: sparse: got :
-   include/linux/sched.h:980:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:980:55: sparse: sparse: got :
-   include/linux/sched.h:983:41: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/sched.h:983:41: sparse: sparse: got :
-   include/linux/sched.h:1000:60: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1000:60: sparse: sparse: got :
-   include/linux/sched.h:1002:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1002:55: sparse: sparse: got :
-   include/linux/sched.h:1006:54: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1006:54: sparse: sparse: got :
-   include/linux/sched.h:1009:50: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1009:50: sparse: sparse: got :
-   include/linux/sched.h:1010:50: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1010:50: sparse: sparse: got :
-   include/linux/sched.h:1012:56: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1012:56: sparse: sparse: got :
-   include/linux/sched.h:1039:54: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1039:54: sparse: sparse: got :
-   include/linux/sched.h:1043:51: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1043:51: sparse: sparse: got :
-   include/linux/sched.h:1055:56: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1055:56: sparse: sparse: got :
-   include/linux/sched.h:1655:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/sched.h:1655:1: sparse: sparse: got }
-   include/linux/sched.h:2086:44: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec8.c:37:16: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:37:16: sparse: sparse: got signed
-   lib/raid/raid6/powerpc/altivec8.c:46:45: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:46:45: sparse: sparse: got SHLBYTE
-   lib/raid/raid6/powerpc/altivec8.c:49:1: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec8.c:49:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec8.c:60:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   lib/raid/raid6/powerpc/altivec8.c:60:27: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:60:27: sparse: sparse: got __builtin_vec_cmpgt
-   lib/raid/raid6/powerpc/altivec8.c:61:1: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec8.c:61:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec8.c:73:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:73:19: sparse: sparse: got wd0
-   lib/raid/raid6/powerpc/altivec8.c:74:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:74:19: sparse: sparse: got wd1
-   lib/raid/raid6/powerpc/altivec8.c:75:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:75:19: sparse: sparse: got wd2
-   lib/raid/raid6/powerpc/altivec8.c:76:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:76:19: sparse: sparse: got wd3
-   lib/raid/raid6/powerpc/altivec8.c:77:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:77:19: sparse: sparse: got wd4
-   lib/raid/raid6/powerpc/altivec8.c:78:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:78:19: sparse: sparse: got wd5
-   lib/raid/raid6/powerpc/altivec8.c:79:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:79:19: sparse: sparse: got wd6
-   lib/raid/raid6/powerpc/altivec8.c:80:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:80:19: sparse: sparse: got wd7
-   lib/raid/raid6/powerpc/altivec8.c:81:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:81:19: sparse: sparse: got x1d
-   lib/raid/raid6/powerpc/altivec8.c:87:17: sparse: sparse: Expected ) in function declarator
-   lib/raid/raid6/powerpc/altivec8.c:87:17: sparse: sparse: got =
-   lib/raid/raid6/powerpc/altivec8.c:87:9: sparse: sparse: Trying to use reserved word 'for' as identifier
-   lib/raid/raid6/powerpc/altivec8.c:87:25: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:87:25: sparse: sparse: got <
-   lib/raid/raid6/powerpc/altivec8.c:87:37: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec8.c:87:37: sparse: sparse: got +=
-   lib/raid/raid6/powerpc/altivec8.c:89:42: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec8.c:90:42: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec8.c:91:42: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec8.c:92:42: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec8.c:93:42: sparse: sparse: No right hand side of '*'-expression
+All warnings (new ones prefixed by >>, old ones prefixed by <<):
+
+WARNING: modpost: vmlinux: section mismatch in reference: phy_is_wideport_member+0x50 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sas_ex_join_wide_port+0x5c (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sas_ex_phy_discover_helper+0x54 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nvme_tls_psk_match+0x11c (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: string_matches+0x68 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: uuid_equal+0xc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nvme_ns_ids_equal+0x60 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nvme_ns_ids_equal+0x78 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nvme_subsys_check_duplicate_ids+0xe4 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nvme_subsys_check_duplicate_ids+0xfc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: uuid_is_null+0x14 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dhchap_secret_store+0x9c (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dhchap_ctrl_secret_store+0x9c (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: uuid_equal+0xc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nvme_fc_alloc_ctrl+0x134 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: spc_emulate_modeselect+0x124 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: target_xcopy_parse_tiddesc_e4+0x178 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: target_xcopy_parse_tiddesc_e4+0x220 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: target_xcopy_locate_se_dev_e4_iter+0xbc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mptscsih_search_running_cmds.isra.0+0x124 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: uuid_equal+0xc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: verify_cis_cache+0x218 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: descriptors_changed+0x40 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: descriptors_changed+0x180 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: descriptors_changed+0x270 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: descriptors_changed+0x2f0 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: option_inquiry+0x144 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: option_inquiry+0x160 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: cypress_atacb_passthrough+0x2ac (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: iowarrior_callback+0xc8 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: usbhs_probe+0x390 (section: .text) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __ffs_event_add+0x164 (section: .text) -> ioc_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ccg_fw_update_needed+0xd0 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ccg_fw_update_needed+0x130 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pm860x_rtc_read_alarm+0x150 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_vrtc_work+0xec (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: da9052_rtc_read_time+0xd8 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: da9052_rtc_read_alarm+0x128 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: wm8350_rtc_readtime+0x94 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: i2c_gpio_lookup_scl+0x1a4 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: w1_f14_readblock+0xc0 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: w1_f2d_readblock+0xcc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: w1_f23_write+0x110 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: set_charger_current+0x38 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pm860x_init_battery+0x114 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pm860x_init_battery+0x18c (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pm860x_init_battery+0x1f0 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pm860x_init_battery+0x200 (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pm860x_batt_handler+0x2c (section: .text) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bq27xxx_battery_update_unlocked+0xb0 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bq25630_irq_thread+0x88 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bq256xx_irq_handler_thread+0xbc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aem_read_sensor+0xe8 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aem_register_bmc+0xdc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aem_register_bmc+0x1f0 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_limit_show+0x28 (section: .text) -> .Lpcadd_hi12 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_read_adc+0x38 (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_read_adc+0x3c (section: .text) -> .Lpcadd_hi14 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_alarm_show+0x78 (section: .text) -> .Lpcadd_hi12 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_alarm_show+0x7c (section: .text) -> .Lpcadd_hi15 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_current_show+0x38 (section: .text) -> reserve_memblock_reserved_regions (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_current_show+0x3c (section: .text) -> .Lpcadd_hi16 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_current_show+0x70 (section: .text) -> .Lpcadd_hi12 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_current_show+0x74 (section: .text) -> .Lpcadd_hi17 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_input_show+0x44 (section: .text) -> reserve_memblock_reserved_regions (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_input_show+0x7c (section: .text) -> .Lpcadd_hi12 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_input_show+0x80 (section: .text) -> .Lpcadd_hi18 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_limit_store+0x3c (section: .text) -> .Lpcadd_hi19 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_limit_store+0x64 (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_limit_store+0x68 (section: .text) -> .Lpcadd_hi20 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_limit_store+0x148 (section: .text) -> .Lpcadd_hi21 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x74 (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0xa8 (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0xac (section: .text) -> .Lpcadd_hi22 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0xcc (section: .text) -> .Lpcadd_hi23 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0xd0 (section: .text) -> .Lpcadd_hi24 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0xe8 (section: .text) -> .Lpcadd_hi25 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x120 (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x124 (section: .text) -> .Lpcadd_hi26 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x18c (section: .text) -> .Lpcadd_hi23 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x190 (section: .text) -> resource_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x1a0 (section: .text) -> .Lpcadd_hi23 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x1ac (section: .text) -> .Lpcadd_hi23 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x1b0 (section: .text) -> resource_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x1e0 (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x1e4 (section: .text) -> .Lpcadd_hi29 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x21c (section: .text) -> .Lpcadd_hi23 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x220 (section: .text) -> .Lpcadd_hi30 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x254 (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x258 (section: .text) -> .Lpcadd_hi31 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x2b8 (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x2bc (section: .text) -> .Lpcadd_hi32 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x32c (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_probe+0x330 (section: .text) -> .Lpcadd_hi33 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_in_is_visible+0x64 (section: .text) -> acpi_parse_p1_processor (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pwm_mode_show+0x94 (section: .text) -> parse_acpi_topology (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pwm_enable_show+0x7c (section: .text) -> parse_acpi_topology (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: beep_show+0x54 (section: .text) -> parse_acpi_topology (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: alarm_show+0x68 (section: .text) -> parse_acpi_topology (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_type_show+0x54 (section: .text) -> parse_acpi_topology (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: fan_min_show+0x20 (section: .text) -> __acpi_unmap_table (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_show+0x98 (section: .text) -> acpi_boot_table_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_show+0xf4 (section: .text) -> __acpi_map_table (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_alarm_show+0x114 (section: .text) -> parse_acpi_topology (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: in_alarm_show+0x118 (section: .text) -> __acpi_unmap_table (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp_type_store+0x2c (section: .text) -> parse_acpi_topology (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_get_channel_config+0x50 (section: .text) -> .LVL20 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_get_channel_config+0x54 (section: .text) -> .LVL22 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_get_channel_config+0x74 (section: .text) -> .LVL23 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_get_channel_config+0x9c (section: .text) -> .LVL28 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_get_channel_config+0xa0 (section: .text) -> .LVL35 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_get_channel_config+0x240 (section: .text) -> arch_reserve_mem_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_get_channel_config+0x244 (section: .text) -> arch_reserve_mem_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_probe+0x18 (section: .text) -> acpi_parse_eio_master (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_probe+0x3c (section: .text) -> .LVL8 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_probe+0x40 (section: .text) -> .LVL9 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_probe+0x80 (section: .text) -> acpi_parse_eio_master (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_probe+0xa4 (section: .text) -> acpi_parse_p1_processor (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_probe+0xa8 (section: .text) -> .LVL15 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_probe+0x15c (section: .text) -> acpi_parse_p1_processor (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: step_time_store.isra.0+0x28 (section: .text) -> __acpi_unmap_table (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: step_time_store.isra.0+0xb0 (section: .text) -> __acpi_map_table (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: step_time_show.isra.0+0x18 (section: .text) -> .LVL29 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: step_time_show.isra.0+0x54 (section: .text) -> parse_acpi_topology (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: step_time_show.isra.0+0x58 (section: .text) -> parse_acpi_topology (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fan_min_store+0x34 (section: .text) -> arch_populate_kprobe_blacklist (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87427_probe+0x9c (section: .text) -> arch_populate_kprobe_blacklist (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87427_probe+0xa0 (section: .text) -> arch_init_kprobes (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87427_probe+0x200 (section: .text) -> arch_populate_kprobe_blacklist (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mpfs_tvs_read_labels+0x38 (section: .text) -> .LBI125 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: eic_show+0x154 (section: .text) -> fork_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: eic_show+0x180 (section: .text) -> fork_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sht21_probe+0x6c (section: .text) -> .LBI4900 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sht21_probe+0xcc (section: .text) -> .LBI4900 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sht21_probe+0xd0 (section: .text) -> .LVL647 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sht21_humidity_show+0x3c (section: .text) -> .LBI4909 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sht21_humidity_show+0x40 (section: .text) -> .LBB4909 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sht21_temperature_show+0x3c (section: .text) -> .LBI4909 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: temp1_input_show+0x64 (section: .text) -> kernel_panic_sysctls_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_set_trips+0x210 (section: .text) -> .LFB6641 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe_common+0x10c (section: .text) -> .LVL925 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe_common+0x26c (section: .text) -> .LBB5868 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe_common+0x2b8 (section: .text) -> .LBB5875 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe_common+0x2e8 (section: .text) -> .LBI5869 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe+0x44 (section: .text) -> .LBI5871 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe+0x48 (section: .text) -> .LBB5871 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_probe+0x54 (section: .text) -> .LBI5876 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x94 (section: .text) -> .LBI5879 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x9c (section: .text) -> .LBB5879 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0xe0 (section: .text) -> .LVL940 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x110 (section: .text) -> .LBI5884 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x114 (section: .text) -> .LBB5884 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x11c (section: .text) -> .LVL936 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x128 (section: .text) -> .LBB5889 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x140 (section: .text) -> .LVL931 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x144 (section: .text) -> .LVL965 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x170 (section: .text) -> .LBI5855 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x174 (section: .text) -> .LBB5855 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x320 (section: .text) -> .LBI5857 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration+0x338 (section: .text) -> .LVL929 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration_legacy+0x9c (section: .text) -> .LBI5884 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_read_calibration_legacy+0x254 (section: .text) -> .LBI5857 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: compute_intercept_slope+0x4c (section: .text) -> .LBB5903 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: compute_intercept_slope+0xb8 (section: .text) -> .LBB5910 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: compute_intercept_slope+0xc0 (section: .text) -> .LBI5904 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_calibrate_nvmem+0x5c (section: .text) -> .LBI5906 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: get_temp_tsens_valid+0x3c (section: .text) -> .LBB5906 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: get_temp_tsens_valid+0x104 (section: .text) -> .LBI5911 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_critical_irq_thread+0x158 (section: .text) -> .LBI5914 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_critical_irq_thread+0x15c (section: .text) -> .LBB5914 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_v2_calibration+0x220 (section: .text) -> .LVL957 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_v2_calibration+0x22c (section: .text) -> .LVL914 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_v2_calibration+0x238 (section: .text) -> .LVL941 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8916+0x80 (section: .text) -> kfree_scale_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8916+0x84 (section: .text) -> .LVL154 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8916+0xa0 (section: .text) -> .LVL111 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8916+0xbc (section: .text) -> .LVL107 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8916+0xe8 (section: .text) -> .LVL113 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8916+0xec (section: .text) -> .LVL116 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x2c (section: .text) -> .LVL119 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x40 (section: .text) -> .LVL148 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x44 (section: .text) -> .LVL134 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x58 (section: .text) -> .LVL141 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x5c (section: .text) -> .LVL139 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x6c (section: .text) -> .LVL136 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x88 (section: .text) -> .LVL138 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0xa0 (section: .text) -> .LVL132 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x11c (section: .text) -> .LVL156 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x120 (section: .text) -> .LVL165 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x13c (section: .text) -> .LVL172 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x174 (section: .text) -> .LVL113 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x178 (section: .text) -> .LVL170 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x190 (section: .text) -> .LVL113 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: calibrate_8974+0x194 (section: .text) -> .LVL167 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mtk_thermal_probe+0x328 (section: .text) -> .LBB9641 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __traceiter_watchdog_start+0x14 (section: .text) -> .LVL82 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __traceiter_watchdog_start+0x18 (section: .text) -> .LVL83 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __traceiter_watchdog_ping+0x14 (section: .text) -> .LVL82 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __traceiter_watchdog_ping+0x18 (section: .text) -> .LVL86 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __traceiter_watchdog_stop+0x14 (section: .text) -> .LVL82 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __traceiter_watchdog_stop+0x18 (section: .text) -> .LVL89 (section: .init.text)
 --
-   include/linux/cpumask.h:884:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:884:1: sparse: sparse: got }
-   include/linux/cpumask.h:898:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:898:1: sparse: sparse: got }
-   include/linux/cpumask.h:911:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:911:1: sparse: sparse: got }
-   include/linux/cpumask.h:924:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:924:1: sparse: sparse: got }
-   include/linux/cpumask.h:935:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:935:1: sparse: sparse: got }
-   include/linux/cpumask.h:972:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:972:1: sparse: sparse: got }
-   include/linux/cpumask.h:987:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:987:1: sparse: sparse: got }
-   include/linux/cpumask.h:999:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:999:1: sparse: sparse: got }
-   include/linux/cpumask.h:1011:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1011:1: sparse: sparse: got }
-   include/linux/cpumask.h:1021:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1021:1: sparse: sparse: got }
-   include/linux/cpumask.h:1079:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1079:1: sparse: sparse: got }
-   include/linux/cpumask.h:1085:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1085:1: sparse: sparse: got }
-   include/linux/cpumask.h:1090:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/cpumask.h:1090:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1090:16: sparse: sparse: got true
-   include/linux/cpumask.h:1091:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1091:1: sparse: sparse: got }
-   include/linux/cpumask.h:1097:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/cpumask.h:1097:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1097:16: sparse: sparse: got true
-   include/linux/cpumask.h:1098:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1098:1: sparse: sparse: got }
-   include/linux/cpumask.h:1115:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1115:1: sparse: sparse: got }
-   include/linux/cpumask.h:1118:1: sparse: sparse: Trying to use reserved word 'if' as identifier
-   include/linux/cpumask.h:1118:1: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1118:1: sparse: sparse: got free_cpumask_var
-   include/linux/cpumask.h:1118:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1118:1: sparse: sparse: got }
-   include/linux/cpumask.h:1165:44: sparse: sparse: Expected ) in function declarator
-   include/linux/cpumask.h:1165:44: sparse: sparse: got online
-   include/linux/cpumask.h:1166:46: sparse: sparse: Expected ) in function declarator
-   include/linux/cpumask.h:1166:46: sparse: sparse: got possible
-   include/linux/cpumask.h:1267:29: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1267:29: sparse: sparse: got cpu_online
-   include/linux/cpumask.h:1270:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1270:1: sparse: sparse: got }
-   include/linux/cpumask.h:1275:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1275:1: sparse: sparse: got }
-   include/linux/cpumask.h:1280:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1280:1: sparse: sparse: got }
-   include/linux/cpumask.h:1285:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1285:1: sparse: sparse: got }
-   include/linux/cpumask.h:1290:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1290:1: sparse: sparse: got }
-   include/linux/cpumask.h:1295:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1295:1: sparse: sparse: got }
-   include/linux/cpumask.h:1331:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1331:1: sparse: sparse: got }
-   include/linux/cpumask.h:1355:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1355:1: sparse: sparse: got }
-   include/linux/cpumask.h:1377:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1377:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/smp.h:18:15: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:18:15: sparse: sparse: got *
-   include/linux/smp.h:25:25: sparse: sparse: expected ; at end of declaration
-   include/linux/smp.h:25:25: sparse: sparse: Expected } at end of specifier
-   include/linux/smp.h:25:25: sparse: sparse: got func
-   include/linux/smp.h:27:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:27:1: sparse: sparse: got }
-   include/linux/smp.h:50:57: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:50:57: sparse: sparse: got func
-   include/linux/smp.h:53:44: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:53:44: sparse: sparse: got cond_func
-   include/linux/smp.h:70:48: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:70:48: sparse: sparse: got func
-   include/linux/smp.h:73:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:73:1: sparse: sparse: got }
-   include/linux/smp.h:95:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:95:1: sparse: sparse: got }
-   include/linux/smp.h:107:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:107:1: sparse: sparse: got }
-   include/linux/smp.h:201:57: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:201:57: sparse: sparse: got func
-   include/linux/smp.h:217:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:217:1: sparse: sparse: got }
-   include/linux/smp.h:224:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:224:1: sparse: sparse: got }
-   include/linux/smp.h:238:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:238:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/spinlock_up.h:29:51: sparse: sparse: Expected ) in function declarator
-   include/linux/spinlock_up.h:29:51: sparse: sparse: got *
-   include/linux/spinlock_up.h:33:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:33:1: sparse: sparse: got }
-   include/linux/spinlock_up.h:39:13: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:39:13: sparse: sparse: got ->
->> include/linux/spinlock_up.h:42:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/spinlock_up.h:42:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:42:16: sparse: sparse: got oldval
-   include/linux/spinlock_up.h:43:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:43:1: sparse: sparse: got }
-   include/linux/spinlock_up.h:48:13: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:48:13: sparse: sparse: got ->
-   include/linux/spinlock_up.h:49:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:49:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/rseq_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/workqueue_types.h:17:23: sparse: sparse: expected ; at end of declaration
-   include/linux/workqueue_types.h:17:23: sparse: sparse: Expected } at end of specifier
-   include/linux/workqueue_types.h:17:23: sparse: sparse: got data
-   include/linux/workqueue_types.h:23:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/workqueue_types.h:23:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: expected ; at end of declaration
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: Expected } at end of specifier
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: got unwind_mask
-   include/linux/unwind_deferred_types.h:40:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/unwind_deferred_types.h:40:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec4.c: note: in included file (through arch/powerpc/include/asm/switch_to.h):
-   include/linux/sched.h:923:41: sparse: sparse: expected ; at end of declaration
-   include/linux/sched.h:923:41: sparse: sparse: Expected } at end of specifier
-   include/linux/sched.h:923:41: sparse: sparse: got *
-   include/linux/sched.h:924:41: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:924:41: sparse: sparse: got *
-   include/linux/sched.h:925:41: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:925:41: sparse: sparse: got cpus_mask
-   include/linux/sched.h:977:60: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:977:60: sparse: sparse: got :
-   include/linux/sched.h:978:66: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:978:66: sparse: sparse: got :
-   include/linux/sched.h:979:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:979:55: sparse: sparse: got :
-   include/linux/sched.h:980:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:980:55: sparse: sparse: got :
-   include/linux/sched.h:983:41: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/sched.h:983:41: sparse: sparse: got :
-   include/linux/sched.h:1000:60: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1000:60: sparse: sparse: got :
-   include/linux/sched.h:1002:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1002:55: sparse: sparse: got :
-   include/linux/sched.h:1006:54: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1006:54: sparse: sparse: got :
-   include/linux/sched.h:1009:50: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1009:50: sparse: sparse: got :
-   include/linux/sched.h:1010:50: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1010:50: sparse: sparse: got :
-   include/linux/sched.h:1012:56: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1012:56: sparse: sparse: got :
-   include/linux/sched.h:1039:54: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1039:54: sparse: sparse: got :
-   include/linux/sched.h:1043:51: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1043:51: sparse: sparse: got :
-   include/linux/sched.h:1055:56: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1055:56: sparse: sparse: got :
-   include/linux/sched.h:1655:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/sched.h:1655:1: sparse: sparse: got }
-   include/linux/sched.h:2086:44: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec4.c:37:16: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:37:16: sparse: sparse: got signed
-   lib/raid/raid6/powerpc/altivec4.c:46:45: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:46:45: sparse: sparse: got SHLBYTE
-   lib/raid/raid6/powerpc/altivec4.c:49:1: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec4.c:49:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec4.c:60:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   lib/raid/raid6/powerpc/altivec4.c:60:27: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:60:27: sparse: sparse: got __builtin_vec_cmpgt
-   lib/raid/raid6/powerpc/altivec4.c:61:1: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec4.c:61:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec4.c:73:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:73:19: sparse: sparse: got wd0
-   lib/raid/raid6/powerpc/altivec4.c:74:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:74:19: sparse: sparse: got wd1
-   lib/raid/raid6/powerpc/altivec4.c:75:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:75:19: sparse: sparse: got wd2
-   lib/raid/raid6/powerpc/altivec4.c:76:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:76:19: sparse: sparse: got wd3
-   lib/raid/raid6/powerpc/altivec4.c:77:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:77:19: sparse: sparse: got x1d
-   lib/raid/raid6/powerpc/altivec4.c:83:17: sparse: sparse: Expected ) in function declarator
-   lib/raid/raid6/powerpc/altivec4.c:83:17: sparse: sparse: got =
-   lib/raid/raid6/powerpc/altivec4.c:83:9: sparse: sparse: Trying to use reserved word 'for' as identifier
-   lib/raid/raid6/powerpc/altivec4.c:83:25: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:83:25: sparse: sparse: got <
-   lib/raid/raid6/powerpc/altivec4.c:83:37: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:83:37: sparse: sparse: got +=
-   lib/raid/raid6/powerpc/altivec4.c:85:42: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec4.c:86:42: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec4.c:87:42: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec4.c:88:25: sparse: sparse: Expected ) in function declarator
-   lib/raid/raid6/powerpc/altivec4.c:88:25: sparse: sparse: got =
-   lib/raid/raid6/powerpc/altivec4.c:88:17: sparse: sparse: Trying to use reserved word 'for' as identifier
-   lib/raid/raid6/powerpc/altivec4.c:88:36: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:88:36: sparse: sparse: got >=
-   lib/raid/raid6/powerpc/altivec4.c:88:44: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec4.c:88:44: sparse: sparse: got --
-   lib/raid/raid6/powerpc/altivec4.c:90:44: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec4.c:91:44: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec4.c:92:44: sparse: sparse: No right hand side of '*'-expression
---
-   include/linux/cpumask.h:884:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:884:1: sparse: sparse: got }
-   include/linux/cpumask.h:898:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:898:1: sparse: sparse: got }
-   include/linux/cpumask.h:911:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:911:1: sparse: sparse: got }
-   include/linux/cpumask.h:924:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:924:1: sparse: sparse: got }
-   include/linux/cpumask.h:935:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:935:1: sparse: sparse: got }
-   include/linux/cpumask.h:972:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:972:1: sparse: sparse: got }
-   include/linux/cpumask.h:987:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:987:1: sparse: sparse: got }
-   include/linux/cpumask.h:999:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:999:1: sparse: sparse: got }
-   include/linux/cpumask.h:1011:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1011:1: sparse: sparse: got }
-   include/linux/cpumask.h:1021:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1021:1: sparse: sparse: got }
-   include/linux/cpumask.h:1079:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1079:1: sparse: sparse: got }
-   include/linux/cpumask.h:1085:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1085:1: sparse: sparse: got }
-   include/linux/cpumask.h:1090:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/cpumask.h:1090:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1090:16: sparse: sparse: got true
-   include/linux/cpumask.h:1091:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1091:1: sparse: sparse: got }
-   include/linux/cpumask.h:1097:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/cpumask.h:1097:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1097:16: sparse: sparse: got true
-   include/linux/cpumask.h:1098:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1098:1: sparse: sparse: got }
-   include/linux/cpumask.h:1115:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1115:1: sparse: sparse: got }
-   include/linux/cpumask.h:1118:1: sparse: sparse: Trying to use reserved word 'if' as identifier
-   include/linux/cpumask.h:1118:1: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1118:1: sparse: sparse: got free_cpumask_var
-   include/linux/cpumask.h:1118:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1118:1: sparse: sparse: got }
-   include/linux/cpumask.h:1165:44: sparse: sparse: Expected ) in function declarator
-   include/linux/cpumask.h:1165:44: sparse: sparse: got online
-   include/linux/cpumask.h:1166:46: sparse: sparse: Expected ) in function declarator
-   include/linux/cpumask.h:1166:46: sparse: sparse: got possible
-   include/linux/cpumask.h:1267:29: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1267:29: sparse: sparse: got cpu_online
-   include/linux/cpumask.h:1270:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1270:1: sparse: sparse: got }
-   include/linux/cpumask.h:1275:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1275:1: sparse: sparse: got }
-   include/linux/cpumask.h:1280:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1280:1: sparse: sparse: got }
-   include/linux/cpumask.h:1285:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1285:1: sparse: sparse: got }
-   include/linux/cpumask.h:1290:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1290:1: sparse: sparse: got }
-   include/linux/cpumask.h:1295:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1295:1: sparse: sparse: got }
-   include/linux/cpumask.h:1331:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1331:1: sparse: sparse: got }
-   include/linux/cpumask.h:1355:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1355:1: sparse: sparse: got }
-   include/linux/cpumask.h:1377:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1377:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/smp.h:18:15: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:18:15: sparse: sparse: got *
-   include/linux/smp.h:25:25: sparse: sparse: expected ; at end of declaration
-   include/linux/smp.h:25:25: sparse: sparse: Expected } at end of specifier
-   include/linux/smp.h:25:25: sparse: sparse: got func
-   include/linux/smp.h:27:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:27:1: sparse: sparse: got }
-   include/linux/smp.h:50:57: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:50:57: sparse: sparse: got func
-   include/linux/smp.h:53:44: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:53:44: sparse: sparse: got cond_func
-   include/linux/smp.h:70:48: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:70:48: sparse: sparse: got func
-   include/linux/smp.h:73:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:73:1: sparse: sparse: got }
-   include/linux/smp.h:95:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:95:1: sparse: sparse: got }
-   include/linux/smp.h:107:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:107:1: sparse: sparse: got }
-   include/linux/smp.h:201:57: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:201:57: sparse: sparse: got func
-   include/linux/smp.h:217:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:217:1: sparse: sparse: got }
-   include/linux/smp.h:224:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:224:1: sparse: sparse: got }
-   include/linux/smp.h:238:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:238:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/spinlock_up.h:29:51: sparse: sparse: Expected ) in function declarator
-   include/linux/spinlock_up.h:29:51: sparse: sparse: got *
-   include/linux/spinlock_up.h:33:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:33:1: sparse: sparse: got }
-   include/linux/spinlock_up.h:39:13: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:39:13: sparse: sparse: got ->
->> include/linux/spinlock_up.h:42:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/spinlock_up.h:42:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:42:16: sparse: sparse: got oldval
-   include/linux/spinlock_up.h:43:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:43:1: sparse: sparse: got }
-   include/linux/spinlock_up.h:48:13: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:48:13: sparse: sparse: got ->
-   include/linux/spinlock_up.h:49:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:49:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/rseq_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/workqueue_types.h:17:23: sparse: sparse: expected ; at end of declaration
-   include/linux/workqueue_types.h:17:23: sparse: sparse: Expected } at end of specifier
-   include/linux/workqueue_types.h:17:23: sparse: sparse: got data
-   include/linux/workqueue_types.h:23:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/workqueue_types.h:23:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: expected ; at end of declaration
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: Expected } at end of specifier
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: got unwind_mask
-   include/linux/unwind_deferred_types.h:40:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/unwind_deferred_types.h:40:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c: note: in included file (through arch/powerpc/include/asm/switch_to.h):
-   include/linux/sched.h:923:41: sparse: sparse: expected ; at end of declaration
-   include/linux/sched.h:923:41: sparse: sparse: Expected } at end of specifier
-   include/linux/sched.h:923:41: sparse: sparse: got *
-   include/linux/sched.h:924:41: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:924:41: sparse: sparse: got *
-   include/linux/sched.h:925:41: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:925:41: sparse: sparse: got cpus_mask
-   include/linux/sched.h:977:60: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:977:60: sparse: sparse: got :
-   include/linux/sched.h:978:66: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:978:66: sparse: sparse: got :
-   include/linux/sched.h:979:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:979:55: sparse: sparse: got :
-   include/linux/sched.h:980:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:980:55: sparse: sparse: got :
-   include/linux/sched.h:983:41: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/sched.h:983:41: sparse: sparse: got :
-   include/linux/sched.h:1000:60: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1000:60: sparse: sparse: got :
-   include/linux/sched.h:1002:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1002:55: sparse: sparse: got :
-   include/linux/sched.h:1006:54: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1006:54: sparse: sparse: got :
-   include/linux/sched.h:1009:50: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1009:50: sparse: sparse: got :
-   include/linux/sched.h:1010:50: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1010:50: sparse: sparse: got :
-   include/linux/sched.h:1012:56: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1012:56: sparse: sparse: got :
-   include/linux/sched.h:1039:54: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1039:54: sparse: sparse: got :
-   include/linux/sched.h:1043:51: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1043:51: sparse: sparse: got :
-   include/linux/sched.h:1055:56: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1055:56: sparse: sparse: got :
-   include/linux/sched.h:1655:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/sched.h:1655:1: sparse: sparse: got }
-   include/linux/sched.h:2086:44: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec1.c:37:16: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:37:16: sparse: sparse: got signed
-   lib/raid/raid6/powerpc/altivec1.c:46:45: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:46:45: sparse: sparse: got SHLBYTE
-   lib/raid/raid6/powerpc/altivec1.c:49:1: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec1.c:49:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c:60:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   lib/raid/raid6/powerpc/altivec1.c:60:27: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:60:27: sparse: sparse: got __builtin_vec_cmpgt
-   lib/raid/raid6/powerpc/altivec1.c:61:1: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec1.c:61:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c:73:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:73:19: sparse: sparse: got wd0
-   lib/raid/raid6/powerpc/altivec1.c:74:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:74:19: sparse: sparse: got x1d
-   lib/raid/raid6/powerpc/altivec1.c:80:17: sparse: sparse: Expected ) in function declarator
-   lib/raid/raid6/powerpc/altivec1.c:80:17: sparse: sparse: got =
-   lib/raid/raid6/powerpc/altivec1.c:80:9: sparse: sparse: Trying to use reserved word 'for' as identifier
-   lib/raid/raid6/powerpc/altivec1.c:80:25: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:80:25: sparse: sparse: got <
-   lib/raid/raid6/powerpc/altivec1.c:80:37: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:80:37: sparse: sparse: got +=
-   lib/raid/raid6/powerpc/altivec1.c:82:25: sparse: sparse: Expected ) in function declarator
-   lib/raid/raid6/powerpc/altivec1.c:82:25: sparse: sparse: got =
-   lib/raid/raid6/powerpc/altivec1.c:82:17: sparse: sparse: Trying to use reserved word 'for' as identifier
-   lib/raid/raid6/powerpc/altivec1.c:82:36: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:82:36: sparse: sparse: got >=
-   lib/raid/raid6/powerpc/altivec1.c:82:44: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:82:44: sparse: sparse: got --
-   lib/raid/raid6/powerpc/altivec1.c:90:17: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec1.c:90:17: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c:92:29: sparse: sparse: Expected ) in nested declarator
-   lib/raid/raid6/powerpc/altivec1.c:92:29: sparse: sparse: got *
-   lib/raid/raid6/powerpc/altivec1.c:93:9: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec1.c:93:9: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c:98:9: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec1.c:98:9: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec1.c:104:9: sparse: sparse: Trying to use reserved word 'do' as identifier
-   lib/raid/raid6/powerpc/altivec1.c:104:9: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec1.c:104:9: sparse: sparse: got {
-   lib/raid/raid6/powerpc/altivec1.c:104:9: sparse: sparse: Expected ) in function declarator
---
-   include/linux/cpumask.h:884:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:884:1: sparse: sparse: got }
-   include/linux/cpumask.h:898:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:898:1: sparse: sparse: got }
-   include/linux/cpumask.h:911:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:911:1: sparse: sparse: got }
-   include/linux/cpumask.h:924:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:924:1: sparse: sparse: got }
-   include/linux/cpumask.h:935:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:935:1: sparse: sparse: got }
-   include/linux/cpumask.h:972:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:972:1: sparse: sparse: got }
-   include/linux/cpumask.h:987:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:987:1: sparse: sparse: got }
-   include/linux/cpumask.h:999:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:999:1: sparse: sparse: got }
-   include/linux/cpumask.h:1011:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1011:1: sparse: sparse: got }
-   include/linux/cpumask.h:1021:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1021:1: sparse: sparse: got }
-   include/linux/cpumask.h:1079:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1079:1: sparse: sparse: got }
-   include/linux/cpumask.h:1085:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1085:1: sparse: sparse: got }
-   include/linux/cpumask.h:1090:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/cpumask.h:1090:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1090:16: sparse: sparse: got true
-   include/linux/cpumask.h:1091:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1091:1: sparse: sparse: got }
-   include/linux/cpumask.h:1097:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/cpumask.h:1097:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1097:16: sparse: sparse: got true
-   include/linux/cpumask.h:1098:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1098:1: sparse: sparse: got }
-   include/linux/cpumask.h:1115:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1115:1: sparse: sparse: got }
-   include/linux/cpumask.h:1118:1: sparse: sparse: Trying to use reserved word 'if' as identifier
-   include/linux/cpumask.h:1118:1: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1118:1: sparse: sparse: got free_cpumask_var
-   include/linux/cpumask.h:1118:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1118:1: sparse: sparse: got }
-   include/linux/cpumask.h:1165:44: sparse: sparse: Expected ) in function declarator
-   include/linux/cpumask.h:1165:44: sparse: sparse: got online
-   include/linux/cpumask.h:1166:46: sparse: sparse: Expected ) in function declarator
-   include/linux/cpumask.h:1166:46: sparse: sparse: got possible
-   include/linux/cpumask.h:1267:29: sparse: sparse: Expected ; at end of declaration
-   include/linux/cpumask.h:1267:29: sparse: sparse: got cpu_online
-   include/linux/cpumask.h:1270:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1270:1: sparse: sparse: got }
-   include/linux/cpumask.h:1275:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1275:1: sparse: sparse: got }
-   include/linux/cpumask.h:1280:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1280:1: sparse: sparse: got }
-   include/linux/cpumask.h:1285:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1285:1: sparse: sparse: got }
-   include/linux/cpumask.h:1290:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1290:1: sparse: sparse: got }
-   include/linux/cpumask.h:1295:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1295:1: sparse: sparse: got }
-   include/linux/cpumask.h:1331:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1331:1: sparse: sparse: got }
-   include/linux/cpumask.h:1355:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1355:1: sparse: sparse: got }
-   include/linux/cpumask.h:1377:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/cpumask.h:1377:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/lockdep.h, include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/smp.h:18:15: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:18:15: sparse: sparse: got *
-   include/linux/smp.h:25:25: sparse: sparse: expected ; at end of declaration
-   include/linux/smp.h:25:25: sparse: sparse: Expected } at end of specifier
-   include/linux/smp.h:25:25: sparse: sparse: got func
-   include/linux/smp.h:27:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:27:1: sparse: sparse: got }
-   include/linux/smp.h:50:57: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:50:57: sparse: sparse: got func
-   include/linux/smp.h:53:44: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:53:44: sparse: sparse: got cond_func
-   include/linux/smp.h:70:48: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:70:48: sparse: sparse: got func
-   include/linux/smp.h:73:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:73:1: sparse: sparse: got }
-   include/linux/smp.h:95:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:95:1: sparse: sparse: got }
-   include/linux/smp.h:107:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:107:1: sparse: sparse: got }
-   include/linux/smp.h:201:57: sparse: sparse: Expected ) in function declarator
-   include/linux/smp.h:201:57: sparse: sparse: got func
-   include/linux/smp.h:217:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:217:1: sparse: sparse: got }
-   include/linux/smp.h:224:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:224:1: sparse: sparse: got }
-   include/linux/smp.h:238:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/smp.h:238:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/spinlock.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/spinlock_up.h:29:51: sparse: sparse: Expected ) in function declarator
-   include/linux/spinlock_up.h:29:51: sparse: sparse: got *
-   include/linux/spinlock_up.h:33:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:33:1: sparse: sparse: got }
-   include/linux/spinlock_up.h:39:13: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:39:13: sparse: sparse: got ->
->> include/linux/spinlock_up.h:42:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   include/linux/spinlock_up.h:42:16: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:42:16: sparse: sparse: got oldval
-   include/linux/spinlock_up.h:43:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:43:1: sparse: sparse: got }
-   include/linux/spinlock_up.h:48:13: sparse: sparse: Expected ; at end of declaration
-   include/linux/spinlock_up.h:48:13: sparse: sparse: got ->
-   include/linux/spinlock_up.h:49:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/spinlock_up.h:49:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/rseq_types.h, include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/workqueue_types.h:17:23: sparse: sparse: expected ; at end of declaration
-   include/linux/workqueue_types.h:17:23: sparse: sparse: Expected } at end of specifier
-   include/linux/workqueue_types.h:17:23: sparse: sparse: got data
-   include/linux/workqueue_types.h:23:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/workqueue_types.h:23:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through include/linux/sched.h, arch/powerpc/include/asm/switch_to.h):
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: expected ; at end of declaration
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: Expected } at end of specifier
-   include/linux/unwind_deferred_types.h:36:33: sparse: sparse: got unwind_mask
-   include/linux/unwind_deferred_types.h:40:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/unwind_deferred_types.h:40:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec2.c: note: in included file (through arch/powerpc/include/asm/switch_to.h):
-   include/linux/sched.h:923:41: sparse: sparse: expected ; at end of declaration
-   include/linux/sched.h:923:41: sparse: sparse: Expected } at end of specifier
-   include/linux/sched.h:923:41: sparse: sparse: got *
-   include/linux/sched.h:924:41: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:924:41: sparse: sparse: got *
-   include/linux/sched.h:925:41: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:925:41: sparse: sparse: got cpus_mask
-   include/linux/sched.h:977:60: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:977:60: sparse: sparse: got :
-   include/linux/sched.h:978:66: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:978:66: sparse: sparse: got :
-   include/linux/sched.h:979:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:979:55: sparse: sparse: got :
-   include/linux/sched.h:980:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:980:55: sparse: sparse: got :
-   include/linux/sched.h:983:41: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/sched.h:983:41: sparse: sparse: got :
-   include/linux/sched.h:1000:60: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1000:60: sparse: sparse: got :
-   include/linux/sched.h:1002:55: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1002:55: sparse: sparse: got :
-   include/linux/sched.h:1006:54: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1006:54: sparse: sparse: got :
-   include/linux/sched.h:1009:50: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1009:50: sparse: sparse: got :
-   include/linux/sched.h:1010:50: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1010:50: sparse: sparse: got :
-   include/linux/sched.h:1012:56: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1012:56: sparse: sparse: got :
-   include/linux/sched.h:1039:54: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1039:54: sparse: sparse: got :
-   include/linux/sched.h:1043:51: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1043:51: sparse: sparse: got :
-   include/linux/sched.h:1055:56: sparse: sparse: Expected ; at end of declaration
-   include/linux/sched.h:1055:56: sparse: sparse: got :
-   include/linux/sched.h:1655:1: sparse: sparse: Expected ; at the end of type declaration
-   include/linux/sched.h:1655:1: sparse: sparse: got }
-   include/linux/sched.h:2086:44: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec2.c:37:16: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:37:16: sparse: sparse: got signed
-   lib/raid/raid6/powerpc/altivec2.c:46:45: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:46:45: sparse: sparse: got SHLBYTE
-   lib/raid/raid6/powerpc/altivec2.c:49:1: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec2.c:49:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec2.c:60:9: sparse: sparse: Trying to use reserved word 'return' as identifier
-   lib/raid/raid6/powerpc/altivec2.c:60:27: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:60:27: sparse: sparse: got __builtin_vec_cmpgt
-   lib/raid/raid6/powerpc/altivec2.c:61:1: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec2.c:61:1: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec2.c:73:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:73:19: sparse: sparse: got wd0
-   lib/raid/raid6/powerpc/altivec2.c:74:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:74:19: sparse: sparse: got wd1
-   lib/raid/raid6/powerpc/altivec2.c:75:19: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:75:19: sparse: sparse: got x1d
-   lib/raid/raid6/powerpc/altivec2.c:81:17: sparse: sparse: Expected ) in function declarator
-   lib/raid/raid6/powerpc/altivec2.c:81:17: sparse: sparse: got =
-   lib/raid/raid6/powerpc/altivec2.c:81:9: sparse: sparse: Trying to use reserved word 'for' as identifier
-   lib/raid/raid6/powerpc/altivec2.c:81:25: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:81:25: sparse: sparse: got <
-   lib/raid/raid6/powerpc/altivec2.c:81:37: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:81:37: sparse: sparse: got +=
-   lib/raid/raid6/powerpc/altivec2.c:83:42: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec2.c:84:25: sparse: sparse: Expected ) in function declarator
-   lib/raid/raid6/powerpc/altivec2.c:84:25: sparse: sparse: got =
-   lib/raid/raid6/powerpc/altivec2.c:84:17: sparse: sparse: Trying to use reserved word 'for' as identifier
-   lib/raid/raid6/powerpc/altivec2.c:84:36: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:84:36: sparse: sparse: got >=
-   lib/raid/raid6/powerpc/altivec2.c:84:44: sparse: sparse: Expected ; at end of declaration
-   lib/raid/raid6/powerpc/altivec2.c:84:44: sparse: sparse: got --
-   lib/raid/raid6/powerpc/altivec2.c:86:44: sparse: sparse: No right hand side of '*'-expression
-   lib/raid/raid6/powerpc/altivec2.c:99:17: sparse: sparse: Expected ; at the end of type declaration
-   lib/raid/raid6/powerpc/altivec2.c:99:17: sparse: sparse: got }
-   lib/raid/raid6/powerpc/altivec2.c:101:29: sparse: sparse: Expected ) in nested declarator
-   lib/raid/raid6/powerpc/altivec2.c:101:29: sparse: sparse: got *
-   lib/raid/raid6/powerpc/altivec2.c:102:29: sparse: sparse: Expected ) in nested declarator
-   lib/raid/raid6/powerpc/altivec2.c:102:29: sparse: sparse: got *
-   lib/raid/raid6/powerpc/altivec2.c:103:29: sparse: sparse: Expected ) in nested declarator
-   lib/raid/raid6/powerpc/altivec2.c:103:29: sparse: sparse: got *
-
-vim +/return +42 include/linux/spinlock_up.h
-
-fb1c8f93d869b34 Ingo Molnar     2005-09-10  34  
-0199c4e68d1f028 Thomas Gleixner 2009-12-02  35  static inline int arch_spin_trylock(arch_spinlock_t *lock)
-fb1c8f93d869b34 Ingo Molnar     2005-09-10  36  {
-fb1c8f93d869b34 Ingo Molnar     2005-09-10  37  	char oldval = lock->slock;
-fb1c8f93d869b34 Ingo Molnar     2005-09-10  38  
-fb1c8f93d869b34 Ingo Molnar     2005-09-10  39  	lock->slock = 0;
-386afc91144b36b Linus Torvalds  2013-04-09  40  	barrier();
-fb1c8f93d869b34 Ingo Molnar     2005-09-10  41  
-fb1c8f93d869b34 Ingo Molnar     2005-09-10 @42  	return oldval > 0;
-fb1c8f93d869b34 Ingo Molnar     2005-09-10  43  }
-fb1c8f93d869b34 Ingo Molnar     2005-09-10  44  
-
-:::::: The code at line 42 was first introduced by commit
-:::::: fb1c8f93d869b34cacb8b8932e2b83d96a19d720 [PATCH] spinlock consolidation
-
-:::::: TO: Ingo Molnar <mingo@elte.hu>
-:::::: CC: Linus Torvalds <torvalds@g5.osdl.org>
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0xf4 (section: .text) -> .Lpcadd_hi9 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x118 (section: .text) -> .Lpcadd_hi10 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x130 (section: .text) -> .Lpcadd_hi11 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x174 (section: .text) -> .Lpcadd_hi12 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x178 (section: .text) -> .Lpcadd_hi13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x19c (section: .text) -> .Lpcadd_hi14 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x1a0 (section: .text) -> .Lpcadd_hi15 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x1ac (section: .text) -> .Lpcadd_hi16 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x1fc (section: .text) -> .Lpcadd_hi17 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x200 (section: .text) -> ecdsa_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x20c (section: .text) -> ecdsa_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x230 (section: .text) -> ecdsa_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x234 (section: .text) -> .Lpcadd_hi20 (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x25c (section: .text) -> .Lpcadd_hi21 (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x260 (section: .text) -> .Lpcadd_hi22 (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x270 (section: .text) -> .Lpcadd_hi23 (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mlx90632_probe+0x274 (section: .text) -> cryptomgr_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: trace_open+0x30 (section: .text) -> hmac_module_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: onie_tlv_parse_table+0x68 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max77759_nvmem_reg_write+0x10c (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max77759_nvmem_reg_read+0xc0 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: hub_master_probe+0x1c0 (section: .text) -> crypto_chacha_mod_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: hub_master_probe+0x1fc (section: .text) -> crypto_chacha_mod_fini (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x90 (section: .text) -> .Lpcadd_hi135 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x94 (section: .text) -> .Lpcadd_hi136 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0xec (section: .text) -> .Lpcadd_hi137 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0xfc (section: .text) -> .Lpcadd_hi138 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x10c (section: .text) -> .Lpcadd_hi139 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x12c (section: .text) -> .Lpcadd_hi140 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x164 (section: .text) -> .Lpcadd_hi141 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x178 (section: .text) -> .Lpcadd_hi142 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_show+0x18c (section: .text) -> .Lpcadd_hi143 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u8_show+0x90 (section: .text) -> .Lpcadd_hi144 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u8_show+0xa4 (section: .text) -> .Lpcadd_hi145 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_array_u64_store+0x24 (section: .text) -> .Lpcadd_hi146 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u64_store+0x10 (section: .text) -> .Lpcadd_hi147 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u64_store+0xa4 (section: .text) -> .Lpcadd_hi148 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u8_store+0xa8 (section: .text) -> .Lpcadd_hi149 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_available_show+0x44 (section: .text) -> .Lpcadd_hi150 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_available_show+0x70 (section: .text) -> .Lpcadd_hi151 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_available_show+0x8c (section: .text) -> .Lpcadd_hi152 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_id_attr_create+0x24 (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_id_attr_create+0x28 (section: .text) -> .Lpcadd_hi154 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_id_attr_create+0x8c (section: .text) -> init_bio (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_name_attr_create+0x20 (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_attr_create+0x38 (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_attr_create+0x188 (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_sysfs_exts_add+0x118 (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_sysfs_add+0x58 (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_sysfs_add+0xf8 (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_sysfs_add+0x130 (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: counter_sysfs_add+0x18c (section: .text) -> .Lpcadd_hi153 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: parse_build_id+0x16c (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __build_id_parse+0x8c (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: find_cpio_data+0x194 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fdt_find_string_len_+0x5c (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fdt_subnode_offset_namelen+0xbc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fdt_get_property_namelen_+0xbc (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fdt_node_offset_by_prop_value+0xa0 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fdt_stringlist_contains+0x44 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fdt_stringlist_search+0xd0 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcmp+0x0 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: strstr+0x4c (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: strnstr+0x40 (section: .text) -> ioprio_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sys_call_table+0xdc (section: .data) -> iolatency_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_dev_pm_qos_remove_request+0xc (section: .data) -> ioc_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x4 (section: .data) -> iolatency_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_regmap_hw_read_start+0xc (section: .data) -> iolatency_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_musb_urb_gb+0xc (section: .data) -> ioprio_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: ltc4260_driver+0x68 (section: .data) -> lpj_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_curr1_max_alarm+0x8 (section: .data) -> lpj_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in2_alarm+0x8 (section: .data) -> lpj_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in1_max_alarm+0x8 (section: .data) -> lpj_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in1_min_alarm+0x8 (section: .data) -> lpj_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_driver+0x18 (section: .data) -> .Lpcadd_hi34 (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: max16065_min_attributes+0x2c (section: .data) -> init_cpu_fullname (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_current_attributes+0x8 (section: .data) -> init_cpu_fullname (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x0 (section: .data) -> fdt_cpu_clk_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x8 (section: .data) -> boardinfo_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0xc (section: .data) -> init_environ (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x1c (section: .data) -> setup_writecombine (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x20 (section: .data) -> early_parse_mem (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x28 (section: .data) -> find_tokens (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x2c (section: .data) -> reserve_memblock_reserved_regions (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x30 (section: .data) -> bootcmdline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x34 (section: .data) -> resource_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x3c (section: .data) -> arch_reserve_pio_range (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x80 (section: .data) -> usermem (section: .init.data)
+>> WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x84 (section: .data) -> __setup_str_early_parse_mem (section: .init.rodata)
+>> WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x88 (section: .data) -> __setup_str_setup_writecombine (section: .init.rodata)
+>> WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x8c (section: .data) -> __setup_early_parse_mem (section: .init.setup)
+>> WARNING: modpost: vmlinux: section mismatch in reference: max16065_basic_attributes+0x90 (section: .data) -> __setup_setup_writecombine (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_curr1_alarm+0x0 (section: .data) -> .Lpcadd_hi35 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_curr1_input+0x0 (section: .data) -> .Lpcadd_hi36 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in10_alarm+0x0 (section: .data) -> .Lpcadd_hi37 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in9_alarm+0x0 (section: .data) -> .Lpcadd_hi38 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in7_alarm+0x0 (section: .data) -> .Lpcadd_hi39 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in6_alarm+0x0 (section: .data) -> .Lpcadd_hi40 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in5_alarm+0x0 (section: .data) -> .Lpcadd_hi41 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in4_alarm+0x0 (section: .data) -> .Lpcadd_hi42 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in3_alarm+0x0 (section: .data) -> .Lpcadd_hi43 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in2_alarm+0x0 (section: .data) -> arch_reserve_pio_range (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in0_alarm+0x0 (section: .data) -> .Lpcadd_hi48 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in10_max+0x0 (section: .data) -> .Lpcadd_hi49 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in9_max+0x0 (section: .data) -> .Lpcadd_hi50 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in7_max+0x0 (section: .data) -> .Lpcadd_hi51 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in6_max+0x0 (section: .data) -> .Lpcadd_hi52 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in4_max+0x0 (section: .data) -> .Lpcadd_hi53 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in2_max+0x0 (section: .data) -> .Lpcadd_hi54 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in0_max+0x0 (section: .data) -> .Lpcadd_hi55 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in10_min+0x0 (section: .data) -> .Lpcadd_hi56 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in9_min+0x0 (section: .data) -> .Lpcadd_hi57 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in8_min+0x0 (section: .data) -> .Lpcadd_hi58 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in6_min+0x0 (section: .data) -> .Lpcadd_hi59 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in5_min+0x0 (section: .data) -> .Lpcadd_hi60 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in4_min+0x0 (section: .data) -> .Lpcadd_hi61 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in3_min+0x0 (section: .data) -> .Lpcadd_hi63 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in2_min+0x0 (section: .data) -> .Lpcadd_hi64 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in1_min+0x0 (section: .data) -> .Lpcadd_hi65 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in0_min+0x0 (section: .data) -> .Lpcadd_hi66 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in10_crit+0x0 (section: .data) -> .Lpcadd_hi67 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in9_crit+0x0 (section: .data) -> .Lpcadd_hi68 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in8_crit+0x0 (section: .data) -> .Lpcadd_hi69 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in7_crit+0x0 (section: .data) -> .Lpcadd_hi70 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in6_crit+0x0 (section: .data) -> .Lpcadd_hi71 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in5_crit+0x0 (section: .data) -> .Lpcadd_hi72 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in4_crit+0x0 (section: .data) -> .Lpcadd_hi73 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in2_crit+0x0 (section: .data) -> .Lpcadd_hi74 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in1_crit+0x0 (section: .data) -> .Lpcadd_hi75 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in0_crit+0x0 (section: .data) -> .Lpcadd_hi76 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in10_lcrit+0x0 (section: .data) -> .Lpcadd_hi77 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in9_lcrit+0x0 (section: .data) -> .Lpcadd_hi78 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in8_lcrit+0x0 (section: .data) -> setup_writecombine (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in7_lcrit+0x0 (section: .data) -> early_parse_mem (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in12_input+0x0 (section: .data) -> find_tokens (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in11_input+0x0 (section: .data) -> reserve_memblock_reserved_regions (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in10_input+0x0 (section: .data) -> bootcmdline_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in9_input+0x0 (section: .data) -> resource_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in8_input+0x0 (section: .data) -> arch_reserve_pio_range (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in7_input+0x0 (section: .data) -> .L11 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in6_input+0x0 (section: .data) -> .L84 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in4_input+0x0 (section: .data) -> arch_cpu_finalize_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in3_input+0x0 (section: .data) -> platform_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_in2_input+0x0 (section: .data) -> setup_arch (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct6775_i2c_driver+0x4 (section: .data) -> .Lpcadd_hi23 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct6775_i2c_driver+0x30 (section: .data) -> .Lpcadd_hi27 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct6775_i2c_driver+0x68 (section: .data) -> .Lpcadd_hi26 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_step_up_time+0x0 (section: .data) -> .LBB64 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_pwm3_auto_point5_pwm+0x0 (section: .data) -> .LBB66 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_pwm3_auto_point4_pwm+0x0 (section: .data) -> .LBB68 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_pwm3_auto_point2_pwm+0x0 (section: .data) -> .LBB104 (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: nct7802_in_attrs+0x10 (section: .data) -> arch_reserve_mem_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_in_attrs+0x24 (section: .data) -> arch_reserve_mem_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_in_attrs+0x28 (section: .data) -> arch_reserve_mem_area (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: nct7802_in_attrs+0x3c (section: .data) -> efi_init (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: nct7802_in_attrs+0x44 (section: .data) -> acpi_boot_table_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_in_attrs+0x4c (section: .data) -> .L67 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_in_attrs+0x50 (section: .data) -> .LBI102 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x0 (section: .data) -> .LBB102 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x4 (section: .data) -> .LBI104 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0xc (section: .data) -> .LVL55 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x10 (section: .data) -> .LVL56 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x14 (section: .data) -> .LVL57 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x18 (section: .data) -> .LVL54 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x1c (section: .data) -> arch_reserve_mem_area (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x28 (section: .data) -> acpi_parse_eio_master (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x40 (section: .data) -> .LBI64 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x58 (section: .data) -> .LBI66 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x70 (section: .data) -> .LBI68 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x88 (section: .data) -> .LBI69 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0x9c (section: .data) -> .LBI70 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0xb0 (section: .data) -> .LBI77 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: nct7802_temp_attrs+0xb4 (section: .data) -> .LBB77 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: pc87427_driver+0x14 (section: .data) -> arch_populate_kprobe_blacklist (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mpfs_tvs_driver+0x0 (section: .data) -> populate_kernel_pte (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mpfs_tvs_info+0x4 (section: .data) -> .LBB109 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_humidity1_input+0x0 (section: .data) -> .Lpcadd_hi2 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_temp1_input+0x0 (section: .data) -> .Lpcadd_hi3 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_name+0x0 (section: .data) -> mitigations_parse_global_opt (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_alarms+0x0 (section: .data) -> .LBB916 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sensor_dev_attr_pwm3_enable+0x0 (section: .data) -> .LBB919 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xdpe152_driver+0x18 (section: .data) -> boot_delay_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xdpe152_driver+0x30 (section: .data) -> console_suspend_disable (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: max77620_thermal_driver+0x64 (section: .data) -> .Lpcadd_hi930 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: tsens_driver+0x14 (section: .data) -> .LVL954 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: data_9607+0x4 (section: .data) -> .LVL381 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: data_8974+0x4 (section: .data) -> .LVL382 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: data_8939+0x4 (section: .data) -> .LVL383 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: data_8916+0x4 (section: .data) -> .LVL384 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: data_8909+0x4 (section: .data) -> .LVL385 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: data_8226+0x4 (section: .data) -> .LVL421 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: platform_wdt_driver+0x14 (section: .data) -> __setup_str_ntp_tick_adj_setup (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: da9062_wdt_driver+0x0 (section: .data) -> .LVL4940 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: da9062_wdt_driver+0x2c (section: .data) -> .LVL4945 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: zynqmp_ocm_edac_driver+0x0 (section: .data) -> .LVL140 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: zynqmp_ocm_edac_driver+0x14 (section: .data) -> __set_enter_print_fmt (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: cpufreq_freq_attr_scaling_available_freqs+0x8 (section: .data) -> .LBB325 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dvfs_info_list+0x0 (section: .data) -> .LBB1938 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dvfs_info_list+0x4 (section: .data) -> .LBB1938 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: mtk_cpufreq_driver+0x18 (section: .data) -> .LBI1918 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x34 (section: .data) -> .LBI210 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x48 (section: .data) -> .LBB210 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x98 (section: .data) -> .LVL77 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0xac (section: .data) -> .LBI215 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0xc0 (section: .data) -> .LBB215 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0xd4 (section: .data) -> .LVL73 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0xe8 (section: .data) -> .LBB221 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0xfc (section: .data) -> .LVL68 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x110 (section: .data) -> .LVL84 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x124 (section: .data) -> .LBB224 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x14c (section: .data) -> kernfs_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x160 (section: .data) -> .LVL66 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x174 (section: .data) -> .LVL79 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x188 (section: .data) -> .LVL82 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_0+0x1b0 (section: .data) -> copy_xbc_key_value_list (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0x34 (section: .data) -> .LBI210 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0xac (section: .data) -> .LBI215 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0xc0 (section: .data) -> .LBB215 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0xd4 (section: .data) -> .LVL73 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0xe8 (section: .data) -> .LBB221 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0xfc (section: .data) -> .LVL68 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0x110 (section: .data) -> .LVL84 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0x124 (section: .data) -> .LBB224 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0x14c (section: .data) -> kernfs_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0x160 (section: .data) -> .LVL66 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0x174 (section: .data) -> .LVL79 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0x188 (section: .data) -> .LVL82 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: gpib_gpio_table_1+0x1b0 (section: .data) -> copy_xbc_key_value_list (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: adxl372_fifo_attributes+0x0 (section: .data) -> init_iso9660_fs (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: iio_dev_attr_hwfifo_enabled+0x8 (section: .data) -> init_iso9660_fs (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: iio_dev_attr_hwfifo_watermark+0x8 (section: .data) -> exit_iso9660_fs (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: iio_const_attr_sampling_frequency_available+0x4 (section: .data) -> cleanup_trusted (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: sprd_efuse_driver+0x2c (section: .data) -> .Lpcadd_hi4 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_fsi_dev_init+0x1c (section: .data) -> camellia_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_fsi_slave_init+0x1c (section: .data) -> camellia_fini (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_fsi_master_write+0x20 (section: .data) -> camellia_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_fsi_master_read+0x20 (section: .data) -> camellia_fini (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: fsi_master_aspeed_driver+0x2c (section: .data) -> crc32c_mod_fini (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_cfam_reset+0xc (section: .data) -> crc32c_mod_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_fsi_master_aspeed_cfam_reset+0x20 (section: .data) -> crc32c_mod_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: event_fsi_master_aspeed_opb_error+0x20 (section: .data) -> crc32c_mod_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcm_mm1+0x84 (section: .data) -> .LBB4075 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcm_mc0+0x6c (section: .data) -> .LBB4091 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcm_lp0+0x7c (section: .data) -> .LVL1982 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: bcm_acv+0x6c (section: .data) -> .LBB4091 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qnm_lpinoc_dsp_qns4m+0x54 (section: .data) -> .LBI4094 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qnm_lpass_lpinoc+0x58 (section: .data) -> .LVL1982 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qns_lpass_aggnoc+0x54 (section: .data) -> .LVL1975 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qnm_lpiaon_noc+0x54 (section: .data) -> .LVL1976 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qsm_cfg_center+0x64 (section: .data) -> tcrypt_mod_fini (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qns_llcc+0x54 (section: .data) -> .LVL1960 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qsm_cfg_south+0x68 (section: .data) -> tcrypt_mod_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: llcc_mc+0x54 (section: .data) -> .LBB4091 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: qhm_cnoc+0x0 (section: .data) -> ecrdsa_mod_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xm_qdss_dap+0x0 (section: .data) -> ecrdsa_mod_fini (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: xm_usb2+0x0 (section: .data) -> ecrdsa_mod_init (section: .init.text)
 
 -- 
 0-DAY CI Kernel Test Service
