@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798285702;
-	b=B+mGnDmPsR0XNAcNQp7AooLYtM5RwqOIVLVI2kQNJdEbiZTGgeLriP+Y7X1ibTmqgEjV
-	 D7F+/4qN6S+YINGZKrICXb9DZu70MMIhV4QQiVkWZaLg85JoxjygafXdRtIKFgAdTw4/5
-	 uKifK60qFgfKT/xGhQd9YES7mukBQdMYUqO48dCqIGItUuXjyNTpQWTuIbDSf3WZCKtCx
-	 EuRGqnvkdwsk99ODQsjrkL7G40af3QZkOqs4n3IEVfRt9g0FQhFrem8GgzZrp9GOSYyVC
-	 ByNmEMs3OjXotIJHs6Ttt7nDoltRZYr6PyJavgiflkKnMZBHPd2EIMNZugIOZns7xnw==
+	t=1798291766;
+	b=PdQhUdEB62VXTYDwGvgl926WsUO3GfWKuV38lX9Eb0pu8YUEqLbNxIO7aWwXfCp0VxBO
+	 OKSZFDsiavYerNgVmmz9bxKUI4X40qc4/j9C3vXVw+anxF713rMYR68+ljkcPTsf0RY+O
+	 Hk6/8pIQsxmG84cQcjerpdMBlQdVZEGi2aX0FUt+q77ggm+2194X7ReB/bdxxLFNWp4sw
+	 1GyG/0Ab/4wPNByJyb6tVgWrQpwrJMM3SaOjziL78NdLW69vLXsevF+h42Ibr0gCKVvvy
+	 jNycKjXaMtp1GKfYQ3Iv6ENvngqVRKRkDt/nWNa5xBC8IHnbgSfHAFAqcmiTZJpwLJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291766;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=VEpcAfl3ELjn6c+o5s1YKbD/YGvcaYKKBONxH8jLu2w=;
-	b=1u8EN07Ft5nWyaqkx5ZFIEk2HOxT1QQ6/WfJWsnuuFbEvQDo7+FIHF0/OgCclvWJ7nzo
-	 1I8YFFVD/rxKsuSC4/8XIvw7EA9GF6kN3aXpA2V64WdfoE4v3oW5tD7FBrYg6z55UbImX
-	 Zar5cSYAikOBV1Tr3OsInZqQkiEpOzkN8NWuk0EM0c0lDjX5e+RmV3iiG/YxGD2ClKxMc
-	 9HmNQsPAMeHKZ1RHK0YAsimE3qKiTPEZ6Hevo1XZ01iD0HqwpxBd0V4P67PKnG7q+OPMz
-	 NPoCsR52doT3cv8CELoJfOtWKbw8HBmnYY2vJm8zCrCwwoIS0MXj+LJswrQVPfH/NoA==
+	bh=Y4kFnEYO1yBSMSOPzS9RWW42SB18M2CIKmVyS38CKSU=;
+	b=Vo9IwhYoaXTOG8dji5DYNQyFNim5En6swhzTuhtTLnoinbSYPJrMJ2Tr2uRitZjG1Bjz
+	 r6qyQ23/U7X7Hr/XRZRZ//1ODW/YtS2vsJqTDRQNorTRZA7D182Fgs9Rzl9YPXbIEH6Hv
+	 oDyrfCITyDMLdZsgy6ldUuyMgm8//aEpSCO3tFk+lGNVUwzAlszzUirSQ4BRo3SbXtC/r
+	 KxTXD2YBHJZg5VuaLYY6kMLgoMPvC2Ty4ZPcqZpoxOe8cg5ewFB9Mcu84VRAJl3IOUDRV
+	 7SjYcujHCl7AiqsbSxN9EDH4V7SiJTrhfLnj/qRRnwuhTuCGLq9UYQnoixXsQ0DSnhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ln3ePPAm;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PiIWcoRZ;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277EF606A31F
-	for <oe-kbuild@lists.linux.dev>; Sat, 26 Dec 2026 11:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 277EF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3370606A322
+	for <oe-kbuild@lists.linux.dev>; Sat, 26 Dec 2026 13:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3370606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ln3ePPAm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PiIWcoRZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798285702; x=1829821702;
+  t=1798291764; x=1829827764;
   h=date:from:to:cc:subject:message-id;
-  bh=i/YhvT32plfcpreCETEv7bwC8l9xnHVjrikaCS2lIgU=;
-  b=Ln3ePPAmh5ybzikNN60eqNfHp8X/mw190H2PRWW3t6/+WQ1T0ylfhOi9
-   VIxgm7V78PVhnQlzuy93X25DPHfqJdJAxaVd5vNcdf9CEHuLllSQuIk8R
-   4pc5G19HcAH8ECATL5aCTliHogSNxOZ8iXlx1mu3MsdQaQMYPxzLAtefO
-   tyQnVYeOHFLuBVJPSvOuS1an/gKflpxVM2u0DF8z0frtUd79ZU0QfCITk
-   dWuzsuHtM/IsZMk/KazRUgPY/rPe2LfMtpy9IaPkzD3KkltTc65oPgFTm
-   pKG3fNoUuaunfNiUAJ2mpFuJ5zfCpX6s5I0/xYTA1cXoPH3wZmenaoGUy
+  bh=Y4kFnEYO1yBSMSOPzS9RWW42SB18M2CIKmVyS38CKSU=;
+  b=PiIWcoRZUArFTFluc5tK58jmruv3FDTf2Er9/5kcKBVU6opm8TAMNjYI
+   j4diwbKgOlR1tU15tmt6DhIUzUiTokY8Y7+OjONsmSRyECFR68nNTEF9P
+   OsFvRw7neNvK+1u3CR2VYHVgNxFarT+ToOvAET3HzrL7mLIjvprdy/RZY
+   9MX+9wvhcDnmTYuyYYwWyux+MzkpiqBY9R3ISrv7swXzIt20Q08gGeRNL
+   jvXHT67dtiz5YOht1B1IC29b5TpNE33fynQQedQ51Z1UrbsBE85XkY9AX
+   2Qkc1MVRt9KUqhzM7xOOx1lP6ejFSjdMUQqctosAEOpDF0Sova6FQ5Vyo
    w==;
-X-CSE-ConnectionGUID: XRYS/GT+Qvim44/aELgmOA==
-X-CSE-MsgGUID: uVslKUCVQzCY4hrb87/NbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="288863"
+X-CSE-ConnectionGUID: cR3M5lX/RBuuozG8P0taDA==
+X-CSE-MsgGUID: 9LBcCRobQtuhPxR2TcbbLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7314900"
 X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="288863"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 03:48:21 -0800
-X-CSE-ConnectionGUID: Q7x6BV8WRv28+Wy+0PKX4w==
-X-CSE-MsgGUID: rxYpq4XCTEivtuB0K8bHHA==
+   d="scan'208";a="7314900"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 05:29:23 -0800
+X-CSE-ConnectionGUID: 9GxrWItWTdaewg3WGWuyaQ==
+X-CSE-MsgGUID: TgrLl6X5TSShcE+k1Dh05w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="19736700"
+   d="scan'208";a="19884375"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 26 Dec 2026 03:48:20 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 26 Dec 2026 05:29:22 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xhQG1-000000002wJ-35kW;
-	Sat, 26 Dec 2026 11:48:17 +0000
-Date: Sat, 26 Dec 2026 12:47:40 +0100
+	id 1xhRpo-000000002xr-1Qio;
+	Sat, 26 Dec 2026 13:29:20 +0000
+Date: Sat, 26 Dec 2026 14:28:59 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: drivers/infiniband/hw/erdma/erdma_verbs.c:821
- erdma_mem_init() warn: missing unwind goto?
-Message-ID: <20261226124446.K1Bm20Y0-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: drivers/gpu/drm/amd/amdgpu/../amdkfd/kfd_migrate.c:969:19:
+ sparse: sparse: incorrect type in assignment (different base types)
+Message-ID: <20261226141958.ixlrqTlv-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -80,113 +80,135 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+:::::: 
+:::::: Manual check reason: "too many reports for this commit"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Lee Jones <lee@kernel.org>
-CC: Jason Gunthorpe <jgg@ziepe.ca>
-CC: Cheng Xu <chengyou@linux.alibaba.com>
+TO: Alex Hung <alex.hung@amd.com>
+CC: Alex Deucher <alexander.deucher@amd.com>
+CC: Harry Wentland <harry.wentland@amd.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 1f66a6e3715b0d7cd4d4cb73b3a1f93a60916ad7 RDMA/erdma: Check ib_umem_find_best_pgsz() return value in erdma_mem_init()
-date:   2 weeks ago
+commit: 43c9f7cba9f9fcd09a5e23686ab4f0f67b62d888 drm/amdgpu: Pack nested ucode_info struct
+date:   5 months ago
 :::::: branch date: 2 days ago
-:::::: commit date: 2 weeks ago
-config: loongarch-randconfig-2200-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226124446.K1Bm20Y0-lkp@intel.com/config)
-compiler: loongarch64-linux-gcc (GCC) 15.3.0
-smatch: v0.5.0-9187-g5189e3fb
+:::::: commit date: 5 months ago
+config: riscv-randconfig-r2305-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226141958.ixlrqTlv-lkp@intel.com/config)
+compiler: riscv64-linux-gcc (GCC) 13.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226141958.ixlrqTlv-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 1f66a6e3715b ("RDMA/erdma: Check ib_umem_find_best_pgsz() return value in erdma_mem_init()")
+| Fixes: 43c9f7cba9f9 ("drm/amdgpu: Pack nested ucode_info struct")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261226124446.K1Bm20Y0-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261226141958.ixlrqTlv-lkp@intel.com/
 
-smatch warnings:
-drivers/infiniband/hw/erdma/erdma_verbs.c:821 erdma_mem_init() warn: missing unwind goto?
+sparse warnings: (new ones prefixed by >>)
+   WARNING: invalid argument to '-march': '_zacas_zabha'
+>> drivers/gpu/drm/amd/amdgpu/../amdkfd/kfd_migrate.c:969:19: sparse: sparse: incorrect type in assignment (different base types) @@     expected int r @@     got restricted vm_fault_t @@
+   drivers/gpu/drm/amd/amdgpu/../amdkfd/kfd_migrate.c:969:19: sparse:     expected int r
+   drivers/gpu/drm/amd/amdgpu/../amdkfd/kfd_migrate.c:969:19: sparse:     got restricted vm_fault_t
 
-vim +821 drivers/infiniband/hw/erdma/erdma_verbs.c
+vim +969 drivers/gpu/drm/amd/amdgpu/../amdkfd/kfd_migrate.c
 
-30cc22441650413 Cheng Xu     2026-09-17  780  
-30cc22441650413 Cheng Xu     2026-09-17  781  static int erdma_mem_init(struct erdma_dev *dev, struct erdma_mem *mem,
-30cc22441650413 Cheng Xu     2026-09-17  782  			  struct erdma_mem_init_attr *attr)
-30cc22441650413 Cheng Xu     2026-09-17  783  {
-30cc22441650413 Cheng Xu     2026-09-17  784  	struct erdma_mtt *mtt;
-30cc22441650413 Cheng Xu     2026-09-17  785  	int ret;
-155055771704f8c Cheng Xu     2022-07-27  786  
-30cc22441650413 Cheng Xu     2026-09-17  787  	mem->type = attr->type;
-30cc22441650413 Cheng Xu     2026-09-17  788  
-30cc22441650413 Cheng Xu     2026-09-17  789  	switch (mem->type) {
-30cc22441650413 Cheng Xu     2026-09-17  790  	case ERDMA_UMEM:
-b577999f6f8dbf9 Yishai Hadas 2026-09-15  791  		if (attr->flags & ERDMA_MEM_FLAG_CQ_BUF)
-b577999f6f8dbf9 Yishai Hadas 2026-09-15  792  			mem->umem = ib_umem_get_cq_buf_or_va(&dev->ibdev, NULL,
-b577999f6f8dbf9 Yishai Hadas 2026-09-15  793  							     attr->start,
-b577999f6f8dbf9 Yishai Hadas 2026-09-15  794  							     attr->len,
-30cc22441650413 Cheng Xu     2026-09-17  795  							     attr->access);
-b577999f6f8dbf9 Yishai Hadas 2026-09-15  796  		else
-b577999f6f8dbf9 Yishai Hadas 2026-09-15  797  			mem->umem = ib_umem_get_va(&dev->ibdev, attr->start,
-b577999f6f8dbf9 Yishai Hadas 2026-09-15  798  						   attr->len, attr->access);
-155055771704f8c Cheng Xu     2022-07-27  799  		if (IS_ERR(mem->umem)) {
-155055771704f8c Cheng Xu     2022-07-27  800  			ret = PTR_ERR(mem->umem);
-155055771704f8c Cheng Xu     2022-07-27  801  			return ret;
-155055771704f8c Cheng Xu     2022-07-27  802  		}
-155055771704f8c Cheng Xu     2022-07-27  803  
-30cc22441650413 Cheng Xu     2026-09-17  804  		mem->page_size = ib_umem_find_best_pgsz(
-30cc22441650413 Cheng Xu     2026-09-17  805  			mem->umem, attr->req_page_size, attr->virt);
-1f66a6e3715b0d7 Lee Jones    2026-12-07  806  		if (!mem->page_size) {
-1f66a6e3715b0d7 Lee Jones    2026-12-07  807  			ret = -EINVAL;
-1f66a6e3715b0d7 Lee Jones    2026-12-07  808  			goto err_free_mem;
-1f66a6e3715b0d7 Lee Jones    2026-12-07  809  		}
-30cc22441650413 Cheng Xu     2026-09-17  810  		mem->mtt_nents =
-30cc22441650413 Cheng Xu     2026-09-17  811  			ib_umem_num_dma_blocks(mem->umem, mem->page_size);
-30cc22441650413 Cheng Xu     2026-09-17  812  		break;
-30cc22441650413 Cheng Xu     2026-09-17  813  	case ERDMA_KMEM:
-30cc22441650413 Cheng Xu     2026-09-17  814  		mem->page_size = PAGE_SIZE;
-30cc22441650413 Cheng Xu     2026-09-17  815  		mem->mtt_nents = DIV_ROUND_UP(attr->len, PAGE_SIZE);
-30cc22441650413 Cheng Xu     2026-09-17  816  		ret = erdma_kmem_alloc(dev, mem, mem->mtt_nents);
-30cc22441650413 Cheng Xu     2026-09-17  817  		if (ret)
-30cc22441650413 Cheng Xu     2026-09-17  818  			return ret;
-30cc22441650413 Cheng Xu     2026-09-17  819  		break;
-30cc22441650413 Cheng Xu     2026-09-17  820  	default:
-30cc22441650413 Cheng Xu     2026-09-17 @821  		return -EINVAL;
-30cc22441650413 Cheng Xu     2026-09-17  822  	}
-30cc22441650413 Cheng Xu     2026-09-17  823  
-30cc22441650413 Cheng Xu     2026-09-17  824  	mem->va = attr->virt;
-30cc22441650413 Cheng Xu     2026-09-17  825  	mem->len = attr->len;
-30cc22441650413 Cheng Xu     2026-09-17  826  	mem->page_offset = attr->start & (mem->page_size - 1);
-155055771704f8c Cheng Xu     2022-07-27  827  	mem->page_cnt = mem->mtt_nents;
-30cc22441650413 Cheng Xu     2026-09-17  828  	mtt = erdma_create_mtt(dev, MTT_SIZE(mem->page_cnt),
-30cc22441650413 Cheng Xu     2026-09-17  829  			       !(attr->flags & ERDMA_MEM_FLAG_MR_BUF));
-30cc22441650413 Cheng Xu     2026-09-17  830  	if (IS_ERR(mtt)) {
-30cc22441650413 Cheng Xu     2026-09-17  831  		ret = PTR_ERR(mtt);
-30cc22441650413 Cheng Xu     2026-09-17  832  		goto err_free_mem;
-155055771704f8c Cheng Xu     2022-07-27  833  	}
-30cc22441650413 Cheng Xu     2026-09-17  834  	mem->mtt = mtt;
-155055771704f8c Cheng Xu     2022-07-27  835  
-30cc22441650413 Cheng Xu     2026-09-17  836  	erdma_init_bottom_mtt(mem);
-30cc22441650413 Cheng Xu     2026-09-17  837  	if (mtt->continuous)
-30cc22441650413 Cheng Xu     2026-09-17  838  		dma_sync_single_for_device(&dev->pdev->dev, mtt->buf_dma,
-30cc22441650413 Cheng Xu     2026-09-17  839  					   mtt->size, DMA_TO_DEVICE);
-155055771704f8c Cheng Xu     2022-07-27  840  
-155055771704f8c Cheng Xu     2022-07-27  841  	return 0;
-155055771704f8c Cheng Xu     2022-07-27  842  
-30cc22441650413 Cheng Xu     2026-09-17  843  err_free_mem:
-30cc22441650413 Cheng Xu     2026-09-17  844  	erdma_mem_free(dev, mem);
-155055771704f8c Cheng Xu     2022-07-27  845  
-155055771704f8c Cheng Xu     2022-07-27  846  	return ret;
-155055771704f8c Cheng Xu     2022-07-27  847  }
-155055771704f8c Cheng Xu     2022-07-27  848  
+1a3b2b5dca1924f Felix Kuehling 2021-02-24   931  
+814ab9930cfd709 Philip Yang    2020-02-07   932  /**
+814ab9930cfd709 Philip Yang    2020-02-07   933   * svm_migrate_to_ram - CPU page fault handler
+814ab9930cfd709 Philip Yang    2020-02-07   934   * @vmf: CPU vm fault vma, address
+814ab9930cfd709 Philip Yang    2020-02-07   935   *
+48ff079b28d82db Felix Kuehling 2021-03-17   936   * Context: vm fault handler, caller holds the mmap read lock
+814ab9930cfd709 Philip Yang    2020-02-07   937   *
+814ab9930cfd709 Philip Yang    2020-02-07   938   * Return:
+814ab9930cfd709 Philip Yang    2020-02-07   939   * 0 - OK
+814ab9930cfd709 Philip Yang    2020-02-07   940   * VM_FAULT_SIGBUS - notice application to have SIGBUS page fault
+814ab9930cfd709 Philip Yang    2020-02-07   941   */
+814ab9930cfd709 Philip Yang    2020-02-07   942  static vm_fault_t svm_migrate_to_ram(struct vm_fault *vmf)
+814ab9930cfd709 Philip Yang    2020-02-07   943  {
+a546a2768440794 Xiaogang Chen  2023-12-01   944  	unsigned long start, last, size;
+48ff079b28d82db Felix Kuehling 2021-03-17   945  	unsigned long addr = vmf->address;
+e1f84eef313f482 Philip Yang    2022-09-07   946  	struct svm_range_bo *svm_bo;
+48ff079b28d82db Felix Kuehling 2021-03-17   947  	struct svm_range *prange;
+48ff079b28d82db Felix Kuehling 2021-03-17   948  	struct kfd_process *p;
+48ff079b28d82db Felix Kuehling 2021-03-17   949  	struct mm_struct *mm;
+48ff079b28d82db Felix Kuehling 2021-03-17   950  	int r = 0;
+48ff079b28d82db Felix Kuehling 2021-03-17   951  
+e1f84eef313f482 Philip Yang    2022-09-07   952  	svm_bo = vmf->page->zone_device_data;
+e1f84eef313f482 Philip Yang    2022-09-07   953  	if (!svm_bo) {
+e1f84eef313f482 Philip Yang    2022-09-07   954  		pr_debug("failed get device page at addr 0x%lx\n", addr);
+e1f84eef313f482 Philip Yang    2022-09-07   955  		return VM_FAULT_SIGBUS;
+e1f84eef313f482 Philip Yang    2022-09-07   956  	}
+e1f84eef313f482 Philip Yang    2022-09-07   957  	if (!mmget_not_zero(svm_bo->eviction_fence->mm)) {
+e6a7746ef9a6e11 Colin Ian King 2022-09-14   958  		pr_debug("addr 0x%lx of process mm is destroyed\n", addr);
+e1f84eef313f482 Philip Yang    2022-09-07   959  		return VM_FAULT_SIGBUS;
+e1f84eef313f482 Philip Yang    2022-09-07   960  	}
+e1f84eef313f482 Philip Yang    2022-09-07   961  
+e1f84eef313f482 Philip Yang    2022-09-07   962  	mm = svm_bo->eviction_fence->mm;
+e1f84eef313f482 Philip Yang    2022-09-07   963  	if (mm != vmf->vma->vm_mm)
+e1f84eef313f482 Philip Yang    2022-09-07   964  		pr_debug("addr 0x%lx is COW mapping in child process\n", addr);
+48ff079b28d82db Felix Kuehling 2021-03-17   965  
+e1f84eef313f482 Philip Yang    2022-09-07   966  	p = kfd_lookup_process_by_mm(mm);
+48ff079b28d82db Felix Kuehling 2021-03-17   967  	if (!p) {
+48ff079b28d82db Felix Kuehling 2021-03-17   968  		pr_debug("failed find process at fault address 0x%lx\n", addr);
+e1f84eef313f482 Philip Yang    2022-09-07  @969  		r = VM_FAULT_SIGBUS;
+e1f84eef313f482 Philip Yang    2022-09-07   970  		goto out_mmput;
+814ab9930cfd709 Philip Yang    2020-02-07   971  	}
+a6283010e2907a5 Alex Sierra    2021-10-29   972  	if (READ_ONCE(p->svms.faulting_task) == current) {
+a6283010e2907a5 Alex Sierra    2021-10-29   973  		pr_debug("skipping ram migration\n");
+e1f84eef313f482 Philip Yang    2022-09-07   974  		r = 0;
+e1f84eef313f482 Philip Yang    2022-09-07   975  		goto out_unref_process;
+a6283010e2907a5 Alex Sierra    2021-10-29   976  	}
+e1f84eef313f482 Philip Yang    2022-09-07   977  
+48ff079b28d82db Felix Kuehling 2021-03-17   978  	pr_debug("CPU page fault svms 0x%p address 0x%lx\n", &p->svms, addr);
+e1f84eef313f482 Philip Yang    2022-09-07   979  	addr >>= PAGE_SHIFT;
+48ff079b28d82db Felix Kuehling 2021-03-17   980  
+48ff079b28d82db Felix Kuehling 2021-03-17   981  	mutex_lock(&p->svms.lock);
+48ff079b28d82db Felix Kuehling 2021-03-17   982  
+a546a2768440794 Xiaogang Chen  2023-12-01   983  	prange = svm_range_from_addr(&p->svms, addr, NULL);
+48ff079b28d82db Felix Kuehling 2021-03-17   984  	if (!prange) {
+e1f84eef313f482 Philip Yang    2022-09-07   985  		pr_debug("failed get range svms 0x%p addr 0x%lx\n", &p->svms, addr);
+48ff079b28d82db Felix Kuehling 2021-03-17   986  		r = -EFAULT;
+e1f84eef313f482 Philip Yang    2022-09-07   987  		goto out_unlock_svms;
+48ff079b28d82db Felix Kuehling 2021-03-17   988  	}
+48ff079b28d82db Felix Kuehling 2021-03-17   989  
+a546a2768440794 Xiaogang Chen  2023-12-01   990  	mutex_lock(&prange->migrate_mutex);
+48ff079b28d82db Felix Kuehling 2021-03-17   991  
+48ff079b28d82db Felix Kuehling 2021-03-17   992  	if (!prange->actual_loc)
+48ff079b28d82db Felix Kuehling 2021-03-17   993  		goto out_unlock_prange;
+48ff079b28d82db Felix Kuehling 2021-03-17   994  
+a546a2768440794 Xiaogang Chen  2023-12-01   995  	/* Align migration range start and size to granularity size */
+a546a2768440794 Xiaogang Chen  2023-12-01   996  	size = 1UL << prange->granularity;
+a546a2768440794 Xiaogang Chen  2023-12-01   997  	start = max(ALIGN_DOWN(addr, size), prange->start);
+a546a2768440794 Xiaogang Chen  2023-12-01   998  	last = min(ALIGN(addr + 1, size) - 1, prange->last);
+48ff079b28d82db Felix Kuehling 2021-03-17   999  
+a546a2768440794 Xiaogang Chen  2023-12-01  1000  	r = svm_migrate_vram_to_ram(prange, vmf->vma->vm_mm, start, last,
+a546a2768440794 Xiaogang Chen  2023-12-01  1001  				    KFD_MIGRATE_TRIGGER_PAGEFAULT_CPU, vmf->page);
+48ff079b28d82db Felix Kuehling 2021-03-17  1002  	if (r)
+e1f84eef313f482 Philip Yang    2022-09-07  1003  		pr_debug("failed %d migrate svms 0x%p range 0x%p [0x%lx 0x%lx]\n",
+a546a2768440794 Xiaogang Chen  2023-12-01  1004  			r, prange->svms, prange, start, last);
+48ff079b28d82db Felix Kuehling 2021-03-17  1005  
+48ff079b28d82db Felix Kuehling 2021-03-17  1006  out_unlock_prange:
+48ff079b28d82db Felix Kuehling 2021-03-17  1007  	mutex_unlock(&prange->migrate_mutex);
+e1f84eef313f482 Philip Yang    2022-09-07  1008  out_unlock_svms:
+48ff079b28d82db Felix Kuehling 2021-03-17  1009  	mutex_unlock(&p->svms.lock);
+e1f84eef313f482 Philip Yang    2022-09-07  1010  out_unref_process:
+9682069a03c1ff0 Yang Li        2022-10-26  1011  	pr_debug("CPU fault svms 0x%p address 0x%lx done\n", &p->svms, addr);
+48ff079b28d82db Felix Kuehling 2021-03-17  1012  	kfd_unref_process(p);
+e1f84eef313f482 Philip Yang    2022-09-07  1013  out_mmput:
+e1f84eef313f482 Philip Yang    2022-09-07  1014  	mmput(mm);
+48ff079b28d82db Felix Kuehling 2021-03-17  1015  	return r ? VM_FAULT_SIGBUS : 0;
+48ff079b28d82db Felix Kuehling 2021-03-17  1016  }
+814ab9930cfd709 Philip Yang    2020-02-07  1017  
 
-:::::: The code at line 821 was first introduced by commit
-:::::: 30cc22441650413ad8412e3e2b11961459c331ba RDMA/erdma: Unify userspace and kernel queue buffer management
+:::::: The code at line 969 was first introduced by commit
+:::::: e1f84eef313f4820cca068a238c645d0a38c6a9b drm/amdkfd: handle CPU fault on COW mapping
 
-:::::: TO: Cheng Xu <chengyou@linux.alibaba.com>
-:::::: CC: Leon Romanovsky <leon@kernel.org>
+:::::: TO: Philip Yang <Philip.Yang@amd.com>
+:::::: CC: Alex Deucher <alexander.deucher@amd.com>
 
 -- 
 0-DAY CI Kernel Test Service
