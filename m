@@ -1,74 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798260733;
-	b=DYDIsPEJhK1k6/OLI3KGuacs3xJRC73GsOAFur1E5Pw2sRCrN7cz2YJeecFlcRbOM/or
-	 yRKtvsjXq8Ny3WB9rUYCYPox33u05PlvBWeve2pUfT7KQQD93TD0hq1llB/UsQ6s4adPu
-	 6nx3znoR0vNHkXij4/6/BhTPgIVEHIb8jKTKQxZNF3GLZslRMcDdEkyIwxYs6QiZ0EDXb
-	 vn4Ib/CYvMM1h12j13SzO3RtF9QU6ushJHmgqHXugKvkVMqAhezoLzhXOVYaATlpObnC/
-	 AxZJkneYQVp0zSde7dMYc/dN96jkqNIP3c08k8DsKLAdK7CX59pQQT+H/juCT+OJczg==
+	t=1798265055;
+	b=UujCciWndmxMp1JBqwKu9K6w6d3vWTmb1/AqzilY5vQ5zl06TLGbRe57JEGhpRjTl8wy
+	 O95JhAcr9BAKwGNHkTVUpXxj+JJjPv1Lhivfp4DaN++rF9r08/UFivwyad8N680WorZGo
+	 ZPNW19NSajBId9uCcGYvjGH9oq0Y9peCFNCqMbBucvfYYtfQlNiFK+DPxdA95EO5SOe5V
+	 LaJaW2GCkAkgH+sjXMIaA7oDIJh/tC2wUdM6GKKAw/khF08Jp7JFj6w4+w4jAGuIx6OV/
+	 OBRBWpOdq7bxbK/hLf/h6I0Hi/Ca7U7z6yUhwIa8/RFbjrP4i4TJNXSwuGiT2ijm9dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798260733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798265055;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=Z3fz8hDpWnYRWqb7o8LW0PXERC1OvFEIwGHtqmw5pMw=;
-	b=E9nr7lSlKG5gHtaT+XT8K5AEyPVKYR2jJhCLxG2bEoD4S8jaCLgVY+C4+rE6A4sid0uD
-	 KeUTWGsPPaCnWH86UhzkT9/2JsZFQN+/j66sfryMFZVYUzmQG+Cq6Fu8ioB4RW+s6xn8G
-	 klz6IpNJDkyMOlH0EaRvyByqdr0BLUZcUzReL/T0dKcnfV9LaYrfgl372M+u9XxSlxpk4
-	 o6RpvQ/jRcCZFgpbOPGXJlRAf+Re/4/lkYCcH065IZGndO+GopCWe4gGzXGaVt6ErziiJ
-	 p52+XMPWo57q1yAa+M3IDt7jC56xEK54LuokX8DY9LPM0YdwnPUAi4F5BbpM5aXFtuQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=fGn7zrvb+jLLFjR+qyrHAzMZeR+FX7Nf5J0PrdXpIlA=;
+	b=NzG5odzfwvvpydwi1VAyhBL0Vr3elakv62RT7YJpecioTXsj+QTAl/NeKcFT28O9J1qR
+	 HoytFMQDFJ2NJfpuCfx7OFMWr1i1BRp80ru/Ldv622G8R+h0WgG++BrsFNoTOqPIq3rYK
+	 D/rYiK3GS9TKHuJSxfpNZt8BbueKa6n05Pw6NbIM9lnSL4gOilqPFttnAjD8HqZErC0FF
+	 GoFolJUYLkxDeGU/UlFDfigH3mRL5towBDomY6ayk0udHpTiIAVknZbL/6QTKw2jFVqfl
+	 N4A8jyuw/AE1vnzNjEpb5LczFO394jAJXIz/uDCLSMzACiwq0o9NDRVd2FyXXD15HCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jo4IyFMg;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBmBX2jI;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1332B606A31A
-	for <oe-kbuild@lists.linux.dev>; Sat, 26 Dec 2026 04:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1332B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ACCE606A31A
+	for <oe-kbuild@lists.linux.dev>; Sat, 26 Dec 2026 06:04:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ACCE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jo4IyFMg
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBmBX2jI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798260731; x=1829796731;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=Z3fz8hDpWnYRWqb7o8LW0PXERC1OvFEIwGHtqmw5pMw=;
-  b=jo4IyFMgPNS4KMw5fPjvLfnR/EovpuZrkdzymXphvCzoRSVbT4cnAY/b
-   faUYeUcNk5RHEXoa9hHAIwk2dQVgofGt0WrNPgppwmp3R9FVFPq2uzFF4
-   h6697BSHsLn51pFESDyqaLaLitruBoYWH2Gf616rdQ82GkOssoVQDmy7Y
-   sw73Hy0FEOVvP6A734/Zfe0JXOG69IG+itjKT1Kx9JEpTot4gHBmLU3sk
-   LIhkZvJxvBtrtvxXYQCqliAG2JfdmVC5/KMphEXj/+HHYKVm/w3sPN8Eh
-   KFQxubb61b2ZtAaY3C5DqS06A2+hgoNWc3WFUs0R2ivcBUve3Wf/XNzxF
-   g==;
-X-CSE-ConnectionGUID: fG+9qMaiT/qpC0U/uaaNPQ==
-X-CSE-MsgGUID: IwLGDxrkT8yTc2f6bn7WkA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7161349"
+  t=1798265053; x=1829801053;
+  h=date:from:to:cc:subject:message-id;
+  bh=fGn7zrvb+jLLFjR+qyrHAzMZeR+FX7Nf5J0PrdXpIlA=;
+  b=OBmBX2jIKJylZkXe0s5itkS2dav7LEPHMPinz+NLL0ExCOFgA7UlPPrB
+   jcesu1sIP1W6gtTIvvQ6cV6BITpqPtuaAzY+3sX0fo6We8pl+6xrHcxLr
+   MQ7RGrpjgFtJO1o8sTtuDgN5Z/GyWZAJ+p2vimhCucHa8bH4lI38oKpI/
+   6+us7h+RjkGBXMHc/9tiLrt4Myq29zPxpOnqRuGYz/4HMOJ352JYs/RR6
+   m5BEa1c4ij+9u+3M4TZgThmcP7WeCdlL6W5qvPIoI9FX9hxXoKRKjBIJm
+   6FhYgTT6zwhcOtR8yGDvh5bSTRh0ZKznNDvybiMjbeEvWGmn95tGC/+KT
+   A==;
+X-CSE-ConnectionGUID: uVxtZ0a6QxKTDbkqU1laMA==
+X-CSE-MsgGUID: agmCYyFWSAWOlDSvmWtavw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7437684"
 X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
-   d="scan'208";a="7161349"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 20:52:10 -0800
-X-CSE-ConnectionGUID: MHQZHnOpQjGkuVlse4Wwmg==
-X-CSE-MsgGUID: J6BR3DXnQqCawsVz6pER7Q==
+   d="scan'208";a="7437684"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 22:04:13 -0800
+X-CSE-ConnectionGUID: 072ao+3MSOmv5/6/Ek2oXw==
+X-CSE-MsgGUID: NKQdV0qFSSWLKwvgf1hANg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
-   d="scan'208";a="21477401"
+   d="scan'208";a="17002795"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 25 Dec 2026 20:52:09 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 25 Dec 2026 22:04:11 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xhJlH-000000002nr-0XwC;
-	Sat, 26 Dec 2026 04:52:07 +0000
-Date: Sat, 26 Dec 2026 05:51:44 +0100
+	id 1xhKsz-000000002pr-27GO;
+	Sat, 26 Dec 2026 06:04:09 +0000
+Date: Sat, 26 Dec 2026 07:03:17 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: Re: [PATCH 5/6] arm64: dts: amlogic: g12a: add CVBS DAC PHY support
-Message-ID: <20261226055003.ZGS3c3UK-lkp@intel.com>
+Subject: drivers/media/i2c/maxim-serdes/max96717.c:607:9: error: call
+ to '__compiletime_assert_520' declared with 'error' attribute: field_prep:
+ value too large for the field
+Message-ID: <20261226065547.i701xkNl-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -77,448 +80,142 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "__compiletime_assert_NNN"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261225044953.2099654-1-cheng.li@amlogic.com>
-References: <20261225044953.2099654-1-cheng.li@amlogic.com>
-TO: Cheng Li <cheng.li@amlogic.com>
-TO: vkoul@kernel.org
-TO: neil.armstrong@linaro.org
-TO: mani@kernel.org
-TO: robh@kernel.org
-TO: krzk+dt@kernel.org
-TO: conor+dt@kernel.org
-TO: khilman@baylibre.com
-TO: jbrunet@baylibre.com
-TO: martin.blumenstingl@googlemail.com
-TO: maarten.lankhorst@linux.intel.com
-TO: mripard@kernel.org
-TO: tzimmermann@suse.de
-TO: airlied@gmail.com
-TO: simona@ffwll.ch
-CC: linux-phy@lists.infradead.org
-CC: devicetree@vger.kernel.org
-CC: linux-arm-kernel@lists.infradead.org
-CC: linux-amlogic@lists.infradead.org
 CC: linux-kernel@vger.kernel.org
-CC: dri-devel@lists.freedesktop.org
-CC: cheng.li@amlogic.com
+TO: Cosmin Tanislav <demonsingur@gmail.com>
+CC: Sakari Ailus <sakari.ailus@linux.intel.com>
 
-Hi Cheng,
+Hi Cosmin,
 
-kernel test robot noticed the following build warnings:
+FYI, the error/warning still remains.
 
-[auto build test WARNING on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Cheng-Li/dt-bindings-phy-Add-bindings-for-the-Amlogic-Meson-CVBS-DAC/20261225-044153
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261225044953.2099654-1-cheng.li%40amlogic.com
-patch subject: [PATCH 5/6] arm64: dts: amlogic: g12a: add CVBS DAC PHY support
-:::::: branch date: 20 hours ago
-:::::: commit date: 20 hours ago
-config: arm64-randconfig-r2308-20261225 (https://download.01.org/0day-ci/archive/20261226/20261226055003.ZGS3c3UK-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: ea15bcd94f0f916b46bb1ba200ca84d2bd67ec5e media: i2c: maxim-serdes: add MAX96717 driver
+date:   3 months ago
+:::::: branch date: 2 days ago
+:::::: commit date: 3 months ago
+config: s390-randconfig-r2310-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226065547.i701xkNl-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
 sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226055003.ZGS3c3UK-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226065547.i701xkNl-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: ea15bcd94f0f ("media: i2c: maxim-serdes: add MAX96717 driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261226055003.ZGS3c3UK-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261226065547.i701xkNl-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air-gbit.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air-gbit.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air-gbit.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air-gbit.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air-gbit.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air-gbit.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air-gbit.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12a-sei510.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-sei510.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-sei510.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-sei510.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-sei510.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12a-sei510.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12a-sei510.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2-plus.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2-plus.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2-plus.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2-plus.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2-plus.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2-plus.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2-plus.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-two.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-two.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-two.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-two.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-two.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-two.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-two.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-khadas-vim3.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-khadas-vim3.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-khadas-vim3.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-khadas-vim3.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-khadas-vim3.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-khadas-vim3.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-khadas-vim3.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-bananapi-m2s.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-bananapi-m2s.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-bananapi-m2s.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-bananapi-m2s.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-bananapi-m2s.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-bananapi-m2s.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-s922x-bananapi-m2s.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-mnt-reform2.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-mnt-reform2.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-mnt-reform2.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-mnt-reform2.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-mnt-reform2.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-mnt-reform2.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-mnt-reform2.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking-pro.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking-pro.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking-pro.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking-pro.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking-pro.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking-pro.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking-pro.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-ugoos-am6.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-ugoos-am6.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-ugoos-am6.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-ugoos-am6.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-ugoos-am6.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-ugoos-am6.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-ugoos-am6.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-bananapi-m2s.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-bananapi-m2s.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-bananapi-m2s.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-bananapi-m2s.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-bananapi-m2s.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-bananapi-m2s.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-bananapi-m2s.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-go-ultra.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-go-ultra.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-go-ultra.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-go-ultra.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-go-ultra.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-go-ultra.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-go-ultra.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-radxa-zero2.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-radxa-zero2.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-radxa-zero2.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-radxa-zero2.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-radxa-zero2.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-radxa-zero2.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-radxa-zero2.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12a-fbx8am.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-fbx8am.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-fbx8am.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-fbx8am.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-fbx8am.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12a-fbx8am.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12a-fbx8am.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12a-radxa-zero.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-radxa-zero.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-radxa-zero.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-radxa-zero.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-radxa-zero.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12a-radxa-zero.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12a-radxa-zero.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-one.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-one.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-one.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-one.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-one.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-one.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-dreambox-one.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air-gbit.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air-gbit.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air-gbit.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air-gbit.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air-gbit.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air-gbit.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-x96-air-gbit.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-cm4io.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-cm4io.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-cm4io.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-cm4io.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-cm4io.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-cm4io.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-bananapi-cm4-cm4io.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-s905d3-libretech-cc.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-s905d3-libretech-cc.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-s905d3-libretech-cc.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-s905d3-libretech-cc.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-s905d3-libretech-cc.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-s905d3-libretech-cc.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-s905d3-libretech-cc.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m5.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m5.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m5.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m5.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m5.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m5.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m5.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-gsking-x.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gsking-x.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gsking-x.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gsking-x.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gsking-x.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-gsking-x.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gsking-x.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12a-u200.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-u200.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-u200.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-u200.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-u200.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12a-u200.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12a-u200.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m2-pro.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m2-pro.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m2-pro.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m2-pro.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m2-pro.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m2-pro.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-bananapi-m2-pro.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-gtking.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-khadas-vim3.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-khadas-vim3.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-khadas-vim3.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-khadas-vim3.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-khadas-vim3.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-khadas-vim3.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-khadas-vim3.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-c4.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-c4.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-c4.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-c4.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-c4.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-c4.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-c4.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-a95xf3-air.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-h96-max.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-h96-max.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-h96-max.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-h96-max.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-h96-max.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-h96-max.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-h96-max.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-hc4.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-hc4.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-hc4.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-hc4.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-hc4.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-hc4.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-odroid-hc4.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12a-x96-max.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-x96-max.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-x96-max.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-x96-max.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12a-x96-max.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12a-x96-max.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12a-x96-max.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-sm1-sei610.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-sei610.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-sei610.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-sei610.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-sm1-sei610.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-sm1-sei610.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-sm1-sei610.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-libretech-cc.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-libretech-cc.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-libretech-cc.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-libretech-cc.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-libretech-cc.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-libretech-cc.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-a311d-libretech-cc.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
---
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1690.7-33: Warning (reg_format): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec:reg: property has invalid length (16 bytes) (#address-cells == 2, #size-cells == 1)
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2l.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2l.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2l.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2l.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2l.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #address-cells value
-   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1687.30-1692.8: Warning (avoid_default_addr_size): /soc/bus@ff600000/bus@3c000/system-controller@0/video-dac@2ec: Relying on default #size-cells value
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2l.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
->> arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2l.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+All errors (new ones prefixed by >>):
+
+>> drivers/media/i2c/maxim-serdes/max96717.c:607:9: error: call to '__compiletime_assert_520' declared with 'error' attribute: field_prep: value too large for the field
+     607 |                 val = field_prep(mask, arg ? en_val : ~en_val);
+         |                       ^
+   include/linux/bitfield.h:296:32: note: expanded from macro 'field_prep'
+     296 |         (__builtin_constant_p(mask) ? __FIELD_PREP(mask, val, "field_prep: ") \
+         |                                       ^
+   include/linux/bitfield.h:91:3: note: expanded from macro '__FIELD_PREP'
+      91 |                 __BF_FIELD_CHECK_MASK(mask, val, pfx);                  \
+         |                 ^
+   include/linux/bitfield.h:70:3: note: expanded from macro '__BF_FIELD_CHECK_MASK'
+      70 |                 BUILD_BUG_ON_MSG(__builtin_constant_p(_val) ?           \
+         |                 ^
+   note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+   include/linux/compiler_types.h:690:2: note: expanded from macro '_compiletime_assert'
+     690 |         __compiletime_assert(condition, msg, prefix, suffix)
+         |         ^
+   include/linux/compiler_types.h:683:4: note: expanded from macro '__compiletime_assert'
+     683 |                         prefix ## suffix();                             \
+         |                         ^
+   <scratch space>:53:1: note: expanded from here
+      53 | __compiletime_assert_520
+         | ^
+   1 error generated.
+
+
+vim +607 drivers/media/i2c/maxim-serdes/max96717.c
+
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  576  
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  577  static int max96717_conf_pin_config_set_one(struct max96717_priv *priv,
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  578  					    unsigned int offset,
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  579  					    unsigned long config)
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  580  {
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  581  	u32 param = pinconf_to_config_param(config);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  582  	u32 arg = pinconf_to_config_argument(config);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  583  	unsigned int reg, mask, val, en_val;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  584  	int ret;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  585  
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  586  	ret = max96717_get_pin_config_reg(offset, param, &reg, &mask, &en_val);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  587  	if (ret)
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  588  		return ret;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  589  
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  590  	switch (param) {
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  591  	case PIN_CONFIG_DRIVE_OPEN_DRAIN:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  592  	case PIN_CONFIG_DRIVE_PUSH_PULL:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  593  	case PIN_CONFIG_BIAS_DISABLE:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  594  	case PIN_CONFIG_BIAS_PULL_DOWN:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  595  	case PIN_CONFIG_BIAS_PULL_UP:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  596  		val = field_prep(mask, en_val);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  597  
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  598  		ret = regmap_update_bits(priv->regmap, reg, mask, val);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  599  		break;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  600  	case MAX96717_PINCTRL_JITTER_COMPENSATION_EN:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  601  	case MAX96717_PINCTRL_PULL_STRENGTH_HIGH:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  602  	case MAX96717_PINCTRL_TX_EN:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  603  	case MAX96717_PINCTRL_RX_EN:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  604  	case PIN_CONFIG_OUTPUT_ENABLE:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  605  	case PIN_CONFIG_INPUT_ENABLE:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  606  	case PIN_CONFIG_LEVEL:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30 @607  		val = field_prep(mask, arg ? en_val : ~en_val);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  608  
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  609  		ret = regmap_update_bits(priv->regmap, reg, mask, val);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  610  		break;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  611  	case MAX96717_PINCTRL_TX_ID:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  612  	case MAX96717_PINCTRL_RX_ID:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  613  	case PIN_CONFIG_SLEW_RATE:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  614  		val = field_prep(mask, arg);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  615  
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  616  		ret = regmap_update_bits(priv->regmap, reg, mask, val);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  617  		break;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  618  	default:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  619  		return -ENOTSUPP;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  620  	}
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  621  
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  622  	if (ret)
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  623  		return ret;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  624  
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  625  	switch (param) {
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  626  	case PIN_CONFIG_BIAS_PULL_DOWN:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  627  	case PIN_CONFIG_BIAS_PULL_UP:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  628  		arg = arg >= MAX96717_BIAS_PULL_STRENGTH_1000000_OHM;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  629  		config = pinconf_to_config_packed(MAX96717_PINCTRL_PULL_STRENGTH_HIGH, arg);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  630  		return max96717_conf_pin_config_set_one(priv, offset, config);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  631  	case PIN_CONFIG_LEVEL:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  632  		config = pinconf_to_config_packed(PIN_CONFIG_OUTPUT_ENABLE, 1);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  633  		return max96717_conf_pin_config_set_one(priv, offset, config);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  634  	case PIN_CONFIG_OUTPUT_ENABLE:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  635  		config = pinconf_to_config_packed(MAX96717_PINCTRL_RX_EN, 0);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  636  		return max96717_conf_pin_config_set_one(priv, offset, config);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  637  	case MAX96717_PINCTRL_TX_ID:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  638  		config = pinconf_to_config_packed(MAX96717_PINCTRL_TX_EN, 1);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  639  		return max96717_conf_pin_config_set_one(priv, offset, config);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  640  	case MAX96717_PINCTRL_RX_ID:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  641  		config = pinconf_to_config_packed(MAX96717_PINCTRL_RX_EN, 1);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  642  		return max96717_conf_pin_config_set_one(priv, offset, config);
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  643  	default:
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  644  		break;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  645  	}
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  646  
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  647  	return 0;
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  648  }
+ea15bcd94f0f91 Cosmin Tanislav 2026-09-30  649  
 
 -- 
 0-DAY CI Kernel Test Service
