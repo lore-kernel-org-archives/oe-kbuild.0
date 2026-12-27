@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798399199;
-	b=1UNXIEeZ33Vl34sx5NXiCVjM2QXY1QtdNLOUnwUtiFOKP/JFFN5HfysBB5pONHsZRI2k
-	 wI2yqkhhUOfi719UjjmAWDsx4TqKkk6aIAH1vJzPsbEeN228N2QWHTVcab1TV11W4uuP3
-	 5eWQxg6hsYa3n0FOAqIKeSVMUw4qOI1i8m7erQD24Bt62uHV+b0leE+OuSzTJMu3t2ESx
-	 iRxoqVdTrR5ZgZnz2coLIswEgRIGoM1iKm2C1BW4WZbwRXfKcLVmVBM0Gj/hg1O+kaE5l
-	 wC5xfJKzKy4PB5W3DxUkYiGY25mJZynomEON49E3dfgVBXV1xBr3WFmisBcFq2Akhfg==
+	t=1798402862;
+	b=mYHNesGiixUm8tleqm0ggJXzX/MkCbrIvguHVFBrPCQtOaLFkKHrIzkeW5qhjWx6YMCH
+	 e84iYITE3Smp9rGvVAQv3bgWgXXxhUdT7NtHh9daEbqUzrhsmvpQL57dRqSZKAeVGtEJx
+	 E2+xT49aXiXHTTzozJM1PPy4anfYA3m3xgG2y/DbAhIVv28b58cP426dVHhJBMljpiOpI
+	 BvS85Z9t0RVcAF7iRvFmuDOPsVC7xsVW+XQ8BeDhh21ZvcnfHBTrg/WDtC2ha1fNKpliM
+	 b+2z2zM0WAHMKWFd6xNXc9E16/xPjWiIsmEffmYxtR2EV5Gcu3MhhlxI1BQ3VMzwmzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798399199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798402862;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=RleElczL4ceFZECmQo8gNVt2GXI9dx2KsZWYLG6u5Zs=;
-	b=tNntIAc+6882g0HXFQhePkXqFh44FnlIA7CocOFwcew7dHBNbSE+c2+qh490FjprYBAK
-	 NDtqD5mbfoLjNnZ6AmX3yxyaKK+ZqnQSszZME/V+899yvU/0xZnai9d694vG0/1FX7z7W
-	 DuoBe4Mm1Rl5hpifK6O96NAcE+nALgGrNvHJQTImruMluzKMy5Jnuc/2szEGeWqiv15W+
-	 jugau6Hycya7nfl87Nf5YtIBOoO1167zV6qVhh8Hw3W9jvl0j/DH4trAGlS0S6ph+uOaM
-	 25t9sbcmoOHDXahhyevpXICA2PN3p/LK4Xb+8WEXZo5WRXXwUrthP7mpzXEhQZYX1vg==
+	bh=R0vzelY+GMAEP1Yv49DgBHzV0x/KLfuif4a20uYSsJ8=;
+	b=hHllnNuYBle0GjYUXgoGDx4wVt2GWn0PtGnPLq0gGoX0hQcgRiqufqlRcrlkO6GWokYx
+	 8ECXw+ncDcLeny+BzvA1Ebq2hIvztBnKqQrpcoOUD/O9P3CW7px9oNGWaJaMrLC2oNkTJ
+	 NCn0Nf0/iGOc0kz4inStoreZdvNMAIgjw383hb/tDxurN/kSsGY4BX4UNsUnTM1D4vNud
+	 F1b2rHa8SpLCMSw9koSdW6GUbAAkmukKWBA0wIJT7Q6QAiEaApK32Bo4zLfLTOpeFVnc3
+	 0jmb/vMp2oU9e+q9kwNPygqlRZmbGrvPJtDsplMj0d08mcoa3RYZFbLuNj9Qt48r7lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bUfMzhF9;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z3Y6Nwph;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD853606A31A
-	for <oe-kbuild@lists.linux.dev>; Sun, 27 Dec 2026 19:19:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD853606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C50606A31A
+	for <oe-kbuild@lists.linux.dev>; Sun, 27 Dec 2026 20:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4C50606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bUfMzhF9
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z3Y6Nwph
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798399199; x=1829935199;
+  t=1798402861; x=1829938861;
   h=date:from:to:cc:subject:message-id;
-  bh=RleElczL4ceFZECmQo8gNVt2GXI9dx2KsZWYLG6u5Zs=;
-  b=bUfMzhF9eq3CfoJHEB4yJCBNCgT5HJzjVzcUVWIwXPs4zeaie88H4eZH
-   4DRKxIsDGqfXdZoS7vMbeRrNmls96kSunh9674t5EvCj16WZlqnQvMnJw
-   brKAEkPkU894M7bmXqOqFbtgyc4cgHWoGTtkQuHZkQmFHLZUKn5QZ0aKw
-   kBJ3s9MOysKvnqd+TWMjX3ThJPopHSVDksuUOcLQ1ZxCHibzj0cbyN/8b
-   9e0/+jzwys36XL16WsoNaj1mYogg/pB7H+lDY3NmmzCedpCpoOKZ/sGOH
-   0Mq1FSwlUcjrJ/C1MVJXniy9SReOFtktb7827xdcr1+g1Dp6JhfQqcxpK
+  bh=R0vzelY+GMAEP1Yv49DgBHzV0x/KLfuif4a20uYSsJ8=;
+  b=Z3Y6Nwph0Egk5Iel5BSzfFsMPN4+hYMJsaAAcYuzEG0s+NiR7yY1/Li5
+   bM5RsxbmOnyv+P+6Tir7cMMmM6gmvBSuKSADxEAILUwNEe4f8UBqIKWgV
+   MjLeGOlV1re1m7VQqi9/iERQrU0VDDYxhQM9z6IzcQYORQ9LpXdKnJ5Hw
+   wKdzV/PZOaKNMdB1cMxt7sVHogILximuSNlhCIwRjO+wLtnD6hjpytMJu
+   Wjv8hMvSmo+TWnzJACJVL7ybU76uEVKh2U0+Fziy/RJ3J6futML1NUeP5
+   qkqWbfI/CmvuRUiR+2pqjP8z6CZiOjDvndMmdknO+j3y1G4BO5N4ClzUY
    A==;
-X-CSE-ConnectionGUID: kzj9SbmQQmS//r2L5TbPBA==
-X-CSE-MsgGUID: 9UQ9z/NCQbuJZTgo9UfNBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7219739"
+X-CSE-ConnectionGUID: J80MRvHPT5SStOWsWI7nnw==
+X-CSE-MsgGUID: 1/o3qa9GQ2CQ2++CsRpBRw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7380868"
 X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="7219739"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 11:19:58 -0800
-X-CSE-ConnectionGUID: IAI+M+UHQwqNU+apZHTPmQ==
-X-CSE-MsgGUID: myy2OrTqScK5eJhF1zgBYA==
+   d="scan'208";a="7380868"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 12:21:00 -0800
+X-CSE-ConnectionGUID: GE8BEjv4T42XVAHtQxSzcA==
+X-CSE-MsgGUID: RQTuyeE5TE2tbDAsFDErSg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="17898933"
+   d="scan'208";a="19965637"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 27 Dec 2026 11:19:57 -0800
+  by orviesa003.jf.intel.com with ESMTP; 27 Dec 2026 12:20:58 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xhtmc-000000003T1-2Azl;
-	Sun, 27 Dec 2026 19:19:54 +0000
-Date: Sun, 27 Dec 2026 20:19:02 +0100
+	id 1xhujg-000000003Tn-1WR4;
+	Sun, 27 Dec 2026 20:20:56 +0000
+Date: Sun, 27 Dec 2026 21:20:00 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: arch/arm64/kvm/vgic/vgic-v5.c:240:1-20:
- vgic_v5_set_ppi_dvi() asserts &irq->irq_lock is held but lacks
- __must_hold(&irq->irq_lock) or __must_hold_shared(&irq->irq_lock); check
- prototype
-Message-ID: <20261227201010.tWfpiVPp-lkp@intel.com>
+Subject: arch/arm64/kvm/vgic/vgic-v5.c:206:1-20:
+ vgic_v5_irs_write_vm_mmio_reg() asserts &vgic_v5_irs_lock is held but lacks
+ __must_hold(&vgic_v5_irs_lock) or __must_hold_shared(&vgic_v5_irs_lock)
+Message-ID: <20261227210957.DvwVGn57-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -87,50 +86,46 @@ CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
 TO: Sascha Bischoff <Sascha.Bischoff@arm.com>
 CC: Marc Zyngier <maz@kernel.org>
-CC: Jonathan Cameron <jonathan.cameron@huawei.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 9491c63b6cd7bdae97cd29c7c6bf400adbd3578f KVM: arm64: gic-v5: Enlighten arch timer for GICv5
-date:   9 months ago
+commit: 884d518cef62c5f4beb940709bf1920021b773b8 KVM: arm64: gic-v5: Implement VMT/vIST IRS MMIO Ops
+date:   3 months ago
 :::::: branch date: 3 days ago
-:::::: commit date: 9 months ago
-config: arm64-randconfig-r2111-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227201010.tWfpiVPp-lkp@intel.com/config)
+:::::: commit date: 3 months ago
+config: arm64-randconfig-r2111-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227210957.DvwVGn57-lkp@intel.com/config)
 compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
+| Fixes: 884d518cef62 ("KVM: arm64: gic-v5: Implement VMT/vIST IRS MMIO Ops")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261227201010.tWfpiVPp-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261227210957.DvwVGn57-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> arch/arm64/kvm/vgic/vgic-v5.c:240:1-20: vgic_v5_set_ppi_dvi() asserts &irq->irq_lock is held but lacks __must_hold(&irq->irq_lock) or __must_hold_shared(&irq->irq_lock); check prototype
+>> arch/arm64/kvm/vgic/vgic-v5.c:206:1-20: vgic_v5_irs_write_vm_mmio_reg() asserts &vgic_v5_irs_lock is held but lacks __must_hold(&vgic_v5_irs_lock) or __must_hold_shared(&vgic_v5_irs_lock)
+   arch/arm64/kvm/vgic/vgic-v5.c:635:1-20: vgic_v5_set_ppi_dvi() asserts &irq->irq_lock is held but lacks __must_hold(&irq->irq_lock) or __must_hold_shared(&irq->irq_lock); check prototype
 
-vim +240 arch/arm64/kvm/vgic/vgic-v5.c
+vim +206 arch/arm64/kvm/vgic/vgic-v5.c
 
-4d591252bacb2d0 Sascha Bischoff 2026-03-19  231  
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  232  /*
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  233   * Sets/clears the corresponding bit in the ICH_PPI_DVIR register.
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  234   */
-9491c63b6cd7bda Sascha Bischoff 2026-03-19  235  void vgic_v5_set_ppi_dvi(struct kvm_vcpu *vcpu, struct vgic_irq *irq, bool dvi)
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  236  {
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  237  	struct vgic_v5_cpu_if *cpu_if = &vcpu->arch.vgic_cpu.vgic_v5;
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  238  	u32 ppi;
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  239  
-5a98d0e17e59210 Sascha Bischoff 2026-03-19 @240  	lockdep_assert_held(&irq->irq_lock);
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  241  
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  242  	ppi = vgic_v5_get_hwirq_id(irq->intid);
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  243  	__assign_bit(ppi, cpu_if->vgic_ppi_dvir, dvi);
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  244  }
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  245  
-
-:::::: The code at line 240 was first introduced by commit
-:::::: 5a98d0e17e59210b400734f2359c4453aab3af21 KVM: arm64: gic-v5: Implement direct injection of PPIs
-
-:::::: TO: Sascha Bischoff <Sascha.Bischoff@arm.com>
-:::::: CC: Marc Zyngier <maz@kernel.org>
+884d518cef62c5f Sascha Bischoff 2026-09-04  201  
+884d518cef62c5f Sascha Bischoff 2026-09-04  202  static int vgic_v5_irs_write_vm_mmio_reg(u64 val, u32 offset)
+884d518cef62c5f Sascha Bischoff 2026-09-04  203  {
+884d518cef62c5f Sascha Bischoff 2026-09-04  204  	int ret;
+884d518cef62c5f Sascha Bischoff 2026-09-04  205  
+884d518cef62c5f Sascha Bischoff 2026-09-04 @206  	lockdep_assert_held(&vgic_v5_irs_lock);
+884d518cef62c5f Sascha Bischoff 2026-09-04  207  
+884d518cef62c5f Sascha Bischoff 2026-09-04  208  	/* Make sure that we are idle to begin with */
+884d518cef62c5f Sascha Bischoff 2026-09-04  209  	ret = vgic_v5_irs_wait_for_vm_op();
+884d518cef62c5f Sascha Bischoff 2026-09-04  210  	if (ret)
+884d518cef62c5f Sascha Bischoff 2026-09-04  211  		return ret;
+884d518cef62c5f Sascha Bischoff 2026-09-04  212  
+884d518cef62c5f Sascha Bischoff 2026-09-04  213  	irs_writeq_relaxed(val, offset);
+884d518cef62c5f Sascha Bischoff 2026-09-04  214  
+884d518cef62c5f Sascha Bischoff 2026-09-04  215  	return vgic_v5_irs_wait_for_vm_op();
+884d518cef62c5f Sascha Bischoff 2026-09-04  216  }
+884d518cef62c5f Sascha Bischoff 2026-09-04  217  
 
 -- 
 0-DAY CI Kernel Test Service
