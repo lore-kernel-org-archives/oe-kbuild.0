@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798361929;
-	b=GH2uPs5qfxHx3aJXKXt36o3vsJRdV2oBMSKK7E2oLo7LzUKmCIKhohTWT+w4Vn6a318a
-	 4Nn4rii5khZhkXiqxUSGwXLH6m58V0iF0IwG+GrwUvVyMMBdHHo50OuS9EaqKPKrhhr8/
-	 OBxWEazJkDpuXjrQApMFp1JUlnk62etiZzuJCfpxlJzK8uM71cEZS5GON4Q4xI4rs9QSC
-	 5pMmmntZ7qwYZuEH48AykeKHYrfFykEcrqkWHPuKMxZq/bBSpHPxC9j0bXyfOIt8r+esE
-	 J51DB/SCwi6Xny9g16xLeqkpcBzESbRzxnXks0WgMk5efnpQp9/CvOkCjiRfEUfzbDA==
+	t=1798368052;
+	b=4Y3QfbW51EY2RqCQSXluUtC6V9NG4u2eYVqCzi1eQ1IcjmyAr7zzsmq1k8OF3vFlBjNk
+	 dEJUP3UAcZM8XRWUQIHUVGWAccQJwZgtdd456rqfGGtvTMLWxzKLZhVkatW95qKEPEkWl
+	 4soAsOW6BxwyMvpfKW9FZl12U8Whu4n6PynJT8ULPuFVzdpyszvWbnTJE2wfZv3sSzd42
+	 miJxXLgPB7C69pSsBT3bZOrqeAqmVMKPKaEYzP3ILIeeLXizuPn7j8uIDilnHs+mMzQd5
+	 quXikr/05omrb/6M6kCvQg5hPoS3yBNb6k+qYGKlbKviHTi6Bn35/ULoIRyeIO8xN+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798361929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798368052;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=qiHFttwsGtTzjopSLGbXLjCNHT2QD3k38fh2rglBptw=;
-	b=ophJFWROu8fVqxiitxtd9ccy2p3RdQ2UoN5AaffjHebXn/poo2sgtdrvuGoxJ4Fc7fVJ
-	 +xrouhBevQ18e5EYnaVUlvA+Wpq+e4F8wGTsUcYSRsEcwjdsE4inT65FkljKQt4NeCt8L
-	 iJdCJbaJCuH8ysNaET8R9OT88unf3QXrCrHy7YWEc2tSezS4B/MFyI+u5XMh+fDK1Az1L
-	 XOqXhrv/e4t8CCvzSrJGNrU2OlRkdy5BRQcTj0pO7m8hIpApRENt6+6fAzi8VKwsLIFji
-	 neqcEWapHu19MssuLgC6/73/FNjA4gx5xHqU6Ws14EvRYmJ5ijJcGJmk9/EvcmdElRQ==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=tNLO7gwez3GqXS1yZVW/XpTdd4Rx1Om24z3TzzxgNKU=;
+	b=mpVatIrTkIBtywsm9rlTpuqB+S78fXHv9bjJfBiPqDQdHhy910LmatHHYDZGe4Tj3YPu
+	 1xzlCsQ7P1FzTpji2XMq5Ne5lqgHae+vdx9pCXgKlQSe+y6PWjIvt5wRNqBDk7R/eZXQ3
+	 HgnIbTziJjRjvgysppslW39HfMb+IRVlcTwGieM2Iw7qItgUJK40OQkv6ifKG3NLTjlea
+	 m6WerFrSg35RXWplZpVVKzjTdXxKybRFYDLH6r8ldmHz5gjRPpyd8H2iPfXZp8OblVb7S
+	 X9gNI7dTsJQYaUkIYgMIaD1pJYQv/xlqc8K49wBFIKx/bwLo/Nbck9yAlTRdEqUKGIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oFxpeBD9;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LPdubDGa;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F67F606A31A
-	for <oe-kbuild@lists.linux.dev>; Sun, 27 Dec 2026 08:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F67F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075E8606A31A
+	for <oe-kbuild@lists.linux.dev>; Sun, 27 Dec 2026 10:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 075E8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oFxpeBD9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LPdubDGa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798361928; x=1829897928;
-  h=date:from:to:cc:subject:message-id;
-  bh=qiHFttwsGtTzjopSLGbXLjCNHT2QD3k38fh2rglBptw=;
-  b=oFxpeBD9Z2FULi4qRO/Tr2O/4GlVUlRey6EZO2UZah0Uf4qh3XYtollC
-   56lqEK1O1Qi+KKT9OM2G0I9YY1GBs7Xo7Xxl+kkOJeja8iAjVJn15gfbf
-   Nk7/+czmV7b97l5YjRmxHi02oT0Tsw7ZMid44g3H2fa0FXyfmz7ojtIur
-   eWGwXhwD67ITbY1u6KxUlyQuPQng0wDATaAyOGr76JLNfnW9RLZOwzHKr
-   YJIzrP65ewXykQirlW4t2IgCxIr7IkQMD5/QE8a+RILl9u3fNlk70f0fL
-   awOKkSw/Sw8vWB1WWPMCNRHgoj5OexAUptlkB1QAJwHJASiKAY/FIYv7b
+  t=1798368051; x=1829904051;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=tNLO7gwez3GqXS1yZVW/XpTdd4Rx1Om24z3TzzxgNKU=;
+  b=LPdubDGa4E5Abxi/sbQvZJG9cZ510u8YyMMyV/l26Olnznffaf4jtSdd
+   v8vFFQZynLbQu2/qQ48PBGIXugZHiJAFzZlNlOzzO3Dwg5axTVcF5fqT9
+   KRBWrxmXetL352fkr7oGRCh+09ct+TTIphIvspuFi3ZyIVDottMK2HO3H
+   4hb2Fu8BROMTYf7heOR0cded7x5gQZqsKVNrkAgItRW2tmdtceS1jcimw
+   7W3E+sQ1RJT34rrJOJLE4q8zWmNynzYGBdV3Pwsy+JpYVQptYw7CNWOes
+   DIvU3CaF/hp6Bkll/jab+uWLNsxidKHVTLF+qJajINztFupFN8Z/LatHE
    A==;
-X-CSE-ConnectionGUID: w/O60z9sQB+bWHBVRvYfaA==
-X-CSE-MsgGUID: ajLRnO/OQ4yKRylGEbfvfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7253830"
+X-CSE-ConnectionGUID: 8uyzqnE4RlWkcB6LcAhLFg==
+X-CSE-MsgGUID: NgaN693UTHqHy2Ji2+L7nQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7339078"
 X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="7253830"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 00:58:48 -0800
-X-CSE-ConnectionGUID: YonKxTQxSIi9T/6DSywLHw==
-X-CSE-MsgGUID: fAOXHfu/RzyQc9ps6n1KfQ==
+   d="scan'208";a="7339078"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 02:40:50 -0800
+X-CSE-ConnectionGUID: Y8Un92c3SF+E1/p6FBWUDg==
+X-CSE-MsgGUID: knS8togMRyi4UhcwM01zjw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="17819006"
+   d="scan'208";a="17205016"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 27 Dec 2026 00:58:47 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 27 Dec 2026 02:40:49 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xhk5U-000000003Jj-3KLM;
-	Sun, 27 Dec 2026 08:58:44 +0000
-Date: Sun, 27 Dec 2026 09:58:30 +0100
+	id 1xhlgE-000000003LT-2NyA;
+	Sun, 27 Dec 2026 10:40:46 +0000
+Date: Sun, 27 Dec 2026 11:40:18 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: WARNING: modpost: drivers/video/fbdev/hitfb.ko: missing
- MODULE_DESCRIPTION()
-Message-ID: <20261227094858.jKwZ42uA-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH 6/6] arm64: dts: amlogic: gx: add CVBS DAC PHY support
+Message-ID: <20261227113045.FtK8luUv-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,38 +77,569 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
-:::::: Manual check reason: "only suspicious fbc files changed"
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
+In-Reply-To: <20261225045637.2132964-1-cheng.li@amlogic.com>
+References: <20261225045637.2132964-1-cheng.li@amlogic.com>
+TO: Cheng Li <cheng.li@amlogic.com>
+TO: vkoul@kernel.org
+TO: neil.armstrong@linaro.org
+TO: mani@kernel.org
+TO: robh@kernel.org
+TO: krzk+dt@kernel.org
+TO: conor+dt@kernel.org
+TO: khilman@baylibre.com
+TO: jbrunet@baylibre.com
+TO: martin.blumenstingl@googlemail.com
+TO: maarten.lankhorst@linux.intel.com
+TO: mripard@kernel.org
+TO: tzimmermann@suse.de
+TO: airlied@gmail.com
+TO: simona@ffwll.ch
+CC: linux-phy@lists.infradead.org
+CC: devicetree@vger.kernel.org
+CC: linux-arm-kernel@lists.infradead.org
+CC: linux-amlogic@lists.infradead.org
 CC: linux-kernel@vger.kernel.org
-TO: Jani Nikula <jani.nikula@intel.com>
-CC: Nicolas Schier <nsc@kernel.org>
-CC: Nathan Chancellor <nathan@kernel.org>
+CC: dri-devel@lists.freedesktop.org
+CC: cheng.li@amlogic.com
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: d900723d78adec229996aefbab0dcaa66a177b77 modpost: use mod_warn() and mod_error(), clean up logging
-date:   4 months ago
-:::::: branch date: 3 days ago
-:::::: commit date: 4 months ago
-config: sh-randconfig-r2100-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227094858.jKwZ42uA-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261227/20261227094858.jKwZ42uA-lkp@intel.com/reproduce)
+Hi Cheng,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Cheng-Li/dt-bindings-phy-Add-bindings-for-the-Amlogic-Meson-CVBS-DAC/20261225-044153
+base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
+patch link:    https://lore.kernel.org/r/20261225045637.2132964-1-cheng.li%40amlogic.com
+patch subject: [PATCH 6/6] arm64: dts: amlogic: gx: add CVBS DAC PHY support
+:::::: branch date: 2 days ago
+:::::: commit date: 2 days ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261227/20261227113045.FtK8luUv-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261227/20261227113045.FtK8luUv-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: d900723d78ad ("modpost: use mod_warn() and mod_error(), clean up logging")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261227094858.jKwZ42uA-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261227113045.FtK8luUv-lkp@intel.com/
 
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
-
->> WARNING: modpost: drivers/video/fbdev/hitfb.ko: missing MODULE_DESCRIPTION()
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm64/boot/dts/amlogic/meson-gxbb-kii-pro.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-kii-pro.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-kii-pro.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-kii-pro.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-kii-pro.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-kii-pro.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-kii-pro.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nanopi-k2.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nanopi-k2.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nanopi-k2.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nanopi-k2.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nanopi-k2.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nanopi-k2.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-nanopi-k2.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nexbox-a95x.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nexbox-a95x.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nexbox-a95x.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nexbox-a95x.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nexbox-a95x.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-nexbox-a95x.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-nexbox-a95x.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p200.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p200.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p200.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p200.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p200.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p200.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-p200.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p201.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p201.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p201.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p201.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p201.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-p201.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-p201.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-meta.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-meta.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-meta.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-meta.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-meta.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-meta.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-meta.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-pro.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-pro.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-pro.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-pro.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-pro.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-pro.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-pro.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-telos.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-telos.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-telos.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-telos.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-telos.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-telos.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-vega-s95-telos.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-hub.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-hub.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-hub.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-hub.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-hub.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-hub.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-hub.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-play2.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-play2.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-play2.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-play2.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-play2.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-play2.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxbb-wetek-play2.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-libretech-ac.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-libretech-ac.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-libretech-ac.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-libretech-ac.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-libretech-ac.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-libretech-ac.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s805x-libretech-ac.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-p241.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-p241.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-p241.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-p241.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-p241.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805x-p241.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s805x-p241.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805y-xiaomi-aquaman.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805y-xiaomi-aquaman.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805y-xiaomi-aquaman.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805y-xiaomi-aquaman.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805y-xiaomi-aquaman.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s805y-xiaomi-aquaman.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s805y-xiaomi-aquaman.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-libretech-pc.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-libretech-pc.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-libretech-pc.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-libretech-pc.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-libretech-pc.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-libretech-pc.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905d-libretech-pc.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-mecool-kii-pro.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-mecool-kii-pro.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-mecool-kii-pro.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-mecool-kii-pro.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-mecool-kii-pro.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-mecool-kii-pro.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905d-mecool-kii-pro.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p230.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p230.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p230.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p230.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p230.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p230.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p230.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p231.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p231.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p231.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p231.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p231.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p231.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905d-p231.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-phicomm-n1.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-phicomm-n1.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-phicomm-n1.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-phicomm-n1.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-phicomm-n1.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-phicomm-n1.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905d-phicomm-n1.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-sml5442tw.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-sml5442tw.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-sml5442tw.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-sml5442tw.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-sml5442tw.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-sml5442tw.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905d-sml5442tw.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-p281.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-p281.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-p281.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-p281.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-p281.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-p281.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905w-p281.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-tx3-mini.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-tx3-mini.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-tx3-mini.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-tx3-mini.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-tx3-mini.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905w-tx3-mini.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905w-tx3-mini.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-hwacom-amazetv.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-hwacom-amazetv.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-hwacom-amazetv.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-hwacom-amazetv.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-hwacom-amazetv.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-hwacom-amazetv.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905x-hwacom-amazetv.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-khadas-vim.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-khadas-vim.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-khadas-vim.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-khadas-vim.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-khadas-vim.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-khadas-vim.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905x-khadas-vim.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc-v2.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc-v2.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc-v2.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc-v2.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc-v2.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc-v2.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc-v2.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905x-libretech-cc.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-nexbox-a95x.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-nexbox-a95x.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-nexbox-a95x.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-nexbox-a95x.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-nexbox-a95x.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-nexbox-a95x.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905x-nexbox-a95x.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-p271.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-p271.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-p271.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-p271.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-p271.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-p271.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-p271.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-gt1-ultimate.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-gt1-ultimate.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-gt1-ultimate.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-gt1-ultimate.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-gt1-ultimate.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-gt1-ultimate.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-gt1-ultimate.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-khadas-vim2.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-khadas-vim2.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-khadas-vim2.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-khadas-vim2.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-khadas-vim2.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-khadas-vim2.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-khadas-vim2.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-mecool-kiii-pro.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-mecool-kiii-pro.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-mecool-kiii-pro.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-mecool-kiii-pro.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-mecool-kiii-pro.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-mecool-kiii-pro.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-mecool-kiii-pro.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-minix-neo-u9h.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-minix-neo-u9h.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-minix-neo-u9h.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-minix-neo-u9h.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-minix-neo-u9h.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-minix-neo-u9h.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-minix-neo-u9h.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-nexbox-a1.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-nexbox-a1.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-nexbox-a1.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-nexbox-a1.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-nexbox-a1.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-nexbox-a1.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-nexbox-a1.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-q200.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-q200.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-q200.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-q200.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-q200.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-q200.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-q200.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-q201.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-q201.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-q201.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-q201.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-q201.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-q201.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-q201.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-rbox-pro.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-rbox-pro.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-rbox-pro.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-rbox-pro.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-rbox-pro.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-rbox-pro.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-rbox-pro.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-s912-libretech-pc.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-s912-libretech-pc.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-s912-libretech-pc.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-s912-libretech-pc.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-s912-libretech-pc.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-s912-libretech-pc.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-s912-libretech-pc.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-tx9-pro.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-tx9-pro.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-tx9-pro.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-tx9-pro.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-tx9-pro.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-tx9-pro.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-tx9-pro.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-ugoos-am3.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-ugoos-am3.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-ugoos-am3.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-ugoos-am3.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-ugoos-am3.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-ugoos-am3.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-ugoos-am3.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-vega-s96.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-vega-s96.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-vega-s96.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-vega-s96.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-vega-s96.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-vega-s96.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-vega-s96.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+--
+   arch/arm64/boot/dts/amlogic/meson-gxm-wetek-core2.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-wetek-core2.dtb: Warning (simple_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-wetek-core2.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gxm-wetek-core2.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #address-cells value
+   arch/arm64/boot/dts/amlogic/meson-gx.dtsi:599.29-602.7: Warning (avoid_default_addr_size): /soc/bus@c883c000/system-controller@0/video-dac@2f4: Relying on default #size-cells value
+   arch/arm64/boot/dts/amlogic/meson-gxm-wetek-core2.dtb: Warning (avoid_unnecessary_addr_size): Failed prerequisite 'avoid_default_addr_size'
+   arch/arm64/boot/dts/amlogic/meson-gxm-wetek-core2.dtb: Warning (unique_unit_address_if_enabled): Failed prerequisite 'avoid_default_addr_size'
+>> arch/arm64/boot/dts/amlogic/meson-gxm-wetek-core2.dtb: system-controller@0 (amlogic,meson-gx-hhi-sysctrl): 'video-dac@2f4' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
 
 -- 
 0-DAY CI Kernel Test Service
