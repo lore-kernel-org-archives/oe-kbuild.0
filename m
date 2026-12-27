@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798373583;
-	b=H1+JslGHMt+vw5UKJgenUr+dimVgYO8Kw65xf4JTUffEFNpb9vSQF+Ua0IJ5UPq73DiC
-	 N5mIfb32ihb2YNYVo52lzaWgM3anQHLY86ZC39PuIAPNtu8kNu/5XLKKmBlWqQXagd8co
-	 Ymh8bv88ytJJTfj9+oabgVoxFobakxbmQBtXYKL9ItfxwE/pl4ofb2XJDIHjI/k6GqqMm
-	 pMrJ7H9XwXw1Cpv8NkCD0BBiKPEd5F5RexRmjri2OT/rXklzxwHPwt9MLFv/meG2efK1/
-	 eRl8MfHJKPVSuBLagASJCFe0ahrOqq14fqIwkTkNplKgJ7glSOd8VkKCDSe8fRDJZaQ==
+	t=1798379402;
+	b=JBfGNqLobuAftfiiTCpnGHfO+DSB/jZS5DiATCxBK/ZIQKCDkaSO5HOrSQhU2LFl0fvX
+	 +RtWfTWUJBFDzdAO/XMyGOhnKozWYIv6WOgbVgdLW80GUEMntHH1Djv5vuz4OkFcZnDhf
+	 ttdQ+gQjCTU76t41Dzq1wTOm8V1AkKwLv7GzoDrjtQYwuQcN3PgIVkSU43V6Iu5hsrRuJ
+	 HftaczBiHrRT5v+7g+79JVQbYj7PD1JKNEjCrU9eC6OuFJuTzRzInn77h0CfLmX3/mbmH
+	 Oz9WXahzmlRsd4JZq+Pqd1vTEdxBUawQbCOLKj49boo+JSj5Nxj7H/H/fppkkCpcVYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798373583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798379402;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=zPvROyxmA6xqkl3U/JwvUxcGejhySDfBjXGw3Qz+TKw=;
-	b=rsy9PNsKIAJrlp5Esm1UKH/frJNJFtEb3YRA6mh6STZyqJzM3bfFKge1pQbv5eZsX6kS
-	 NnEnSVNEm4f5aZGeC8gRttKa9sdIr4awb7EvoQhhgTr75aG3DuFpkjk20ev46l+IdLm1F
-	 lUwi3jWLsnlOVhtD8QdqB4lL8umajfkWywB8qAP8q57TnoPkC6PZQ/D4XNG7manA6vyfT
-	 Ou6k4uXYrOOK1VZTF2DeVCwrk0Ilm02Wk5ZP43rnbhzKENOGEcI2GRHSbSByHmgw1gZZv
-	 ReqaO3wNxats0l6U4WnjqgOtLJ53vBJH4JHS9+cmRhYwS3IYIA/OiT9xnGLZN0P9dFQ==
+	bh=HfI1D5LdX6M0L7WBqL3mzP2WOCPiAp8KHtBJzfJsMa4=;
+	b=hNbeo3KwRqDqTLsz0CpoXjclT8H98RdOyI1A3fBuNvOQowSATx6RKgZarKdFkBXYQ7X7
+	 5Qyhjy2VNLApi7UnM9JKIhkehZLIsO/iCotpK9Q8sOu/Mfd+ao2jjpIWDgKkk2foojZyY
+	 dde3jxuPdpU6VV0p0Mlnjjrvogjf1ldQJsvU3ouRi1c5LTcXG2VKHkWiWctLFCll331Iq
+	 U/GyX2zgFC8ngzaXZ8q5ODK6gZEwr3PP+PabWIe9uJ/Rw7zqiCz/b7aPyqu0q9A1y69V4
+	 +XKe9AtMdcGUhPafM7JTgltSyDpDoC9bQPiTDgTfZ5rCmffeSHsxktoT8e9mNFQkAtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OpIjzaXQ;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PGGFqbJS;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8DB606A31A
-	for <oe-kbuild@lists.linux.dev>; Sun, 27 Dec 2026 12:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8DB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6EF3606A31A
+	for <oe-kbuild@lists.linux.dev>; Sun, 27 Dec 2026 13:50:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6EF3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OpIjzaXQ
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PGGFqbJS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798373584; x=1829909584;
+  t=1798379401; x=1829915401;
   h=date:from:to:cc:subject:message-id;
-  bh=zPvROyxmA6xqkl3U/JwvUxcGejhySDfBjXGw3Qz+TKw=;
-  b=OpIjzaXQzeJqbR/GCk/GqK3fTYLn9GYKZ0ZhkhV9IkcI5OsxX7H4Cs7k
-   3SdCLOVr8a5G2kCraIyfOja5VLSOLJBlO8PXw3ISAOieo8h0dp1rLKX7u
-   Iy2zrgA64Wzum0oUGr7Opwdl8DePq7bs/bo5DAQCTDR3KyiIJ9NEPwHuX
-   /RKKVeLkBlQpPBOhUd0MGhX/Pt6/zwtgTBYf+/dq/GNxFI1nj11PR+BT6
-   1D0Bbb+ZUHPFFgyw1Y/Bzx0ew2cleioQOBFaJjy6iU1OH28uA5nqOpbiu
-   eQqqT87g5qQfQWWDogNdRG9+gbzaRbt3oQsgwR+GslgNP7Reag1sovJsn
-   A==;
-X-CSE-ConnectionGUID: vVJ8Sxt8Q5eCa4+Zdjlv+Q==
-X-CSE-MsgGUID: Z7bycq8gSdG97Ehh99h51g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="6945731"
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="6945731"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 04:13:03 -0800
-X-CSE-ConnectionGUID: BlABXCM1TVWApJRocitZNg==
-X-CSE-MsgGUID: BY7+BRaCRFOkdh8gDXJCtA==
+  bh=HfI1D5LdX6M0L7WBqL3mzP2WOCPiAp8KHtBJzfJsMa4=;
+  b=PGGFqbJSj91k4LqOra7nI9S/W7kc0rrrOePAGrI64AUEmFwJwUrXjAEu
+   K1g6vbAjHYWwZcfDzh0aCgBdgZ6SJz+pDzX694IbkQ01fuGoqa2feVuO2
+   kZg5/h7apTERblNKaEz3ifOy860mhv3dlpEDXK9cYcTxGVaUKz3tee44P
+   qWHughRz77GFpbbQWyad01b3msoSMNANjKIqrnJvjPrLBpfNVml5Lm846
+   8RGj5beaKSyAR22LdACe6opzTS/lZKTADXI84fDOGep57vgTL/6dOP3um
+   gXtHaLssPD9RW0h1Yib8RVmN9XORgv5O/H7Zl6NsiFpLGuNQENeLHzyYP
+   Q==;
+X-CSE-ConnectionGUID: oj/qTzLIR6arBYETFzCj0A==
+X-CSE-MsgGUID: 583sEuS5Tp+8QI4Lp6wxBQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7226390"
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="7226390"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 05:50:01 -0800
+X-CSE-ConnectionGUID: Rd5CvxdVRwaBWQ6pMJaTbQ==
+X-CSE-MsgGUID: 8mz8AjUqSJiqPDxL13uQ9Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="20317930"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 27 Dec 2026 04:12:55 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="20748045"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+  by fmviesa010.fm.intel.com with ESMTP; 27 Dec 2026 05:49:59 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xhn7I-000000003NL-2zE8;
-	Sun, 27 Dec 2026 12:12:48 +0000
-Date: Sun, 27 Dec 2026 13:12:34 +0100
+	id 1xhodI-00000000DSU-325z;
+	Sun, 27 Dec 2026 13:49:56 +0000
+Date: Sun, 27 Dec 2026 21:49:20 +0800
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/net/ovpn/peer.c:896:1-20:
- __ovpn_peer_hash_transp_addr() asserts &peer->lock is held but lacks
- __must_hold(&peer->lock) or __must_hold_shared(&peer->lock)
-Message-ID: <20261227131149.gsT2QYPJ-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: {standard input}:216591: Error: operand 2 of 'l32r' has out
+ of range value '4294704704'
+Message-ID: <20261227213828.0pxtz4Ip-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -81,102 +80,138 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
+:::::: 
+:::::: Manual check reason: "only suspicious fbc files changed"
+:::::: 
+
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Antonio Quartulli <antonio@openvpn.net>
+TO: Konstantin Khorenko <khorenko@virtuozzo.com>
+CC: Andrew Morton <akpm@linux-foundation.org>
+CC: Linux Memory Management List <linux-mm@kvack.org>
+CC: Peter Oberparleiter <oberpar@linux.ibm.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: cc12f7240c8c4dee557749d33237542613992f14 ovpn: rehash peer in by_transp_addr table on CMD_PEER_SET
-date:   5 months ago
+commit: 56cb9b7d96b28a1173a510ab25354b6599ad3a33 gcov: use atomic counter updates to fix concurrent access crashes
+date:   7 months ago
 :::::: branch date: 3 days ago
-:::::: commit date: 5 months ago
-config: csky-randconfig-r2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227131149.gsT2QYPJ-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 16.2.0
+:::::: commit date: 7 months ago
+config: xtensa-allyesconfig (https://download.01.org/0day-ci/archive/20261227/20261227213828.0pxtz4Ip-lkp@intel.com/config)
+compiler: xtensa-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261227/20261227213828.0pxtz4Ip-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: cc12f7240c8c ("ovpn: rehash peer in by_transp_addr table on CMD_PEER_SET")
+| Fixes: 56cb9b7d96b2 ("gcov: use atomic counter updates to fix concurrent access crashes")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261227131149.gsT2QYPJ-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261227213828.0pxtz4Ip-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/net/ovpn/peer.c:1361:1-20: ovpn_peer_keepalive_work_mp() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock)
-   drivers/net/ovpn/peer.c:1386:1-20: ovpn_peer_keepalive_work_p2p() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock)
-   drivers/net/ovpn/peer.c:150:1-20: ovpn_peer_reset_sockaddr() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock); check prototype
->> drivers/net/ovpn/peer.c:896:1-20: __ovpn_peer_hash_transp_addr() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock)
-   drivers/net/ovpn/peer.c:674:1-20: ovpn_peer_remove() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
->> drivers/net/ovpn/peer.c:895:1-20: __ovpn_peer_hash_transp_addr() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
->> drivers/net/ovpn/peer.c:931:1-20: ovpn_peer_hash_transp_addr() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock); check prototype
-   drivers/net/ovpn/peer.c:948:1-20: ovpn_peer_hash_vpn_ip() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock); check prototype
-   drivers/net/ovpn/peer.c:1130:1-20: ovpn_peer_del_mp() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
-   drivers/net/ovpn/peer.c:1158:1-20: ovpn_peer_del_p2p() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
+All errors (new ones prefixed by >>):
 
-vim +896 drivers/net/ovpn/peer.c
-
-05003b408c201a Antonio Quartulli 2025-04-15  883  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  884  /* Move @peer to the by_transp_addr bucket matching its current bind.
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  885   *
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  886   * Caller must hold both peer->ovpn->lock and peer->lock, and must have
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  887   * already dereferenced a valid (non-NULL) peer->bind, passed in as @bind.
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  888   */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  889  static void __ovpn_peer_hash_transp_addr(struct ovpn_peer *peer,
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  890  					 const struct ovpn_bind *bind)
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  891  {
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  892  	struct hlist_nulls_head *nhead;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  893  	size_t salen;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  894  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28 @895  	lockdep_assert_held(&peer->ovpn->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28 @896  	lockdep_assert_held(&peer->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  897  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  898  	if (WARN_ON_ONCE(!bind))
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  899  		return;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  900  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  901  	/* peer may have been concurrently removed between the caller's
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  902  	 * initial lookup and our acquisition of ovpn->lock; skip the
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  903  	 * rehash so we don't re-insert a removed peer
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  904  	 */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  905  	if (unlikely(hlist_unhashed(&peer->hash_entry_id)))
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  906  		return;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  907  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  908  	switch (bind->remote.in4.sin_family) {
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  909  	case AF_INET:
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  910  		salen = sizeof(struct sockaddr_in);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  911  		break;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  912  	case AF_INET6:
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  913  		salen = sizeof(struct sockaddr_in6);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  914  		break;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  915  	default:
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  916  		return;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  917  	}
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  918  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  919  	/* remove old hashing (no-op if entry is not currently linked) */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  920  	hlist_nulls_del_init_rcu(&peer->hash_entry_transp_addr);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  921  	/* re-add with current transport address */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  922  	nhead = ovpn_get_hash_head(peer->ovpn->peers->by_transp_addr,
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  923  				   &bind->remote, salen);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  924  	hlist_nulls_add_head_rcu(&peer->hash_entry_transp_addr, nhead);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  925  }
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  926  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  927  void ovpn_peer_hash_transp_addr(struct ovpn_peer *peer)
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  928  {
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  929  	struct ovpn_bind *bind;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  930  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28 @931  	lockdep_assert_held(&peer->ovpn->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  932  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  933  	/* rehashing makes sense only in multipeer mode */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  934  	if (peer->ovpn->mode != OVPN_MODE_MP)
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  935  		return;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  936  
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  937  	spin_lock_bh(&peer->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  938  	bind = rcu_dereference_protected(peer->bind,
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  939  					 lockdep_is_held(&peer->lock));
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  940  	__ovpn_peer_hash_transp_addr(peer, bind);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  941  	spin_unlock_bh(&peer->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  942  }
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  943  
+   Assembler messages:
+>> {standard input}:216591: Error: operand 2 of 'l32r' has out of range value '4294704704'
+   {standard input}:216606: Error: operand 2 of 'l32r' has out of range value '4294704668'
+   {standard input}:216643: Error: operand 2 of 'l32r' has out of range value '4294704580'
+   {standard input}:216656: Error: operand 2 of 'l32r' has out of range value '4294704548'
+   {standard input}:216672: Error: operand 2 of 'l32r' has out of range value '4294704516'
+   {standard input}:216707: Error: operand 2 of 'l32r' has out of range value '4294704428'
+   {standard input}:216923: Error: operand 2 of 'l32r' has out of range value '4294703852'
+   {standard input}:216938: Error: operand 2 of 'l32r' has out of range value '4294703816'
+   {standard input}:216975: Error: operand 2 of 'l32r' has out of range value '4294703728'
+   {standard input}:216988: Error: operand 2 of 'l32r' has out of range value '4294703696'
+   {standard input}:217004: Error: operand 2 of 'l32r' has out of range value '4294703664'
+   {standard input}:217039: Error: operand 2 of 'l32r' has out of range value '4294703576'
+   {standard input}:217370: Error: operand 2 of 'l32r' has out of range value '4294702744'
+   {standard input}:217385: Error: operand 2 of 'l32r' has out of range value '4294702708'
+   {standard input}:217422: Error: operand 2 of 'l32r' has out of range value '4294702620'
+   {standard input}:217435: Error: operand 2 of 'l32r' has out of range value '4294702588'
+   {standard input}:217451: Error: operand 2 of 'l32r' has out of range value '4294702556'
+   {standard input}:217486: Error: operand 2 of 'l32r' has out of range value '4294702472'
+   {standard input}:217702: Error: operand 2 of 'l32r' has out of range value '4294701928'
+   {standard input}:217717: Error: operand 2 of 'l32r' has out of range value '4294701896'
+   {standard input}:217754: Error: operand 2 of 'l32r' has out of range value '4294701808'
+   {standard input}:217767: Error: operand 2 of 'l32r' has out of range value '4294701776'
+   {standard input}:217783: Error: operand 2 of 'l32r' has out of range value '4294701744'
+   {standard input}:217818: Error: operand 2 of 'l32r' has out of range value '4294701656'
+   {standard input}:218216: Error: operand 2 of 'l32r' has out of range value '4294700644'
+   {standard input}:218231: Error: operand 2 of 'l32r' has out of range value '4294700608'
+   {standard input}:218268: Error: operand 2 of 'l32r' has out of range value '4294700520'
+   {standard input}:218281: Error: operand 2 of 'l32r' has out of range value '4294700488'
+   {standard input}:218297: Error: operand 2 of 'l32r' has out of range value '4294700456'
+   {standard input}:218332: Error: operand 2 of 'l32r' has out of range value '4294700372'
+   {standard input}:218548: Error: operand 2 of 'l32r' has out of range value '4294699828'
+   {standard input}:218563: Error: operand 2 of 'l32r' has out of range value '4294699792'
+   {standard input}:218600: Error: operand 2 of 'l32r' has out of range value '4294699704'
+   {standard input}:218613: Error: operand 2 of 'l32r' has out of range value '4294699672'
+   {standard input}:218629: Error: operand 2 of 'l32r' has out of range value '4294699640'
+   {standard input}:218664: Error: operand 2 of 'l32r' has out of range value '4294699552'
+   {standard input}:218930: Error: operand 2 of 'l32r' has out of range value '4294705132'
+   {standard input}:218946: Error: operand 2 of 'l32r' has out of range value '4294705096'
+   {standard input}:218983: Error: operand 2 of 'l32r' has out of range value '4294705004'
+   {standard input}:219012: Error: operand 2 of 'l32r' has out of range value '4294698668'
+   {standard input}:219027: Error: operand 2 of 'l32r' has out of range value '4294698632'
+   {standard input}:219064: Error: operand 2 of 'l32r' has out of range value '4294698544'
+   {standard input}:219077: Error: operand 2 of 'l32r' has out of range value '4294698512'
+   {standard input}:219093: Error: operand 2 of 'l32r' has out of range value '4294698480'
+   {standard input}:219128: Error: operand 2 of 'l32r' has out of range value '4294698396'
+   {standard input}:219138: Error: operand 2 of 'l32r' has out of range value '4294704632'
+   {standard input}:219152: Error: operand 2 of 'l32r' has out of range value '4294704600'
+   {standard input}:219187: Error: operand 2 of 'l32r' has out of range value '4294704516'
+   {standard input}:219202: Error: operand 2 of 'l32r' has out of range value '4294704480'
+   {standard input}:219218: Error: operand 2 of 'l32r' has out of range value '4294704448'
+   {standard input}:219253: Error: operand 2 of 'l32r' has out of range value '4294704360'
+   {standard input}:219268: Error: operand 2 of 'l32r' has out of range value '4294704328'
+   {standard input}:219284: Error: operand 2 of 'l32r' has out of range value '4294704288'
+   {standard input}:219318: Error: operand 2 of 'l32r' has out of range value '4294704208'
+   {standard input}:219344: Error: operand 2 of 'l32r' has out of range value '4294697852'
+   {standard input}:219359: Error: operand 2 of 'l32r' has out of range value '4294697816'
+   {standard input}:219396: Error: operand 2 of 'l32r' has out of range value '4294697728'
+   {standard input}:219409: Error: operand 2 of 'l32r' has out of range value '4294697696'
+   {standard input}:219425: Error: operand 2 of 'l32r' has out of range value '4294697664'
+   {standard input}:219460: Error: operand 2 of 'l32r' has out of range value '4294697576'
+   {standard input}:219470: Error: operand 2 of 'l32r' has out of range value '4294703840'
+   {standard input}:219484: Error: operand 2 of 'l32r' has out of range value '4294703804'
+   {standard input}:219518: Error: operand 2 of 'l32r' has out of range value '4294703724'
+   {standard input}:219543: Error: operand 2 of 'l32r' has out of range value '4294703664'
+   {standard input}:219559: Error: operand 2 of 'l32r' has out of range value '4294703628'
+   {standard input}:219596: Error: operand 2 of 'l32r' has out of range value '4294703540'
+   {standard input}:219654: Error: operand 2 of 'l32r' has out of range value '4294703384'
+   {standard input}:219670: Error: operand 2 of 'l32r' has out of range value '4294703348'
+   {standard input}:219707: Error: operand 2 of 'l32r' has out of range value '4294703256'
+   {standard input}:219736: Error: operand 2 of 'l32r' has out of range value '4294696872'
+   {standard input}:219751: Error: operand 2 of 'l32r' has out of range value '4294696836'
+   {standard input}:219788: Error: operand 2 of 'l32r' has out of range value '4294696748'
+   {standard input}:219801: Error: operand 2 of 'l32r' has out of range value '4294696716'
+   {standard input}:219817: Error: operand 2 of 'l32r' has out of range value '4294696684'
+   {standard input}:219852: Error: operand 2 of 'l32r' has out of range value '4294696600'
+   {standard input}:219862: Error: operand 2 of 'l32r' has out of range value '4294702884'
+   {standard input}:219876: Error: operand 2 of 'l32r' has out of range value '4294702852'
+   {standard input}:219911: Error: operand 2 of 'l32r' has out of range value '4294702768'
+   {standard input}:219926: Error: operand 2 of 'l32r' has out of range value '4294702732'
+   {standard input}:219942: Error: operand 2 of 'l32r' has out of range value '4294702700'
+   {standard input}:219977: Error: operand 2 of 'l32r' has out of range value '4294702612'
+   {standard input}:219992: Error: operand 2 of 'l32r' has out of range value '4294702580'
+   {standard input}:220008: Error: operand 2 of 'l32r' has out of range value '4294702540'
+   {standard input}:220042: Error: operand 2 of 'l32r' has out of range value '4294702460'
+   {standard input}:220068: Error: operand 2 of 'l32r' has out of range value '4294696056'
+   {standard input}:220083: Error: operand 2 of 'l32r' has out of range value '4294696020'
+   {standard input}:220120: Error: operand 2 of 'l32r' has out of range value '4294695932'
+   {standard input}:220133: Error: operand 2 of 'l32r' has out of range value '4294695900'
+   {standard input}:220149: Error: operand 2 of 'l32r' has out of range value '4294695868'
+   {standard input}:220184: Error: operand 2 of 'l32r' has out of range value '4294695780'
+   {standard input}:220194: Error: operand 2 of 'l32r' has out of range value '4294702092'
+   {standard input}:220208: Error: operand 2 of 'l32r' has out of range value '4294702056'
+   {standard input}:220242: Error: operand 2 of 'l32r' has out of range value '4294701976'
+   {standard input}:220254: Error: operand 2 of 'l32r' has out of range value '4294705052'
+   {standard input}:220267: Error: operand 2 of 'l32r' has out of range value '4294701916'
+   {standard input}:220283: Error: operand 2 of 'l32r' has out of range value '4294701880'
+   {standard input}:220284: Error: operand 2 of 'l32r' has out of range value '4294704972'
+   {standard input}:220320: Error: operand 2 of 'l32r' has out of range value '4294701788'
+   {standard input}:220335: Error: operand 2 of 'l32r' has out of range value '4294704844'
+   {standard input}:220344: Error: operand 2 of 'l32r' has out of range value '4294704820'
+   {standard input}:220360: Error: operand 2 of 'l32r' has out of range value '4294701684'
 
 -- 
 0-DAY CI Kernel Test Service
