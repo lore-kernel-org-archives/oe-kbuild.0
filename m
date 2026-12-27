@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798409582;
-	b=UtAoFBJVtWDfiwrU3XluQbUyxsylGkRgw01FP3WMU32HC++2WccnMsCPIBIGdJd389VY
-	 +L8E70fdhd2dE/N3z1SYi9dsn6BH5bLa/AEGnToAC9Ydih6dYQISdhWwNGuTyJFBAnKKN
-	 Megvyu3B6Kk8dP9lRDzKhAes/Vif0Iq++/4bSxQ8TDS0xpc9j4ULzRFj86C7xOodruqEx
-	 PQDYN57DxCol24ueNled3vfWubP09XUat8oFo3PjDrVonp4u3n/PzGsxe8rW3UZZ3UE6Q
-	 S/A4h5JpAfygImV5TWxwsrr0NpQ5UfLNiibejWD8Ka+I0kRR+2qwfwn7vIlBQ3Zk2aw==
+	t=1798415057;
+	b=R8SuaU52iJXuj8K8ejY0lh9/pnw7Rl2+UH4UIWB0RMIHzw71O3e76YYDVl6x0V1APZpi
+	 OSBEpgFPb9G7mru3b9JGYYrs5PPWMHH9hbWHt30MjzYoWvJaL6LThpQxaXVaVwHFf9C2P
+	 vYIzTDQalLf8G6o2FTlpo0idO9zffhuSZ2oeUILzN7DcwsnDZkMTB5+vD6i7KGzJA4wbI
+	 mO6729Pd8+un6rcorZmYmN0/6sb64llUiqIwa6WEyByJQpVgk0yyXp4K0XRkqOjb+mYPh
+	 FgVbjpRuM23V0CljclbqfrcMqwNFfwpmb5+YS/zRPchWMoIe0cwefh5Ijfkvync6yTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798409582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415057;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=EhUcTdWgfJtQ3loBgY2fvY6xbnjj5xV0o8Ch5JnvW88=;
-	b=xJWIlc0u2IUnICRFWiPTcJeQD5Rn6VZpvMGDt8b9QVtHeA691BEy/iAxPnDJINXc1k8F
-	 yxqvrtzTVm54K3uoK81ShIfgqY/YbwyE6tzvBfcXAWnBRTcvhKUPgO4BMfwyDV66Dw29A
-	 txsKsA1lNaRlE42qGVzbnWUA/cIGE19TEEP8ACSu1eUHjuaYay0Os88O1fKUKgAr9Wm6Q
-	 UBN5ML/ZF7I8IwCV/C05Y/9z4h3Bge0J1gBVzEI0l7aa+iInqQ+LUpFs2OIctiu3IHIrv
-	 FBb8QTGrSMXLF7ckJYwYM5kIYkqcyJ/7J+Ybec49XyB+oulSbv/ec9MincqrvpmKBNw==
+	bh=hS5mx2MJ0bF0AZFdsqgwFdpO9GO4aRMyT3mW1mA0nl8=;
+	b=OiHqgqpxcvZ89DrXujqd7pthEPo8c6TSDBV/qXGr19oY+rPtQWLqFTkL0k+MebrT7yZH
+	 zJDuGFSeyGAL+LfgqoWaQyrYcFYXML6UBpnj6Ba3nRNqpZeUbQWlG5SN8oxKyQDbmm/Vk
+	 im+GQCKwWCsgLaDPNluzry6+oIpxnjXsDmQV8qPmzPgwPG+gG8jJLsGCO4ibj5uWur1o5
+	 cOe82v+SbwEI1m/FpzZsqW+QasMdBgF2jlCFSPuenI1dk+a9VQM2yYvr2OkG8IQZ01t5F
+	 4o5DE0HBWo2wU3Ut6SiFIGB7h99k52hR1VEQTCB9dJD4FbOB8a0lhXosrRftZsZOm9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S+cjf1MQ;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G6cZYUUD;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E40606A31F
-	for <oe-kbuild@lists.linux.dev>; Sun, 27 Dec 2026 22:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32E40606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B108606A31F
+	for <oe-kbuild@lists.linux.dev>; Sun, 27 Dec 2026 23:44:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B108606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S+cjf1MQ
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G6cZYUUD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798409581; x=1829945581;
+  t=1798415046; x=1829951046;
   h=date:from:to:cc:subject:message-id;
-  bh=EhUcTdWgfJtQ3loBgY2fvY6xbnjj5xV0o8Ch5JnvW88=;
-  b=S+cjf1MQO6haKO1aaz+hdo1KGrPGtCmqAZzy0eAfM45rg1cwWXgqDPIy
-   83gE38QJ3HPze++WKp4mkBMUwngx/AkhF9XRfQAb3XWs16MZJrScqUxdC
-   oZkhVAmdzw2bUcVzvuFqKg/DeeSbxLpJvrCpMUGgWHddfcalEj2xJ8QnO
-   j1hq2CrPMx2esE/X1ivOSSHq11g0dqSQgKSTNiyz6/6Bpd7qkLOf+wBon
-   AIi8FTE3WoB9LL1QnpU7mBjit4MKRnTgG/sGYq7tcIkmbeO9qQkSjPhTU
-   cBjCJ7wiNPFbQOaGiZlFAGqqI8aGJ8F4hzvCDcqnhFzdaLkZJ3lBU+/F3
-   Q==;
-X-CSE-ConnectionGUID: O4DoUcRuQgu8rfphpydorA==
-X-CSE-MsgGUID: oQixzLTiTluyy2RXT8qzTQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7361189"
+  bh=hS5mx2MJ0bF0AZFdsqgwFdpO9GO4aRMyT3mW1mA0nl8=;
+  b=G6cZYUUDV2xH8rJC6bPNQR7Sjw9lna4rtvzHFoPd+yEk9DEYqrvNOTQk
+   bTMc0MrzAqK9MhCZoCf2BOUqojeyEBCzeC4LUGnpYjd19UXXOVe2IP+q5
+   lrrQMKaa3vTr6zXyk+o8GoxdjyhpDPHO6wrhAxDLWnMyKNvsG0TJdA7vV
+   BosFDNOMtJrdO2GwsHzsnAfTk8cWaNRGjm7hZp2U571TTc2Ui3RyKhoX5
+   V80QgKC/c95iiz/OnQniVdj8gf8zh3zvHiCgaMFtxEKFrlhxp65I9YDwK
+   H8lMg7v9YY9rsNJMEMWloPg5xLooZ+e4kacZZdi9hXnZMYhzK9vlqs9sJ
+   w==;
+X-CSE-ConnectionGUID: AKL/QluFQ7e7/66Y0kpBDQ==
+X-CSE-MsgGUID: Mw06RDYhSYmgJDGu90+EpA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7319248"
 X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="7361189"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 14:13:00 -0800
-X-CSE-ConnectionGUID: ZPekwuUIR4eqQADPz+lu8w==
-X-CSE-MsgGUID: R2oR63v0RvigkZG6YwDqKA==
+   d="scan'208";a="7319248"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 15:44:04 -0800
+X-CSE-ConnectionGUID: wrdkBsn3TTa8B4JmyQq/cg==
+X-CSE-MsgGUID: US4yriilSg6G+Muybt2U+Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="20403233"
+   d="scan'208";a="20451808"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 27 Dec 2026 14:13:00 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 27 Dec 2026 15:44:03 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xhwU5-000000003Uh-17yL;
-	Sun, 27 Dec 2026 22:12:57 +0000
-Date: Sun, 27 Dec 2026 23:12:10 +0100
+	id 1xhxuC-000000003Xf-1wFK;
+	Sun, 27 Dec 2026 23:44:00 +0000
+Date: Mon, 28 Dec 2026 00:43:56 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: arch/arm64/kvm/vgic/vgic-v5.c:621:1-20: vgic_v5_teardown()
- asserts &kvm->arch.config_lock is held but lacks
- __must_hold(&kvm->arch.config_lock) or
- __must_hold_shared(&kvm->arch.config_lock); check prototype
-Message-ID: <20261227230703.98VH6ZIU-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [drm-xe:drm-xe-next 7/8] ERROR: modpost: __ex_table+0x1854
+ references non-executable section '.debug_info'
+Message-ID: <20261228004259.RotmJ22Y-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,191 +80,234 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
+:::::: 
+:::::: Manual check reason: "riscv arch toolchain issue"
+:::::: 
+
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Sascha Bischoff <Sascha.Bischoff@arm.com>
-CC: Marc Zyngier <maz@kernel.org>
+CC: intel-xe@lists.freedesktop.org
+TO: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+CC: Matt Roper <matthew.d.roper@intel.com>
+CC: Matthew Brost <matthew.brost@intel.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 5c3966b2ecebcaef1c40f54e2c0b87b1deafb051 KVM: arm64: gic-v5: Set up VMTEs and VPE doorbells
-date:   4 months ago
-:::::: branch date: 3 days ago
-:::::: commit date: 4 months ago
-config: arm64-randconfig-r2111-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227230703.98VH6ZIU-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+tree:   https://gitlab.freedesktop.org/drm/xe/kernel.git drm-xe-next
+head:   fba5425bc3f8e5c9d34177a8bec1fefcdf71d312
+commit: 0ebd70bd6e86d4271f04255e50e8cb96d94ad2b5 [7/8] drm/xe: Add a Kconfig default preempt timeout for compute engines
+:::::: branch date: 9 hours ago
+:::::: commit date: 9 hours ago
+config: riscv-randconfig-2001-20261227 (https://download.01.org/0day-ci/archive/20261228/20261228004259.RotmJ22Y-lkp@intel.com/config)
+compiler: riscv32-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228004259.RotmJ22Y-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 5c3966b2eceb ("KVM: arm64: gic-v5: Set up VMTEs and VPE doorbells")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261227230703.98VH6ZIU-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261228004259.RotmJ22Y-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
-   arch/arm64/kvm/vgic/vgic-v5.c:225:1-20: vgic_v5_irs_write_vm_mmio_reg() asserts &vgic_v5_irs_lock is held but lacks __must_hold(&vgic_v5_irs_lock) or __must_hold_shared(&vgic_v5_irs_lock)
-   arch/arm64/kvm/vgic/vgic-v5.c:335:1-20: vgic_v5_irs_set_up_vpe() asserts &vgic_v5_irs_lock is held but lacks __must_hold(&vgic_v5_irs_lock) or __must_hold_shared(&vgic_v5_irs_lock)
->> arch/arm64/kvm/vgic/vgic-v5.c:621:1-20: vgic_v5_teardown() asserts &kvm->arch.config_lock is held but lacks __must_hold(&kvm->arch.config_lock) or __must_hold_shared(&kvm->arch.config_lock); check prototype
->> arch/arm64/kvm/vgic/vgic-v5.c:686:1-20: vgic_v5_init() asserts &kvm->arch.config_lock is held but lacks __must_hold(&kvm->arch.config_lock) or __must_hold_shared(&kvm->arch.config_lock); check prototype
-   arch/arm64/kvm/vgic/vgic-v5.c:884:1-20: vgic_v5_set_ppi_dvi() asserts &irq->irq_lock is held but lacks __must_hold(&irq->irq_lock) or __must_hold_shared(&irq->irq_lock); check prototype
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-vim +621 arch/arm64/kvm/vgic/vgic-v5.c
-
-a3ca7cf9b31715a Sascha Bischoff 2026-03-19  612  
-b3a40e812322daa Sascha Bischoff 2026-09-04  613  void vgic_v5_teardown(struct kvm *kvm)
-b3a40e812322daa Sascha Bischoff 2026-09-04  614  {
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  615  	struct vgic_dist *dist = &kvm->arch.vgic;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  616  	struct kvm_vcpu *vcpu, *vcpu0;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  617  	bool release_vm_id = true;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  618  	unsigned long i;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  619  	int rc;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  620  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04 @621  	lockdep_assert_held(&kvm->arch.config_lock);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  622  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  623  	/*
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  624  	 * If the VM's ID isn't valid, then we either failed init very early or
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  625  	 * we've been called a second time. Nothing to do here in either case.
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  626  	 */
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  627  	if (kvm->arch.vgic.gicv5_vm.vm_id == VGIC_V5_VM_ID_INVAL)
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  628  		return;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  629  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  630  	if (kvm->arch.vgic.gicv5_vm.vmte_allocated) {
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  631  		/* Make the VM invalid  */
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  632  		vcpu0 = kvm_get_vcpu(kvm, 0);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  633  		rc = vgic_v5_send_command(vcpu0, VMTE_MAKE_INVALID);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  634  		if (rc) {
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  635  			kvm_err("could not make VMTE invalid\n");
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  636  			release_vm_id = false;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  637  			goto out_free_doorbells;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  638  		}
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  639  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  640  		kvm_for_each_vcpu(i, vcpu, kvm) {
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  641  			if (vgic_v5_vmte_free_vpe(vcpu)) {
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  642  				kvm_err("Failed to free VPE\n");
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  643  				release_vm_id = false;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  644  				goto out_free_doorbells;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  645  			}
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  646  		}
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  647  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  648  		if (vgic_v5_vmte_release(kvm)) {
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  649  			kvm_err("Failed to release VM 0x%x\n", dist->gicv5_vm.vm_id);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  650  			release_vm_id = false;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  651  		}
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  652  	}
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  653  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  654  out_free_doorbells:
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  655  	vgic_v5_free_doorbells(kvm, atomic_read(&kvm->online_vcpus));
-b3a40e812322daa Sascha Bischoff 2026-09-04  656  	vgic_v5_teardown_per_vm_domain(&kvm->arch.vgic.gicv5_vm);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  657  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  658  	/*
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  659  	 * We only release the VM ID itself if we didn't fail earlier. It does
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  660  	 * mean that we might lose the VM ID (and associated VMTE, etc), but
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  661  	 * given that we've failed to tear them down correctly there's no way to
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  662  	 * safely reuse them. The VM ID allocating IDA will make sure we don't
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  663  	 * accidentally reuse this partially torn down state.
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  664  	 */
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  665  	if (release_vm_id)
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  666  		vgic_v5_release_vm_id(kvm);
-b3a40e812322daa Sascha Bischoff 2026-09-04  667  }
-b3a40e812322daa Sascha Bischoff 2026-09-04  668  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  669  /*
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  670   * Claim and populate a VMTE (optionally making a new L2 VMT valid), create VPE
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  671   * doorbells, allocate VPET and populate for each VPE.
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  672   *
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  673   * Note: We do need to put the cart before the horse here. The VPE doorbells are
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  674   * our conduit for communication with the IRS, which means we need to have those
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  675   * before making the VMTE valid.
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  676   *
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  677   * On failure, we clean up in the teardown path (vgic_v5_teardown()).
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  678   */
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  679  int vgic_v5_init(struct kvm *kvm)
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  680  {
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  681  	struct kvm_vcpu *vcpu, *vcpu0;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  682  	int nr_vcpus, ret = 0;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  683  	unsigned int db_virq;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  684  	unsigned long i;
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  685  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04 @686  	lockdep_assert_held(&kvm->arch.config_lock);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  687  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  688  	nr_vcpus = atomic_read(&kvm->online_vcpus);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  689  	if (nr_vcpus == 0)
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  690  		return -ENODEV;
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  691  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  692  	kvm_for_each_vcpu(i, vcpu, kvm) {
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  693  		if (vcpu_has_nv(vcpu)) {
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  694  			kvm_err("Nested GICv5 VMs are currently unsupported\n");
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  695  			return -EINVAL;
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  696  		}
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  697  	}
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  698  
-d51c978b7d3e143 Sascha Bischoff 2026-03-19  699  	/* We only allow userspace to drive the SW_PPI, if it is implemented. */
-d51c978b7d3e143 Sascha Bischoff 2026-03-19  700  	bitmap_zero(kvm->arch.vgic.gicv5_vm.userspace_ppis,
-d51c978b7d3e143 Sascha Bischoff 2026-03-19  701  		    VGIC_V5_NR_PRIVATE_IRQS);
-2295f5eca95d86b Marc Zyngier    2026-05-20  702  	__set_bit(GICV5_ARCH_PPI_SW_PPI, kvm->arch.vgic.gicv5_vm.userspace_ppis);
-d51c978b7d3e143 Sascha Bischoff 2026-03-19  703  	bitmap_and(kvm->arch.vgic.gicv5_vm.userspace_ppis,
-d51c978b7d3e143 Sascha Bischoff 2026-03-19  704  		   kvm->arch.vgic.gicv5_vm.userspace_ppis,
-d51c978b7d3e143 Sascha Bischoff 2026-03-19  705  		   ppi_caps.impl_ppi_mask, VGIC_V5_NR_PRIVATE_IRQS);
-d51c978b7d3e143 Sascha Bischoff 2026-03-19  706  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  707  	ret = vgic_v5_allocate_vm_id(kvm);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  708  	if (ret)
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  709  		return ret;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  710  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  711  	/*
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  712  	 * Stash a backpointer to struct kvm. It is required to resolve the VPE
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  713  	 * ID from the doorbell index, which matches the flat vcpu_idx and not
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  714  	 * the vcpu_id.
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  715  	 */
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  716  	kvm->arch.vgic.gicv5_vm.kvm = kvm;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  717  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  718  	ret = vgic_v5_create_per_vm_domain(kvm);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  719  	if (ret)
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  720  		goto err;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  721  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  722  	db_virq = kvm->arch.vgic.gicv5_vm.vpe_db_base;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  723  	kvm_for_each_vcpu(i, vcpu, kvm) {
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  724  		ret = request_irq(db_virq + i, db_handler, 0, "vcpu", vcpu);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  725  		if (ret)
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  726  			goto err;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  727  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  728  		/* Stash it with the VCPU for easy retrieval */
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  729  		vcpu->arch.vgic_cpu.vgic_v5.gicv5_vpe.db = db_virq + i;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  730  	}
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  731  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  732  	/* Populate VMTE (with VPET and VM descriptor) */
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  733  	ret = vgic_v5_vmte_init(kvm);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  734  	if (ret)
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  735  		goto err;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  736  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  737  	/* We pick the first vcpu to make the VMTE valid - any would do */
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  738  	vcpu0 = kvm_get_vcpu(kvm, 0);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  739  	ret = vgic_v5_send_command(vcpu0, VMTE_MAKE_VALID);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  740  	if (ret)
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  741  		goto err;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  742  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  743  	/* Populate the VPETE for each VPE. */
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  744  	kvm_for_each_vcpu(i, vcpu, kvm) {
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  745  		ret = vgic_v5_vmte_alloc_vpe(vcpu);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  746  		if (ret)
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  747  			goto err;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  748  	}
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  749  
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  750  	return 0;
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  751  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  752  err:
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  753  	/*
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  754  	 * Explicitly tear everything down on failure. The teardown function is
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  755  	 * written to handle any partial state we might have, so we don't need
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  756  	 * to do any clean-up first. Teardown will be called a second time on VM
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  757  	 * destruction, but that's fine - it is better to leave things in a
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  758  	 * clean state now, and doubly so because userspace could actually go
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  759  	 * and retry init.
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  760  	 */
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  761  	vgic_v5_teardown(kvm);
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  762  
-5c3966b2ecebcae Sascha Bischoff 2026-09-04  763  	return ret;
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  764  }
-f4d37c7c3576957 Sascha Bischoff 2026-03-19  765  
+ERROR: modpost: __ex_table+0x1608 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1644 (section: __ex_table) -> .LASF2936 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1644 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1648 (section: __ex_table) -> .LASF2938 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1648 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1650 (section: __ex_table) -> .LASF2940 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1650 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1654 (section: __ex_table) -> .LASF2942 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1654 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x165c (section: __ex_table) -> .LASF2944 (section: .debug_str)
+ERROR: modpost: __ex_table+0x165c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1660 (section: __ex_table) -> .LASF2946 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1660 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1668 (section: __ex_table) -> .LASF2948 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1668 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x166c (section: __ex_table) -> .LASF2950 (section: .debug_str)
+ERROR: modpost: __ex_table+0x166c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1674 (section: __ex_table) -> .LASF2952 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1674 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1678 (section: __ex_table) -> .LASF2950 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1678 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1680 (section: __ex_table) -> .LASF2955 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1680 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1684 (section: __ex_table) -> .LASF2946 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1684 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x168c (section: __ex_table) -> .LLST1291 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x168c references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1690 (section: __ex_table) -> .LLST1292 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x1690 references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x16a4 (section: __ex_table) -> .LVUS1293 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x16a4 references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x16a8 (section: __ex_table) -> .LVUS1294 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x16a8 references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x16b0 (section: __ex_table) -> .LVUS1295 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x16b0 references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x16b4 (section: __ex_table) -> .LVUS1294 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x16b4 references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x16c8 (section: __ex_table) -> .LLRL811 (section: .debug_rnglists)
+ERROR: modpost: __ex_table+0x16c8 references non-executable section '.debug_rnglists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x16cc (section: __ex_table) -> .LVUS812 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x16cc references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x16f0 (section: __ex_table) -> .LLST813 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x16f0 references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x16fc (section: __ex_table) -> .LLST813 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x16fc references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1734 (section: __ex_table) -> .LASF1661 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1734 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1738 (section: __ex_table) -> .LASF1663 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1738 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1740 (section: __ex_table) -> .LASF1665 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1740 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1744 (section: __ex_table) -> .LASF1667 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1744 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x174c (section: __ex_table) -> .LASF1669 (section: .debug_str)
+ERROR: modpost: __ex_table+0x174c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1750 (section: __ex_table) -> .LASF1671 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1750 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1758 (section: __ex_table) -> .LASF1673 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1758 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x175c (section: __ex_table) -> .LASF1675 (section: .debug_str)
+ERROR: modpost: __ex_table+0x175c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x177c (section: __ex_table) -> .LVUS13 (section: .debug_loclists)
+ERROR: modpost: __ex_table+0x177c references non-executable section '.debug_loclists'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1794 (section: __ex_table) -> .LASF1216 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1794 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1798 (section: __ex_table) -> .LASF1218 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1798 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17a0 (section: __ex_table) -> .LASF1220 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17a0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17a4 (section: __ex_table) -> .LASF1222 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17a4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17ac (section: __ex_table) -> .LASF1224 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17ac references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17b0 (section: __ex_table) -> .LASF1226 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17b0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17b8 (section: __ex_table) -> .LASF1228 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17b8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17bc (section: __ex_table) -> .LASF1230 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17bc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17c4 (section: __ex_table) -> .LASF1232 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17c4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17c8 (section: __ex_table) -> .LASF1230 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17c8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17d0 (section: __ex_table) -> .LASF789 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17d0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17d4 (section: __ex_table) -> .LASF791 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17d4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17dc (section: __ex_table) -> .LASF793 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17dc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17e0 (section: __ex_table) -> .LASF791 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17e0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17e8 (section: __ex_table) -> .LASF796 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17e8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17ec (section: __ex_table) -> .LASF791 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17ec references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17f4 (section: __ex_table) -> .LASF799 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17f4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x17f8 (section: __ex_table) -> .LASF801 (section: .debug_str)
+ERROR: modpost: __ex_table+0x17f8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1854 (section: __ex_table) -> .Ldebug_info0 (section: .debug_info)
+>> ERROR: modpost: __ex_table+0x1854 references non-executable section '.debug_info'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1860 (section: __ex_table) -> .LASF2040 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1860 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1864 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1864 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x186c (section: __ex_table) -> .LASF2044 (section: .debug_str)
+ERROR: modpost: __ex_table+0x186c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1870 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1870 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1878 (section: __ex_table) -> .LASF2047 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1878 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x187c (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x187c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1884 (section: __ex_table) -> .LASF2050 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1884 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1888 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1888 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1890 (section: __ex_table) -> .LASF2053 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1890 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1894 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1894 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x189c (section: __ex_table) -> .LASF2056 (section: .debug_str)
+ERROR: modpost: __ex_table+0x189c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18a0 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18a0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18a8 (section: __ex_table) -> .LASF2059 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18a8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18ac (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18ac references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18b4 (section: __ex_table) -> .LASF2062 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18b4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18b8 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18b8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18c0 (section: __ex_table) -> .LASF2065 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18c0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18c4 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18c4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18cc (section: __ex_table) -> .LASF2068 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18cc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18d0 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18d0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18d8 (section: __ex_table) -> .LASF2071 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18d8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18dc (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18dc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18e4 (section: __ex_table) -> .LASF2074 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18e4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18e8 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18e8 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18f0 (section: __ex_table) -> .LASF2077 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18f0 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18f4 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18f4 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x18fc (section: __ex_table) -> .LASF2080 (section: .debug_str)
+ERROR: modpost: __ex_table+0x18fc references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1900 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1900 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1908 (section: __ex_table) -> .LASF2083 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1908 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x190c (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x190c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1914 (section: __ex_table) -> .LASF2086 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1914 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1918 (section: __ex_table) -> .LASF2042 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1918 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1920 (section: __ex_table) -> .LASF2089 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1920 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1924 (section: __ex_table) -> .LASF2091 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1924 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x192c (section: __ex_table) -> .LASF2093 (section: .debug_str)
+ERROR: modpost: __ex_table+0x192c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1930 (section: __ex_table) -> .LASF2095 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1930 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1938 (section: __ex_table) -> .LASF2097 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1938 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x193c (section: __ex_table) -> .LASF2099 (section: .debug_str)
+ERROR: modpost: __ex_table+0x193c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1944 (section: __ex_table) -> .LASF2101 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1944 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1948 (section: __ex_table) -> .LASF2103 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1948 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1950 (section: __ex_table) -> .LASF2105 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1950 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1954 (section: __ex_table) -> .LASF2103 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1954 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x195c (section: __ex_table) -> .LASF2108 (section: .debug_str)
+ERROR: modpost: __ex_table+0x195c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1960 (section: __ex_table) -> .LASF2103 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1960 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1968 (section: __ex_table) -> .LASF2111 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1968 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x196c (section: __ex_table) -> .LASF2103 (section: .debug_str)
+ERROR: modpost: __ex_table+0x196c references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1974 (section: __ex_table) -> .LASF2114 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1974 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1978 (section: __ex_table) -> .LASF2103 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1978 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1980 (section: __ex_table) -> .LASF2117 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1980 references non-executable section '.debug_str'
+WARNING: modpost: vmlinux: section mismatch in reference: 0x1984 (section: __ex_table) -> .LASF2103 (section: .debug_str)
+ERROR: modpost: __ex_table+0x1984 references non-executable section '.debug_str'
 
 -- 
 0-DAY CI Kernel Test Service
