@@ -1,76 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798453222;
-	b=n69BzlSw/XOV52ovzgrCM/rANJy2yixJUSGBiu3nJ5eOLCYxi5HEP9ceSuXyX4aqgj/N
-	 kEiwEuehq91Xu4DZPi8d2QBguQWOeX3pIrZg5LrjQvP5wSP1f4Ms3cfocR9K3Zi/J7qZ3
-	 hjPcVsueSdNXNVd7QG1+PUBXmuTEjJPHxmkZ/JUVUdaWgjTgNBS4R6sggwIHODHQx5McW
-	 3awZi79a09tXpX55AYbBWgzIYJaSW3PxOvrzBV0OjYJ5Trnz74+Sae76KD7O66fxoUomE
-	 9n/AUyoRo+8edGXOBAZIRCED1ZdBdj7aZOcRvxW8+yO9blwQ4Ufbw+sEOR+ZJwCLMhA==
+	t=1798453223;
+	b=OjYQcxcDOJoRybJ0dGvr6D5M9w14U6pu39Pc7czas/P6p3h0w2/6cvcN1RJvT3zrpm2K
+	 y1wx5m4ohUQ+IO29A4EgExHFTE3MpbqSc8Og/OWHR9K/NlN4XpPqTcXmPPDkZPAfgB6S6
+	 ZNwtnuMGz+rub3itKAHlsvh7QADJdGAybKNWMoc3tz98FmyiyvzDfXsJ0aLirBEMbx9kZ
+	 OldL9r6sHYntGWBCcrTkffPGjdLDSuH6YVJm8w8pT9KCEt7UgK74nYqnbcnSLziqy9Fdc
+	 2rAgOvH/+76nwkUVCwNwaBsEgytP2hpoJ9iiMqhRvlXIA2lu0DEN4a4Wq7uy2FTIVLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453223;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=vJl3wGCuiTi8MCpjnzK5eaGMnkq+iYdr3s4E67+IELU=;
-	b=ZQ3TiUlElTj4evieU2WqmwFhoc+WGLoDZEiyba1tYwZ73o+YNJ9sBHt+Onj/17Ts3zAF
-	 uvONBgBGWeUGL0/qhXhyPGzwqrQ+7OX7pGVAIA+Ns3cC3ADqH8zpOrlb4I+4u4h2p+Exd
-	 iS2hKrbD2E8Ybp13l00+Ll5tCsfec16mxzU6oBaWce6QLpaOIAgumAWrv7Von7ibbxgPU
-	 8LH6vlkVRSayZ8Sh6nMJi8sBtQeEjG52yMuahqb+Xpm3onpgpIa94DbH9MAK6Hv4y4oYU
-	 XzalEh6/A98DNC6zEXauOcZQFF8txfg1Dw4xBSLxwIIyL1ZpkXEmhjx6+M2B8GmPKdA==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=qT5YpLLAXu1Op1h5P7OyAWINKmem0/8wv1vLUy1kbSM=;
+	b=JLC4hoZd/tGjjKThONdD04khLZPihVN5Os8Q1TN512kaIcYz+bqU3KzbRiyCf/S9yp6F
+	 FXtKM0O7INgWA+0eGd/43jePsPokwB96JcnSaA0CZLavMyYoV8KivU66kuD6vNnPiZzUb
+	 4zLz9SnH77MqyU+zphlJxr1FVxVrWJBEjoOJ4+fqRwmrixf9Q0j2Bujkkz33Wvd6WJHIC
+	 QyQ5JheXA6+7IUln8PzCR5ZBE4lSqHFouVA2HxGi1kuhnZGTiU5aM+T8vBRKw1T5o8AxE
+	 Idy3kfjAPhbjEq+vkO04UcGB+fGGB9VkU7Ha8NU9eU7SOWjFvfsTbM8+9FO6lbKTtKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fsxaAEw3;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IRUXJbyg;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EE7606A682
-	for <oe-kbuild@lists.linux.dev>; Mon, 28 Dec 2026 10:20:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64EE7606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57D0606A684
+	for <oe-kbuild@lists.linux.dev>; Mon, 28 Dec 2026 10:20:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D57D0606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fsxaAEw3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IRUXJbyg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798453222; x=1829989222;
-  h=date:from:to:cc:subject:message-id;
-  bh=vJl3wGCuiTi8MCpjnzK5eaGMnkq+iYdr3s4E67+IELU=;
-  b=fsxaAEw35JBOJL+hUJgK7nEc+Q6rjoI5RxyBXob3Ud0osoBYW3871Pbg
-   dUGZjp0DhSekCYGAScpk81DokR42tJzbBJb7eXXetG/0rEQsRV4wDQ7nb
-   rUQWlpHVx1EzIzGEdXerXVbhQbA7hGxQMD0P3a5BQvv9TwAa2RL71E9FQ
-   PxkTuy+jpphN2BWUOPq2vOH8Es6fCi7UgT4Yw6KoD5ROOckURkEUiWGSP
-   1k14IB/d6VHdyCkwziOwTZ1Fvxp4Ne2XWbH6YsP96qB0DJLVsLE8gaCf3
-   NsUPNGlLC7l0k/U/2L+fTr6D30WYph2+eXWByfwRLL85B7oSMxvUZVmOe
-   g==;
-X-CSE-ConnectionGUID: gmk0f+JpR5uFNdv1sQ47Zw==
-X-CSE-MsgGUID: Ybl9i2kLSCyrvjIRH4O+iQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7256457"
+  t=1798453223; x=1829989223;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=qT5YpLLAXu1Op1h5P7OyAWINKmem0/8wv1vLUy1kbSM=;
+  b=IRUXJbygNoQGNhDeFPG+5qW0YS52LqxqReavRnehn2ilXZD0Bk1B0GPb
+   AQb1Qvh3nvoC+v09tYvZmSMd6UvyT7bHkCnR09ffj3PJafeO/ChwZ0sEJ
+   S3Jn7OLmsyVkaGMmhIvPz+epHG3dvy1yZcRk5lOaUwnqZRuJvQPH4Ed6C
+   58gCofMC8yfSroQ6A8M4lqSxJy/khBxkGlGT8zoevhJWrNhyjZ1oJ3xGD
+   rrEWjfB8eeNCG4m6iy1vmHjkFrobMUHbp+kfp4lnFbVP2r+2oxOooO4iG
+   HywbNudAoX3TJ1LwWImH5/gaMPVEZINC8AyT2u+T9/egWqRx2O/eJVGs7
+   Q==;
+X-CSE-ConnectionGUID: Y+6y3w3nSgG1VGhdB3klBg==
+X-CSE-MsgGUID: O4Td5AEoT/yf/2sL/mLeDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7256458"
 X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="7256457"
+   d="scan'208";a="7256458"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
   by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 02:20:21 -0800
-X-CSE-ConnectionGUID: p9VbylLJQAW0MtUJrWBc9w==
-X-CSE-MsgGUID: d8mopjzGSbWPqPqXIIVv9Q==
+X-CSE-ConnectionGUID: 5e3jVuztQ2KrhWt4XXuwvA==
+X-CSE-MsgGUID: 9flhLqSsRbO6TJkSc6XdPg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="20271045"
+   d="scan'208";a="20271047"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
   by fmviesa005.fm.intel.com with ESMTP; 28 Dec 2026 02:20:19 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xi7px-000000003hB-3RpA;
+	id 1xi7px-000000003h9-3JYz;
 	Mon, 28 Dec 2026 10:20:17 +0000
-Date: Mon, 28 Dec 2026 11:19:29 +0100
+Date: Mon, 28 Dec 2026 11:19:31 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: drivers/media/platform/qcom/camss/camss-vfe.c:1117:undefined
- reference to `clk_set_rate_range'
-Message-ID: <20261228111112.7XKt0cen-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH v3] riscv: dts: allwinner: d1s-t113: Add UART compatible
+Message-ID: <20261228111714.ZkfKyjKu-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -79,74 +77,247 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
+In-Reply-To: <20261218083213.1748415-1-angelo.compagnucci@gmail.com>
+References: <20261218083213.1748415-1-angelo.compagnucci@gmail.com>
+TO: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+TO: "Chen-Yu Tsai" <wens@kernel.org>
+TO: Jernej Skrabec <jernej.skrabec@gmail.com>
+TO: Samuel Holland <samuel@sholland.org>
+TO: Rob Herring <robh@kernel.org>
+TO: Krzysztof Kozlowski <krzk@kernel.org>
+TO: Conor Dooley <conor+dt@kernel.org>
+CC: James Hilliard <james.hilliard1@gmail.com>
+CC: Paul Walmsley <pjw@kernel.org>
+CC: Palmer Dabbelt <palmer@dabbelt.com>
+CC: Albert Ou <aou@eecs.berkeley.edu>
+CC: Alexandre Ghiti <alex@ghiti.fr>
+CC: devicetree@vger.kernel.org
+CC: linux-sunxi@lists.linux.dev
+CC: linux-arm-kernel@lists.infradead.org
+CC: linux-riscv@lists.infradead.org
 CC: linux-kernel@vger.kernel.org
-TO: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-CC: "Bryan O'Donoghue" <bod@kernel.org>
-CC: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: b3c9799138d8b822b49fee12dce25a6a605ffb5c media: qcom: camss: share VFE clock sources by the highest rate
-date:   4 weeks ago
-:::::: branch date: 4 days ago
-:::::: commit date: 4 weeks ago
-config: sh-randconfig-r2305-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228111112.7XKt0cen-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228111112.7XKt0cen-lkp@intel.com/reproduce)
+Hi Angelo,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on c9700803be8261f3f0bb59c6032936a4c54ac95e]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Angelo-Compagnucci/riscv-dts-allwinner-d1s-t113-Add-UART-compatible/20261218-093213
+base:   c9700803be8261f3f0bb59c6032936a4c54ac95e
+patch link:    https://lore.kernel.org/r/20261218083213.1748415-1-angelo.compagnucci%40gmail.com
+patch subject: [PATCH v3] riscv: dts: allwinner: d1s-t113: Add UART compatible
+:::::: branch date: 10 days ago
+:::::: commit date: 10 days ago
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261228/20261228111714.ZkfKyjKu-lkp@intel.com/config)
+compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228111714.ZkfKyjKu-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: b3c9799138d8 ("media: qcom: camss: share VFE clock sources by the highest rate")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261228111112.7XKt0cen-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261228111714.ZkfKyjKu-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
-
-   sh4-linux-ld: drivers/media/platform/qcom/camss/camss-vfe.o: in function `vfe_release_clock_rates':
->> drivers/media/platform/qcom/camss/camss-vfe.c:1117:(.text+0xd4c): undefined reference to `clk_set_rate_range'
-   sh4-linux-ld: drivers/media/platform/qcom/camss/camss-vfe.o: in function `vfe_get':
-   drivers/media/platform/qcom/camss/camss-vfe.c:1063:(.text+0x1850): undefined reference to `clk_set_rate_range'
-
-
-vim +1117 drivers/media/platform/qcom/camss/camss-vfe.c
-
-bbde3104743467 drivers/media/platform/qcom/camss-8x16/camss-vfe.c Todor Tomov    2017-08-08  1090  
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1091  /*
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1092   * vfe_release_clock_rates - Release the minimum clock rates of VFE module
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1093   * @vfe: VFE device
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1094   *
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1095   * Drop the minimum rate requested by the VFE from each of its clocks and set
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1096   * the clock to its lowest level, or to the highest minimum rate still
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1097   * requested by the other users of the clock.
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1098   */
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1099  static void vfe_release_clock_rates(struct vfe_device *vfe)
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1100  {
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1101  	int i;
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1102  
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1103  	for (i = 0; i < vfe->nclocks; i++) {
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1104  		struct camss_clock *clock = &vfe->clock[i];
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1105  		long rate;
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1106  
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1107  		if (!vfe_match_clock_names(vfe, clock) || !vfe_check_clock_levels(clock))
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1108  			continue;
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1109  
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1110  		clk_drop_range(clock->clk);
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1111  
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1112  		/* Round first, so that the rate respects the other users' ranges */
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1113  		rate = clk_round_rate(clock->clk, clock->freq[0]);
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1114  		if (rate > 0)
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1115  			clk_set_rate(clock->clk, rate);
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1116  	}
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28 @1117  }
-b3c9799138d8b8 drivers/media/platform/qcom/camss/camss-vfe.c      Atanas Filipov 2026-10-28  1118  
+dtcheck warnings: (new ones prefixed by >>)
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: serial@2500000 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: /soc/serial@2500000: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: serial@2500400 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: /soc/serial@2500400: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: serial@2500800 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: /soc/serial@2500800: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: serial@2500c00 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: /soc/serial@2500c00: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: serial@2501000 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: /soc/serial@2501000: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-mangopi-mq-r-t113.dtb: serial@2501400 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+--
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: serial@2500000 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: /soc/serial@2500000: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: serial@2500400 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: /soc/serial@2500400: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: serial@2500800 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: /soc/serial@2500800: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: serial@2500c00 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: /soc/serial@2500c00: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: serial@2501000 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: /soc/serial@2501000: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-dobermann.dtb: serial@2501400 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+--
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: serial@2500000 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: /soc/serial@2500000: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: serial@2500400 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: /soc/serial@2500400: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: serial@2500800 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: /soc/serial@2500800: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: serial@2500c00 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: /soc/serial@2500c00: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: serial@2501000 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: /soc/serial@2501000: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-basic-carrier.dtb: serial@2501400 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+--
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: serial@2500000 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: /soc/serial@2500000: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: serial@2500400 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: /soc/serial@2500400: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: serial@2500800 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: /soc/serial@2500800: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: serial@2500c00 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+>> arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: /soc/serial@2500c00: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: serial@2501000 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too short
+   	['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart'] is too long
+   	'renesas,r9a06g032-uart' was expected
+   	'allwinner,sun20i-d1-uart' is not one of ['allwinner,sun60i-a733-uart', 'anlogic,dr1v90-uart', 'brcm,bcm11351-dw-apb-uart', 'brcm,bcm21664-dw-apb-uart', 'google,lga-uart', 'rockchip,px30-uart', 'rockchip,rk1808-uart', 'rockchip,rk3036-uart', 'rockchip,rk3066-uart', 'rockchip,rk3128-uart', 'rockchip,rk3188-uart', 'rockchip,rk3288-uart', 'rockchip,rk3308-uart', 'rockchip,rk3328-uart', 'rockchip,rk3368-uart', 'rockchip,rk3399-uart', 'rockchip,rk3506-uart', 'rockchip,rk3528-uart', 'rockchip,rk3562-uart', 'rockchip,rk3568-uart', 'rockchip,rk3576-uart', 'rockchip,rk3588-uart', 'rockchip,rv1103b-uart', 'rockchip,rv1106-uart', 'rockchip,rv1108-uart', 'rockchip,rv1126-uart', 'sophgo,sg2044-uart', 'starfive,jh7100-hsuart', 'starfive,jh7100-uart', 'starfive,jh7110-uart', 'syna,sl2610-uart', 'ti,tda54-uart', 'ultrarisc,dp1000-uart']
+   	'snps,dw-apb-uart' was expected
+   	'renesas,rzn1-uart' was expected
+   	from schema $id: http://devicetree.org/schemas/serial/snps-dw-apb-uart.yaml
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: /soc/serial@2501000: failed to match any schema with compatible: ['allwinner,sun20i-d1-uart', 'snps,dw-apb-uart']
+   arch/arm/boot/dts/allwinner/sun8i-t113s-netcube-nagami-keypad-carrier.dtb: serial@2501400 (allwinner,sun20i-d1-uart): compatible: 'oneOf' conditional failed, one must be fixed:
 
 -- 
 0-DAY CI Kernel Test Service
