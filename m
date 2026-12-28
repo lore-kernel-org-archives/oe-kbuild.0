@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798483231;
-	b=Rzn4fMX4vY+2ezHUz63jDbFUWFxD4mnmup5y/92Ex6bZW+uZbOgoOxJZ/NpUwytJc7Fr
-	 mMCJavS0HO+CA2YirHQk7y/Te6jdrQ8KdSpTfCounwOP7it8fwh8miwi3HY2GgZOoRgWj
-	 lPSwEFbl0dynRdbHd3NR475rLHpsHCRFgJl3A0Zq0PkRodNHPabYtut4VjiSHgqqx+QqK
-	 P/fxWEl3d4iBCGnzaJc37+/9LhY6JwU6rzfwAWpMb4TxpgSwX9tZDSZyKjaXqvE+H4j2A
-	 SLh8ElRuIvHTus1a+NrLb9PE43rKZs/QJWe7NukpndPcVjMXmq6S+KSmlJpO9EBAGPQ==
+	t=1798483831;
+	b=x3C4k53hTY4kQFy/hN0AXGlZwe2RuHilfekDO9I+dA1hXtffql+/TFuZ3M9vq0U3RILL
+	 CPTtnK7weQOIj6tdPLeOaSQf5SzldhA3OP+kdblCn2F6/QFSMzBxLSzNsruYCSEnptrki
+	 phUt35EFsL361+vmYAonVnK4/C9cXLAjZjlljCvKHr8P/U5VrTeUlFa1RAGSmoq6DQHQY
+	 N7YvXjPPpe3iDY/isNzJtiwBG6/O1wD9BXFGSILx8IxqOIFYdNg7Rbe6BZqcCy0FQoshM
+	 bsWjpooY/6rmDkZFKuSoY8zwLVzT7t7kh90o9p4ao2/hmGOZg5NzPRBRoCqQsYIS16g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798483231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798483831;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ft+RJ+IP+fxhnt0G9hzEys2DrnyhQFvUPHK2so5Iti8=;
-	b=Ua3VndigUrdNfdQ8q0fgeNp8xYXRbZS34uL1Jrl9Dk00YtxEeoWK6bYDmmmUY4OzXGzE
-	 NBCXxaly2dMnvT50UkKFZfvfFIgRYesWBAU9RoOK/HtnLx68yoRy8OsZFD5fpvuPetXGA
-	 Z3QGZx5Nucccn0eqLomS7ppf7JHeIl4zkURG23q7ZKejUQO1LjWesytVChsW0ApofLZ0Z
-	 TBkYDTXsZUKi0ZQW/pR60PvkSaZzKlTeGzqhjC5D7H3MqHPAk5JeeI/Y4K/OqEEZpbHv4
-	 /xTiYbfqslICKvGhRWUyQiaxfGyZo1ZkUub0mhvLsoLu1LA8PmzmJo2j8qtZJr7YSDw==
+	bh=xP/2tp8tNLH1mf1LnUG4zVBZrQXSeBZc1HMNM+8Sl7E=;
+	b=LW/BlJs3S8o8sT42ilr5CK2YOdFEsKW/CZCK4E9A/6HHLiO85/6qQqp2wrre5p45lXuW
+	 zTvSUYAZ+i1MDBmb1/k+RXsFYN3lLW9gBLTzXMwo+JFVwS7gTH4Kc2+pjn5dr0B9fcj7T
+	 NbYleEd9EASA+/H3RyluUYF0xndjXG3VinP6U627HnBbgkN352IFkIzfCiyXDk2yZV/TE
+	 3VoR6cggWLV7uzI62+5030yfC41I+nOZ1+3v9PKMqV+qTYZ/T/Ye/n2qxFWIdN0lUwL10
+	 sZZ9J50uSDcGiIP/15vhZxTsFBP7ihfsmzCWr7+M1CurOJ3eqCUN28dvY/UWuyUfmMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RI6kCcEU;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lU70Rfj6;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0FE606A31F
-	for <oe-kbuild@lists.linux.dev>; Mon, 28 Dec 2026 18:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B0FE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA185606A31F
+	for <oe-kbuild@lists.linux.dev>; Mon, 28 Dec 2026 18:50:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA185606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RI6kCcEU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lU70Rfj6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798483230; x=1830019230;
+  t=1798483831; x=1830019831;
   h=date:from:to:cc:subject:message-id:mime-version:
    content-transfer-encoding;
-  bh=ft+RJ+IP+fxhnt0G9hzEys2DrnyhQFvUPHK2so5Iti8=;
-  b=RI6kCcEUklxoJwxxk0CaiiklBPS60ix9vEXjzIDCdIaxpf5+b971bP12
-   slSKlf9WcViXQjQIT9KpKg5tN3D7swr5i39gLEO/77BtQye4dWHNHZat6
-   85jX+d0oaNb1XO+K4OJxe4aVfXtrnmMYkRlqZzxnpSYt3Q5cgIkPPEBAd
-   udRrzB3m5un7HuXoWEvTujPBHe1zTnFEKesSFXCTz1UrVjFUZX84nGznY
-   ed7E0C0cdfqrSSaAsloZQc4CeaZHL3Pz9tIqZIiXRLfDqi2a18t6yzko3
-   RHW9EqrStKDBLuAAUKtXfKPgWuI5pj1lEbCexeYZ7Itii+aGEJkIr7dLo
-   Q==;
-X-CSE-ConnectionGUID: 7vygRqkcRki3BJz1lLiytg==
-X-CSE-MsgGUID: Y5j2338yTe6CawNKdgpEtA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7424169"
+  bh=xP/2tp8tNLH1mf1LnUG4zVBZrQXSeBZc1HMNM+8Sl7E=;
+  b=lU70Rfj6tDfrIReBkAEqlofBSQznkGSxM/l/5ZglF1+GntZ0+TLEV+os
+   cw8UJ4mKJELSFPrWfyO2COu8rnffxXWedTG0PzMrG1dNNaCSC4E0cXLJ9
+   i8gPn2u08CqJeJKn7+kAJA2Z9tfHdDZXdASeyIPsGhGsaNjTlggo2qgmZ
+   ccPDFa2X7nviYxQp+Czi4LA7efG7roaSo2JxKzUv5MNzOZyavC75RjDbe
+   SAbTYdjzXzvVoIxUBkcUSg0XOpfc6791l6IQQ1TyNETOMbqlbN6q6Be2P
+   +QWz+3LVuIUrZDVgyCy+IJDAnh2ZcPuUPivQolIJJfOMdUTbp2a2KS4+a
+   A==;
+X-CSE-ConnectionGUID: x/pQfF/3R4eVePuHIvuJoA==
+X-CSE-MsgGUID: cv/aQDiXRgal8zkFmuj8Ww==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7424806"
 X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7424169"
+   d="scan'208";a="7424806"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 10:40:30 -0800
-X-CSE-ConnectionGUID: YqA8qsbRSeCSXYDTdW2L/A==
-X-CSE-MsgGUID: xMRNDdmRRm67m1UPpkbobg==
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 10:50:30 -0800
+X-CSE-ConnectionGUID: uU6eIBcvRM2nNP0WGhmyLg==
+X-CSE-MsgGUID: 9qD0GYeAQaq55s3nq86HBA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20174234"
+   d="scan'208";a="20176285"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 28 Dec 2026 10:40:28 -0800
+  by orviesa008.jf.intel.com with ESMTP; 28 Dec 2026 10:50:29 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xiFdy-000000003o7-1gAt;
-	Mon, 28 Dec 2026 18:40:26 +0000
-Date: Mon, 28 Dec 2026 19:39:42 +0100
+	id 1xiFne-000000003oX-3gy7;
+	Mon, 28 Dec 2026 18:50:26 +0000
+Date: Mon, 28 Dec 2026 19:50:14 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [thomas-weissschuh:b4/kunit-kselftests 16/21]
- lib/kunit/kunit-uapi.c:126 kunit_uapi_open_standard_streams() warn: double
- fget(): 'stdin_fd'
-Message-ID: <20261228193758.RqID3F8G-lkp@intel.com>
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: [thomas-weissschuh:b4/auxclock-nanosleep 7/56]
+ kernel/time/timekeeping.c:3340:1-20: tk_aux_update_clocksource() asserts
+ &tk_core_lock is held but lacks __must_hold(&tk_core_lock) or
+ __must_hold_shared(&tk_core_lock)
+Message-ID: <20261228194532.6bxRysSo-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -86,88 +87,119 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
-
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: "Thomas Wei=C3=9Fschuh" <thomas.weissschuh@linutronix.de>
+TO: "Thomas Wei=C3=9Fschuh (Schneider Electric)" <thomas.weissschuh@linutro=
+nix.de>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/thomas.weissschuh/l=
-inux.git b4/kunit-kselftests
-head:   ac06dcffc31e333f56dd22093872ec24cf658248
-commit: c31d3c47a0c9544a788b0b33ac953d3fc5f08c66 [16/21] kunit: uapi: Forwa=
-rd test executable output to KUnit log
-:::::: branch date: 7 hours ago
-:::::: commit date: 7 hours ago
-config: um-randconfig-2200-20261228 (https://download.01.org/0day-ci/archiv=
-e/20261228/20261228193758.RqID3F8G-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-smatch: v0.5.0-9187-g5189e3fb
+inux.git b4/auxclock-nanosleep
+head:   d5affc603ede669f9b92c093144b37805e8fd384
+commit: 03ee480265573dfce15cc63db7ca3fe567e4b7e5 [7/56] timekeeping: Move t=
+he timerkeeper lock out of per-timekeeper data
+:::::: branch date: 10 hours ago
+:::::: commit date: 13 hours ago
+config: sparc64-randconfig-r2108-20261228 (https://download.01.org/0day-ci/=
+archive/20261228/20261228194532.6bxRysSo-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 9.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new versio=
 n of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261228193758.RqID3F8G-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261228194532.6bxRysSo-lkp@intel.com/
 
-smatch warnings:
-lib/kunit/kunit-uapi.c:126 kunit_uapi_open_standard_streams() warn: double =
-fget(): 'stdin_fd'
+cocci warnings: (new ones prefixed by >>)
+   kernel/time/timekeeping.c:763:1-20: tk_update_leap_state_all() asserts &=
+tk_core_lock is held but lacks __must_hold(&tk_core_lock) or __must_hold_sh=
+ared(&tk_core_lock)
+   kernel/time/timekeeping.c:842:1-20: timekeeping_restore_shadow() asserts=
+ &tk_core_lock is held but lacks __must_hold(&tk_core_lock) or __must_hold_=
+shared(&tk_core_lock)
+   kernel/time/timekeeping.c:850:1-20: timekeeping_update_from_shadow() ass=
+erts &tk_core_lock is held but lacks __must_hold(&tk_core_lock) or __must_h=
+old_shared(&tk_core_lock)
+>> kernel/time/timekeeping.c:3340:1-20: tk_aux_update_clocksource() asserts=
+ &tk_core_lock is held but lacks __must_hold(&tk_core_lock) or __must_hold_=
+shared(&tk_core_lock)
+>> kernel/time/timekeeping.c:3360:1-20: tk_aux_advance() asserts &tk_core_l=
+ock is held but lacks __must_hold(&tk_core_lock) or __must_hold_shared(&tk_=
+core_lock)
 
-vim +/stdin_fd +126 lib/kunit/kunit-uapi.c
+vim +3340 kernel/time/timekeeping.c
 
-59eedb964e0830 Thomas Wei=C3=9Fschuh 2024-10-16  100 =20
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  101  static int kunit_uapi=
-_open_standard_streams(void)
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  102  {
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  103  	struct vfsmount *dev=
-tmpfs __free(kern_unmount) =3D kunit_uapi_mount_fs("devtmpfs");
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  104  	if (IS_ERR(devtmpfs))
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  105  		return PTR_ERR(devt=
-mpfs);
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  106 =20
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  107  	CLASS(get_unused_fd,=
- stdin_fd)(O_RDONLY);
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  108  	if (stdin_fd < 0)
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  109  		return stdin_fd;
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  110 =20
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  111  	CLASS(get_unused_fd,=
- stdout_fd)(O_WRONLY);
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  112  	if (stdout_fd < 0)
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  113  		return stdout_fd;
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  114 =20
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  115  	CLASS(get_unused_fd,=
- stderr_fd)(O_WRONLY);
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  116  	if (stderr_fd < 0)
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  117  		return stderr_fd;
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  118 =20
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  119  	struct file *logfile=
- __free(fput) =3D file_open_root_mnt(devtmpfs, KUNIT_LOG_DEVICE,
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  120  							       O_RDWR,=
- 0);
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  121  	if (IS_ERR(logfile))
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  122  		return PTR_ERR(logf=
-ile);
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  123 =20
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  124  	fd_install(stdin_fd,=
- no_free_ptr(logfile));
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  125  	fd_install(stdout_fd=
-, fget(stdin_fd));
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07 @126  	fd_install(stderr_fd=
-, fget(stdin_fd));
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  127 =20
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  128  	take_fd(stdin_fd);
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  129  	take_fd(stdout_fd);
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  130  	take_fd(stderr_fd);
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  131 =20
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  132  	mntput(no_free_ptr(d=
-evtmpfs));
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  133 =20
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  134  	return 0;
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  135  }
-c31d3c47a0c954 Thomas Wei=C3=9Fschuh 2026-04-07  136 =20
+05bc6e6290f91d2 Thomas Gleixner                       2025-06-25  3333 =20
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3334  /* =
+Invoked from timekeeping after a clocksource change */
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3335  sta=
+tic void tk_aux_update_clocksource(void)
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3336  {
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3337  	un=
+signed long active =3D READ_ONCE(aux_timekeepers);
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3338  	un=
+signed int id;
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3339 =20
+1e087f246502e7c Thomas Wei=C3=9Fschuh (Schneider Electric  2026-06-26 @3340=
+) 	lockdep_assert_held(&tk_core_lock);
+1e087f246502e7c Thomas Wei=C3=9Fschuh (Schneider Electric  2026-06-26  3341=
+)=20
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3342  	fo=
+r_each_set_bit(id, &active, BITS_PER_LONG) {
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3343  		s=
+truct tk_data *tkd =3D &timekeeper_data[id + TIMEKEEPER_AUX_FIRST];
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3344  		s=
+truct timekeeper *tks =3D &tkd->shadow_timekeeper;
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3345 =20
+777ebc89fd29f44 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-11-30  3346=
+) 		if (!timekeeper_is_clock_valid(tks))
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3347  			=
+continue;
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3348 =20
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3349  		t=
+imekeeping_forward_now(tks);
+ba546d3d895c519 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-03-11  3350=
+) 		tk_setup_internals(tks, tk_core.timekeeper.tkr_raw.clock);
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3351  		t=
+imekeeping_update_from_shadow(tkd, TK_UPDATE_ALL);
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3352  	}
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3353  }
+9f7729480a2c771 Thomas Gleixner                       2025-06-25  3354 =20
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3355  sta=
+tic void tk_aux_advance(void)
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3356  {
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3357  	un=
+signed long active =3D READ_ONCE(aux_timekeepers);
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3358  	un=
+signed int id;
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3359 =20
+1e087f246502e7c Thomas Wei=C3=9Fschuh (Schneider Electric  2026-06-26 @3360=
+) 	lockdep_assert_held(&tk_core_lock);
+1e087f246502e7c Thomas Wei=C3=9Fschuh (Schneider Electric  2026-06-26  3361=
+)=20
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3362  	/*=
+ Lockless quick check to avoid extra cache lines */
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3363  	fo=
+r_each_set_bit(id, &active, BITS_PER_LONG) {
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3364  		s=
+truct tk_data *aux_tkd =3D &timekeeper_data[id + TIMEKEEPER_AUX_FIRST];
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3365 =20
+777ebc89fd29f44 Thomas Wei=C3=9Fschuh (Schneider Electric  2026-11-30  3366=
+) 		if (timekeeper_is_clock_valid(&aux_tkd->shadow_timekeeper))
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3367  			=
+__timekeeping_advance(aux_tkd, TK_ADV_TICK);
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3368  	}
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3369  }
+e6d4c00719a6b1d Thomas Gleixner                       2025-06-25  3370 =20
+
+:::::: The code at line 3340 was first introduced by commit
+:::::: 1e087f246502e7c263b03f6c6e73e587173e761f timekeeping: Use the core t=
+imekeeper lock for auxiliary clock timekeepers
+
+:::::: TO: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@li=
+nutronix.de>
+:::::: CC: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@li=
+nutronix.de>
 
 --=20
 0-DAY CI Kernel Test Service
