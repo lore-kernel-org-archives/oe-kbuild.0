@@ -1,80 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562346;
-	b=hcCISnP0Z2X1hawXW41KMDceFi2SyVdOgmVuzUmyj4RVirELY7m5MUHHfT0IHcma27xq
-	 pdqC3dw/vCYY5CBRXQZsjknDzIw+jDWV5M+14Wkpo0/ZYEWFthMQkgTW72ac7vJP4SNie
-	 iN37EHfNzBQbmpVFJnlOOrLvvZaTKf7QXNIs/5RMNHAzGWPu8eDoxqAUNO//zZt2Yb8u/
-	 dr1V9HqjX0K+BgXPVko7GwOjyxwTrmNiaGuRbsagwvxxYJReq+W4RkHnDVtETraUVQvyi
-	 AcIaTTgk9tjrC/Hh8E6+scNNHxgzuiXlmbEHin4KXyoDwI0yifLhKu/bgt+R6YetcKQ==
+	t=1798564206;
+	b=lI4WltifXpFn+YRnEyJt3oHrGF/auoNbznRCSI1A7B/pUmbKvYokmbwjyXXvpXUVakFs
+	 6wMjJmUx9D7N09641vbLwPCdbAXIQzIdeW5v3lQISewC+/RrLjUmvImsggKYvfdw3+NrB
+	 db7JvMYOlGfOoKpbw6HE5UgaeIP+E5gvSek8mcTHobpE6tPUaItExd6SYsd8XnAbd6QsE
+	 HpoJjKXulZtn3svJB5nspLboZP4YiQD2/Vy7CP9AMgS1+EJ53XqpfDhOTvp/vkhgkqm7l
+	 ZRMWqof0Q2SaLhLDHnXrL83+e9WaFAZwDCTufTjtoBLv46A58AWZW+KHdh5LFTg6BIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798564206;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=u2DpKNA+QD8FpDx73UqigjRfpxhepAFqmnCMzVfarBc=;
-	b=gkhVkstuJe6F7h8us7tbnwwQC6kzBhlRRkSxeSSnnBDbrl01BymhQRJvSSFdXdR12wg6
-	 gLmDn/2fEMe32xXO339Rtoy/JEcWJUnZh6YPmJD6gAdWYOm6TjvcHfUBO7LWu5lu6MKa7
-	 gIGp7X9AnF4PQ5UGYzpvUW0JslGVDCjObLvfFqlW40lZmP2KAlfrggTl58xtbdyZjYgVq
-	 Up868jLHlA7sAve1WfsO+IjedEMtrN0h1U/ytwnbyOc+3eXRHi7AIp7c6hrm+GOO6/liv
-	 GldhhpO3aiFGsRqIVuRIoqfuDeLV0Q1ZQus6SbaV81SjK29v4lUckdHt2oRGzH2tKYg==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=ZmsDTzRrDke/rauNdyHw7UJFRNbCbZhVtE6K8g0GdWA=;
+	b=OmpklZu708VSvqarnudDi9wpv8zKuLpLwO4FF5vug4ZyapXcClUaz075aKmhYQXSxJ/E
+	 W9creJ05gka8beRMOCxN0BYsDlXXLsOQrCFpaOTiBta/av9XpLD5ynXf+k7cX4UahmyjJ
+	 MBDJLKFG5nZd0Rfi4J3IdSPgDLSLbdrOwqW3ZJ5NH8fjlEvc+5FBJedp29ws+XXGSrmA2
+	 csGh7ekH1KmLYriw6yGbBtghOEVEvCl9eeGab0jX98B5tmJv5JD/JJVnivfet8slJPNf4
+	 vhf7+fJ9SmiaZjnDrl4joQqre5cxNfus67MOIKCzrePfftDgyCNj43DCVD2fgHD00+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q6LrGlSS;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AjBgOi4q;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B07606A31F
-	for <oe-kbuild@lists.linux.dev>; Tue, 29 Dec 2026 16:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B07606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A1F606A31F
+	for <oe-kbuild@lists.linux.dev>; Tue, 29 Dec 2026 17:10:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A1F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q6LrGlSS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AjBgOi4q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798562345; x=1830098345;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Rm/2AwexqUAERy7Czd4hgIbF3NAU5PM1XAbN10Fsa0c=;
-  b=Q6LrGlSSeiHH+6nkQcMOMVnYLwlvWGrrqm61JFy67RHQzXeYFAhjcblc
-   2vZUMYbwxww+yj9Z7jPO5mYKZMw6JUowFG8m6krGBndGaEA0qD+sZxTe6
-   6dMQ+g/eMtJPv3xkyLbQ6SltyNFgk1tGgMRRcSVGLsjJNoXkcjqT2ob9t
-   7bc3sfVaXIoTtcnyLZ+gea9hb+gj6GZx9tIMkmIsCs76BPuvAWdlz5hPm
-   GVHGt2u1oCdlTBWxD3Y4l0Qbfc1VGsRfwe2BrmEzRa/JbUfd3hgmQxKeG
-   3w19s8FI52QI03ea7zcanjl94QPAh4gMtEYGDfHHJzjG3zxksjnUFQStY
-   w==;
-X-CSE-ConnectionGUID: v0yJbxYKR7amxkLZWGRASg==
-X-CSE-MsgGUID: 9QVZdjQbQp6HGwcEgDqX0g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="1157952"
+  t=1798564205; x=1830100205;
+  h=date:from:to:cc:subject:message-id;
+  bh=ZmsDTzRrDke/rauNdyHw7UJFRNbCbZhVtE6K8g0GdWA=;
+  b=AjBgOi4qUlPPdDYuiU0ny9KXi2D+Iu67CJtBav9tK6V+3/eErXkuHodd
+   xGxVYX4Ky33NEUghO/d4nMhUo0xWz/ceZvIw4UZmiRUAspXKV6Dg7c52B
+   4un/E7v5B3iazyqB0jVuDlvb+clufc+36eDiuDsOa3oRNNuRlEWCO1BE4
+   fBwd46WNs8mP1xom1PklZzVjBfTOq54Bo28ahljRPbaY8eKs86WYGkgJe
+   hReOQsQmq63kFr4GN0Qzd++0QfdLxBCK2jH+rZ4JHnbGgeXmh6HEt4KwY
+   W/VF+79u3/A8on83Or5il5XsHUDD2XlSBb0pks96+cSVEQMBvSXxgIldT
+   Q==;
+X-CSE-ConnectionGUID: pcWGa0fhRf+r/ezvpoaYTg==
+X-CSE-MsgGUID: enPi3fznStGulQNr3C8DrQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7413710"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="1157952"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:39:04 -0800
-X-CSE-ConnectionGUID: JCKua5FFQ7+nCjBe8zLrkw==
-X-CSE-MsgGUID: yc3UVOOgREWac2SZk5uBEQ==
+   d="scan'208";a="7413710"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 09:10:05 -0800
+X-CSE-ConnectionGUID: YSah6hhGTyK4lacYD96Vow==
+X-CSE-MsgGUID: LLeJHiNjT/Ozt8CrfUFInw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20346574"
+   d="scan'208";a="22155913"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 29 Dec 2026 08:39:03 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 29 Dec 2026 09:10:03 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xiaE0-000000004Gt-1hfI;
-	Tue, 29 Dec 2026 16:39:00 +0000
-Date: Tue, 29 Dec 2026 17:39:00 +0100
+	id 1xiai1-000000004HX-1xPg;
+	Tue, 29 Dec 2026 17:10:01 +0000
+Date: Tue, 29 Dec 2026 18:09:39 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2640:1-20:
- xe_gt_sriov_pf_config_set_sched_priority_locked() asserts
- xe_gt_sriov_pf_master_mutex(gt) is held but lacks
- __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
- __must_hold_shared(xe_gt_sriov_pf_master_mute...
-Message-ID: <20261229173210.Hjgn9G0O-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [miquelraynal:macronix/upstreaming/spi-mem-cycles 5/84]
+ arch/arm/boot/dts/xilinx/zynq-cc108.dtb: clkc@100 (xlnx,ps7-clkc):
+ fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array',
+ 'boolean', 'null'
+Message-ID: <20261229180552.WQ8WqiMN-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -84,193 +81,332 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+
+:::::: 
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-CC: "Piotr Pi=C3=B3rkowski" <piotr.piorkowski@intel.com>
+TO: Boris Brezillon <bbrezillon@kernel.org>
+CC: Miquel Raynal <miquel.raynal@bootlin.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
-master
-head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: 8968890fcccb6032b1f85afa73850f9b690ee350 drm/xe/pf: Add _locked var=
-iant of the priority config function
-date:   4 months ago
-:::::: branch date: 23 hours ago
-:::::: commit date: 4 months ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/ar=
-chive/20261229/20261229173210.Hjgn9G0O-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+tree:   https://github.com/miquelraynal/linux-0day.git macronix/upstreaming/spi-mem-cycles
+head:   f3ae4ecf33642ae2cfbdf230fab1a66d39f74d44
+commit: c9f1c5d3884f37297df67f459c785e3dd2c92b57 [5/84] ARM: dts: zynq: Add minimal DT for Macronix board
+:::::: branch date: 5 days ago
+:::::: commit date: 6 days ago
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261229/20261229180552.WQ8WqiMN-lkp@intel.com/config)
+compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229180552.WQ8WqiMN-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 8968890fcccb ("drm/xe/pf: Add _locked variant of the priority conf=
-ig function")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229173210.Hjgn9G0O-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229180552.WQ8WqiMN-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() as=
-serts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_s=
-riov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex=
-(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:689:1-20: xe_gt_sriov_pf_conf=
-ig_bulk_set_ggtt_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held b=
-ut lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared=
-(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:879:1-20: pf_get_spare_ctxs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:890:1-20: pf_set_spare_ctxs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:922:1-20: pf_release_config_c=
-txs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold=
-(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_mast=
-er_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1136:1-20: xe_gt_sriov_pf_con=
-fig_bulk_set_ctxs_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held =
-but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_share=
-d(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1244:1-20: pf_get_spare_dbs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1255:1-20: pf_set_spare_dbs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1286:1-20: pf_release_config_=
-dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold=
-(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_mast=
-er_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1417:1-20: xe_gt_sriov_pf_con=
-fig_bulk_set_dbs_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held b=
-ut lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared=
-(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1532:1-20: pf_get_spare_lmem(=
-) asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_=
-gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_m=
-utex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1543:1-20: pf_set_spare_lmem(=
-) asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_=
-gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_m=
-utex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1674:1-20: pf_release_vf_conf=
-ig_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_=
-hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_=
-master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1817:1-20: xe_gt_sriov_pf_con=
-fig_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held =
-but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_share=
-d(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1867:1-20: xe_gt_sriov_pf_con=
-fig_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but l=
-acks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_=
-gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1886:1-20: xe_gt_sriov_pf_con=
-fig_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but l=
-acks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_=
-gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2187:1-20: xe_gt_sriov_pf_con=
-fig_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is he=
-ld but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_sh=
-ared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2226:1-20: xe_gt_sriov_pf_con=
-fig_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is he=
-ld but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_sh=
-ared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2253:1-20: pf_bulk_set_exec_q=
-uantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_h=
-old(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_m=
-aster_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2420:1-20: xe_gt_sriov_pf_con=
-fig_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is=
- held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold=
-_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2458:1-20: xe_gt_sriov_pf_con=
-fig_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is=
- held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold=
-_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2485:1-20: pf_bulk_set_preemp=
-t_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __mus=
-t_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_p=
-f_master_mutex(gt))
->> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2640:1-20: xe_gt_sriov_pf_con=
-fig_set_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is =
-held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_=
-shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2703:1-20: xe_gt_sriov_pf_con=
-fig_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) i=
-s held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hol=
-d_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2719:1-20: pf_reset_config_sc=
-hed() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold=
-(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_mast=
-er_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2904:1-20: pf_reset_config_th=
-resholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must=
-_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf=
-_master_mutex(gt))
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm/boot/dts/xilinx/zynq-cc108.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-cc108.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-cc108.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-cc108.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-cc108.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-cc108.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-cc108.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-cc108.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-cc108.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-cc108.dtb: tpiu@f8803000 (arm,coresight-tpiu): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-tpiu.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-microzed.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-microzed.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-microzed.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-microzed.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-microzed.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-microzed.dtb: clkc@100 (xlnx,ps7-clkc): ps-clk-frequency: b'\x01\xfc\xa0U' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-microzed.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-microzed.dtb: pinctrl@700 (xlnx,pinctrl-zynq): usb0-default:conf: 'io-standard' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/pinctrl/xlnx,pinctrl-zynq.yaml
+   arch/arm/boot/dts/xilinx/zynq-microzed.dtb: conf: io-standard: b'\x00\x00\x00\x01' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-microzed.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+--
+   	from schema $id: http://devicetree.org/schemas/display/bridge/adi,adv7511.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: hdmi-tx@39 (adi,adv7511): 'dvdd-3v-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/display/bridge/adi,adv7511.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: hdmi-tx@39 (adi,adv7511): 'bgvdd-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/display/bridge/adi,adv7511.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: /axi/i2c@e0004000/i2c-mux@74/i2c@7/hwmon@34: failed to match any schema with compatible: ['ti,ucd9248']
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: /axi/i2c@e0004000/i2c-mux@74/i2c@7/hwmon@35: failed to match any schema with compatible: ['ti,ucd9248']
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: /axi/i2c@e0004000/i2c-mux@74/i2c@7/hwmon@36: failed to match any schema with compatible: ['ti,ucd9248']
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zc702.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: clkc@100 (xlnx,ps7-clkc): ps-clk-frequency: b'\x01\xfc\xa0U' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc702.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: hdmi-tx@39 (adi,adv7511): 'dvdd-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/display/bridge/adi,adv7511.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: hdmi-tx@39 (adi,adv7511): 'pvdd-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/display/bridge/adi,adv7511.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: hdmi-tx@39 (adi,adv7511): 'dvdd-3v-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/display/bridge/adi,adv7511.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: hdmi-tx@39 (adi,adv7511): 'bgvdd-supply' is a required property
+   	from schema $id: http://devicetree.org/schemas/display/bridge/adi,adv7511.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zc706.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: clkc@100 (xlnx,ps7-clkc): ps-clk-frequency: b'\x01\xfc\xa0U' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc706.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm010.dtb: tpiu@f8803000 (arm,coresight-tpiu): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-tpiu.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm011.dtb: tpiu@f8803000 (arm,coresight-tpiu): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-tpiu.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm012.dtb: tpiu@f8803000 (arm,coresight-tpiu): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-tpiu.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zc770-xm013.dtb: tpiu@f8803000 (arm,coresight-tpiu): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-tpiu.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zed.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-zed.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-zed.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zed.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zed.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zed.dtb: clkc@100 (xlnx,ps7-clkc): ps-clk-frequency: b'\x01\xfc\xa0U' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zed.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zed.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zed.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zed.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: accelerometer@53 (adi,adxl345): 'interrupt-names' is a dependency of 'interrupts'
+   	from schema $id: http://devicetree.org/schemas/iio/accel/adi,adxl345.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zturn.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: clkc@100 (xlnx,ps7-clkc): ps-clk-frequency: b'\x01\xfc\xa0U' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: accelerometer@53 (adi,adxl345): 'interrupt-names' is a dependency of 'interrupts'
+   	from schema $id: http://devicetree.org/schemas/iio/accel/adi,adxl345.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: clkc@100 (xlnx,ps7-clkc): ps-clk-frequency: b'\x01\xfc\xa0U' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zturn-v5.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zybo.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-zybo.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zybo.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zybo.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo.dtb: clkc@100 (xlnx,ps7-clkc): ps-clk-frequency: b'\x02\xfa\xf0\x80' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zybo.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+--
+   arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+   arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+   arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: clkc@100 (xlnx,ps7-clkc): ps-clk-frequency: b'\x01\xfc\xa0U' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+   arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+   arch/arm/boot/dts/xilinx/zynq-zybo-z7.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+--
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: / (mxicy,zynq-mxic-picozed): compatible: 'oneOf' conditional failed, one must be fixed:
+   	['mxicy,zynq-mxic-picozed', 'xlnx,zynq-7000'] is too short
+   	['mxicy,zynq-mxic-picozed', 'xlnx,zynq-7000'] does not contain items matching the given schema
+   	'mxicy,zynq-mxic-picozed' is not one of ['adapteva,parallella', 'digilent,zynq-zybo', 'digilent,zynq-zybo-z7', 'ebang,ebaz4205', 'myir,zynq-zturn-v5', 'myir,zynq-zturn', 'xlnx,zynq-cc108', 'xlnx,zynq-zc702', 'xlnx,zynq-zc706', 'xlnx,zynq-zc770-xm010', 'xlnx,zynq-zc770-xm011', 'xlnx,zynq-zc770-xm012', 'xlnx,zynq-zc770-xm013']
+   	'avnet,zynq-microzed' was expected
+   	'avnet,zynq-zed' was expected
+   	'mxicy,zynq-mxic-picozed' is not one of ['xlnx,zynqmp-zc1751']
+   	'xlnx,zynqmp-zc1232-revA' was expected
+   	'xlnx,zynqmp-zc1254-revA' was expected
+   	'xlnx,zynqmp-zcu1275-revA' was expected
+   	'xlnx,zynqmp-zcu100-revC' was expected
+--
+   	'xlnx,zynq-7000' is not one of ['xlnx,zynqmp-sm-k26-rev2', 'xlnx,zynqmp-sm-k26-rev1', 'xlnx,zynqmp-sm-k26-revB', 'xlnx,zynqmp-sm-k26-revA', 'xlnx,zynqmp-sm-k26', 'xlnx,zynqmp']
+   	'xlnx,zynq-7000' is not one of ['xlnx,zynqmp-smk-k26-rev2', 'xlnx,zynqmp-smk-k26-rev1', 'xlnx,zynqmp-smk-k26-revB', 'xlnx,zynqmp-smk-k26-revA', 'xlnx,zynqmp-smk-k26', 'xlnx,zynqmp']
+   	'xlnx,zynq-7000' is not one of ['xlnx,zynqmp-sk-kd240-rev1', 'xlnx,zynqmp-sk-kd240-revB', 'xlnx,zynqmp-sk-kd240-revA', 'xlnx,zynqmp-sk-kd240', 'xlnx,zynqmp']
+   	'xlnx,zynq-7000' is not one of ['xlnx,zynqmp-sk-kr260-revA', 'xlnx,zynqmp-sk-kr260-revY', 'xlnx,zynqmp-sk-kr260-revZ', 'xlnx,zynqmp-sk-kr260', 'xlnx,zynqmp']
+   	'xlnx,zynq-7000' is not one of ['xlnx,zynqmp-sk-kr260-rev2', 'xlnx,zynqmp-sk-kr260-rev1', 'xlnx,zynqmp-sk-kr260-revB', 'xlnx,zynqmp-sk-kr260', 'xlnx,zynqmp']
+   	'xlnx,zynq-7000' is not one of ['xlnx,zynqmp-sk-kv260-revA', 'xlnx,zynqmp-sk-kv260-revY', 'xlnx,zynqmp-sk-kv260-revZ', 'xlnx,zynqmp-sk-kv260', 'xlnx,zynqmp']
+   	'xlnx,zynq-7000' is not one of ['xlnx,zynqmp-sk-kv260-rev2', 'xlnx,zynqmp-sk-kv260-rev1', 'xlnx,zynqmp-sk-kv260-revB', 'xlnx,zynqmp-sk-kv260', 'xlnx,zynqmp']
+   	'amd,mbv' was expected
+   	'xlnx,zynq-7000' is not one of ['xlnx,versal-net-vnx-revA', 'xlnx,versal-net-vnx', 'xlnx,versal-net']
+   	from schema $id: http://devicetree.org/schemas/soc/xilinx/xilinx.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: /: failed to match any schema with compatible: ['mxicy,zynq-mxic-picozed', 'xlnx,zynq-7000']
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: pmu@f8891000 (arm,cortex-a9-pmu): 'reg' does not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/pmu.yaml
+   arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: /axi/adc@f8007100: failed to match any schema with compatible: ['xlnx,zynq-xadc-1.00.a']
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: /axi/slcr@f8000000: failed to match any schema with compatible: ['xlnx,zynq-slcr', 'syscon', 'simple-mfd']
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: /axi/slcr@f8000000/clkc@100: failed to match any schema with compatible: ['xlnx,ps7-clkc']
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: clkc@100 (xlnx,ps7-clkc): fclk-enable: b'\x00\x00\x00\x0f' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: clkc@100 (xlnx,ps7-clkc): ps-clk-frequency: b'\x01\xfc\xa0U' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: /axi/slcr@f8000000/rstc@200: failed to match any schema with compatible: ['xlnx,zynq-reset']
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: etb@f8801000 (arm,coresight-etb10): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: etb@f8801000 (arm,coresight-etb10): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: etb@f8801000 (arm,coresight-etb10): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etb10.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: tpiu@f8803000 (arm,coresight-tpiu): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-tpiu.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: tpiu@f8803000 (arm,coresight-tpiu): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-tpiu.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: tpiu@f8803000 (arm,coresight-tpiu): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-tpiu.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: funnel@f8804000 (arm,coresight-static-funnel): 'clock-names', 'clocks', 'reg' do not match any of the regexes: '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-static-funnel.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: funnel@f8804000 (arm,coresight-static-funnel): compatible: ['arm,coresight-static-funnel', 'arm,primecell'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-static-funnel.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: ptm@f889c000 (arm,coresight-etm3x): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etm.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: ptm@f889c000 (arm,coresight-etm3x): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etm.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: ptm@f889c000 (arm,coresight-etm3x): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etm.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: ptm@f889d000 (arm,coresight-etm3x): clock-names:1: 'atclk' was expected
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etm.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: ptm@f889d000 (arm,coresight-etm3x): clock-names: ['apb_pclk', 'dbg_trc', 'dbg_apb'] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etm.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: ptm@f889d000 (arm,coresight-etm3x): clocks: [[1, 27], [1, 46], [1, 47]] is too long
+   	from schema $id: http://devicetree.org/schemas/arm/arm,coresight-etm.yaml
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: /axi/clkwizard@43c20000: failed to match any schema with compatible: ['xlnx,clk-wizard-5.1']
+>> arch/arm/boot/dts/xilinx/zynq-mxic-picozed.dtb: clkwizard@43c20000 (xlnx,clk-wizard-5.1): xlnx,clk-wizard-num-outputs: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
 
-vim +2640 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2624 =20
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2625  /**
-8968890fcccb603 Michal Wajdeczko 2026-09-11  2626   * xe_gt_sriov_pf_config=
-_set_sched_priority_locked() - Configure scheduling priority.
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2627   * @gt: the &xe_gt
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2628   * @vfid: the VF identif=
-ier
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2629   * @priority: requested =
-scheduling priority
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2630   *
-8968890fcccb603 Michal Wajdeczko 2026-09-11  2631   * This function can onl=
-y be called on PF with the master mutex hold.
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2632   *
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2633   * Return: 0 on success =
-or a negative error code on failure.
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2634   */
-8968890fcccb603 Michal Wajdeczko 2026-09-11  2635  int xe_gt_sriov_pf_confi=
-g_set_sched_priority_locked(struct xe_gt *gt, unsigned int vfid,
-8968890fcccb603 Michal Wajdeczko 2026-09-11  2636  						    u32 priority)
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2637  {
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2638  	int err;
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2639 =20
-8968890fcccb603 Michal Wajdeczko 2026-09-11 @2640  	lockdep_assert_held(xe_=
-gt_sriov_pf_master_mutex(gt));
-8968890fcccb603 Michal Wajdeczko 2026-09-11  2641 =20
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2642  	err =3D pf_provision_sc=
-hed_priority(gt, vfid, priority);
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2643 =20
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2644  	return pf_config_set_u3=
-2_done(gt, vfid, priority,
-8968890fcccb603 Michal Wajdeczko 2026-09-11  2645  				      pf_get_sched_p=
-riority(gt, vfid),
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2646  				      "scheduling pr=
-iority", sched_priority_unit, err);
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2647  }
-7dbed0fdb18ca10 Michal Wajdeczko 2024-11-06  2648 =20
-
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
