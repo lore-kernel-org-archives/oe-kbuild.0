@@ -1,77 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536416;
-	b=T1TIuPz5eTcC6CdXU6JcENCjjJaElaSOBC0qnBQYC1R8GX2mQnOPwb5laKKPei7r2rk7
-	 OkggADC09qHqMrLrOFPkM3StJr9t/TZx3hvTnscHV8TLEeI70IQe5wuDwQEFmO+GwOpf6
-	 Y/vSUnYRpWO97YO5oU2FcYtV4fv+l5IV57gh2VRvFoqscsWaauRqsVoTziJqTT8ZdTp8H
-	 mDz9pNrVTFNGfnOtLxhravVv/ZpGjUdx5ork4FP7rLB1wuEOKXgPa2omOFbvtsqhJVsAP
-	 ljxFI34J1TBOVp3kJP4OkNrxXr9xXBmUGAR8Cyo6zkGayf/w5EWRP/T1oDxSxd6aAlg==
+	t=1798537616;
+	b=lLI/9FZgMD34YHrXtIUtYxSeMNRLeY9bZHqspBVlubhGBV1rZhOb9k0GBTBElZYN+6Om
+	 VkcRH/8zLRMShjOsFR3BzCoLzS3lw2yyc6snLNINjpU0F+s4M/Y/JIC6e9s2Y90LLn5Jp
+	 ySHFTH3nhR2uE7Ts6sdoEVvTIbROjMSMlRGmWhZYzaVnBKQnnVcN2zT9/15p6od9c7R9z
+	 7ud6G7IoXX/8+9HMW4TqKn0OdWntJ0q7PBG0xZ1H5UL6PanZnbmzdFbroyf81l5ym5lMg
+	 ZcE09p2mPul8nW8NGfBpWY8rOLfTMld64Zp+GPxB7jFawcI4XMPmlNxwJi0mKgswH3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537616;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=so6QC/u9+xmfPSrCU5wiC+lYS4eiCsaNzL5E7//+Azw=;
-	b=0CHKBR/Ljv3iGo2ZRJy4MJfJ3QB/ueHm0E4TBwIp2KmjMMycN03OZJVOR/idrGGebI4+
-	 E0aerwFKpXSQ/Xj5uu08Up9iG3paY1RyrT0yvN0Wp3DGNdmrdRoRjY/mmgMj5Tz8mgAAh
-	 UXnO6aI9LLYuQI3AaWvYVa7km1mfD6oOLGfJ5izVWWruijhAzrZDKZBgVu1TVRuavMw+g
-	 pa6kpnf0GXwwMPK0hekWyy6sAHkSWvreAv/srTjV5wknm5FzWYMnu95pJIt56h4OiEUHU
-	 Gtp3xs912wCcFnDuYSk91poFoHfHlLolpNrTRcsWJEtdA9SosY42Mjl2vWqUmPibJ0A==
+	bh=DgNRg9FMi763In9o+WcROyiNZj44VvSSmf6KcEilXL8=;
+	b=m+LqkcV5bLnAM1Tb8rVV7t61vY6e2SMPnM5bBChx7rrX9o2vVMeAZ3OAvVJjp8m9qF/P
+	 r5l9ThElkfsQr+CK3kqA4UfD1VMKKJXB1/M4EzYI1si9jdgYykD1CBryXGvXsFg9XKX2M
+	 WMr59Bw50d2VKd2qc1uo5sxjjlgrsLAeR6gkKWsO/a6d+Xneds2UN4B+rgz2G/PrE3e4V
+	 0CmDZpLwq6J8gmpelzmYbdvWmgYRa4JsB6fhheK8eWnsiuDbH6rX4F0YDjLu3euSzodcM
+	 W1UIRhWp+yocT1sLU9bWE2f9LOe0tD1J1tjlc6Rk6DM0/aYcMMyOaG2IjOmbUBXRRnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="h/eun3ww";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SRLYwChi;
 	arc=none smtp.remote-ip=198.175.65.9
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED86606A682
-	for <oe-kbuild@lists.linux.dev>; Tue, 29 Dec 2026 09:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED86606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E67E606A31F
+	for <oe-kbuild@lists.linux.dev>; Tue, 29 Dec 2026 09:46:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E67E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h/eun3ww
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SRLYwChi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798536417; x=1830072417;
+  t=1798537615; x=1830073615;
   h=date:from:to:cc:subject:message-id;
-  bh=so6QC/u9+xmfPSrCU5wiC+lYS4eiCsaNzL5E7//+Azw=;
-  b=h/eun3wwLJtUkrN1lGS/0WTkzoZGqkuB9ZkOGOpRzRO29NSXyRJtSkwS
-   yXw4BaAknMS57rdNTy3x4mg8SgN1ZLUn4JjzlLSITwEWQtil2guwaSefD
-   KlOUzWei1tBfCzIcCHeyG2BGaQ//mp0x6ZZGOKpbikXVL0YEPeD9fHlIN
-   ZFMOmD4jb9/IEPrO7Rfu4eMuYBwm4RRHDVFUuF2ofmpxU/JMY2oXlxXA9
-   DAU2lvHAVmkG4I28+Sd4wSo+TMyBdz7j/A7xF38bifnV+384ryYmkRZYK
-   PPpNyqqDslR9klCDtGPsEV24e+BX4sXhO9NOKffQELc0OOq6g9WTZeU+J
-   g==;
-X-CSE-ConnectionGUID: qSz6B6Y0Q0+nLgae28Q4fQ==
-X-CSE-MsgGUID: OLrd/OQHRumDC49SYL91eQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7405075"
+  bh=DgNRg9FMi763In9o+WcROyiNZj44VvSSmf6KcEilXL8=;
+  b=SRLYwChiojI+s8Wn/yQOIPwTnSM0Ufstn4uPdN8aFWROMugWBFoUYZjt
+   sQfkvuvyLnDkV4BXCF3blhSBi02oBjOiTnaoRaj25lXMvxmbNihtOSxc+
+   +PQF41wPa/17aX/d2r5yv+7fxhiI4wY1LFZr0mzcXNUGfCciinjrVX6dg
+   8boO8rdTAB6Em1qDpSQm8mUGwxPZ9pq9/b/xcDsz0nHIeLriPkaA3fGJo
+   OX6mKhEqBk7hMOa/zGK0+n1pPDziCDcGtLg2/CKrUVt208YGFc22fo2Ep
+   Y/0U3OWsZ0JmoLE/8KuNpFdfAI1LNjbZuPmn2+8Sfz2BJGtHiHFPT5uja
+   w==;
+X-CSE-ConnectionGUID: WQj24buzSieDP8fRtxOy0w==
+X-CSE-MsgGUID: TO9jpRYQSLu/HzqD/ERVYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7406011"
 X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7405075"
+   d="scan'208";a="7406011"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:26:55 -0800
-X-CSE-ConnectionGUID: l5kgQOuERxSKBQ4VDGIskA==
-X-CSE-MsgGUID: qLujtwIJT0KCW+BIkGmZuQ==
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:46:54 -0800
+X-CSE-ConnectionGUID: DIpUaK+7RlKS+MVb2CqtHA==
+X-CSE-MsgGUID: tCcbq6nRSyWTlrTC9XscAg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="22371581"
+   d="scan'208";a="22375151"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 29 Dec 2026 01:26:54 -0800
+  by fmviesa013.fm.intel.com with ESMTP; 29 Dec 2026 01:46:54 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xiTTn-0000000049l-0tWS;
-	Tue, 29 Dec 2026 09:26:51 +0000
-Date: Tue, 29 Dec 2026 10:26:02 +0100
+	id 1xiTn9-000000004A3-1hNe;
+	Tue, 29 Dec 2026 09:46:51 +0000
+Date: Tue, 29 Dec 2026 10:46:47 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [pkshih-rtw:rtw 7/24]
- drivers/net/wireless/st/cw1200/sta.c:1385:1-20: __cw1200_do_unjoin() asserts
- &priv->conf_mutex is held but lacks __must_hold(&priv->conf_mutex) or
- __must_hold_shared(&priv->conf_mutex)
-Message-ID: <20261229101755.k17cXcIB-lkp@intel.com>
+Subject: drivers/cpufreq/amd-pstate.c:1710:1-20:
+ amd_pstate_change_driver_mode() asserts &amd_pstate_driver_lock is held but
+ lacks __must_hold(&amd_pstate_driver_lock) or
+ __must_hold_shared(&amd_pstate_driver_lock)
+Message-ID: <20261229104207.4a40HmCI-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -84,87 +84,49 @@ Precedence: list
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Sasha Levin <sashal@kernel.org>
-CC: Johannes Berg <johannes.berg@intel.com>
+CC: linux-kernel@vger.kernel.org
+TO: K Prateek Nayak <kprateek.nayak@amd.com>
+CC: "Mario Limonciello (AMD)" <superm1@kernel.org>
 
-tree:   https://github.com/pkshih/rtw rtw
-head:   8a4df7805a923c5064cfbd342a3a37816f262368
-commit: acd6b8195992a106df4ba5cddbac8a0c6edb6031 [7/24] wifi: cw1200: fix conf_mutex self-deadlock on a failed join
-:::::: branch date: 13 hours ago
-:::::: commit date: 21 hours ago
-config: x86_64-randconfig-2102-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229101755.k17cXcIB-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: 9228169d2ae055ed09a163887fc59a710a5eb73b cpufreq/amd-pstate: Grab "amd_pstate_driver_lock" when toggling dynamic_epp
+date:   8 months ago
+:::::: branch date: 16 hours ago
+:::::: commit date: 8 months ago
+config: i386-randconfig-2104-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229104207.4a40HmCI-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 9228169d2ae0 ("cpufreq/amd-pstate: Grab "amd_pstate_driver_lock" when toggling dynamic_epp")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229101755.k17cXcIB-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229104207.4a40HmCI-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/net/wireless/st/cw1200/sta.c:1385:1-20: __cw1200_do_unjoin() asserts &priv->conf_mutex is held but lacks __must_hold(&priv->conf_mutex) or __must_hold_shared(&priv->conf_mutex)
+>> drivers/cpufreq/amd-pstate.c:1710:1-20: amd_pstate_change_driver_mode() asserts &amd_pstate_driver_lock is held but lacks __must_hold(&amd_pstate_driver_lock) or __must_hold_shared(&amd_pstate_driver_lock)
 
-vim +1385 drivers/net/wireless/st/cw1200/sta.c
+vim +1710 drivers/cpufreq/amd-pstate.c
 
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1378  
-acd6b8195992a1 drivers/net/wireless/st/cw1200/sta.c Sasha Levin    2026-12-18  1379  static void __cw1200_do_unjoin(struct cw1200_common *priv)
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1380  {
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1381  	struct wsm_reset reset = {
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1382  		.reset_statistics = true,
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1383  	};
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1384  
-acd6b8195992a1 drivers/net/wireless/st/cw1200/sta.c Sasha Levin    2026-12-18 @1385  	lockdep_assert_held(&priv->conf_mutex);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1386  
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1387  	priv->join_pending = false;
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1388  
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1389  	if (atomic_read(&priv->scan.in_progress)) {
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1390  		if (priv->delayed_unjoin)
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1391  			wiphy_dbg(priv->hw->wiphy, "Delayed unjoin is already scheduled.\n");
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1392  		else
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1393  			priv->delayed_unjoin = true;
-acd6b8195992a1 drivers/net/wireless/st/cw1200/sta.c Sasha Levin    2026-12-18  1394  		return;
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1395  	}
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1396  
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1397  	priv->delayed_link_loss = false;
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1398  
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1399  	if (!priv->join_status)
-acd6b8195992a1 drivers/net/wireless/st/cw1200/sta.c Sasha Levin    2026-12-18  1400  		return;
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1401  
-5a6e0cf70743f3 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-08-02  1402  	if (priv->join_status == CW1200_JOIN_STATUS_AP)
-acd6b8195992a1 drivers/net/wireless/st/cw1200/sta.c Sasha Levin    2026-12-18  1403  		return;
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1404  
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1405  	cancel_work_sync(&priv->update_filtering_work);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1406  	cancel_work_sync(&priv->set_beacon_wakeup_period_work);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1407  	priv->join_status = CW1200_JOIN_STATUS_PASSIVE;
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1408  
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1409  	/* Unjoin is a reset. */
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1410  	wsm_flush_tx(priv);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1411  	wsm_keep_alive_period(priv, 0);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1412  	wsm_reset(priv, &reset);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1413  	wsm_set_output_power(priv, priv->output_power * 10);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1414  	priv->join_dtim_period = 0;
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1415  	cw1200_setup_mac(priv);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1416  	cw1200_free_event_queue(priv);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1417  	cancel_work_sync(&priv->event_handler);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1418  	cw1200_update_listening(priv, priv->listening);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1419  	cw1200_cqm_bssloss_sm(priv, 0, 0, 0);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1420  
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1421  	/* Disable Block ACKs */
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1422  	wsm_set_block_ack_policy(priv, 0, 0);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1423  
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1424  	priv->disable_beacon_filter = false;
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1425  	cw1200_update_filtering(priv);
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1426  	memset(&priv->association_mode, 0,
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1427  	       sizeof(priv->association_mode));
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1428  	memset(&priv->bss_params, 0, sizeof(priv->bss_params));
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1429  	priv->setbssparams_done = false;
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1430  	memset(&priv->firmware_ps_mode, 0,
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1431  	       sizeof(priv->firmware_ps_mode));
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1432  
-a910e4a94f6923 drivers/net/wireless/cw1200/sta.c    Solomon Peachy 2013-05-24  1433  	pr_debug("[STA] Unjoin completed.\n");
-acd6b8195992a1 drivers/net/wireless/st/cw1200/sta.c Sasha Levin    2026-12-18  1434  }
-acd6b8195992a1 drivers/net/wireless/st/cw1200/sta.c Sasha Levin    2026-12-18  1435  
+abd61c08ef349a Perry Yuan      2023-01-31  1705  
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1706  static int amd_pstate_change_driver_mode(int mode)
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1707  {
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1708  	int ret;
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1709  
+9228169d2ae055 K Prateek Nayak 2026-05-08 @1710  	lockdep_assert_held(&amd_pstate_driver_lock);
+9228169d2ae055 K Prateek Nayak 2026-05-08  1711  
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1712  	ret = amd_pstate_unregister_driver(0);
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1713  	if (ret)
+abd61c08ef349a Perry Yuan      2023-01-31  1714  		return ret;
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1715  
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1716  	ret = amd_pstate_register_driver(mode);
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1717  	if (ret)
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1718  		return ret;
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1719  
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1720  	return 0;
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1721  }
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1722  
 
 -- 
 0-DAY CI Kernel Test Service
