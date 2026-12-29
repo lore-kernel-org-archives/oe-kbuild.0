@@ -1,81 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566727;
-	b=QrPI888vCRUx8LsZurV8xIvKIgUqImN3JPIKeu9SRzTz65EP9tgYVjtG/Bcnia0xvW5f
-	 xe0o9pZ7ZAolHEROEu0z2ejqML6VPcCcMcy4kHJtmYuVwz3Av24M0yYfuh5AUcmFg7ERt
-	 4h5e2F7iZRQ/72lVSPo2dr9iNSSvQGUBQcZoXnMfuiVoLgGYaVTn9FlEXL+6lHEU152bf
-	 Zqsqb4wpY5Kc5DykduLdqhOyA2I7tKadMY3yBbsK0LR4UXLnoLYTkmIYk+OwaR1xCDEeB
-	 DOQAR/d1SYMdTg4sfArUo+ucVemMiB40EoSj6qIexfWUgpTkERxF2TxNY6ya2UZuE/w==
+	t=1798570567;
+	b=bLR6iIn3fyufsDY+eobGrKNvdcFJrDqrqJa/QjBnS7AsdU0sxd7wrO8qK185zheOCG4h
+	 vafwcAaXr/YWY7AcLlHtnLeoEiJzp8jdGF1YAGR7kprG3fKxlBZPMAldJ5zrmWBPSc2rZ
+	 Uvz7Gl1jBUYC0le8z691Kr8pg4Ni2B6RrY9X9Izu/FXzZI/L5c4j5QaD9PK54S6m1yFaT
+	 9KkhUEmYnifLNSOh4dxoObTSu1ONlGd66+CZ/mBeLowKxTYm641CEdfXI6gKNINXImbpv
+	 Q/Z4ZaCyJgj7sz1uN6Tr7E3MfKxdoaXkToBb16UYNa/PS9W432QPfHUunGXU9vGutkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570567;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=t4SRNc2sNUGSlmmMITrdlpuCAkyDQAJuaW9KJIE6+wY=;
-	b=eDjf4E6hFi2uG6lNW/9RFW7bSkqG2ojVejcVYnq20e6p2zx6ZlFQNIsEc9XpHvS0/GB2
-	 JODrpoPKnUrOMXC1VT2NHOo4kp0RzOjLN+yQat8f6JoQea616dUvTeMrc0OgYz4/FJC3a
-	 Q8IN2ceH8+/MWEg9i274PC0an677kbG4F4OKLQadAiL/rLRzmdCyLuoSH76MqWym6V9Iz
-	 KG1SmWzyczbvfEYLnL1sWdL+/sIvHV3nNNKpKljRxFalumTKC22K3L7gs1D9n1SEsr3QY
-	 wO+MiRQPyLe+saJkbUy/S3yblEFABuIVxHR50ulANcdxdbc8sHYTLBl6ywOE/3ZZnSA==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=EjeCGx8Sb7R48TuKbJXE5hawhrAhxt+O7g1u2Lwtpbo=;
+	b=ZqMloNRP+bEOAo/yNB9xvm03U85Wd0NqVda7dJEPNjMLLR7UF3XiD+RhSgryde44cYF0
+	 z9R/gPdhF2mmH4Z9tCbfGvbTthnalYTgrx1Qzo6SqluhRC5XHGDaX0ik6Uk7N6tz7/JC2
+	 0XvcFFX5JIof/NSYM8rmI0CTkvI9CQqgrzza8yTOKNX1KYFbZyBuiUfOjXKNgOBXKH82H
+	 rNIZYshYXqCOtU6qdp/D9iGETMtABBQaF07l1OYj8z82D6w3ZbW1HB5LTRv1JrMRTnPKz
+	 d+nlgV+6qOtEQuM1sqi5+P88fuoGJquvIRCCpc6Z/ydBhCLcdrMAbNpdVd9vq+troDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j34j6ynN;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EGYfOPEX;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79393606A682
-	for <oe-kbuild@lists.linux.dev>; Tue, 29 Dec 2026 17:52:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79393606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67195606A31F
+	for <oe-kbuild@lists.linux.dev>; Tue, 29 Dec 2026 18:56:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67195606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j34j6ynN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EGYfOPEX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798566726; x=1830102726;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=t4SRNc2sNUGSlmmMITrdlpuCAkyDQAJuaW9KJIE6+wY=;
-  b=j34j6ynNe0LzJDSZe5HkhdbUYxCfJVPm6AU3i51SL4TSKBht7CqC8KOr
-   WNrmUAZ+kdw/hAS/W3H1NVOqKPfE6XQCwp1hZidilYLBryIFbGaLD0RCS
-   v1B1XFVsEvcHFrbkE6u9bwPsn2YG+knl3DJvt2yrNKWSi7dlvCxzJk3Zt
-   YyUim+CdPVpOLh9hCylvhsjSRpttP/UwXl6IqmkkRJU5s7qvd8/CCjk3X
-   Iiq8gADcv7CdJktrb/aqBK8D4XbUd2JHHvj/qwPPRIbd2rvnTO8+saUeS
-   NLGGqSaQ5pma9TUhybkJkmDBQbtLQnBen/q2g1PDGqktyOfoLyiVKukff
-   g==;
-X-CSE-ConnectionGUID: C7auw2u4QcSxpdbEyZ6fzg==
-X-CSE-MsgGUID: q4LZlr88TpSDu13RHzmvEw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7637402"
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7637402"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 09:52:05 -0800
-X-CSE-ConnectionGUID: 0cp+iAYHTvuI+zPaY3HcIg==
-X-CSE-MsgGUID: jMIusjVQQOS4rgyH6saQnQ==
+  t=1798570566; x=1830106566;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=EjeCGx8Sb7R48TuKbJXE5hawhrAhxt+O7g1u2Lwtpbo=;
+  b=EGYfOPEXHyFkruSYoEAmEauw9/lmZxIF59mNouORE+EmoUqusi+k5AUx
+   Yg+7A+e0a8R0sLWTBPaYPT6x0PbcVaChhT+R13EzPVGYLvPaCurENjvOS
+   YJxJkT5H/gJBriLYC76kuVZRMKqdp4FVG8n2dC6FjAIUjjluo4/fCH1yC
+   GdbJYUAxq48rqwEahKxbarEa42DYJ7JVYBH1SqxunjIdMjA/1llFFhmou
+   4jgTpkXVNglL0OO8DakC+t4KWgp9sH9GURiPXP/5WpfboINuQ2cxS/KwY
+   htKKQGA1e8+aJ0k7YvHr/5Hv78PqmTzfe5NZQkNTtkKmDDRehguGQP//I
+   w==;
+X-CSE-ConnectionGUID: JtwyQ8c6SKiq0I/nEsU4iA==
+X-CSE-MsgGUID: czcpK+iwSAG/XFtUZeVNTA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7448363"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7448363"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 10:56:06 -0800
+X-CSE-ConnectionGUID: 61faEeCnQgimQHI5iKtWPA==
+X-CSE-MsgGUID: rkvZm5QmR1Cm39J7lbcZUw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20782183"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="20385173"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 29 Dec 2026 09:52:04 -0800
+  by orviesa006.jf.intel.com with ESMTP; 29 Dec 2026 10:56:05 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xibMg-000000004IH-0hGZ;
-	Tue, 29 Dec 2026 17:52:02 +0000
-Date: Tue, 29 Dec 2026 18:52:01 +0100
+	id 1xicMd-000000004JP-00Dp;
+	Tue, 29 Dec 2026 18:56:03 +0000
+Date: Tue, 29 Dec 2026 19:55:13 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2950:1-20:
- xe_gt_sriov_pf_config_release_locked() asserts
- xe_gt_sriov_pf_master_mutex(gt) is held but lacks
- __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
- __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); che...
-Message-ID: <20261229185055.8VBM8Nvv-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Cc: lkp@intel.com
+Subject: Re: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
+Message-ID: <20261229194537.pRuhc1Fk-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -85,205 +78,90 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+:::::: 
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
+References: <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
+TO: Andreas Kemnade <andreas@kemnade.info>
+TO: Neil Armstrong <neil.armstrong@linaro.org>
+TO: Jessica Zhang <jesszhan0024@gmail.com>
+TO: David Airlie <airlied@gmail.com>
+TO: Simona Vetter <simona@ffwll.ch>
+TO: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+TO: Maxime Ripard <mripard@kernel.org>
+TO: Thomas Zimmermann <tzimmermann@suse.de>
+TO: Rob Herring <robh@kernel.org>
+TO: Krzysztof Kozlowski <krzk@kernel.org>
+TO: Conor Dooley <conor+dt@kernel.org>
+TO: Andrzej Hajda <andrzej.hajda@intel.com>
+TO: Robert Foss <rfoss@kernel.org>
+TO: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
+TO: Jonas Karlman <jonas@kwiboo.se>
+TO: Jernej Skrabec <jernej.skrabec@gmail.com>
+TO: Luca Ceresoli <luca.ceresoli@bootlin.com>
+TO: Marek Vasut <marex@denx.de>
+TO: Aaro Koskinen <aaro.koskinen@iki.fi>
+TO: Kevin Hilman <khilman@baylibre.com>
+TO: Roger Quadros <rogerq@kernel.org>
+TO: Tony Lindgren <tony@atomide.com>
+TO: hns@goldelico.com
+CC: dri-devel@lists.freedesktop.org
+CC: devicetree@vger.kernel.org
 CC: linux-kernel@vger.kernel.org
-CC: "Piotr Pi=C3=B3rkowski" <piotr.piorkowski@intel.com>
+CC: linux-omap@vger.kernel.org
+CC: linux-arm-kernel@lists.infradead.org
+CC: Andreas Kemnade <andreas@kemnade.info>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
-master
-head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: d38c9c9437c802724f0dd1a37ed7fb8f0e34f2fd drm/xe/pf: Add _locked var=
-iant of the release config function
-date:   4 months ago
-:::::: branch date: 24 hours ago
-:::::: commit date: 4 months ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/ar=
-chive/20261229/20261229185055.8VBM8Nvv-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+Hi Andreas,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 9ca8ec2d657977718af097b914509fa4fe7e482a]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Andreas-Kemnade/dt-bindings-display-panel-Add-panel-for-Epson-Moverio-BT-200/20261228-120954
+base:   9ca8ec2d657977718af097b914509fa4fe7e482a
+patch link:    https://lore.kernel.org/r/20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5%40kemnade.info
+patch subject: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
+:::::: branch date: 31 hours ago
+:::::: commit date: 31 hours ago
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261229/20261229194537.pRuhc1Fk-lkp@intel.com/config)
+compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229194537.pRuhc1Fk-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: d38c9c9437c8 ("drm/xe/pf: Add _locked variant of the release confi=
-g function")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229185055.8VBM8Nvv-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229194537.pRuhc1Fk-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() as=
-serts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_s=
-riov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex=
-(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:689:1-20: xe_gt_sriov_pf_conf=
-ig_bulk_set_ggtt_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held b=
-ut lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared=
-(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:879:1-20: pf_get_spare_ctxs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:890:1-20: pf_set_spare_ctxs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:922:1-20: pf_release_config_c=
-txs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold=
-(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_mast=
-er_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1136:1-20: xe_gt_sriov_pf_con=
-fig_bulk_set_ctxs_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held =
-but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_share=
-d(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1244:1-20: pf_get_spare_dbs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1255:1-20: pf_set_spare_dbs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1286:1-20: pf_release_config_=
-dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold=
-(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_mast=
-er_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1417:1-20: xe_gt_sriov_pf_con=
-fig_bulk_set_dbs_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held b=
-ut lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared=
-(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1532:1-20: pf_get_spare_lmem(=
-) asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_=
-gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_m=
-utex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1543:1-20: pf_set_spare_lmem(=
-) asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_=
-gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_m=
-utex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1674:1-20: pf_release_vf_conf=
-ig_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_=
-hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_=
-master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1817:1-20: xe_gt_sriov_pf_con=
-fig_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held =
-but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_share=
-d(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1867:1-20: xe_gt_sriov_pf_con=
-fig_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but l=
-acks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_=
-gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1886:1-20: xe_gt_sriov_pf_con=
-fig_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but l=
-acks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_=
-gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2187:1-20: xe_gt_sriov_pf_con=
-fig_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is he=
-ld but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_sh=
-ared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2226:1-20: xe_gt_sriov_pf_con=
-fig_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is he=
-ld but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_sh=
-ared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2253:1-20: pf_bulk_set_exec_q=
-uantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_h=
-old(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_m=
-aster_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2420:1-20: xe_gt_sriov_pf_con=
-fig_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is=
- held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold=
-_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2458:1-20: xe_gt_sriov_pf_con=
-fig_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is=
- held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold=
-_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2485:1-20: pf_bulk_set_preemp=
-t_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __mus=
-t_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_p=
-f_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2640:1-20: xe_gt_sriov_pf_con=
-fig_set_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is =
-held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_=
-shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2703:1-20: xe_gt_sriov_pf_con=
-fig_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) i=
-s held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hol=
-d_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2719:1-20: pf_reset_config_sc=
-hed() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold=
-(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_mast=
-er_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2904:1-20: pf_reset_config_th=
-resholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must=
-_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf=
-_master_mutex(gt))
->> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2950:1-20: xe_gt_sriov_pf_con=
-fig_release_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but la=
-cks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_g=
-t_sriov_pf_master_mutex(gt)); check prototype
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: regulator-abb-iva (ti,abb-v2): ti,settling-time: b'\x00\x00\x002' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: regulator-abb-iva (ti,abb-v2): ti,clock-cycles: b'\x00\x00\x00\x10' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: regulator-abb-iva (ti,abb-v2): ti,abb_info: b'\x00\x0e~\xf0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x11e \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x13\xb2\xf8\x00\x00\x00\x00\x00\x00\x00\x00\x00 \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14\xfb\x18\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14\xff\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: /ocp/target-module@58000000/dss@0: failed to match any schema with compatible: ['ti,omap4-dss']
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: /ocp/target-module@58000000/dss@0/target-module@1000/dispc@0: failed to match any schema with compatible: ['ti,omap4-dispc']
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: /ocp/target-module@58000000/dss@0/target-module@3000/encoder@0: failed to match any schema with compatible: ['ti,omap4-venc']
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: /ocp/target-module@58000000/dss@0/target-module@4000/encoder@0: failed to match any schema with compatible: ['ti,omap4-dsi']
+>> arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: endpoint: lanes: b'\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00\x01' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: /ocp/target-module@58000000/dss@0/target-module@5000/encoder@0: failed to match any schema with compatible: ['ti,omap4-dsi']
+>> arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: endpoint: lanes: b'\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x05' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+   	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: /ocp/target-module@58000000/dss@0/target-module@6000/encoder@0: failed to match any schema with compatible: ['ti,omap4-hdmi']
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: /ocp/target-module@5a000000/iva: failed to match any schema with compatible: ['ti,ivahd']
+   arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dtb: thermal-zones: 'cpu_thermal' does not match any of the regexes: '^[a-zA-Z][a-zA-Z0-9\\-]{1,10}-thermal$', '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/thermal/thermal-zones.yaml
 
-vim +2950 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2933 =20
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2934  /**
-d38c9c9437c8027 Michal Wajdeczko 2026-09-11  2935   * xe_gt_sriov_pf_config=
-_release_locked() - Release and reset VF configuration.
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2936   * @gt: the &xe_gt
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2937   * @vfid: the VF identif=
-ier (can't be PF)
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2938   * @force: force configu=
-ration release
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2939   *
-d38c9c9437c8027 Michal Wajdeczko 2026-09-11  2940   * Note: The caller must=
- hold the master PF mutex.
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2941   * This function can onl=
-y be called on PF.
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2942   *
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2943   * Return: 0 on success =
-or a negative error code on failure.
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2944   */
-d38c9c9437c8027 Michal Wajdeczko 2026-09-11  2945  int xe_gt_sriov_pf_confi=
-g_release_locked(struct xe_gt *gt, unsigned int vfid, bool force)
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2946  {
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2947  	int err;
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2948 =20
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2949  	xe_gt_assert(gt, vfid);
-d38c9c9437c8027 Michal Wajdeczko 2026-09-11 @2950  	lockdep_assert_held(xe_=
-gt_sriov_pf_master_mutex(gt));
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2951 =20
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2952  	err =3D pf_send_vf_cfg_=
-reset(gt, vfid);
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2953  	if (!err || force)
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2954  		pf_release_vf_config(g=
-t, vfid);
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2955 =20
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2956  	if (unlikely(err)) {
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2957  		xe_gt_sriov_notice(gt,=
- "VF%u unprovisioning failed with error (%pe)%s\n",
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2958  				   vfid, ERR_PTR(err=
-),
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2959  				   force ? " but all=
- resources were released anyway!" : "");
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2960  	}
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2961 =20
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2962  	return force ? 0 : err;
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2963  }
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2964 =20
-
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
