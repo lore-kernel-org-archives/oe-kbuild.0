@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798557964;
-	b=twg3G+fzec8bKGo9cDReiqMGt6SQJRXeXH/aUOdAHJrQlgeQ78DIKjFw3Ci4spRC+uol
-	 JpqfD5eVTCxLKP9eMDwoZEDm2GkF0ceLubXCJ4VWuT33Nwc71AFxi1M55NjwNK5y5fh+M
-	 J8nHhuIoOD/1HCvK3HVnYFrLlR4Zqsk/tGD2mPAfYVbVlioH64f9mKdFjCofQGkfxlB/L
-	 Sfomp70ygO0XqAQ9VP8YxiSDB1YLj9gmV4Qqq4RW0ZYDJ7V2x16Cy9yAY/YrEtzafHgpI
-	 8aFMHSeVdVLvvlzw5fBTzWPQ1nxJjU6MpeB7kTrFKyLhxG6OP5PoUHeqT8hiXEuuhOQ==
+	t=1798559284;
+	b=yTcxTgyQQR1dg8pPrp7nUEFTcQ4RJoShm1X+t7pyhlSpTf1HcuaWx6DnWZb+zaHX3BcX
+	 WObt5qZillAMvZyOgEOdCuolbrK5/hKggYvs9Sp5WU4ZUr/ltyxeYyiAb5wwYxlPm5K9E
+	 eBVBMVrc3oAx2FoHriifX3n86xvrInBXLNe8TW/WDKXYcJwTOQxd/9zNSR2QqZL19u2b2
+	 bJ5JWHJT0k26oy3thTiI+M4fAnbXH5ZZ+65DUwioJN6x2dud59dS+4JcjnzZre5xtw4q/
+	 GSyaz3Sr75+rVlN3sy2WRIreEOIX3m1GUxjuagK1iTYbvD5LYkn9j6wzxL5iNXC94bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798557964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559284;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=XGFDoMoBmMS4/yxjI4HE6DLdGcGGWYhNQ5vdeTF3zXo=;
-	b=C/bletnEruSO96d/J1KKloVFY7lFc67eIubpDChkxs/DU1eTM3LVNVVgnidK5x60xZAg
-	 CwmY8gO1MTjVjQAS4Hs/ixYRZzE5WY5UzwHBJD8EIZD/YA+u/kVaWfSa5Cr8fwtCUfXtD
-	 G1IMVND30hQUeGmJDe3fyicw79GRhqzdAiTspKuJeG+3NLVZQlqwM6Xr7/Laq6KihE4gM
-	 SFKHE37M+YBQiXfENC8mfDDhYmIg0+qz2wIMgic3zRgcNC/xAjzwLf31OvJOSO1zTKub6
-	 7cKpMQha77A48Z5lo7gXQP1guoWcRIqTDflgMNtaXp8dbnV32awGW0UKpl1aAFQsT/A==
+	bh=BK6ixbPu0a6cZM3kX7MrqDPuP2XyDweJe1RWrfi2m08=;
+	b=1Nrt827FOw467WJA7SIsDPWnNSAyJ63fUCqB8LhwERq5Fq5LrbX4GsJtf5grjHqKjgTY
+	 mraLs2xi6fp4LXNrfY9Ck/HQ3hWuQ8kL9coyVs2mTXhXC91ZX53s6sOjPzWCOJCBQWMC0
+	 ELKD3okrDtFctYPGzsyIjXGIUB3g3FR/r8q99hHYrt07xqxo+F1wq9Gk2X2uGE9lxXHi5
+	 cyHJtefhdhiCJoRvGXBmvvtHdvARXImCSNQjrfObA5dzRTwQhx2Mw3PmcramVlAqw38vv
+	 vqFWH82BeRu2qk1EjE6fgYY/0yW0yv4q4U3KyfqKWnp/llcv8odbW9NZwCN/I3dpadA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CuAPpJFA;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mArbSwdx;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69100606A31F
-	for <oe-kbuild@lists.linux.dev>; Tue, 29 Dec 2026 15:26:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69100606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A33606A31F
+	for <oe-kbuild@lists.linux.dev>; Tue, 29 Dec 2026 15:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A33606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CuAPpJFA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mArbSwdx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798557964; x=1830093964;
+  t=1798559284; x=1830095284;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=XGFDoMoBmMS4/yxjI4HE6DLdGcGGWYhNQ5vdeTF3zXo=;
-  b=CuAPpJFAyaZTJdvZIySYk6zj8g6oDMtst70o13MuP1bz+5VMHCS2kwG0
-   1bDZeEN4L5QCH9ICreClI+EEJj4LiluQcLWuqzbGGCbJfuHNnOM0a+BG5
-   F6uh435lGY3di6eAKNYOi8+1GJpj0nfc+aJKIcLxwdnW73xnPwOxT5N2U
-   ztU0kT4s8hRcghglYRRU4IcG7t+RbrrwP0ytNRzCuQi/Lt+xHgT/qPoNN
-   Z3KrvVC46De0KreBpLojSqU/ObAus8ghFlH41lNjD1RP5MtrCbQYCd2Si
-   RR6OTZjqpLB/HcmEKRJRU/h0nnqM4mM6DsR1o394FCAZ4f0Mwt/wpd+YB
+  bh=BK6ixbPu0a6cZM3kX7MrqDPuP2XyDweJe1RWrfi2m08=;
+  b=mArbSwdxvKsji57UCl42CtqGoJRkbHKw1ykDLT7aGdUGAb8EJcJ0AUAk
+   xNcOIErax/aNaUljTIGdP4XRl/yXEJZ2MLNX2tzfhJyVbvxCUrr2pwNl1
+   kalUp+ESUX1DYZKUX5h5mbB+HjvTxNKT10v1QnvED/UNyVN9xNaSn2WV2
+   yBYDbtR7s+/pCwf7jb25HgeEsX43IQJlamx8hpyijnS0Nf+JK5GpbnY7F
+   IwPrHrOjMfa1kg4l0M2OTfWIu8Bs+6E9mjdlAr9cx6K/yg/UQRQHwKvoN
+   WzTrpdYn5IbUUMWCw2W+KyE4Bqs5XUK70LfbK4KDj7ShFuoikhSSHndZ0
    w==;
-X-CSE-ConnectionGUID: 5266GAVYR7yQW+14YbVyBw==
-X-CSE-MsgGUID: ZqNHEJZnR1+JWd/Jmd05QQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7449844"
+X-CSE-ConnectionGUID: L9K6EUTHToGOEnyrcXGLLA==
+X-CSE-MsgGUID: jT9VxUguTJWCQBeaHa+tWw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7400523"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7449844"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 07:26:03 -0800
-X-CSE-ConnectionGUID: 1HeZ7e8pSESYuPSCY6f+Yw==
-X-CSE-MsgGUID: 1AxjvuCPSrKIhrQqPw89Sw==
+   d="scan'208";a="7400523"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 07:48:04 -0800
+X-CSE-ConnectionGUID: IBPVcD/BTYe6YPfBXk2U2w==
+X-CSE-MsgGUID: oKMZwZInTmmuBHFaRA6p1Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20779170"
+   d="scan'208";a="20402015"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 29 Dec 2026 07:26:01 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 29 Dec 2026 07:48:02 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xiZ5L-000000004Fr-1UMD;
-	Tue, 29 Dec 2026 15:25:59 +0000
-Date: Tue, 29 Dec 2026 16:25:39 +0100
+	id 1xiZQd-000000004GF-3BVJ;
+	Tue, 29 Dec 2026 15:47:59 +0000
+Date: Tue, 29 Dec 2026 16:46:59 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: Re: [PATCH v6 03/25] clk: let notifiers match completion to their
- preparation
-Message-ID: <20261229161536.vHZDUnEV-lkp@intel.com>
+Subject: Re: [PATCH v6 19/25] clk: send abort notifications when a parent
+ change is vetoed
+Message-ID: <20261229163828.Nkdw7Pxn-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -84,8 +84,8 @@ Content-Disposition: inline
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-3-711ca1c55cfa@gmail.com>
-References: <20261228-submit-clk-parent-abort-v1-v6-3-711ca1c55cfa@gmail.com>
+In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa@gmail.com>
+References: <20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa@gmail.com>
 TO: James Hilliard <james.hilliard1@gmail.com>
 TO: Stephen Boyd <sboyd@kernel.org>
 TO: Brian Masney <bmasney+clk@redhat.com>
@@ -93,7 +93,10 @@ TO: Jerome Brunet <jbrunet+clk@baylibre.com>
 CC: linux-clk@vger.kernel.org
 CC: linux-kernel@vger.kernel.org
 CC: James Hilliard <james.hilliard1@gmail.com>
+CC: Thomas Gleixner <tglx@kernel.org>
+CC: Arnd Bergmann <arnd@arndb.de>
 CC: Russell King <linux@armlinux.org.uk>
+CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
 Hi James,
 
@@ -103,106 +106,77 @@ kernel test robot noticed the following build warnings:
 
 url:    https://github.com/intel-lab-lkp/linux/commits/James-Hilliard/clk-tegra-do-not-stop-clock-change-completion-notifications/20261228-180108
 base:   b8fd42bc9aa0277d658e13ec485df7eabf04772e
-patch link:    https://lore.kernel.org/r/20261228-submit-clk-parent-abort-v1-v6-3-711ca1c55cfa%40gmail.com
-patch subject: [PATCH v6 03/25] clk: let notifiers match completion to their preparation
-:::::: branch date: 14 hours ago
-:::::: commit date: 14 hours ago
-config: m68k-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229161536.vHZDUnEV-lkp@intel.com/config)
+patch link:    https://lore.kernel.org/r/20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa%40gmail.com
+patch subject: [PATCH v6 19/25] clk: send abort notifications when a parent change is vetoed
+:::::: branch date: 15 hours ago
+:::::: commit date: 15 hours ago
+config: m68k-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229163828.Nkdw7Pxn-lkp@intel.com/config)
 compiler: m68k-linux-gcc (GCC) 8.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229161536.vHZDUnEV-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229163828.Nkdw7Pxn-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   drivers/clk/clk.c:1253:1-20: clk_core_disable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
-   drivers/clk/clk.c:1312:1-20: clk_core_enable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
-   drivers/clk/clk.c:839:1-20: clk_core_get_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:873:1-20: clk_core_check_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:959:1-20: clk_core_rate_unprotect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:978:1-20: clk_core_rate_nuke_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1034:1-20: clk_core_rate_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1047:1-20: clk_core_rate_restore_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1112:1-20: clk_core_unprepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1174:1-20: clk_core_prepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1519:1-20: clk_unprepare_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1545:1-20: clk_disable_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1633:1-20: clk_core_determine_round_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1754:1-20: clk_core_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
->> drivers/clk/clk.c:1892:1-20: clk_notifier_begin_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
->> drivers/clk/clk.c:1910:1-20: clk_notifier_is_prepared() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
->> drivers/clk/clk.c:1935:1-20: clk_notifier_complete() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
-   drivers/clk/clk.c:1996:1-20: __clk_recalc_accuracies() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2075:1-20: __clk_recalc_rates() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2348:1-20: __clk_speculate_rates() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2615:1-20: clk_core_req_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2791:1-20: clk_set_rate_range_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3036:1-20: clk_core_set_parent_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3147:1-20: clk_core_set_phase_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3220:1-20: clk_core_get_phase() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3311:1-20: clk_core_set_duty_cycle_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:4281:1-20: clk_core_unlink_consumer() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:4712:1-20: clk_core_evict_parent_cache() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1264:1-20: clk_core_disable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
+   drivers/clk/clk.c:1323:1-20: clk_core_enable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
+   drivers/clk/clk.c:850:1-20: clk_core_get_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:884:1-20: clk_core_check_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:970:1-20: clk_core_rate_unprotect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:989:1-20: clk_core_rate_nuke_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1045:1-20: clk_core_rate_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1058:1-20: clk_core_rate_restore_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1123:1-20: clk_core_unprepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1185:1-20: clk_core_prepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1530:1-20: clk_unprepare_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1556:1-20: clk_disable_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1644:1-20: clk_core_determine_round_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1765:1-20: clk_core_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1904:1-20: clk_notifier_begin_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1918:1-20: clk_notifier_is_prepared() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
+   drivers/clk/clk.c:1943:1-20: clk_notifier_complete() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
+   drivers/clk/clk.c:2071:1-20: __clk_recalc_accuracies() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:2150:1-20: __clk_recalc_rates() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+>> drivers/clk/clk.c:2405:1-20: clk_notify_parent_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:2667:1-20: clk_core_req_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:2843:1-20: clk_set_rate_range_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:3088:1-20: clk_core_set_parent_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:3202:1-20: clk_core_set_phase_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:3275:1-20: clk_core_get_phase() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:3366:1-20: clk_core_set_duty_cycle_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:4336:1-20: clk_core_unlink_consumer() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:4768:1-20: clk_core_evict_parent_cache() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
 
-vim +1892 drivers/clk/clk.c
+vim +2405 drivers/clk/clk.c
 
-2f16685cfdd6383 James Hilliard 2026-12-28  1889  
-2f16685cfdd6383 James Hilliard 2026-12-28  1890  static void clk_notifier_begin_change(struct clk_notifier_context *ctx)
-2f16685cfdd6383 James Hilliard 2026-12-28  1891  {
-2f16685cfdd6383 James Hilliard 2026-12-28 @1892  	lockdep_assert_held(&prepare_lock);
-2f16685cfdd6383 James Hilliard 2026-12-28  1893  	ctx->parent = clk_active_change;
-2f16685cfdd6383 James Hilliard 2026-12-28  1894  	ctx->cookie = ++clk_change_cookie;
-2f16685cfdd6383 James Hilliard 2026-12-28  1895  	if (!ctx->cookie)
-2f16685cfdd6383 James Hilliard 2026-12-28  1896  		ctx->cookie = ++clk_change_cookie;
-2f16685cfdd6383 James Hilliard 2026-12-28  1897  	clk_active_change = ctx;
-2f16685cfdd6383 James Hilliard 2026-12-28  1898  }
-2f16685cfdd6383 James Hilliard 2026-12-28  1899  
-2f16685cfdd6383 James Hilliard 2026-12-28  1900  static void clk_notifier_end_change(const struct clk_notifier_context *ctx)
-2f16685cfdd6383 James Hilliard 2026-12-28  1901  {
-2f16685cfdd6383 James Hilliard 2026-12-28  1902  	clk_active_change = ctx->parent;
-2f16685cfdd6383 James Hilliard 2026-12-28  1903  }
-2f16685cfdd6383 James Hilliard 2026-12-28  1904  
-2f16685cfdd6383 James Hilliard 2026-12-28  1905  bool clk_notifier_is_prepared(const struct clk_notifier_guard *guard,
-2f16685cfdd6383 James Hilliard 2026-12-28  1906  			      const struct clk_notifier_data *data)
-2f16685cfdd6383 James Hilliard 2026-12-28  1907  {
-2f16685cfdd6383 James Hilliard 2026-12-28  1908  	const struct clk_notifier_context *ctx;
-2f16685cfdd6383 James Hilliard 2026-12-28  1909  
-2f16685cfdd6383 James Hilliard 2026-12-28 @1910  	lockdep_assert_held(&prepare_lock);
-2f16685cfdd6383 James Hilliard 2026-12-28  1911  	if (guard->cookie) {
-2f16685cfdd6383 James Hilliard 2026-12-28  1912  		for (ctx = data->context; ctx; ctx = ctx->parent)
-2f16685cfdd6383 James Hilliard 2026-12-28  1913  			if (ctx->cookie == guard->cookie)
-2f16685cfdd6383 James Hilliard 2026-12-28  1914  				return true;
-2f16685cfdd6383 James Hilliard 2026-12-28  1915  	}
-2f16685cfdd6383 James Hilliard 2026-12-28  1916  
-2f16685cfdd6383 James Hilliard 2026-12-28  1917  	return false;
-2f16685cfdd6383 James Hilliard 2026-12-28  1918  }
-2f16685cfdd6383 James Hilliard 2026-12-28  1919  EXPORT_SYMBOL_GPL(clk_notifier_is_prepared);
-2f16685cfdd6383 James Hilliard 2026-12-28  1920  
-2f16685cfdd6383 James Hilliard 2026-12-28  1921  bool clk_notifier_prepare(struct clk_notifier_guard *guard,
-2f16685cfdd6383 James Hilliard 2026-12-28  1922  			  const struct clk_notifier_data *data)
-2f16685cfdd6383 James Hilliard 2026-12-28  1923  {
-2f16685cfdd6383 James Hilliard 2026-12-28  1924  	if (!data->context || clk_notifier_is_prepared(guard, data))
-2f16685cfdd6383 James Hilliard 2026-12-28  1925  		return false;
-2f16685cfdd6383 James Hilliard 2026-12-28  1926  
-2f16685cfdd6383 James Hilliard 2026-12-28  1927  	guard->cookie = data->context->cookie;
-2f16685cfdd6383 James Hilliard 2026-12-28  1928  	return true;
-2f16685cfdd6383 James Hilliard 2026-12-28  1929  }
-2f16685cfdd6383 James Hilliard 2026-12-28  1930  EXPORT_SYMBOL_GPL(clk_notifier_prepare);
-2f16685cfdd6383 James Hilliard 2026-12-28  1931  
-2f16685cfdd6383 James Hilliard 2026-12-28  1932  bool clk_notifier_complete(struct clk_notifier_guard *guard,
-2f16685cfdd6383 James Hilliard 2026-12-28  1933  			   const struct clk_notifier_data *data)
-2f16685cfdd6383 James Hilliard 2026-12-28  1934  {
-2f16685cfdd6383 James Hilliard 2026-12-28 @1935  	lockdep_assert_held(&prepare_lock);
-2f16685cfdd6383 James Hilliard 2026-12-28  1936  	if (!data->context || guard->cookie != data->context->cookie)
-2f16685cfdd6383 James Hilliard 2026-12-28  1937  		return false;
-2f16685cfdd6383 James Hilliard 2026-12-28  1938  
-2f16685cfdd6383 James Hilliard 2026-12-28  1939  	guard->cookie = 0;
-2f16685cfdd6383 James Hilliard 2026-12-28  1940  	return true;
-2f16685cfdd6383 James Hilliard 2026-12-28  1941  }
-2f16685cfdd6383 James Hilliard 2026-12-28  1942  EXPORT_SYMBOL_GPL(clk_notifier_complete);
-2f16685cfdd6383 James Hilliard 2026-12-28  1943  
+b2476490ef11134 Mike Turquette 2012-03-15  2398  
+9113678c67916d2 James Hilliard 2026-12-28  2399  static int clk_notify_parent_change(struct clk_core *core, unsigned long parent_rate)
+b2476490ef11134 Mike Turquette 2012-03-15  2400  {
+4dff95dc9477a34 Stephen Boyd   2015-04-30  2401  	struct clk_core *child;
+4dff95dc9477a34 Stephen Boyd   2015-04-30  2402  	unsigned long new_rate;
+9113678c67916d2 James Hilliard 2026-12-28  2403  	int ret;
+b2476490ef11134 Mike Turquette 2012-03-15  2404  
+4dff95dc9477a34 Stephen Boyd   2015-04-30 @2405  	lockdep_assert_held(&prepare_lock);
+864e160ae510f52 Dong Aisheng   2015-04-30  2406  
+4dff95dc9477a34 Stephen Boyd   2015-04-30  2407  	new_rate = clk_recalc(core, parent_rate);
+4dff95dc9477a34 Stephen Boyd   2015-04-30  2408  
+9113678c67916d2 James Hilliard 2026-12-28  2409  	if (core->notifier_count) {
+9113678c67916d2 James Hilliard 2026-12-28  2410  		ret = clk_notify_pre(core, new_rate);
+9113678c67916d2 James Hilliard 2026-12-28  2411  		if (ret)
+9113678c67916d2 James Hilliard 2026-12-28  2412  			return ret;
+4dff95dc9477a34 Stephen Boyd   2015-04-30  2413  	}
+4dff95dc9477a34 Stephen Boyd   2015-04-30  2414  
+4dff95dc9477a34 Stephen Boyd   2015-04-30  2415  	hlist_for_each_entry(child, &core->children, child_node) {
+9113678c67916d2 James Hilliard 2026-12-28  2416  		ret = clk_notify_parent_change(child, new_rate);
+9113678c67916d2 James Hilliard 2026-12-28  2417  		if (ret)
+9113678c67916d2 James Hilliard 2026-12-28  2418  			return ret;
+4dff95dc9477a34 Stephen Boyd   2015-04-30  2419  	}
+b2476490ef11134 Mike Turquette 2012-03-15  2420  
+9113678c67916d2 James Hilliard 2026-12-28  2421  	return 0;
+b2476490ef11134 Mike Turquette 2012-03-15  2422  }
+b2476490ef11134 Mike Turquette 2012-03-15  2423  
 
 -- 
 0-DAY CI Kernel Test Service
