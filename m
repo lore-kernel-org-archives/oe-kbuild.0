@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589261;
-	b=q/GO85uIFCkH3SS1RzjK2SwhyZPDsGwx8LXshAJf8EhVEieMHVNjUmtChIMXCxjW4Z3U
-	 kqqapA7SDxlSFh2zw6WR9cU8p0NKk2bbZOye+bJIGfLKNAFZJRA+dchbPjC1Pgau8uIs3
-	 Rc/3wUMRe1JerAXpmY8+HlGLaR2i87e7D9CGJ+pT8tyIH7RdtWaB7y16kMZxBWMELyIVN
-	 6+XHxuB+1Iyq9EcSNvso/NmEi8GOVswLbp2EKAfpOfFw9Ti7Lvqvt/CTz6AGm/6jsmD2a
-	 3JNagt6OWhPx8jjcEVQTVBgLTdLhDME9bitqFkRM3g9HrL8WuujHtOpwMD69OOvJ9zw==
+	t=1798590522;
+	b=dI658HiOROKYHhHlY9bJEZgN97Tb7z+e84GUymlJpvIUXfGT4X72OPLfp0X5yPO+rIkx
+	 zPQS5sx1ongd2kv/UCWU0pRxAeZL1mjo++K9zYgBg6wOVzauKRMgJFtzwiY+7K3EWe3mn
+	 fby4eGIqGm0qOsyJZMVEJ/9M4p7Axyl+aNJJ45S2tR6IQrU7KKmHor4OYyDXsp0CfIqJF
+	 lkpEnWuVoDtWzCMfZy/O+yY/fDmW0jatBRY9AAIuyeGSsNDJUIgURjzwPoZlZUSjzfsGt
+	 buGj+PVXDS5EOdigPgeYnXoJt7hgi64tEDklzUklIYrdq1+sUwJ2GQ0FwVZFSOg3e1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590522;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=mcUj4/sfaKeFHi8uMeCSFn6rnm0pcFBfT7iABO/Z15A=;
-	b=EP9HB+EdSPklNR+lHTdgn3IOqmhvL0FmOkEOit13WmP2GdUwNJBpU4UubaQwP3wsGUgC
-	 PdgHCIDKcFrWjkHFdPVax/m0pWMR8akAte4PIBIxjtywYsEx/koPPRBH0VAfoLt0kDBp1
-	 vcglM7bxYrJR29C3VpNeaCcbmKnURh1zJNUj1iDG51zghuHpunYtG3WH0PYE7RsT9wYHd
-	 qjbyhxQt3SEbaFmi494vkdbpzLFI7WiuG/+s3pKCd3Mo+PxmAocK57P0Y9mdYPptthXZv
-	 QFquvxqNKClMAupQ4/xp07VMdTxtLwekZccG1LkX5uZ+aj9OnhjRVSFMTnDjiQJ2iow==
+	bh=lXjyv/mBcYMW1QrPkHjnopp83bEpk88tfS6yOdwuPSg=;
+	b=VwGqYK+cUwAx3BTxBva+nUCw7R/uJfshNWvzoiLiIcNoUg/mH88FFb2S8SWQ3n3vTlja
+	 Kl9XRxrT5oeurydZ8sdgF2/PwZr7bL88JNlPc9CF3pEskFg88tqMa7iDHVUAdr3qVQkmo
+	 Pk9wVpnNd0xW6vqj2w/9xKqGGh4Ug/sA7wNVVzD50eKx/RziNVziQhk4ZE1AYMZIvv4UT
+	 nU3dUgGjbdGdNLF7Mn4ZwO8QGMRBQc+FQgSbza2EOMrTXdW71dKR7ab+cT+uyi0LE+irB
+	 PE2+7UkI9psKfUHvR+ABDxu6BrJCNLVMdnuHCDH9AbHleos3r66sU/kk+5rEvSIIzAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SpKmketL;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qhe7V1kc;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA0C606A31F
-	for <oe-kbuild@lists.linux.dev>; Wed, 30 Dec 2026 00:07:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BA0C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D419606A31F
+	for <oe-kbuild@lists.linux.dev>; Wed, 30 Dec 2026 00:28:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D419606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SpKmketL
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qhe7V1kc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798589261; x=1830125261;
+  t=1798590522; x=1830126522;
   h=date:from:to:cc:subject:message-id;
-  bh=mcUj4/sfaKeFHi8uMeCSFn6rnm0pcFBfT7iABO/Z15A=;
-  b=SpKmketLCeE/hzci7hB5Cao27wW68WHdxYcGO8jLnMBGaz+qefSwsFMc
-   1TkC1qTqNY2evNOPq1bI83W7NqwYkdAwtQrJB9QSWTpWmqYYwlLBOszfw
-   R0+/tRnihEjK3P8xClbeHRlWRQ1SsxWFvUH5YPV2igIFUik1mXQFv2+qF
-   AU2xZnp1RQMoHT+uJmA7jfjDRYtgzxAc3nn0eKPm40BWYp7/NmhiujdWm
-   lRC98qeuX/f7AafsphOs157V7rro6UTfjufoanGMY5qlUJVAsjSOlU+dM
-   P9tdFOXjSNTZH7b14CeoYjDciRbfL6SJXtLMfOwou4sdThlZ93YVWHoAG
-   Q==;
-X-CSE-ConnectionGUID: flPmvm5oR2Kop1Aa8DA9jQ==
-X-CSE-MsgGUID: Wv0CZuJ8Sk+AAHg5sdAKfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7507490"
+  bh=lXjyv/mBcYMW1QrPkHjnopp83bEpk88tfS6yOdwuPSg=;
+  b=Qhe7V1kcLFUK672spMxl1tYpvWOQGnY87CYsFKdTzUOirWShYOVP1OUB
+   DvurCJunVmZhTE/OPCy1ENWDW63UnXxcVbuCwg37OdfLZwu2t83b5IxhR
+   rmNBkKmZKR5K9rNZEYBA5h4xpA70KiyPmC8f1voxfH/516sBpW4nPBmtt
+   WWLX8g2ZRF0eDNs7uOsVI9GW/fj80xnGISXxZW6pyPI89FWtWmR4wHfh9
+   sEa3eDMYQZ3Z+NFsJwDLt6d7E1ojpZb4G7tXrKa+TyysNuKEodAKDu9Sk
+   T11AUJfBxmhGXxXWeFvuUlhuaJD2LmBJETTT95bRCIE9mzX6FhbUVI6u1
+   g==;
+X-CSE-ConnectionGUID: uuXxjY06TG+0F9D64dWQXQ==
+X-CSE-MsgGUID: m1AUxl0KTfiKyDzkA4CRvA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7374654"
 X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7507490"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 16:07:40 -0800
-X-CSE-ConnectionGUID: XE6FsjrlRm2hWlp0PYYrhw==
-X-CSE-MsgGUID: gohAkjcJQsOcu/ruzGhtuw==
+   d="scan'208";a="7374654"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 16:28:41 -0800
+X-CSE-ConnectionGUID: uBTfWmHFTCyPxVa1hHKBOQ==
+X-CSE-MsgGUID: FzwNDMyWQYiBfzzVeByDvA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="18378325"
+   d="scan'208";a="20894662"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 29 Dec 2026 16:07:39 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 29 Dec 2026 16:28:39 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xihE8-000000004RD-3bN9;
-	Wed, 30 Dec 2026 00:07:36 +0000
-Date: Wed, 30 Dec 2026 01:06:50 +0100
+	id 1xihYT-000000004Rp-1gmQ;
+	Wed, 30 Dec 2026 00:28:37 +0000
+Date: Wed, 30 Dec 2026 01:27:39 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/gpu/drm/xe/xe_guc_tlb_inval.c:195:1-20:
- send_tlb_inval_asid_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks
- __must_hold(&tlb_inval->seqno_lock) or
- __must_hold_shared(&tlb_inval->seqno_lock)
-Message-ID: <20261230010214.UjiDlTgl-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: [krzk-github:track/x1e-t14s-v7.4 4/11]
+ arch/arm64/boot/dts/qcom/glymur-crd.dtb: embedded-controller@76
+ (qcom,glymur-crd-ec): '#thermal-sensor-cells' is a required property
+Message-ID: <20261230012215.Ol3NTkVo-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,49 +81,58 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
+:::::: 
+:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
+:::::: 
+
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Matthew Brost <matthew.brost@intel.com>
-CC: Stuart Summers <stuart.summers@intel.com>
+TO: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
+CC: Krzysztof Kozlowski <krzk@kernel.org>
+CC: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: 2d93d5d53024257e686b3aa839e148cde776e35e drm/xe: Add send_tlb_inval_ppgtt helper
-date:   12 months ago
-:::::: branch date: 30 hours ago
-:::::: commit date: 12 months ago
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230010214.UjiDlTgl-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+tree:   https://github.com/krzk/linux track/x1e-t14s-v7.4
+head:   7c9964d7d4d3ecbd06f0a914fcd899e23f34d616
+commit: 3b2aca14fe1d04b403d76e50d395dfc24a0ce38e [4/11] dt-bindings: embedded-controller: qcom,hamoa-crd-ec: Add thermal sensors
+:::::: branch date: 34 hours ago
+:::::: commit date: 34 hours ago
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261230/20261230012215.Ol3NTkVo-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230012215.Ol3NTkVo-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 2d93d5d53024 ("drm/xe: Add send_tlb_inval_ppgtt helper")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261230010214.UjiDlTgl-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261230012215.Ol3NTkVo-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_guc_tlb_inval.c:195:1-20: send_tlb_inval_asid_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock) or __must_hold_shared(&tlb_inval->seqno_lock)
-
-vim +195 drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-
-db16f9d90c1d97a Matthew Brost 2025-08-26  188  
-2d93d5d53024257 Matthew Brost 2026-01-16  189  static int send_tlb_inval_asid_ppgtt(struct xe_tlb_inval *tlb_inval, u32 seqno,
-2d93d5d53024257 Matthew Brost 2026-01-16  190  				     u64 start, u64 end, u32 asid,
-2d93d5d53024257 Matthew Brost 2026-01-16  191  				     struct drm_suballoc *prl_sa)
-2d93d5d53024257 Matthew Brost 2026-01-16  192  {
-2d93d5d53024257 Matthew Brost 2026-01-16  193  	struct xe_guc *guc = tlb_inval->private;
-2d93d5d53024257 Matthew Brost 2026-01-16  194  
-2d93d5d53024257 Matthew Brost 2026-01-16 @195  	lockdep_assert_held(&tlb_inval->seqno_lock);
-2d93d5d53024257 Matthew Brost 2026-01-16  196  
-2d93d5d53024257 Matthew Brost 2026-01-16  197  	if (guc_to_xe(guc)->info.force_execlist)
-2d93d5d53024257 Matthew Brost 2026-01-16  198  		return -ECANCELED;
-2d93d5d53024257 Matthew Brost 2026-01-16  199  
-2d93d5d53024257 Matthew Brost 2026-01-16  200  	return send_tlb_inval_ppgtt(guc, seqno, start, end, asid,
-2d93d5d53024257 Matthew Brost 2026-01-16  201  				    XE_GUC_TLB_INVAL_PAGE_SELECTIVE, prl_sa);
-2d93d5d53024257 Matthew Brost 2026-01-16  202  }
-2d93d5d53024257 Matthew Brost 2026-01-16  203  
+dtcheck warnings: (new ones prefixed by >>)
+>> arch/arm64/boot/dts/qcom/glymur-crd.dtb: embedded-controller@76 (qcom,glymur-crd-ec): '#thermal-sensor-cells' is a required property
+   	from schema $id: http://devicetree.org/schemas/embedded-controller/qcom,hamoa-crd-ec.yaml
+   arch/arm64/boot/dts/qcom/glymur-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
+   arch/arm64/boot/dts/qcom/glymur-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
+   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
+   arch/arm64/boot/dts/qcom/glymur-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/misc/qcom,fastrpc.yaml
+--
+>> arch/arm64/boot/dts/qcom/glymur-qcb.dtb: embedded-controller@76 (qcom,glymur-qcb-ec): '#thermal-sensor-cells' is a required property
+   	from schema $id: http://devicetree.org/schemas/embedded-controller/qcom,hamoa-crd-ec.yaml
+   arch/arm64/boot/dts/qcom/glymur-qcb.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
+   arch/arm64/boot/dts/qcom/glymur-qcb.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
+   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
+   arch/arm64/boot/dts/qcom/glymur-qcb.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/misc/qcom,fastrpc.yaml
+--
+>> arch/arm64/boot/dts/qcom/mahua-crd.dtb: embedded-controller@76 (qcom,glymur-crd-ec): '#thermal-sensor-cells' is a required property
+   	from schema $id: http://devicetree.org/schemas/embedded-controller/qcom,hamoa-crd-ec.yaml
+   arch/arm64/boot/dts/qcom/mahua-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): glink-edge:fastrpc: 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
+   arch/arm64/boot/dts/qcom/mahua-crd.dtb: remoteproc@32300000 (qcom,glymur-cdsp-pas): Unevaluated properties are not allowed ('glink-edge', 'interconnects', 'iommus' were unexpected)
+   	from schema $id: http://devicetree.org/schemas/remoteproc/qcom,sm8550-pas.yaml
+   arch/arm64/boot/dts/qcom/mahua-crd.dtb: fastrpc (qcom,glymur-fastrpc): 'compute-cb@c', 'compute-cb@d', 'compute-cb@e' do not match any of the regexes: '(compute-)?cb@[0-9]*$', '^pinctrl-[0-9]+$'
+   	from schema $id: http://devicetree.org/schemas/misc/qcom,fastrpc.yaml
 
 -- 
 0-DAY CI Kernel Test Service
