@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621802;
-	b=TC38sTupILxpCPpsxMZ9o8xj9STEdU6Iis7rQ24Fjo21aeno1AWojsNHRhfPJZeOkA2P
-	 8ZaiTYChBO8lsLs4KqQce9jcXtSwwHlbvTSrAtRvwZoa0ZY+CHMc/8YUxj/ETPw8hkBqr
-	 C2SkIRYXylqKBLKuvZGA1EVjdJ0tJ9kzr5hm7AE/l9/MS4Ykx4T/23mrzmOK2uc10+jXk
-	 184NQq8eeMIC0biY1Y4LEdGCa3w+c/Cpdkk1jcCBxgKAhuNj41iS6j7Nx1kYxypWxNeLj
-	 R3KYR/6fdmKwWILg+1RTtxpQ4fhpFZGemBBWT4DjQ1j5jJCtQgMKVLFW4Gt43ei+1+Q==
+	t=1798624312;
+	b=sllo8/z5fS5ZoHKBh/R3ZxTxJ04RJyuC5JKVmyDSEfA4ZswC5/CkJo1C/ocZKHb5dpaW
+	 NUbVO5AHOcB7GbZH4N6fQ3ipTQNZEy+vB5LZuAIjdQoy5Fi9RMKjdVmJtAGesiSz4uHdz
+	 Y7ATf/4ZFQgc8T4hmuP0kObbGpmm4A/KyGwg91n+63q8NAI8DP2eSs+FaJwit7PHESmcm
+	 CTo3P1+N9kJAEJYDpv+4i3qFZO+DTX98Ti6rhHirpO/UdygWenciOP72I0kJYa99kWlu7
+	 dgQ+XOxxx+qLA4zlmisyLlEnAFGiVtFzIPPpql/Z5I8TxfEN+XUUKAm7CehRgyk6R4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624312;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=rAEPYEG2fnquIhO6hKgnxq1LaVH/6eX1ydGBGGU+v3s=;
-	b=S0R0i3TKbTd8qBHqDUrdWN/cilVVU1RTqftsKfKOA9xDviQUpzZosOWASImiGZCgOYRz
-	 8XNF3nZTnen3dHUn8QI3cOEDrdZtWZ6wED+P6OUZHPS76KJOcTCE3qs1J5OoeRa7nWeUI
-	 GmpM+WciqgJ5/WyGXPBnn9WkVzmi62D5JfcU4WkJmD8iElI33jjoKV4JM31WOp8alcoKv
-	 izYTmbQephKjomcgbvsq9iQdDPwD1/kYHv1xd+PtOiq4QoinnC9aJv1C4Gbx1EY+7z4Hl
-	 lgP1Ge0uMxKWeuX1QPBpCO54dDA2BgAnTS4+DUTi2fZ/c4MBd8GSCC9G9YjUPyPFG8A==
+	bh=W2JQ0eNjaaXb18Gb+cxzRhVIxm8aMuER6AOQCDHbUyA=;
+	b=g2SFJvyyJ5XcpFjwCPLSkl6IcLbERWpTmeXv3CSOcnM/ZRg4Q1aEjfc1UGAQHz8H9L/+
+	 2gFCc0dSNgCZEt0ar0RRS9F0rIiCTjfeH9PHSRQHFFAF8y4cweoIMFX5B1hlEJUbywBZX
+	 3bLc2Q26/eOoOvML3+0OTmC8gDa7zbOIXhjvmAyieP1KG/JEBZz6aBanOBT5OTB0AVTA+
+	 z2vePWd1+ax5YaTzHrctDpexcU+zUpvnWCDGeitBJ0pb+acvSurVLwdrIEueRb1cZWiLV
+	 sFqy9bV9kxQF+M1584bTu5LkI4t57IM+EyBvXD/0FOTumHD39LrX4JSJY7fphsThN8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=emBZ8XA8;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iyZ2fOvw;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1387D606A31F
-	for <oe-kbuild@lists.linux.dev>; Wed, 30 Dec 2026 09:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1387D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73802606A31F
+	for <oe-kbuild@lists.linux.dev>; Wed, 30 Dec 2026 09:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73802606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=emBZ8XA8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iyZ2fOvw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798621803; x=1830157803;
+  t=1798624313; x=1830160313;
   h=date:from:to:cc:subject:message-id;
-  bh=rAEPYEG2fnquIhO6hKgnxq1LaVH/6eX1ydGBGGU+v3s=;
-  b=emBZ8XA8IAn/S2Qb209M1Sd/97s+ZxvBh6pF8i0NiMTTfhPVcz7NciVV
-   p2so8/6qn3Wwmcb6aQtduPghVEviqMB9vdFL9fVGHIBAa1Ev+SLixLMHQ
-   KQFdSBsgZkR+adRjc4BrpwFEHJBCAdINeA34aSw7KhvK5E141AvcvB5r0
-   09neitsxaY4jYwMzety2sfMc0oKz3j9Up/GUHcsEgNfswytNeYnYcTTJq
-   s2RgTNmSQAB5YDpU/nTnxUz82kauoq4GONnxO0UWytjbhCCfB0YpZsZNB
-   iNCfn1AKoDA4TrLa1zT8e+Xj2VXUOYgXBWLqZae48+14yjsUnOx2Tgy11
-   g==;
-X-CSE-ConnectionGUID: 376m19F0Twy4JWF76eRhHw==
-X-CSE-MsgGUID: RK0DW4xnTSydq4HgnRdKQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7557012"
+  bh=W2JQ0eNjaaXb18Gb+cxzRhVIxm8aMuER6AOQCDHbUyA=;
+  b=iyZ2fOvwrh5t1P8TOudZ8zhMWO3dP6sJzaiKl+qqHklPcTv7OkTj9UTp
+   vdTDBPpGeDApKRzPXiNypZ+2zm8c8NFXtKO0bEsu38xXAtOe2BIZmCOBk
+   ugVxgJ5IvejMkk3SIYZ0EtvDlHxaJ4S2LRfqJ7AJoByYOy4htpyJpCCOz
+   7Iqu+yY1vqsUrY1eFyhyyBsxdBS56tjayVxFuEWut9IVB50LeqATVkSKj
+   spmSnpIfpor0qhqlnGsu11S/+X6u2+6bbllWwFXUz7JoHjN9ePOTmUlTs
+   RQi9FgG5dVCCZjDrnfVZZUPPI6wJQyZkVyPyY406qcrbYasXU98Dv2u2B
+   w==;
+X-CSE-ConnectionGUID: YEMa6T91R2G6E9iH2SGJxQ==
+X-CSE-MsgGUID: WHSxnCKTQX2wHvCrmgUBkQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7438877"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7557012"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 01:09:52 -0800
-X-CSE-ConnectionGUID: LR4d6gMDRuK67V+xOM7Qtg==
-X-CSE-MsgGUID: iMELOd6eRfWvhvvHR+WAXA==
+   d="scan'208";a="7438877"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 01:51:53 -0800
+X-CSE-ConnectionGUID: Nt4gnlM/TJyiIzELcJJuJw==
+X-CSE-MsgGUID: RKEI3lh9TFKWzECzrLg1iw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="17827856"
+   d="scan'208";a="17459635"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 30 Dec 2026 01:09:50 -0800
+  by fmviesa003.fm.intel.com with ESMTP; 30 Dec 2026 01:51:52 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xipgq-000000004ZF-2y6l;
-	Wed, 30 Dec 2026 09:09:48 +0000
-Date: Wed, 30 Dec 2026 10:09:07 +0100
+	id 1xiqLV-000000004Zl-0uo6;
+	Wed, 30 Dec 2026 09:51:49 +0000
+Date: Wed, 30 Dec 2026 10:50:52 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: mm/slub.c:4911:undefined reference to
- `__ubsan_handle_return_alignment_assumption'
-Message-ID: <20261230100815.2q9Oqk0z-lkp@intel.com>
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/gpu/drm/xe/xe_tlb_inval.c:484:1-20:
+ xe_tlb_inval_idle() asserts &tlb_inval->seqno_lock is held but lacks
+ __must_hold(&tlb_inval->seqno_lock) or
+ __must_hold_shared(&tlb_inval->seqno_lock); check prototype
+Message-ID: <20261230104944.A9KqKHnl-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -80,72 +82,50 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-:::::: 
-:::::: Manual check reason: "too many reports for this commit"
-:::::: 
-
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Rong Xu <xur@google.com>
-CC: Nathan Chancellor <nathan@kernel.org>
-CC: Kees Cook <kees@kernel.org>
+TO: Matthew Brost <matthew.brost@intel.com>
+CC: Stuart Summers <stuart.summers@intel.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: e88b2fe8b9993c9cae856019b1c31c14b63cad7a kconfig: Remove the architecture specific config for AutoFDO
-date:   7 months ago
-:::::: branch date: 8 hours ago
-:::::: commit date: 7 months ago
-config: um-randconfig-r2304-20261230 (https://download.01.org/0day-ci/archive/20261230/20261230100815.2q9Oqk0z-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-sparse: v0.6.5-rc1-508-g28d5bf99
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230100815.2q9Oqk0z-lkp@intel.com/reproduce)
+commit: 6b42b635d6a20fd418ecc7c4c3ad52ef99fe7227 drm/xe: Add xe_tlb_inval_idle helper
+date:   12 months ago
+:::::: branch date: 9 hours ago
+:::::: commit date: 12 months ago
+config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230104944.A9KqKHnl-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 8.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: e88b2fe8b999 ("kconfig: Remove the architecture specific config for AutoFDO")
+| Fixes: 6b42b635d6a2 ("drm/xe: Add xe_tlb_inval_idle helper")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261230100815.2q9Oqk0z-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261230104944.A9KqKHnl-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/xe/xe_tlb_inval.c:226:1-20: xe_tlb_inval_reset_timeout() asserts &tlb_inval->pending_lock is held but lacks __must_hold(&tlb_inval->pending_lock) or __must_hold_shared(&tlb_inval->pending_lock)
+   drivers/gpu/drm/xe/xe_tlb_inval.c:236:1-20: xe_tlb_inval_seqno_past() asserts &tlb_inval->pending_lock is held but lacks __must_hold(&tlb_inval->pending_lock) or __must_hold_shared(&tlb_inval->pending_lock)
+>> drivers/gpu/drm/xe/xe_tlb_inval.c:484:1-20: xe_tlb_inval_idle() asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock) or __must_hold_shared(&tlb_inval->seqno_lock); check prototype
+   drivers/gpu/drm/xe/xe_tlb_inval.c:47:1-20: xe_tlb_inval_fence_signal() asserts &fence->tlb_inval->pending_lock is held but lacks __must_hold(&fence->tlb_inval->pending_lock) or __must_hold_shared(&fence->tlb_inval->pending_lock)
 
-   /usr/lib/gcc/i686-linux-gnu/14/../../../../i686-linux-gnu/bin/ld: warning: .tmp_vmlinux1 has a LOAD segment with RWX permissions
-   /usr/lib/gcc/i686-linux-gnu/14/../../../../i686-linux-gnu/bin/ld: mm/slub.o: in function `kmem_cache_alloc_noprof':
->> mm/slub.c:4911:(.text+0x2b35): undefined reference to `__ubsan_handle_return_alignment_assumption'
-   /usr/lib/gcc/i686-linux-gnu/14/../../../../i686-linux-gnu/bin/ld: mm/slub.o: in function `kmem_cache_alloc_lru_noprof':
-   mm/slub.c:4923:(.text+0x3a35): undefined reference to `__ubsan_handle_return_alignment_assumption'
-   /usr/lib/gcc/i686-linux-gnu/14/../../../../i686-linux-gnu/bin/ld: mm/slub.o: in function `kmem_cache_alloc_node_noprof':
-   mm/slub.c:4955:(.text+0x4978): undefined reference to `__ubsan_handle_return_alignment_assumption'
-   /usr/lib/gcc/i686-linux-gnu/14/../../../../i686-linux-gnu/bin/ld: mm/slub.o: in function `kmem_cache_alloc_from_sheaf_noprof':
-   mm/slub.c:5213:(.text+0x937c): undefined reference to `__ubsan_handle_return_alignment_assumption'
-   /usr/lib/gcc/i686-linux-gnu/14/../../../../i686-linux-gnu/bin/ld: mm/slub.o: in function `__kmalloc_large_noprof':
-   mm/slub.c:5262:(.text+0x989d): undefined reference to `__ubsan_handle_return_alignment_assumption'
-   /usr/lib/gcc/i686-linux-gnu/14/../../../../i686-linux-gnu/bin/ld: mm/slub.o:mm/slub.c:5272: more undefined references to `__ubsan_handle_return_alignment_assumption' follow
-   clang: error: linker command failed with exit code 1 (use -v to see invocation)
+vim +484 drivers/gpu/drm/xe/xe_tlb_inval.c
 
-
-vim +4911 mm/slub.c
-
-81819f0fc8285a2 Christoph Lameter         2007-05-06  4902  
-7bd230a26648ac6 Suren Baghdasaryan        2024-03-21  4903  void *kmem_cache_alloc_noprof(struct kmem_cache *s, gfp_t gfpflags)
-2b847c3cb4f8565 Ezequiel Garcia           2012-09-08  4904  {
-49378a05ce7f01a Vlastimil Babka           2023-10-26  4905  	void *ret = slab_alloc_node(s, NULL, gfpflags, NUMA_NO_NODE, _RET_IP_,
-49378a05ce7f01a Vlastimil Babka           2023-10-26  4906  				    s->object_size);
-5b882be4e00e53a Eduard - Gabriel Munteanu 2008-08-19  4907  
-2c1d697fb8ba6d2 Harry Yoo                 2022-08-17  4908  	trace_kmem_cache_alloc(_RET_IP_, ret, s, gfpflags, NUMA_NO_NODE);
-5b882be4e00e53a Eduard - Gabriel Munteanu 2008-08-19  4909  
-5b882be4e00e53a Eduard - Gabriel Munteanu 2008-08-19  4910  	return ret;
-2b847c3cb4f8565 Ezequiel Garcia           2012-09-08 @4911  }
-7bd230a26648ac6 Suren Baghdasaryan        2024-03-21  4912  EXPORT_SYMBOL(kmem_cache_alloc_noprof);
-2b847c3cb4f8565 Ezequiel Garcia           2012-09-08  4913  
-
-:::::: The code at line 4911 was first introduced by commit
-:::::: 2b847c3cb4f8565911bd8ce59b8428e635c90594 mm, slub: Rename slab_alloc() -> slab_alloc_node() to match SLAB
-
-:::::: TO: Ezequiel Garcia <elezegarcia@gmail.com>
-:::::: CC: Pekka Enberg <penberg@kernel.org>
+6b42b635d6a20fd Matthew Brost 2026-01-16  471  
+6b42b635d6a20fd Matthew Brost 2026-01-16  472  /**
+6b42b635d6a20fd Matthew Brost 2026-01-16  473   * xe_tlb_inval_idle() - Initialize TLB invalidation is idle
+6b42b635d6a20fd Matthew Brost 2026-01-16  474   * @tlb_inval: TLB invalidation client
+6b42b635d6a20fd Matthew Brost 2026-01-16  475   *
+6b42b635d6a20fd Matthew Brost 2026-01-16  476   * Check the TLB invalidation seqno to determine if it is idle (i.e., no TLB
+6b42b635d6a20fd Matthew Brost 2026-01-16  477   * invalidations are in flight). Expected to be called in the backend after the
+6b42b635d6a20fd Matthew Brost 2026-01-16  478   * fence has been added to the pending list, and takes this into account.
+6b42b635d6a20fd Matthew Brost 2026-01-16  479   *
+6b42b635d6a20fd Matthew Brost 2026-01-16  480   * Return: True if TLB invalidation client is idle, False otherwise
+6b42b635d6a20fd Matthew Brost 2026-01-16  481   */
+6b42b635d6a20fd Matthew Brost 2026-01-16  482  bool xe_tlb_inval_idle(struct xe_tlb_inval *tlb_inval)
+6b42b635d6a20fd Matthew Brost 2026-01-16  483  {
+6b42b635d6a20fd Matthew Brost 2026-01-16 @484  	lockdep_assert_held(&tlb_inval->seqno_lock);
 
 -- 
 0-DAY CI Kernel Test Service
