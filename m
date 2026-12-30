@@ -1,80 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798626175;
-	b=AA+bQGnd8yLbu4vkq1uuuIMUqfdiWsTWw5TFDgP4+hHcDRLXIyVJij1dx550vfY+jsVE
-	 MLks3sCIbrgFa6MDMM6O6GWEMKKz+LuAWcZ6mP/2GbVE/V7mdZkYtdC6zARR+3AEHeOz1
-	 /FOIU2ME9SzvM+egxVKQwLcPulMNanOm3zI4fVajWGLapIXapAgtY6plkkcswheLMU4tO
-	 aYB7tAlDgkigG1oDAS0rZdlUgTYhM0jiWb9xhCNCVyjiD6hu2TVfPLhxOlPzyfkQ7KqTI
-	 v/nPRaj4amfSGNh5TgNxQgkBKmy3blyFzF+eqGY9LfengKNGxtPDYMUz0S7lYH7QDfQ==
+	t=1798626776;
+	b=ykU/mvKt0G0y7QEakIweX90aFmSTYOzDUM3EJtj+x3PJUrM3G2GH1jrPNKz5pxf64AVn
+	 byBfaZoI8l5+WsGCq46PdIho0ICzzMJs1GpRh/OQSH1FZCQXtlXoScCSihs/OEriUng54
+	 NYNtpzojfjySQ1dvtELlxh2g99/dl1pijBtI2LtGYmznSk5vhKLpNMIlq6gZsz0eurIZ/
+	 7Z9veP/Skwiv41gLOlPpiTF++IwGOYE77C/kA/HJGqnGtoZolnt7ud+pg90fxW4MVd/9a
+	 RRAIAN5p0Cg7gShmy6WyxDgf7Zbpqmw605DpKCS/m0RjGg+3fBSMW3sr0bqsW1VJ6VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798626175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798626776;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QShy58lyoo6fpsEzwLTeY2UWAedDynnE1KoFOJvoCL8=;
-	b=LduXDF/9Wtsha3fkgkfsmmVjp2Ho81XdgHVsHKGfByW7lLJYvhKac2QCQWMltPoEuAsV
-	 +ZjGFZb41n0Jig5CubzRTXGmwW2MNBYG0AIByT+SPv3oJfRViIDn9qW2I6AlaFmIusx/E
-	 0ETdF/MWwWwbs8z3ypy/99Is68YSApeJEcnX+drw/cZUAxHQrc3zvJXfRCop/ub88NKWj
-	 3iZysr6w8TJzSbiq0tlLN1DRyNeBTOlrPZi5+u2h5JWkaD1h32bx3vJBAJQz1OWFpuHLL
-	 zk4cYVBdxooI/FHvFOzby2UfV0HQ9qR1/z8yJjucZATHJ3LhhyqtQcwBkshDFLa9O8g==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=NpL5wwUU0VMu/rN+m6BGCd4N+8Svmcbx9bKPkAoCDSU=;
+	b=1ixg394RhE0NY21ti0l5tbiier8kB/BthsRf38LZXGAGeUDaGHHaQ2ciFC+8YUDO3WlY
+	 C7jsOlsygAW/9IS16w7klIq6X0yYKgsJSxyWcTXrRaZdqIpdLcfGWN6d5A6s7DUbeVGq3
+	 HvkGqXLsUHKTh9b3k85pMaS5+bKAVy2DE3m/vZ4N3vJbygDNv56iMjljW+fVn9gk3+U5/
+	 3m91wXd88mh2je6R2H41p/oLPRPZ1yibpEjGIFHY0AliBfgJcp+5rm+dO23lJfGYkPRJe
+	 dJ2of9JKyKaSS/qV1AY4QQlqtE/10Z74WFrLVylc9lBeueJTQE+VT880/c4MERUCzTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RuVd9dKj;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbcokzDa;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A007606A31F
-	for <oe-kbuild@lists.linux.dev>; Wed, 30 Dec 2026 10:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A007606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23279606A31F
+	for <oe-kbuild@lists.linux.dev>; Wed, 30 Dec 2026 10:32:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23279606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RuVd9dKj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbcokzDa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798626175; x=1830162175;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=QShy58lyoo6fpsEzwLTeY2UWAedDynnE1KoFOJvoCL8=;
-  b=RuVd9dKj45bCK4zt9fzHT7EuQrbsdCytk+0bPLIMIxEBHBzTr93SnuMG
-   91AZ+3b8La4PpafaMLAXFFDNfIst31kAtoncwPyJ4PH6F8OAmBRMqbTJ6
-   Ftg0u5avQN2NnukznbHQ/0wTMYvS8e4I+n7pgIbikC3sAKJikWiwj627K
-   7qj2cxZLU1HzZNTGmsWcoiBv4Q7KJiaGKRgY/EKD3anpbOHLAOOflDcLO
-   LLMvnlIXWPhU5uns/YhhEJA2IIE+SyanOQ3a44wc/rWBKbw4Q/pe1gYW9
-   J5DEzy8Y7+CaiIFluWI7GQbu75wyaPTTVyhweGg/oBjVR1Rur1u2h92Or
+  t=1798626776; x=1830162776;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=XAim4PotyA7H/sibFEF7sUhh68v1QsxHaY+ojW8yI+k=;
+  b=RbcokzDacm19RRd3u0EjTLfqN3T1T+XUd7uIBz4vxbZQ/07tbr4SEifd
+   wtKgkYcZu4B3Ap0lAcIYxsP/7dkJLcvFfajd/+IWaaL6AyJ5oP0DOrLty
+   XgqblxRPZeRjPj4Kh3KriJBg6nMn257csp336sdl1gh5uKF1848JMBI6a
+   4Z45OAzdMtJUJfr0c4EyMg2UOX/cBGYntm+5vw3zA4FCCUtOztL7O37K7
+   egRW+C2+qYWMD+QTIx1FPIe/G+kPZuLM2jCjsVswTuSNGeZJjBd2gQTdq
+   wjibyKE26XIqUo+3H0lApg7XqTsJevG+r/KHahx4/anlJCNeqQx/0OU8B
    w==;
-X-CSE-ConnectionGUID: X5YPhe8FR7yX0Agt/BDkpw==
-X-CSE-MsgGUID: dmI6qGWaTpmiwqPZhBWB5Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7448402"
+X-CSE-ConnectionGUID: W2a/QCN8TQuwWiRLIR3Gbg==
+X-CSE-MsgGUID: srpm/jGST2iOmCD6R7CuYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="2301367"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7448402"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 02:22:55 -0800
-X-CSE-ConnectionGUID: LGfZlRt4QKigjc8g3idSYQ==
-X-CSE-MsgGUID: sbV5ovBzT/+FxsHsOFmQ8Q==
+   d="scan'208";a="2301367"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 02:32:55 -0800
+X-CSE-ConnectionGUID: 6UDkgHZuQwyh9jdpQ4FIwQ==
+X-CSE-MsgGUID: Zc3wkgDZQ2eXhEvzG+c0oQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="21364454"
+   d="scan'208";a="17847488"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 30 Dec 2026 02:22:54 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 30 Dec 2026 02:32:54 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xiqpX-000000004aX-1znq;
-	Wed, 30 Dec 2026 10:22:51 +0000
-Date: Wed, 30 Dec 2026 11:22:00 +0100
+	id 1xiqzD-000000004af-2QRt;
+	Wed, 30 Dec 2026 10:32:51 +0000
+Date: Wed, 30 Dec 2026 11:32:34 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [stefandoesinger-zx297520:dlink 113/150]
- drivers/misc/cardreader/infineon_usim.c:394:8-24: WARNING: usim_fops: .read()
- and .write() have stream semantic; safe to change nonseekable_open ->
- stream_open.
-Message-ID: <20261230111850.h2NiYQZw-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Cc: lkp@intel.com
+Subject: Re: [PATCH 13/28] KVM: selftests: Add a test for counting
+ instructions retired across VM-Exits
+Message-ID: <20261230112433.NepFsqSL-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -84,57 +79,68 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+:::::: 
+:::::: Manual check reason: "likely FALSE maybe-used-uninitialized warning on old compiler"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: "Stefan D=C3=B6singer" <stefandoesinger@gmail.com>
+In-Reply-To: <20261229191644.694646-14-yosry@kernel.org>
+References: <20261229191644.694646-14-yosry@kernel.org>
+TO: Yosry Ahmed <yosry@kernel.org>
+TO: Sean Christopherson <seanjc@google.com>
+CC: Paolo Bonzini <pbonzini@redhat.com>
+CC: Jim Mattson <jmattson@google.com>
+CC: Zide Chen <zide.chen@intel.com>
+CC: Dapeng Mi <dapeng1.mi@linux.intel.com>
+CC: kvm@vger.kernel.org
+CC: linux-kernel@vger.kernel.org
+CC: Yosry Ahmed <yosry@kernel.org>
 
-tree:   https://gitlab.com/stefandoesinger/zx297520-kernel dlink
-head:   425b4e73e8e091251c49e475d54264206744e624
-commit: f88db17ce93d59c3ab61440192fc27a9657f5edf [113/150] start usim driver
-:::::: branch date: 2 hours ago
-:::::: commit date: 17 hours ago
-config: csky-randconfig-r2104-20261230 (https://download.01.org/0day-ci/arc=
-hive/20261230/20261230111850.h2NiYQZw-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 16.2.0
+Hi Yosry,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 692aec42b44998269c8c70b6160b127308bc9114]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Yosry-Ahmed/KVM-selftests-Check-max-CPUID-leaf-in-this_cpu_has/20261229-191617
+base:   692aec42b44998269c8c70b6160b127308bc9114
+patch link:    https://lore.kernel.org/r/20261229191644.694646-14-yosry%40kernel.org
+patch subject: [PATCH 13/28] KVM: selftests: Add a test for counting instructions retired across VM-Exits
+:::::: branch date: 15 hours ago
+:::::: commit date: 15 hours ago
+config: x86_64-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261230/20261230112433.NepFsqSL-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230112433.NepFsqSL-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261230111850.h2NiYQZw-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261230112433.NepFsqSL-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/misc/cardreader/infineon_usim.c:394:8-24: WARNING: usim_fops: .r=
-ead() and .write() have stream semantic; safe to change nonseekable_open ->=
- stream_open.
+Note: it may well be a FALSE warning. FWIW you are at least aware of it now.
+http://gcc.gnu.org/wiki/Better_Uninitialized_Warnings
 
-vim +394 drivers/misc/cardreader/infineon_usim.c
+All warnings (new ones prefixed by >>):
 
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  384 =20
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  385  static int usim_open(=
-struct inode *inode, struct file *file)
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  386  {
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  387  	struct miscdevice *m=
-iscdev =3D file->private_data;
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  388  	struct usim_drv *usi=
-m;
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  389 =20
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  390  	usim =3D container_o=
-f(miscdev, struct usim_drv, miscdev);
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  391  	file->private_data =
-=3D usim;
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  392  	dev_dbg(usim->dev, "=
-Hello usim open\n");
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  393 =20
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30 @394  	return nonseekable_o=
-pen(inode, file);
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  395  }
-f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  396 =20
+   In file included from include/x86/pmu.h:13,
+                    from x86/pmu_exits_test.c:6:
+   In function 'kvm_cpu_has_p',
+       inlined from 'kvm_pmu_nr_gp_counters' at include/x86/pmu.h:192:2,
+       inlined from 'main' at x86/pmu_exits_test.c:162:2:
+>> include/x86/processor.h:1121:25: warning: 'max_leaf' may be used uninitialized [-Wmaybe-uninitialized]
+    1121 |         return max_leaf >= property.function;
+         |                ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+   include/x86/processor.h: In function 'main':
+   include/x86/processor.h:1106:13: note: 'max_leaf' was declared here
+    1106 |         u32 max_leaf;
+         |             ^~~~~~~~
+   At top level:
+   cc1: note: unrecognized command-line option '-Wno-gnu-variable-sized-type-not-at-end' may have been intended to silence earlier diagnostics
 
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
