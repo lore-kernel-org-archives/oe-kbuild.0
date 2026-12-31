@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740918;
-	b=WoCIV+wEh1ZPC5fsx7elhtInnr53KQbrluILkt2/A9ObhhAvmC5sTyBxoIEjsRrDs6ec
-	 DWF/hLgPouppzlmZk+PscY++SSXZ0n4+nhipkTeQIqNUv+OhPr+mejuL6G8wtxvLG4BcG
-	 wXeTaMigNyCbaeR4bMJZHsy7eiGMWK0DbpmaQasEuRHPrnpYNPlQ3YSDhxxQBEuhEmwzn
-	 WRS5B0G6ly6FZ5C0UMc1tFkVZw3M2otZIbeaBBVTA8oJWMNjdTBxVDZxZeJnDaPlV9h6k
-	 Uc9EBdP/8ssMsA1NKzkJNxN8KDR9THu5B2VR1megtDXQOiwcmeks3y8XPFXLcfNVjXQ==
+	t=1798745361;
+	b=oTpUOb9xfKlvyT2KOyDgn0y6lFOFq0xE/tCR9OUAM1QA0VLUp0bK8o798N1rmFKnLF+b
+	 EfhagjYi/iYWEC/yPfCWgsE6G3qsqAQ/HLqklW7N8jd0ZnxTLOeUU7sv4uLkYja8tOAPT
+	 QUai/mfadmhsNuFTxoBSCawpG+4Zqy4x1+JIc4XzXZtqyBxGCN1iu8mejyZOjuShGNjXX
+	 xeeiI/wHzFyRaLdWXZV/69pwDhroPapGDf6dVu70D6uOOw0z9WJ/ZdO7q5DBOibpZ+Zgl
+	 VqxQJGgvFAlvfR0n4VvDbUs89Danz0PXvoohB7pf6SJrvQ/PtXjscP4Gf5ZhT4BMgXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745361;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=TrdPFz5p91ylXbmKX/bPhlzHAEH9ADnZdWqYgrOaiaY=;
-	b=LXGTcJRyMpTqeMQABkend2x3rcvY0GH9/5VHrnqjxukGhSZlpWVkF5Y+p8FCDp2pFPjA
-	 JIGloaGrDEVXoQn4mgxH+6Wfk7XcyMsjB5nhgqF7VQqsVjg8LZGZ/yCXR1FFc+tut+9CX
-	 sFpiT6MmEdMGOklEAc/pn6zkUQTitp8XhB4tw2MK1W3yIzLyqtqb5DKbWUpbAIz53UY3E
-	 Phe2ySDx9wjB2MsonRZZHFu+2XSq4wTdMrepjZD2y/uKTPLYGEUKbZWPMDBTrxHbb0Pc3
-	 HsjBCjHfo750Yv9aRUITRgpl/8PACPkIgHjd1ZUlnNV3q+NSKmAIWILMsdiZ8J2l5Cg==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=c+Q7Ly+Rqpvz4RezHSMJp1MTyN1IO1wXat6lNmnLEz4=;
+	b=Fz9tnjjW1kF2q0tw0kKt3NmCanh0aaWdK3H019Jgm+uVf/EuqbKrcoILm7VS2sjfdXEi
+	 3TKNV2sr2aYEl23JUihQ0TfhPatYJ+hnwr2nuOh//uPKOqjRqzQnvCz1VQDtolJDb8dbV
+	 68Z1826brRak53z9W9XCWhoe1Rv+jsLJGSKMvV6Fk+QfBS7ZO7IkfOtsO/BHaZF6+wUFV
+	 sk+g1JRbj63ee1/8K6VWo6m35sWI2lfUh2VgpGaIeeHd3Rq/XQeBPq7SiDtD2pn+BXwdp
+	 vLNLMPmr0a6U2W62E59IOMgG/B3A3vmRvpp5ZYJyx0BZyad9ZtSncQxTvB+OI1AdFUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fgaXW8Tw;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOn50awN;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BA5606A685
-	for <oe-kbuild@lists.linux.dev>; Thu, 31 Dec 2026 18:15:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3BA5606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4AB606A31F
+	for <oe-kbuild@lists.linux.dev>; Thu, 31 Dec 2026 19:29:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD4AB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fgaXW8Tw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOn50awN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798740919; x=1830276919;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=aTr0Z65v4rmklFx4UQukxYT96aaFSjXgLCp0CulYbB0=;
-  b=fgaXW8TwbxpZDQPTHCIK7zEsNQQG+r+PXHG4xywVIv7asv5K11z5o+Z2
-   DSMdFhN24aispZtHo8L9r+b5u7bNfga9t15v/ni2om9I8wtt+fvSMe036
-   Bj9Pjax76dm0FmvaxbCKYZXh6ApoDR4ilnLXT72NQJmaWV+ENucmGrVmF
-   Iia0UWPgv8Ve3bXyflbs/rh7Q8r4EF7R+xQL6lNcrGGfG4A2ABF8b1XJL
-   0VYcva6FVLdX3GJdcCrUqDMtJMWSMX07hqoAYDocEqHi0QhBEtJ814P21
-   +oC/yvgpZc0dTu5DtVXRXgEs5rxia74rmAmFkPu/GG8J5U1G4Jhez9hbo
-   A==;
-X-CSE-ConnectionGUID: xbHGCviGTpSuu2VwUq2kLQ==
-X-CSE-MsgGUID: /vDqaScKRKKVfj6feeFUcg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="417783"
+  t=1798745361; x=1830281361;
+  h=date:from:to:cc:subject:message-id;
+  bh=c+Q7Ly+Rqpvz4RezHSMJp1MTyN1IO1wXat6lNmnLEz4=;
+  b=kOn50awNUDAvHVUS1Rahc8ZTU6XrAZPeSsqQW5kwuphMz/5TRMx88daW
+   RJk02cgvK6rQLoMqMaBRcrG4qCB0b38xuvtGPJmrAfcRuRln6w6U28fXF
+   saYnSCF2VcUyxwEAqWw9tr7Zke68DJwV56xECtnurSHONfTfwiw5yYf4/
+   +0n1zezJrpxv8eQb0JvhEsKHu/cpsXbGa4K0MEdS7ewgzsoHwxYdVcF16
+   Hb25aafdQsR4TeamDsqlFGU261v8/7Ms1pza5D8alO/JsBuGEHi6/AOwB
+   sPOymYakkPbpHQw3V21prkXJ60Rbka9Cd1AIyZSiDtuXP7tbEE3HVHHs6
+   w==;
+X-CSE-ConnectionGUID: JxxyAmQZS2WPRtcTXoclrg==
+X-CSE-MsgGUID: 5s5Iz5lFQ7erh3CwHdZ+0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7783479"
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="417783"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:15:18 -0800
-X-CSE-ConnectionGUID: Bjj9+0CzQ/uHt2yg8bJFRg==
-X-CSE-MsgGUID: Wl/NeU0/RTKhnLJRZEd3IA==
+   d="scan'208";a="7783479"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 11:29:20 -0800
+X-CSE-ConnectionGUID: AygwS2uiS3+Cvbj8rE2Fwg==
+X-CSE-MsgGUID: aqp2YQaNTQe/2ccBAWiXUg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="20987639"
+   d="scan'208";a="20911033"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 31 Dec 2026 10:15:16 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 31 Dec 2026 11:29:19 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjKgE-000000000XP-2IEE;
-	Thu, 31 Dec 2026 18:15:14 +0000
-Date: Thu, 31 Dec 2026 19:14:44 +0100
+	id 1xjLps-000000000Zh-2o0W;
+	Thu, 31 Dec 2026 19:29:16 +0000
+Date: Thu, 31 Dec 2026 20:29:12 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: Re: [PATCH 1/3] ARM: dts: aspeed: ast2400: Drop redundant
- faraday,ftgmac100 fallback
-Message-ID: <20261231190901.xFWHcLYd-lkp@intel.com>
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/gpu/drm/mediatek/mtk_hdmi_common.c:276:2-8: ERROR:
+ missing put_device; call of_find_device_by_node on line 266, but without a
+ corresponding object release within this function.
+Message-ID: <20261231202221.YmXa5KpB-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -80,275 +80,83 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-::::::=20
-:::::: Manual check reason: "dtcheck: binding changes may go via different =
-trees"
-::::::=20
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261221-b4-fix-ftgmac100-compat-v1-1-a29287f9f764@aspeedtech=
-=2Ecom>
-References: <20261221-b4-fix-ftgmac100-compat-v1-1-a29287f9f764@aspeedtech.=
-com>
-TO: Jacky Chou <jacky_chou@aspeedtech.com>
-TO: Rob Herring <robh@kernel.org>
-TO: Krzysztof Kozlowski <krzk@kernel.org>
-TO: Conor Dooley <conor+dt@kernel.org>
-TO: Joel Stanley <joel@jms.id.au>
-TO: Andrew Jeffery <andrew@codeconstruct.com.au>
-TO: Ryan Chen <ryan_chen@aspeedtech.com>
-TO: Billy Tsai <billy_tsai@aspeedtech.com>
-CC: devicetree@vger.kernel.org
-CC: linux-arm-kernel@lists.infradead.org
-CC: linux-aspeed@lists.ozlabs.org
-CC: Jacky Chou <jacky_chou@aspeedtech.com>
+CC: linux-kernel@vger.kernel.org
+TO: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+CC: "Chun-Kuang Hu" <chunkuang.hu@kernel.org>
+CC: CK Hu <ck.hu@mediatek.com>
+CC: "Louis-Alexis Eyraud" <louisalexis.eyraud@collabora.com>
 
-Hi Jacky,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
+commit: 8d0f798862731c62b09e7138a9032964d70566c2 drm/mediatek: Introduce HDMI/DDC v2 for MT8195/MT8188
+date:   1 year, 1 month ago
+:::::: branch date: 2 hours ago
+:::::: commit date: 1 year, 1 month ago
+config: arm64-randconfig-r2102-20261230 (https://download.01.org/0day-ci/archive/20261231/20261231202221.YmXa5KpB-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on 87b69755cfd30f028f8f8822a7f1ea88036f7d88]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Jacky-Chou/ARM-dts-a=
-speed-ast2400-Drop-redundant-faraday-ftgmac100-fallback/20261221-130919
-base:   87b69755cfd30f028f8f8822a7f1ea88036f7d88
-patch link:    https://lore.kernel.org/r/20261221-b4-fix-ftgmac100-compat-v=
-1-1-a29287f9f764%40aspeedtech.com
-patch subject: [PATCH 1/3] ARM: dts: aspeed: ast2400: Drop redundant farada=
-y,ftgmac100 fallback
-:::::: branch date: 11 days ago
-:::::: commit date: 11 days ago
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261231/2=
-0261231190901.xFWHcLYd-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5=
-222e489298337fbb5876f8dcaf072c5cca)
-dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261231/20261231190901.xFWHcLYd-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 8d0f79886273 ("drm/mediatek: Introduce HDMI/DDC v2 for MT8195/MT8188")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261231190901.xFWHcLYd-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261231202221.YmXa5KpB-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
->> arch/arm/boot/dts/aspeed/aspeed-bmc-delta-ahe50dc.dtb: ethernet@1e660000=
- (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must be =
-fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
->> arch/arm/boot/dts/aspeed/aspeed-bmc-delta-ahe50dc.dtb: ethernet@1e680000=
- (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must be =
-fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-delta-ahe50dc.dtb: gpio@1e780000 (as=
-peed,ast2400-gpio): gpio-line-names: ['', '', '', '', '', '', '', '', '', '=
-', '', '', '', '', '', '', 'RESET_PEER_N', 'HEARTBEAT_OUT', '', '', '', '',=
- '', '', '', '', '', '', '', '', '', '', 'DOOM_N', '', '', '', '', 'LED_PWR=
-_BLUE', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',=
- '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''=
-, 'BMC_ID', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',=
- '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''=
-, '', '', '', '', '', '', '', '', '', '', 'LED_GREEN', '', 'LED_RED', '', '=
-', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', =
-'', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',=
- '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''=
-, '', '', '', '', '', '', '', '', '', '', '', 'HEARTBEAT_IN', 'BOARDREV0', =
-'BOARDREV1', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''=
-, '', '', '', '', ''] is too short
-   	from schema $id: http://devicetree.org/schemas/gpio/aspeed,ast2400-gpio=
-=2Eyaml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-delta-ahe50dc.dtb: /ahb/apb/lpc@1e78=
-9000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast2400-l=
-hc']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-delta-ahe50dc.dtb: leds (gpio-leds):=
- 'heartbeat', 'panic' do not match any of the regexes: '(^led-[0-9a-f]$|led=
-)', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/leds/leds-gpio.yaml
---
-   arch/arm/boot/dts/aspeed/facebook-bmc-flash-layout.dtsi:9.11-12.4: Warni=
-ng (unique_unit_address_if_enabled): /ahb/spi@1e620000/flash@0/partitions/u=
--boot@0: duplicate unit-address (also used in node /ahb/spi@1e620000/flash@=
-0/partitions/flash0@0)
->> arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-galaxy100.dtb: ethernet@1e6=
-60000 (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one mus=
-t be fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
->> arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-galaxy100.dtb: ethernet@1e6=
-80000 (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one mus=
-t be fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-galaxy100.dtb: /ahb/apb/lpc=
-@1e789000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast2=
-400-lhc']
---
-   arch/arm/boot/dts/aspeed/facebook-bmc-flash-layout.dtsi:9.11-12.4: Warni=
-ng (unique_unit_address_if_enabled): /ahb/spi@1e620000/flash@0/partitions/u=
--boot@0: duplicate unit-address (also used in node /ahb/spi@1e620000/flash@=
-0/partitions/flash0@0)
->> arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-wedge40.dtb: ethernet@1e660=
-000 (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must =
-be fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
->> arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-wedge40.dtb: ethernet@1e680=
-000 (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must =
-be fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-wedge40.dtb: /ahb/apb/lpc@1=
-e789000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast240=
-0-lhc']
---
-   arch/arm/boot/dts/aspeed/facebook-bmc-flash-layout.dtsi:9.11-12.4: Warni=
-ng (unique_unit_address_if_enabled): /ahb/spi@1e620000/flash@0/partitions/u=
--boot@0: duplicate unit-address (also used in node /ahb/spi@1e620000/flash@=
-0/partitions/flash0@0)
->> arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-wedge100.dtb: ethernet@1e66=
-0000 (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must=
- be fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
->> arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-wedge100.dtb: ethernet@1e68=
-0000 (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must=
- be fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-wedge100.dtb: /ahb/apb/lpc@=
-1e789000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast24=
-00-lhc']
---
->> arch/arm/boot/dts/aspeed/aspeed-bmc-microsoft-olympus.dtb: ethernet@1e66=
-0000 (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must=
- be fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
->> arch/arm/boot/dts/aspeed/aspeed-bmc-microsoft-olympus.dtb: ethernet@1e68=
-0000 (aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must=
- be fixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-microsoft-olympus.dtb: /ahb/apb/lpc@=
-1e789000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast24=
-00-lhc']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-microsoft-olympus.dtb: leds (gpio-le=
-ds): 'bmc_heartbeat', 'fault', 'identify', 'power_amber', 'power_green' do =
-not match any of the regexes: '(^led-[0-9a-f]$|led)', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/leds/leds-gpio.yaml
---
->> arch/arm/boot/dts/aspeed/aspeed-bmc-opp-palmetto.dtb: ethernet@1e660000 =
-(aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must be f=
-ixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
->> arch/arm/boot/dts/aspeed/aspeed-bmc-opp-palmetto.dtb: ethernet@1e680000 =
-(aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must be f=
-ixed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-opp-palmetto.dtb: /ahb/apb/lpc@1e789=
-000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast2400-lh=
-c']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-opp-palmetto.dtb: leds (gpio-leds): =
-'heartbeat', 'identify', 'power' do not match any of the regexes: '(^led-[0=
--9a-f]$|led)', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/leds/leds-gpio.yaml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-opp-palmetto.dtb: /gpio-fsi/cfam@0,0=
-/hub@3400: failed to match any schema with compatible: ['ibm,fsi-master-hub=
-']
---
->> arch/arm/boot/dts/aspeed/aspeed-bmc-opp-vesnin.dtb: ethernet@1e660000 (a=
-speed,ast2400-mac): compatible: 'oneOf' conditional failed, one must be fix=
-ed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
->> arch/arm/boot/dts/aspeed/aspeed-bmc-opp-vesnin.dtb: ethernet@1e680000 (a=
-speed,ast2400-mac): compatible: 'oneOf' conditional failed, one must be fix=
-ed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-opp-vesnin.dtb: /ahb/apb/lpc@1e78900=
-0/lhc@a0: failed to match any schema with compatible: ['aspeed,ast2400-lhc']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-opp-vesnin.dtb: /ahb/apb/bus@1e78a00=
-0/i2c@1c0/w83795g@2f: failed to match any schema with compatible: ['nuvoton=
-,w83795g']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-opp-vesnin.dtb: leds (gpio-leds): 'a=
-larm_red', 'alarm_yel', 'heartbeat', 'id_blue', 'power_green', 'power_red' =
-do not match any of the regexes: '(^led-[0-9a-f]$|led)', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/leds/leds-gpio.yaml
---
->> arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-q71l.dtb: ethernet@1e660000 (=
-aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must be fi=
-xed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
->> arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-q71l.dtb: ethernet@1e680000 (=
-aspeed,ast2400-mac): compatible: 'oneOf' conditional failed, one must be fi=
-xed:
-   	['aspeed,ast2400-mac'] is too short
-   	'faraday,ftgmac100' was expected
-   	from schema $id: http://devicetree.org/schemas/net/faraday,ftgmac100.ya=
-ml
-   arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-q71l.dtb: /ahb/apb/lpc@1e7890=
-00/lhc@a0: failed to match any schema with compatible: ['aspeed,ast2400-lhc=
-']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-q71l.dtb: /ahb/apb/bus@1e78a0=
-00/i2c@300/i2c-mux@70/i2c@0/psu@59: failed to match any schema with compati=
-ble: ['pmbus']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-q71l.dtb: /ahb/apb/bus@1e78a0=
-00/i2c@300/i2c-mux@70/i2c@1/psu@58: failed to match any schema with compati=
-ble: ['pmbus']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-q71l.dtb: /ahb/apb/bus@1e78a0=
-00/i2c@300/i2c-mux@70/i2c@2/psu@58: failed to match any schema with compati=
-ble: ['pmbus']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-q71l.dtb: /ahb/apb/bus@1e78a0=
-00/i2c@300/i2c-mux@70/i2c@3/psu@59: failed to match any schema with compati=
-ble: ['pmbus']
-   arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-q71l.dtb: leds (gpio-leds): '=
-heartbeat', 'identify', 'power' do not match any of the regexes: '(^led-[0-=
-9a-f]$|led)', '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/leds/leds-gpio.yaml
+cocci warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/mediatek/mtk_hdmi_common.c:276:2-8: ERROR: missing put_device; call of_find_device_by_node on line 266, but without a corresponding object release within this function.
+   drivers/gpu/drm/mediatek/mtk_hdmi_common.c:286:2-8: ERROR: missing put_device; call of_find_device_by_node on line 266, but without a corresponding object release within this function.
 
---=20
+vim +276 drivers/gpu/drm/mediatek/mtk_hdmi_common.c
+
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  254  
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  255  static int mtk_hdmi_get_cec_dev(struct mtk_hdmi *hdmi, struct device *dev, struct device_node *np)
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  256  {
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  257  	struct platform_device *cec_pdev;
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  258  	struct device_node *cec_np;
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  259  	int ret;
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  260  
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  261  	/* The CEC module handles HDMI hotplug detection */
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  262  	cec_np = of_get_compatible_child(np->parent, "mediatek,mt8173-cec");
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  263  	if (!cec_np)
+a71afdc00563d8e AngeloGioacchino Del Regno 2025-10-23  264  		return dev_err_probe(dev, -EOPNOTSUPP, "Failed to find CEC node\n");
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  265  
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23 @266  	cec_pdev = of_find_device_by_node(cec_np);
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  267  	if (!cec_pdev) {
+a71afdc00563d8e AngeloGioacchino Del Regno 2025-10-23  268  		dev_err(hdmi->dev, "Waiting for CEC device %pOF\n", cec_np);
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  269  		of_node_put(cec_np);
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  270  		return -EPROBE_DEFER;
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  271  	}
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  272  	of_node_put(cec_np);
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  273  
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  274  	ret = devm_add_action_or_reset(dev, mtk_hdmi_put_device, &cec_pdev->dev);
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  275  	if (ret)
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23 @276  		return ret;
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  277  
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  278  	/*
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  279  	 * The mediatek,syscon-hdmi property contains a phandle link to the
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  280  	 * MMSYS_CONFIG device and the register offset of the HDMI_SYS_CFG
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  281  	 * registers it contains.
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  282  	 */
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  283  	hdmi->sys_regmap = syscon_regmap_lookup_by_phandle_args(np, "mediatek,syscon-hdmi",
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  284  								1, &hdmi->sys_offset);
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  285  	if (IS_ERR(hdmi->sys_regmap))
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  286  		return dev_err_probe(dev, PTR_ERR(hdmi->sys_regmap),
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  287  				     "Failed to get system configuration registers\n");
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  288  
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  289  	hdmi->cec_dev = &cec_pdev->dev;
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  290  	return 0;
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  291  }
+86b1e68fe0869bd AngeloGioacchino Del Regno 2025-10-23  292  
+
+:::::: The code at line 276 was first introduced by commit
+:::::: 86b1e68fe0869bdcb38ed5283a25931a5581ffcc drm/mediatek: mtk_hdmi: Split driver and add common probe function
+
+:::::: TO: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+:::::: CC: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
