@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798690853;
-	b=AFqENQceWecFQKA6iafUoEx6bl1DetoCFnMBC67G783jVVnSS23SMzSTSItJazKBOZoB
-	 5Qf8oegA2kPjC06c1IwlWuv7Lxy3mRsseYkqI2AhYGBpcLWJVcvSmg3+C77+U3kbaYCcU
-	 bXPMnt3rozSkZtvnLJdsj1fl9JlgEe6jT3WFXAlghiQ4j73DTGocTMcoCsnFBw+zrLriU
-	 Q93khXNVqrWEJbLL5Pxt8pQ8WQW6+t6MjvJz2LjfHw9pnscR8sv9cNVGE+FgmgaueUIvX
-	 XF9uenZzvUDTBNTuppliV+Q2I+v++UAAl/K6WLx7cCcI0k6fFF2GYYphc54kHD36coQ==
+	t=1798691514;
+	b=mNh+GVidcdELPXZpdmgBrDPvTCppEVwd+mAcRstipteZXm56nLU8h2/Wu3mry9FXIb2K
+	 7e9S7iHdAb/Q/gcWyBkW3a0IRHpUnUMln0kqjDiog29EO0etOUJj1k3p7FdvdX5EtDVex
+	 tUHXht1m8N0V23WElIwwjQnZlVOgJHChp/ufyS3rwLs6C+VCdSGq+W0rDHHG8fq3nDkva
+	 CIzsWZkB3uaKaVSgjb+lF0IaQ8S3pghBAN0WtRgi9d2hHfkWZMWP3PskPKoEH/Ir/ndUM
+	 d5cmijEhFt/JRKRQSAKzWJlP9nqV1CLSubSb7wjwkwPZ/VgRUciWtEm8FwhP98gMfog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798690853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798691514;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=SXC0IdXYSQ/xszztR6Kt5TZNMRfDN5cpRUM1QWw6kbY=;
-	b=W+8b+zLV/mkXhfT92nv3hjkqUMR3Wqe6ifCKwiq+k+a2NPsDomE+/M98ZuOVhAHgY6Y5
-	 zApubZKzBOEhw7fSRrQVYbnNY8KZkcdMBHN+glW+qNqPISeIx+FZe4zUjlbYjvoOorQTL
-	 T0RmN1Qia7stzZrJWJVoI38ow3GgqrVHS2b5Vfr1TcmRJX/OyP3yISS1QgzX24DsJf7jR
-	 1jHZ6MaxIqRZkLmbSueZIwWPpd3dHUJVHR2lXNfvE2/GjNj8XAeUYFgZqDHdAuypssrL7
-	 C2Vxg52nAq4j7KtWmAKp1SxFziO0Sl52LyjR37r9tlqNDcFPzBdTNI8y91pjEv8Hsgw==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=q3ew/4LeBC7X4niLhnnRVFX9sM5ZRiN1AP39Ove5Qas=;
+	b=c4ts4pjk1m7hvndSvXG+PY6J7OoGx/j0TH6T2HLudTzqBAjy6dSw3eKITXwHJ/yTEjTS
+	 CdgYx8plTy9l7C3vEC2p0fFNS18Le0mPaY8GTnlu+j1mb2cZLerUYR6w5K43TMy5Y/dCp
+	 UXaLeDvHYMTy+ATKoDaBsUj8HEk51h4k1jufxBrRdlrQxBV4rcA7D02EoSrRyYCKfbng4
+	 CYuJR+NFoPjz8leEsPey/k3mfEykQNgI51aY5ir2ufdUDWKAvaUOB3vuYUMn9FUjG2Zh5
+	 NNTGazt+FHoY1ILDCLfgU+cjOWUnK1KulSqqh1PjqRRDyv/3f9MRvyNE3aHDGAYwxAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ADL+kwIo;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gl72JkRC;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB25F606A31F
-	for <oe-kbuild@lists.linux.dev>; Thu, 31 Dec 2026 04:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB25F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C23B606A31F
+	for <oe-kbuild@lists.linux.dev>; Thu, 31 Dec 2026 04:31:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C23B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ADL+kwIo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gl72JkRC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798690853; x=1830226853;
-  h=date:from:to:cc:subject:message-id;
-  bh=MqXQF5yffi8h20HSMaHi6D8UpM4vWoqlQQDvEdGvoZI=;
-  b=ADL+kwIoRiDxYvLjtCXFi9bQs6xR7RZiwDeAx6+I016noJJ34sPeoZQ0
-   rJelOg4oOphqYIhgwq1jeJP/WUoSN0V1qYd8dMCf5dHyg4xsRieTP37QL
-   ADCJHDnl8Tmgz1UDcpQ4z9DHbRm09zqqX9h2eYjKuEDY0QvBbZmSvDSI3
-   bqTFgfnyGu5SZfUNlr6/Uykl8tysiSGVyEo6zM4iKl+A80MWguKUJGR5B
-   7+MmoGNYTrCYUCb2vNd7wVASYy5/Mn6dyqTCxkH8D4LeW1TwaJRduF5pB
-   TITafs3LveT7OPlaInlCFtv0i+vCemMh38BoMeqWLJOVAfcnr7H8lTDCC
-   g==;
-X-CSE-ConnectionGUID: VzdEC5FmTjmP4Zqj4F1tHQ==
-X-CSE-MsgGUID: TZtZi+zwSw6lo902XsBLYw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="1255478"
+  t=1798691513; x=1830227513;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=q3ew/4LeBC7X4niLhnnRVFX9sM5ZRiN1AP39Ove5Qas=;
+  b=Gl72JkRCYZGTbYXra4cY27CmvcqbvJ8aVAyPtHkzlNAJR4Xf2M1aDQ4v
+   nB8FD3wOVOR24iYH7WCqu73vUQwxcJqUbvi1XAvcZGGMs9QZPyQwT4VKe
+   TOxYYHk2vKBQjrRww6CB4GYvKN9Y/9jUSbp4nxBqR6tkLcT4KvZp4Rvr+
+   VDLZRm6Cc76fmFLYLEuIBmCwJ3CrBxEMVTJhv7k637cECwrEMohYqHhG+
+   BSeShCvpRQmarjjlgh9Cak7BiHBykEbOPdgCTuEjbHz9vA+oc4OHWF9Fs
+   okUo9rFlvLhxt20kVCBfFNdCNOyUx8ZW4iZELVwlww1MF73kNCtLi/Lmh
+   A==;
+X-CSE-ConnectionGUID: iBw4grkKSrKyJap6FzLdmw==
+X-CSE-MsgGUID: qCSnV1zlS26SrsFcGUkacQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7574415"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="1255478"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 20:20:52 -0800
-X-CSE-ConnectionGUID: Lf572gGdSoq0HJ4OGrH8Jw==
-X-CSE-MsgGUID: cFK8KTNYRgq2Qp+hZbN3wA==
+   d="scan'208";a="7574415"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 20:31:52 -0800
+X-CSE-ConnectionGUID: qQnwrhfBTiy+UQu50Z3NCA==
+X-CSE-MsgGUID: 7AOPzMh5QoCAYQ+7Xak14g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20738048"
+   d="scan'208";a="20486192"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 30 Dec 2026 20:20:51 -0800
+  by orviesa005.jf.intel.com with ESMTP; 30 Dec 2026 20:31:51 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xj7ei-000000000GF-48xW;
-	Thu, 31 Dec 2026 04:20:48 +0000
-Date: Thu, 31 Dec 2026 05:20:38 +0100
+	id 1xj7pN-000000000Gh-1RNn;
+	Thu, 31 Dec 2026 04:31:49 +0000
+Date: Thu, 31 Dec 2026 05:31:10 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [krzk-github:b4/drm-msm-hdmi-eliza 12/23] ERROR: modpost:
- __ex_table+0x13e0 references non-executable section '__bug_table'
-Message-ID: <20261231051011.LR6ggaCN-lkp@intel.com>
+Subject: Makefile:14: excluding xskxceiver, bpftool not installed or
+ not working
+Message-ID: <20261231052942.qW5YrJ19-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -79,197 +81,166 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-:::::: 
-:::::: Manual check reason: "riscv arch toolchain issue"
-:::::: 
+::::::=20
+:::::: Manual check reason: "too many reports for this commit"
+::::::=20
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Krzysztof Kozlowski <krzk@kernel.org>
+CC: linux-kernel@vger.kernel.org
+TO: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+CC: Jakub Kicinski <kuba@kernel.org>
+CC: "Bj=C3=B6rn T=C3=B6pel" <bjorn@kernel.org>
 
-tree:   https://github.com/krzk/linux b4/drm-msm-hdmi-eliza
-head:   ff4dd0326d1b2c3777b64ecc042586c621d73034
-commit: fa7405f33312d5f4dda84d468a545300f2cae796 [12/23] drm/msm/hdmi: Add HDMI for Eliza SoC
-:::::: branch date: 9 hours ago
-:::::: commit date: 10 days ago
-config: riscv-randconfig-2004-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231051011.LR6ggaCN-lkp@intel.com/config)
-compiler: riscv32-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231051011.LR6ggaCN-lkp@intel.com/reproduce)
+Hi Maciej,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
+FYI, the error/warning still remains.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
+master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: e8f9d82379881461fe2d7d181f633009970bdb81 selftests: xsk: move the A=
+F_XDP test suite to selftests/net
+date:   7 weeks ago
+:::::: branch date: 27 hours ago
+:::::: commit date: 7 weeks ago
+config: i386-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261=
+231/20261231052942.qW5YrJ19-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
+/20261231/20261231052942.qW5YrJ19-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
 the same patch/commit), kindly add following tags
+| Fixes: e8f9d8237988 ("selftests: xsk: move the AF_XDP test suite to selft=
+ests/net")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261231051011.LR6ggaCN-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261231052942.qW5YrJ19-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
-   ERROR: modpost: __ex_table+0x1020 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1024 (section: __ex_table) -> .LASF726 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1024 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x102c (section: __ex_table) -> .LASF728 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x102c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1030 (section: __ex_table) -> .LASF730 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1030 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1038 (section: __ex_table) -> .LASF732 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1038 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x103c (section: __ex_table) -> .LASF734 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x103c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1044 (section: __ex_table) -> .LASF736 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1044 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1048 (section: __ex_table) -> .LASF734 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1048 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1050 (section: __ex_table) -> .LASF739 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1050 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1054 (section: __ex_table) -> .LASF734 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1054 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x10d4 (section: __ex_table) -> .LASF1549 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x10d4 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x10d8 (section: __ex_table) -> .LASF1551 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x10d8 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x10e0 (section: __ex_table) -> .LASF2518 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x10e0 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x10e4 (section: __ex_table) -> .LASF2239 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x10e4 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x10f8 (section: __ex_table) -> .LASF1614 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x10f8 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x10fc (section: __ex_table) -> .LASF1616 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x10fc references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1104 (section: __ex_table) -> .LASF2383 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1104 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1108 (section: __ex_table) -> .LASF2385 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1108 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1110 (section: __ex_table) -> .LASF2387 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1110 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1114 (section: __ex_table) -> .LASF2389 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1114 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x111c (section: __ex_table) -> .LASF1580 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x111c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1120 (section: __ex_table) -> .LASF1510 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1120 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1128 (section: __ex_table) -> .LASF1987 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1128 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x112c (section: __ex_table) -> .LASF1989 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x112c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1134 (section: __ex_table) -> .LASF1991 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1134 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1138 (section: __ex_table) -> .LASF1667 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1138 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1140 (section: __ex_table) -> .LASF1994 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1140 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1144 (section: __ex_table) -> .LASF1667 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1144 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x114c (section: __ex_table) -> .LASF1997 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x114c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1150 (section: __ex_table) -> .LASF1999 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1150 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1158 (section: __ex_table) -> .LASF2001 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1158 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x115c (section: __ex_table) -> .LASF1678 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x115c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1164 (section: __ex_table) -> .LASF2004 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1164 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1168 (section: __ex_table) -> .LASF2006 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1168 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1170 (section: __ex_table) -> .LASF1828 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1170 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1174 (section: __ex_table) -> .LASF1830 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1174 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x117c (section: __ex_table) -> .LASF1832 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x117c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1180 (section: __ex_table) -> .LASF1616 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1180 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1188 (section: __ex_table) -> .LASF1835 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1188 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x118c (section: __ex_table) -> .LASF1616 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x118c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1194 (section: __ex_table) -> .LASF1838 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1194 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1198 (section: __ex_table) -> .LASF1616 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1198 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x11a0 (section: __ex_table) -> .LASF1841 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x11a0 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x11a4 (section: __ex_table) -> .LASF1843 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x11a4 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x11ac (section: __ex_table) -> .LASF1845 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x11ac references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x11b0 (section: __ex_table) -> .LASF1625 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x11b0 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x11b8 (section: __ex_table) -> .LASF1848 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x11b8 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x11bc (section: __ex_table) -> .LASF1850 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x11bc references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1368 (section: __ex_table) -> .LASF743 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1368 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x136c (section: __ex_table) -> .LASF745 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x136c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x13e0 (section: __ex_table) -> .L0  (section: __bug_table)
->> ERROR: modpost: __ex_table+0x13e0 references non-executable section '__bug_table'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x13ec (section: __ex_table) -> .LASF3601 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x13ec references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1404 (section: __ex_table) -> .LASF1 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1404 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1410 (section: __ex_table) -> .LASF3 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1410 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x141c (section: __ex_table) -> .LASF7 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x141c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1428 (section: __ex_table) -> .LASF10 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1428 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1434 (section: __ex_table) -> .LASF13 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1434 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1440 (section: __ex_table) -> .LASF16 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1440 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x144c (section: __ex_table) -> .LASF19 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x144c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1458 (section: __ex_table) -> .LASF22 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1458 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1464 (section: __ex_table) -> .LASF25 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1464 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1470 (section: __ex_table) -> .LASF28 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1470 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x147c (section: __ex_table) -> .LASF31 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x147c references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1488 (section: __ex_table) -> .LASF34 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1488 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x1494 (section: __ex_table) -> .LASF37 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x1494 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14a0 (section: __ex_table) -> .LASF40 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14a0 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14ac (section: __ex_table) -> .LASF43 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14ac references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14b0 (section: __ex_table) -> .LASF45 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14b0 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14b8 (section: __ex_table) -> .LASF47 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14b8 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14bc (section: __ex_table) -> .LASF45 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14bc references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14c4 (section: __ex_table) -> .LASF50 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14c4 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14c8 (section: __ex_table) -> .LASF45 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14c8 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14d0 (section: __ex_table) -> .LASF176 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14d0 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14d4 (section: __ex_table) -> .LASF175 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14d4 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14dc (section: __ex_table) -> .LASF179 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14dc references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: 0x14e0 (section: __ex_table) -> .LASF181 (section: .debug_str)
-   ERROR: modpost: __ex_table+0x14e0 references non-executable section '.debug_str'
-   WARNING: modpost: vmlinux: section mismatch in reference: mdp4_platform_driver+0x14 (section: .data.rel) -> memblock_phys_alloc_range (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: nvme_driver+0x18 (section: .data.rel) -> crypto_authenc_module_init (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: aem_driver+0x14 (section: .data.rel) -> .LVL197 (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: pcmmio_driver+0x4 (section: .data.rel) -> .L0  (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: pcmmio_driver+0xc (section: .data.rel) -> .L0  (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: adl_pci7250_pci_driver+0x0 (section: .data.rel) -> .LBB1065 (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: adl_pci7250_pci_driver+0x4 (section: .data.rel) -> .LBB1012 (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: adl_pci7250_pci_driver+0x8 (section: .data.rel) -> .LBB949 (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: adl_pci7250_driver+0x4 (section: .data.rel) -> .LBB1065 (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: adl_pci7250_driver+0x14 (section: .data.rel) -> .LBB950 (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: adl_pci7x3x_pci_driver+0x0 (section: .data.rel) -> .L0  (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: dt3000_driver+0x14 (section: .data.rel) -> cred_init (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: cb_pcidas64_pci_driver+0x0 (section: .data.rel) -> .L0  (section: .init.text)
-   WARNING: modpost: vmlinux: section mismatch in reference: iio_const_attr_oversampling_ratio_available+0x0 (section: .data.rel) -> .L0  (section: .init.text)
+   Makefile:70: exec selftests: skipping binfmt_misc_bpf, needs clang, bpft=
+ool, vmlinux BTF and libbpf
+   make[1]: *** [../../lib.mk:226: tools/testing/selftests/filesystems/fuse=
+/fuse_symlink_cache_test] Error 1
+   make[1]: *** [../../lib.mk:226: tools/testing/selftests/filesystems/fuse=
+/fuse_mnt] Error 1
+   make[1]: *** [../../lib.mk:226: tools/testing/selftests/filesystems/fuse=
+/fuse_acl_cache_test] Error 1
+   make[1]: *** [../../lib.mk:226: tools/testing/selftests/filesystems/fuse=
+/test_syncfs] Error 1
+   make[1]: *** [../../lib.mk:226: tools/testing/selftests/filesystems/fuse=
+/fuse_readdir_cache_test] Error 1
+   make[1]: *** [../../lib.mk:226: tools/testing/selftests/filesystems/fuse=
+/fusectl_test] Error 1
+   make[1]: *** [../../lib.mk:226: tools/testing/selftests/filesystems/fuse=
+/write_extend_eof_test] Error 1
+   make[1]: Target 'all' not remade because of errors.
+   make[1]: *** [Makefile:117: tools/testing/selftests/hid/tools/sbin/bpfto=
+ol] Error 2
+   make[1]: Target 'all' not remade because of errors.
+   Makefile:60: warning: overriding recipe for target 'emit_tests'
+   ../lib.mk:183: warning: ignoring old recipe for target 'emit_tests'
+   make[1]: Circular tools/testing/selftests/rseq/param_test <- tools/testi=
+ng/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_compare_twice =
+<- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_compare_twice =
+<- tools/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid <- tool=
+s/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid <- tool=
+s/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid <- tool=
+s/testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid_compare=
+_twice <- tools/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid_compare=
+_twice <- tools/testing/selftests/rseq/param_test_compare_twice dependency =
+dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid_compare=
+_twice <- tools/testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/param_test_mm_cid_compare=
+_twice <- tools/testing/selftests/rseq/param_test_mm_cid_compare_twice depe=
+ndency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- to=
+ols/testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- to=
+ols/testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- to=
+ols/testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- to=
+ols/testing/selftests/rseq/param_test_mm_cid_compare_twice dependency dropp=
+ed.
+   make[1]: Circular tools/testing/selftests/rseq/syscall_errors_test <- to=
+ols/testing/selftests/rseq/syscall_errors_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/tes=
+ting/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/tes=
+ting/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/tes=
+ting/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/tes=
+ting/selftests/rseq/param_test_mm_cid_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/tes=
+ting/selftests/rseq/syscall_errors_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/legacy_check <- tools/tes=
+ting/selftests/rseq/legacy_check dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testi=
+ng/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testi=
+ng/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testi=
+ng/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testi=
+ng/selftests/rseq/param_test_mm_cid_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testi=
+ng/selftests/rseq/syscall_errors_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testi=
+ng/selftests/rseq/legacy_check dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/slice_test <- tools/testi=
+ng/selftests/rseq/slice_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/=
+testing/selftests/rseq/param_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/=
+testing/selftests/rseq/param_test_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/=
+testing/selftests/rseq/param_test_mm_cid dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/=
+testing/selftests/rseq/param_test_mm_cid_compare_twice dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/=
+testing/selftests/rseq/syscall_errors_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/=
+testing/selftests/rseq/legacy_check dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/=
+testing/selftests/rseq/slice_test dependency dropped.
+   make[1]: Circular tools/testing/selftests/rseq/check_optimized <- tools/=
+testing/selftests/rseq/check_optimized dependency dropped.
+>> Makefile:14: excluding xskxceiver, bpftool not installed or not working
 
--- 
+
+vim +14 Makefile
+
+^1da177e4c3f415 Linus Torvalds  2005-04-16  13 =20
+5f99665ee8f4335 Masahiro Yamada 2024-07-04 @14  ifeq ($(filter output-sync,=
+$(.FEATURES)),)
+5f99665ee8f4335 Masahiro Yamada 2024-07-04  15  $(error GNU Make >=3D 4.0 i=
+s required. Your Make version is $(MAKE_VERSION))
+87d599fc3955e59 Masahiro Yamada 2022-12-13  16  endif
+87d599fc3955e59 Masahiro Yamada 2022-12-13  17 =20
+
+:::::: The code at line 14 was first introduced by commit
+:::::: 5f99665ee8f4335f334a5292b6d5b41a577fc2c0 kbuild: raise the minimum G=
+NU Make requirement to 4.0
+
+:::::: TO: Masahiro Yamada <masahiroy@kernel.org>
+:::::: CC: Masahiro Yamada <masahiroy@kernel.org>
+
+--=20
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
