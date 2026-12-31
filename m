@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721710;
-	b=EAqdH1IAxgRHlDjPJ9ylU4NFXUyWSfdemQC7NaTbJcPquRoABUuteJQVrErI/mY3dJ2p
-	 FNt4yE5NmdtDEaQfhuEQh9d5OteFqJ2itz1WDd1IweFmJdDTZQFNGuEJymMTWcChBs6/n
-	 s4+7inmZtQH3kwExGCZW2hWS8Xo5I7ZqHK+/uDRMxaXS635WxBW55nI0MJqtHGirQ4OGf
-	 Nj2hnZwKRT0RpROeN84Ru/7tW32c5/E8S87gpmvvBw3jrpQN5u9mZStVPGwZeRGj4x479
-	 6xldqwDr2F6Q3hEVW4bnYSzn7TLiHU9ObPLT1mbfTTRT9LHr7bl1e0sGB+3vyZ2X2lA==
+	t=1798726093;
+	b=VMmHMTBqAmlFoQ7rm9/zxT9MjMdNW0CaUU2MR3tROTdW/xhA612grzeZCTrD+cdOdUdY
+	 ob/EYoDHr/Paay0lFUm/SxJ1X6pwHKfamJbI/S6oTdCcbAj3d3w62ocg2YKZWwo2Z9iRY
+	 5XafLfWzhOdPEBbGEfcWNgU1DcpV9gP5vLW0icKL4JTgyz1Ck2+7XBay05MmmKCfVcNVH
+	 tgVXgjMGEspEWP1guInbE72EDQ55kiIDBd4b8OA6nTA6e1OWavFR2NcIdgDYNQs71gXkb
+	 4/usGkOpPgrQE38yLk/N69U8bWXOH+ThYH2/1dzcQF9ITgDCCtAVCzcA3A+/zUM/IZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726093;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JWhZpmmfMfRE822jtcy0f9nWidcurEfIpCM3oMQA3dM=;
-	b=Fv4fb2n9wEfuYHIGdTiwoYv7i9/rPuZr90VZ5FJZ95YndYYJ2afLsiNOiGFsAQECYvYJ
-	 l1HB3X0oEhMDGR6YGB+Nrw7+LckhC+IFeZxpcub9Yyzr8mO8pzjYV4Q6L1U1EGpttpIiU
-	 Ehlw7RGQfjAaddob93OETrmoSfmLfNNhis/tF2BWfbe4LayAn5mXWITiVyjeyAw9KbH2m
-	 8C6dNsNlzcjougEmKAJGs9UutkskF4xNXaTx07yX2cngFFJwa+BD7sxTcMkwB62RzuMAu
-	 PJQ4lCCUs8N0rGtUXhdo+XaZQPGKl9wIKRbRGvGrKSfvBtl102cAgO2oFpjWtH0W3lg==
+	bh=oeHJ/MuW6VFNtBet4HqgY4SonWYgW+nHVMJTqx0zhjg=;
+	b=DJ/Uj5A7N9DgoZ2Yu0RdqKdGSvl1cPRo980/BGGn12NXwceu1rwwvlKQG6Mh64/stxA1
+	 1YpPn2C+2Fj5n87EyTYWGn6zl+1L8juUlyAyLx2Vr9wVYkTh9mLDQbwIfjyRo1pJL8VLO
+	 649bBCS9YpZmI3Y4lfHF8AwC/kmK+O0Qeg36d2BkabohqJJl1NM7Cq0CI1rLLmI/BUdyE
+	 8XPqEMqswYT3CTG+6tkv1dlHhMSBIdKzO93C6U4sso7WW/BidSfFGSox6agTfSNOGZ++4
+	 +jgOjq3Xc4nmCe9OHpje2PnjMlKOhevDSFS4bSIWzV/dpkEvq/UWYOj1aYqX/aL2pEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="mDukuJ/L";
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aMkNPYfa;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B0C606A31F
-	for <oe-kbuild@lists.linux.dev>; Thu, 31 Dec 2026 12:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B0C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E4E606A684
+	for <oe-kbuild@lists.linux.dev>; Thu, 31 Dec 2026 14:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E4E606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mDukuJ/L
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aMkNPYfa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798721710; x=1830257710;
+  t=1798726093; x=1830262093;
   h=date:from:to:cc:subject:message-id:mime-version:
    content-transfer-encoding;
-  bh=JWhZpmmfMfRE822jtcy0f9nWidcurEfIpCM3oMQA3dM=;
-  b=mDukuJ/LjcYQNZmUDH2F7t03J9Uqa9GvK/kpvySnRJSWg3hJd3oQsLPU
-   XQSdv1Wbc5wPFl9kpJUS7T5TIXmq7UhRKptQ+BmqrlHvYF5YEfXgqELhX
-   8yeNXpP1Giwl1Fjqarmtc8WuP+IlNxfohZTLQy8GWEvoTu+K1DzuAxpSt
-   A5aeQmp80pnnmW9ZYVSmqX9iLUZMT25bDpliWMxL6Xim/Gh7DqgC03heQ
-   3Mtdt1wJdsRe7xfG7u9XnOYYvTWuC84l99OYSRs5I4t12LyUsbAAGt8hL
-   IH76NlREBrrbS4fEhR8heeWNArHDkXHr0lpjkueAO0oe1Cnrpz2iI0Ehg
-   w==;
-X-CSE-ConnectionGUID: C8U28R01RgackzD6szbJ2w==
-X-CSE-MsgGUID: /6VDbHdqQ+6B+edi5XsiQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7626889"
+  bh=oeHJ/MuW6VFNtBet4HqgY4SonWYgW+nHVMJTqx0zhjg=;
+  b=aMkNPYfaFpFrQqHoPawJdDmSqGQ45AyyShSqLLvjVgDPoSDey8r78fue
+   a1dYlQKjczfvSZgjlr8h0i1CXy/3saIeM9cTi5KWqkbOdwPrS/P21APuK
+   fq1wvU5PqSVWUvfxEiFKpym1pe11TMYKDeY1jee7cQ3xqunXn5KEcr1o9
+   9U6A/bUupwxAyMQ0BlmFvnwrhk+vx6H5Nhuwe7Ks9h/XmfsiocGps0npA
+   H/AIeLlbKtF8+ZpusQ5C6hzV0ncbMKN/Ia6CLwz4BJ0EI38SGVBKVWzCV
+   p2apKSTmLMUCsUPpvMEk6MqYoO+sxF1RG8SXh2zUogucUfgC2tPd/xGu0
+   A==;
+X-CSE-ConnectionGUID: 7JhxsJ0qSdm2+j833nCoyA==
+X-CSE-MsgGUID: RZ8vWar4RleZpJcQYVXbSg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7547631"
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7626889"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 04:55:09 -0800
-X-CSE-ConnectionGUID: hb4aRfR3TNGeohwTRjxa2w==
-X-CSE-MsgGUID: RiiEcRVjTMyPzE1i8i/ArQ==
+   d="scan'208";a="7547631"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 06:08:13 -0800
+X-CSE-ConnectionGUID: CHUJ+J4bQ5O/rynql411vw==
+X-CSE-MsgGUID: CT0t1AkXTIah9GpYL2rzPQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="12459390"
+   d="scan'208";a="18080578"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 31 Dec 2026 04:55:07 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 06:08:11 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjFgP-000000000Rf-1mgS;
-	Thu, 31 Dec 2026 12:55:05 +0000
-Date: Thu, 31 Dec 2026 13:54:59 +0100
+	id 1xjGp6-000000000T7-2TN5;
+	Thu, 31 Dec 2026 14:08:08 +0000
+Date: Thu, 31 Dec 2026 15:07:47 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2640:1-20:
- xe_gt_sriov_pf_config_set_sched_priority_locked() asserts
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2950:1-20:
+ xe_gt_sriov_pf_config_release_locked() asserts
  xe_gt_sriov_pf_master_mutex(gt) is held but lacks
  __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
- __must_hold_shared(xe_gt_sriov_pf_master_mute...
-Message-ID: <20261231134918.jMGSeZQL-lkp@intel.com>
+ __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); che...
+Message-ID: <20261231150226.r2uZ99fa-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -96,23 +96,23 @@ CC: "Piotr Pi=C3=B3rkowski" <piotr.piorkowski@intel.com>
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
 master
 head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 8968890fcccb6032b1f85afa73850f9b690ee350 drm/xe/pf: Add _locked var=
-iant of the priority config function
+commit: d38c9c9437c802724f0dd1a37ed7fb8f0e34f2fd drm/xe/pf: Add _locked var=
+iant of the release config function
 date:   4 months ago
 :::::: branch date: 2 days ago
 :::::: commit date: 4 months ago
 config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/ar=
-chive/20261231/20261231134918.jMGSeZQL-lkp@intel.com/config)
+chive/20261231/20261231150226.r2uZ99fa-lkp@intel.com/config)
 compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new versio=
 n of
 the same patch/commit), kindly add following tags
-| Fixes: 8968890fcccb ("drm/xe/pf: Add _locked variant of the priority conf=
-ig function")
+| Fixes: d38c9c9437c8 ("drm/xe/pf: Add _locked variant of the release confi=
+g function")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261231134918.jMGSeZQL-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261231150226.r2uZ99fa-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config()=
@@ -215,7 +215,7 @@ _shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
 t_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __mus=
 t_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_p=
 f_master_mutex(gt))
->> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2640:1-20: xe_gt_sriov_pf_con=
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2640:1-20: xe_gt_sriov_pf_con=
 fig_set_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is =
 held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_=
 shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
@@ -231,45 +231,57 @@ er_mutex(gt))
 resholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must=
 _hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf=
 _master_mutex(gt))
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2950:1-20: xe_gt_sriov_pf_con=
+fig_release_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but la=
+cks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_g=
+t_sriov_pf_master_mutex(gt)); check prototype
 
-vim +2640 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+vim +2950 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
 
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2624 =20
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2625  /**
-8968890fcccb60 Michal Wajdeczko 2026-09-11  2626   * xe_gt_sriov_pf_config_=
-set_sched_priority_locked() - Configure scheduling priority.
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2627   * @gt: the &xe_gt
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2628   * @vfid: the VF identifi=
-er
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2629   * @priority: requested s=
-cheduling priority
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2630   *
-8968890fcccb60 Michal Wajdeczko 2026-09-11  2631   * This function can only=
- be called on PF with the master mutex hold.
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2632   *
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2633   * Return: 0 on success o=
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2933 =20
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2934  /**
+d38c9c9437c802 Michal Wajdeczko 2026-09-11  2935   * xe_gt_sriov_pf_config_=
+release_locked() - Release and reset VF configuration.
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2936   * @gt: the &xe_gt
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2937   * @vfid: the VF identifi=
+er (can't be PF)
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2938   * @force: force configur=
+ation release
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2939   *
+d38c9c9437c802 Michal Wajdeczko 2026-09-11  2940   * Note: The caller must =
+hold the master PF mutex.
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2941   * This function can only=
+ be called on PF.
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2942   *
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2943   * Return: 0 on success o=
 r a negative error code on failure.
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2634   */
-8968890fcccb60 Michal Wajdeczko 2026-09-11  2635  int xe_gt_sriov_pf_config=
-_set_sched_priority_locked(struct xe_gt *gt, unsigned int vfid,
-8968890fcccb60 Michal Wajdeczko 2026-09-11  2636  						    u32 priority)
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2637  {
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2638  	int err;
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2639 =20
-8968890fcccb60 Michal Wajdeczko 2026-09-11 @2640  	lockdep_assert_held(xe_g=
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2944   */
+d38c9c9437c802 Michal Wajdeczko 2026-09-11  2945  int xe_gt_sriov_pf_config=
+_release_locked(struct xe_gt *gt, unsigned int vfid, bool force)
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2946  {
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2947  	int err;
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2948 =20
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2949  	xe_gt_assert(gt, vfid);
+d38c9c9437c802 Michal Wajdeczko 2026-09-11 @2950  	lockdep_assert_held(xe_g=
 t_sriov_pf_master_mutex(gt));
-8968890fcccb60 Michal Wajdeczko 2026-09-11  2641 =20
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2642  	err =3D pf_provision_sch=
-ed_priority(gt, vfid, priority);
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2643 =20
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2644  	return pf_config_set_u32=
-_done(gt, vfid, priority,
-8968890fcccb60 Michal Wajdeczko 2026-09-11  2645  				      pf_get_sched_pr=
-iority(gt, vfid),
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2646  				      "scheduling pri=
-ority", sched_priority_unit, err);
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2647  }
-7dbed0fdb18ca1 Michal Wajdeczko 2024-11-06  2648 =20
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2951 =20
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2952  	err =3D pf_send_vf_cfg_r=
+eset(gt, vfid);
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2953  	if (!err || force)
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2954  		pf_release_vf_config(gt=
+, vfid);
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2955 =20
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2956  	if (unlikely(err)) {
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2957  		xe_gt_sriov_notice(gt, =
+"VF%u unprovisioning failed with error (%pe)%s\n",
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2958  				   vfid, ERR_PTR(err),
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2959  				   force ? " but all =
+resources were released anyway!" : "");
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2960  	}
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2961 =20
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2962  	return force ? 0 : err;
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2963  }
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2964 =20
 
 --=20
 0-DAY CI Kernel Test Service
