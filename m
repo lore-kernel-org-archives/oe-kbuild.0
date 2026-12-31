@@ -1,80 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798726093;
-	b=VMmHMTBqAmlFoQ7rm9/zxT9MjMdNW0CaUU2MR3tROTdW/xhA612grzeZCTrD+cdOdUdY
-	 ob/EYoDHr/Paay0lFUm/SxJ1X6pwHKfamJbI/S6oTdCcbAj3d3w62ocg2YKZWwo2Z9iRY
-	 5XafLfWzhOdPEBbGEfcWNgU1DcpV9gP5vLW0icKL4JTgyz1Ck2+7XBay05MmmKCfVcNVH
-	 tgVXgjMGEspEWP1guInbE72EDQ55kiIDBd4b8OA6nTA6e1OWavFR2NcIdgDYNQs71gXkb
-	 4/usGkOpPgrQE38yLk/N69U8bWXOH+ThYH2/1dzcQF9ITgDCCtAVCzcA3A+/zUM/IZw==
+	t=1798730416;
+	b=FJbU7lxYkeOmwnhEZVlXb73AqAm4BlcHm905pu2PKKrB4ULLnVWgGjsSiB6pmhkeGjnA
+	 AVnjlnld9TPq6mSeFzCk9F7EKTfQQvtpBKcrrUOOSQYkg3K4Zkj2qzXBkWDh3QIkPJwcC
+	 kS4irxvdO+bum4WNTN0ZCmwbVlY68jxcktcaODvZsKRC2NkQcNUt/dbtCuYFmg97uNljG
+	 oRpGOnw1rV8GJeY13TtPGDpj/ACIUQW7C6CbbQOcxzDqfpIgOR0aZiNJzD8U7WGU4+C6q
+	 znzEweJoJm8LylVlmfis4dzIYAkhY1vm25cLPxUe6/B0PKQA4oMrRhTTssLVVi+kzCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798726093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730416;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oeHJ/MuW6VFNtBet4HqgY4SonWYgW+nHVMJTqx0zhjg=;
-	b=DJ/Uj5A7N9DgoZ2Yu0RdqKdGSvl1cPRo980/BGGn12NXwceu1rwwvlKQG6Mh64/stxA1
-	 1YpPn2C+2Fj5n87EyTYWGn6zl+1L8juUlyAyLx2Vr9wVYkTh9mLDQbwIfjyRo1pJL8VLO
-	 649bBCS9YpZmI3Y4lfHF8AwC/kmK+O0Qeg36d2BkabohqJJl1NM7Cq0CI1rLLmI/BUdyE
-	 8XPqEMqswYT3CTG+6tkv1dlHhMSBIdKzO93C6U4sso7WW/BidSfFGSox6agTfSNOGZ++4
-	 +jgOjq3Xc4nmCe9OHpje2PnjMlKOhevDSFS4bSIWzV/dpkEvq/UWYOj1aYqX/aL2pEg==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=0lNr2ZShtw4JwZE1ifI9UlUm+maXEW4X3uEUgJC5m20=;
+	b=i+xe8pRXgonQ+ttxV8KZbnWnkPlbNgF170ZtDSwjlzd+dDicmk+4P1Fpod4ilji22KAJ
+	 MFSrQcjCXsO/U7xaEDJvUxdJyUTUqN41jDstgOWhNjs2X1HImfeqX5fOo4MOL6B/f/oNm
+	 FLtTm2Vc1QfRxn6FSPw1PNm2Jw3Nd04kFVO/veuTizVTBwDeVCseHRm7ZeCXj/3WglfO+
+	 lkjyOQ89dDy01Cpb3LdSE6jIyQlOa+UnGlrHevwJ21iRyqa83h2gNN0947HG9/H/NWjAL
+	 11JLAlUCoLm0OjmKbpR3rm1Zf/3YOkzCfsgzMH0j/jpc8cTwx9N8SDPuIkV/rm4SOnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aMkNPYfa;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AIHezg8H;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E4E606A684
-	for <oe-kbuild@lists.linux.dev>; Thu, 31 Dec 2026 14:08:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E4E606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E39B606A31F
+	for <oe-kbuild@lists.linux.dev>; Thu, 31 Dec 2026 15:20:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E39B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aMkNPYfa
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AIHezg8H
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798726093; x=1830262093;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=oeHJ/MuW6VFNtBet4HqgY4SonWYgW+nHVMJTqx0zhjg=;
-  b=aMkNPYfaFpFrQqHoPawJdDmSqGQ45AyyShSqLLvjVgDPoSDey8r78fue
-   a1dYlQKjczfvSZgjlr8h0i1CXy/3saIeM9cTi5KWqkbOdwPrS/P21APuK
-   fq1wvU5PqSVWUvfxEiFKpym1pe11TMYKDeY1jee7cQ3xqunXn5KEcr1o9
-   9U6A/bUupwxAyMQ0BlmFvnwrhk+vx6H5Nhuwe7Ks9h/XmfsiocGps0npA
-   H/AIeLlbKtF8+ZpusQ5C6hzV0ncbMKN/Ia6CLwz4BJ0EI38SGVBKVWzCV
-   p2apKSTmLMUCsUPpvMEk6MqYoO+sxF1RG8SXh2zUogucUfgC2tPd/xGu0
-   A==;
-X-CSE-ConnectionGUID: 7JhxsJ0qSdm2+j833nCoyA==
-X-CSE-MsgGUID: RZ8vWar4RleZpJcQYVXbSg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7547631"
+  t=1798730415; x=1830266415;
+  h=date:from:to:cc:subject:message-id;
+  bh=0lNr2ZShtw4JwZE1ifI9UlUm+maXEW4X3uEUgJC5m20=;
+  b=AIHezg8H47urV5KaljMfttLN9+2cBWuFPap4Q6ljvm2PCIYuS126cb6T
+   Wj5uT6vQLFPj6tbaJLLWoXayUC8p9uRMBmWwPU5w2+trA7j1HhlxCQ4Bj
+   MN/sYqC6PRWUJLKcNh57O1LpvOdFA7SkJ052IxDrM6knEbajfYPlGfJch
+   36GPtkyJe1fPBZcyvni6/Ofw0pxnlLKeiGkmHB9KsdMlNgz5qY3TioZzY
+   6oAB90ZSGb6/2EkQW7eGu37daeN0GD5rUVrN+Uh7epp/M31fYx3Hul84g
+   IMOINeKCvt/nmVvZEFNWhoEysDRDS+Vd500uq6mpoAx2BH4ecyPaNjOCZ
+   w==;
+X-CSE-ConnectionGUID: zIFds6AMTeG7CL7/MZpxSw==
+X-CSE-MsgGUID: mPgQiUGYQaKFLP7dEbmO9A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7535661"
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7547631"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 06:08:13 -0800
-X-CSE-ConnectionGUID: CHUJ+J4bQ5O/rynql411vw==
-X-CSE-MsgGUID: CT0t1AkXTIah9GpYL2rzPQ==
+   d="scan'208";a="7535661"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 07:20:15 -0800
+X-CSE-ConnectionGUID: T8LFUgR4QUCzsqQVFHRgyQ==
+X-CSE-MsgGUID: mHWq35kyRySLD5zQ+G0hFA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="18080578"
+   d="scan'208";a="20575944"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 06:08:11 -0800
+  by orviesa005.jf.intel.com with ESMTP; 31 Dec 2026 07:20:13 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjGp6-000000000T7-2TN5;
-	Thu, 31 Dec 2026 14:08:08 +0000
-Date: Thu, 31 Dec 2026 15:07:47 +0100
+	id 1xjHwp-000000000UP-1G43;
+	Thu, 31 Dec 2026 15:20:11 +0000
+Date: Thu, 31 Dec 2026 16:19:51 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2950:1-20:
- xe_gt_sriov_pf_config_release_locked() asserts
- xe_gt_sriov_pf_master_mutex(gt) is held but lacks
- __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
- __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); che...
-Message-ID: <20261231150226.r2uZ99fa-lkp@intel.com>
+Cc: lkp@intel.com
+Subject: drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3042:73: sparse:
+ sparse: incorrect type in argument 2 (different address spaces)
+Message-ID: <20261231161043.APYFE0Aq-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -84,205 +79,148 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+
+:::::: 
+:::::: Manual check reason: "too many reports for this commit"
+:::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-CC: "Piotr Pi=C3=B3rkowski" <piotr.piorkowski@intel.com>
+TO: Frank Min <Frank.Min@amd.com>
+CC: Alex Deucher <alexander.deucher@amd.com>
+CC: Likun Gao <Likun.Gao@amd.com>
+CC: Hawking Zhang <Hawking.Zhang@amd.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
-master
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: d38c9c9437c802724f0dd1a37ed7fb8f0e34f2fd drm/xe/pf: Add _locked var=
-iant of the release config function
-date:   4 months ago
+commit: bffef1cc5b3d97e503c87f51759a31249d4a3d1e drm/amdgpu: Add gfx v13 ip block
+date:   5 weeks ago
 :::::: branch date: 2 days ago
-:::::: commit date: 4 months ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/ar=
-chive/20261231/20261231150226.r2uZ99fa-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+:::::: commit date: 5 weeks ago
+config: um-randconfig-r2311-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231161043.APYFE0Aq-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+sparse: v0.6.5-rc1-508-g28d5bf99
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231161043.APYFE0Aq-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: d38c9c9437c8 ("drm/xe/pf: Add _locked variant of the release confi=
-g function")
+| Fixes: bffef1cc5b3d ("drm/amdgpu: Add gfx v13 ip block")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261231150226.r2uZ99fa-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261231161043.APYFE0Aq-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() as=
-serts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_s=
-riov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex=
-(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:689:1-20: xe_gt_sriov_pf_conf=
-ig_bulk_set_ggtt_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held b=
-ut lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared=
-(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:879:1-20: pf_get_spare_ctxs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:890:1-20: pf_set_spare_ctxs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:922:1-20: pf_release_config_c=
-txs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold=
-(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_mast=
-er_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1136:1-20: xe_gt_sriov_pf_con=
-fig_bulk_set_ctxs_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held =
-but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_share=
-d(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1244:1-20: pf_get_spare_dbs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1255:1-20: pf_set_spare_dbs()=
- asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_g=
-t_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mu=
-tex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1286:1-20: pf_release_config_=
-dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold=
-(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_mast=
-er_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1417:1-20: xe_gt_sriov_pf_con=
-fig_bulk_set_dbs_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held b=
-ut lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared=
-(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1532:1-20: pf_get_spare_lmem(=
-) asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_=
-gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_m=
-utex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1543:1-20: pf_set_spare_lmem(=
-) asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_=
-gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_m=
-utex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1674:1-20: pf_release_vf_conf=
-ig_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_=
-hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_=
-master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1817:1-20: xe_gt_sriov_pf_con=
-fig_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held =
-but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_share=
-d(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1867:1-20: xe_gt_sriov_pf_con=
-fig_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but l=
-acks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_=
-gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1886:1-20: xe_gt_sriov_pf_con=
-fig_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but l=
-acks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_=
-gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2187:1-20: xe_gt_sriov_pf_con=
-fig_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is he=
-ld but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_sh=
-ared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2226:1-20: xe_gt_sriov_pf_con=
-fig_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is he=
-ld but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_sh=
-ared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2253:1-20: pf_bulk_set_exec_q=
-uantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_h=
-old(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_m=
-aster_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2420:1-20: xe_gt_sriov_pf_con=
-fig_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is=
- held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold=
-_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2458:1-20: xe_gt_sriov_pf_con=
-fig_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is=
- held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold=
-_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2485:1-20: pf_bulk_set_preemp=
-t_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __mus=
-t_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_p=
-f_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2640:1-20: xe_gt_sriov_pf_con=
-fig_set_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is =
-held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_=
-shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2703:1-20: xe_gt_sriov_pf_con=
-fig_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) i=
-s held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hol=
-d_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2719:1-20: pf_reset_config_sc=
-hed() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold=
-(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_mast=
-er_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2904:1-20: pf_reset_config_th=
-resholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must=
-_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf=
-_master_mutex(gt))
->> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2950:1-20: xe_gt_sriov_pf_con=
-fig_release_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but la=
-cks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_g=
-t_sriov_pf_master_mutex(gt)); check prototype
+sparse warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c: note: in included file:
+   drivers/gpu/drm/amd/amdgpu/clearstate_gfx13.h:113:7: sparse: sparse: Using plain integer as NULL pointer
+   drivers/gpu/drm/amd/amdgpu/clearstate_gfx13.h:118:7: sparse: sparse: Using plain integer as NULL pointer
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:506:28: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:506:28: sparse:     expected unsigned int [usertype]
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:506:28: sparse:     got restricted __le32 [usertype]
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:540:13: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:573:36: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:574:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:575:36: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:577:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:621:33: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:622:33: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:708:57: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:708:57: sparse:     expected unsigned int [usertype]
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:708:57: sparse:     got restricted __le32 [usertype]
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1172:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1173:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1178:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1179:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1189:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1190:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1195:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1196:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1206:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1207:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1212:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1213:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1227:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1228:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1232:25: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1233:25: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1239:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1240:35: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1245:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1246:35: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1254:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1255:35: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1260:41: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1261:35: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1278:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1279:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1306:33: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1307:27: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1312:33: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:1313:27: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2014:28: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2015:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2036:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2037:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2050:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2051:19: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2080:25: sparse: sparse: cast to restricted __le16
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2423:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2424:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2427:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2428:24: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2564:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2565:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2568:17: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2569:24: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2795:33: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2796:25: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2799:33: sparse: sparse: cast to restricted __le32
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:2800:24: sparse: sparse: cast to restricted __le32
+>> drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3042:73: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got struct v13_gfx_mqd *mqd @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3042:73: sparse:     expected void const volatile [noderef] __iomem *addr
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3042:73: sparse:     got struct v13_gfx_mqd *mqd
+>> drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3046:37: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got struct v13_gfx_mqd *mqd @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3046:37: sparse:     expected void volatile [noderef] __iomem *addr
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3046:37: sparse:     got struct v13_gfx_mqd *mqd
+>> drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3380:74: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got struct v13_compute_mqd *mqd @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3380:74: sparse:     expected void const volatile [noderef] __iomem *addr
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3380:74: sparse:     got struct v13_compute_mqd *mqd
+>> drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3384:37: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got struct v13_compute_mqd *mqd @@
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3384:37: sparse:     expected void volatile [noderef] __iomem *addr
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:3384:37: sparse:     got struct v13_compute_mqd *mqd
+   drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c:4628:21: sparse: sparse: cast to restricted __le32
 
-vim +2950 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+vim +3042 drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
 
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2933 =20
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2934  /**
-d38c9c9437c802 Michal Wajdeczko 2026-09-11  2935   * xe_gt_sriov_pf_config_=
-release_locked() - Release and reset VF configuration.
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2936   * @gt: the &xe_gt
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2937   * @vfid: the VF identifi=
-er (can't be PF)
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2938   * @force: force configur=
-ation release
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2939   *
-d38c9c9437c802 Michal Wajdeczko 2026-09-11  2940   * Note: The caller must =
-hold the master PF mutex.
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2941   * This function can only=
- be called on PF.
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2942   *
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2943   * Return: 0 on success o=
-r a negative error code on failure.
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2944   */
-d38c9c9437c802 Michal Wajdeczko 2026-09-11  2945  int xe_gt_sriov_pf_config=
-_release_locked(struct xe_gt *gt, unsigned int vfid, bool force)
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2946  {
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2947  	int err;
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2948 =20
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2949  	xe_gt_assert(gt, vfid);
-d38c9c9437c802 Michal Wajdeczko 2026-09-11 @2950  	lockdep_assert_held(xe_g=
-t_sriov_pf_master_mutex(gt));
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2951 =20
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2952  	err =3D pf_send_vf_cfg_r=
-eset(gt, vfid);
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2953  	if (!err || force)
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2954  		pf_release_vf_config(gt=
-, vfid);
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2955 =20
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2956  	if (unlikely(err)) {
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2957  		xe_gt_sriov_notice(gt, =
-"VF%u unprovisioning failed with error (%pe)%s\n",
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2958  				   vfid, ERR_PTR(err),
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2959  				   force ? " but all =
-resources were released anyway!" : "");
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2960  	}
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2961 =20
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2962  	return force ? 0 : err;
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2963  }
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2964 =20
+bffef1cc5b3d97 Frank Min 2026-04-13  3027  
+bffef1cc5b3d97 Frank Min 2026-04-13  3028  static int gfx_v13_0_kgq_init_queue(struct amdgpu_ring *ring, bool reset)
+bffef1cc5b3d97 Frank Min 2026-04-13  3029  {
+bffef1cc5b3d97 Frank Min 2026-04-13  3030  	struct amdgpu_device *adev = ring->adev;
+bffef1cc5b3d97 Frank Min 2026-04-13  3031  	struct v13_gfx_mqd *mqd = ring->mqd_ptr;
+bffef1cc5b3d97 Frank Min 2026-04-13  3032  	int mqd_idx = ring - &adev->gfx.gfx_ring[0];
+bffef1cc5b3d97 Frank Min 2026-04-13  3033  
+bffef1cc5b3d97 Frank Min 2026-04-13  3034  	if (!reset && !amdgpu_in_reset(adev) && !adev->in_suspend) {
+bffef1cc5b3d97 Frank Min 2026-04-13  3035  		memset((void *)mqd, 0, sizeof(*mqd));
+bffef1cc5b3d97 Frank Min 2026-04-13  3036  		mutex_lock(&adev->srbm_mutex);
+bffef1cc5b3d97 Frank Min 2026-04-13  3037  		soc_v2_0_grbm_select(adev, ring->me, ring->pipe, ring->queue, 0);
+bffef1cc5b3d97 Frank Min 2026-04-13  3038  		amdgpu_ring_init_mqd(ring);
+bffef1cc5b3d97 Frank Min 2026-04-13  3039  		soc_v2_0_grbm_select(adev, 0, 0, 0, 0);
+bffef1cc5b3d97 Frank Min 2026-04-13  3040  		mutex_unlock(&adev->srbm_mutex);
+bffef1cc5b3d97 Frank Min 2026-04-13  3041  		if (adev->gfx.me.mqd_backup[mqd_idx])
+bffef1cc5b3d97 Frank Min 2026-04-13 @3042  			memcpy_fromio(adev->gfx.me.mqd_backup[mqd_idx], mqd, sizeof(*mqd));
+bffef1cc5b3d97 Frank Min 2026-04-13  3043  	} else {
+bffef1cc5b3d97 Frank Min 2026-04-13  3044  		/* restore mqd with the backup copy */
+bffef1cc5b3d97 Frank Min 2026-04-13  3045  		if (adev->gfx.me.mqd_backup[mqd_idx])
+bffef1cc5b3d97 Frank Min 2026-04-13 @3046  			memcpy_toio(mqd, adev->gfx.me.mqd_backup[mqd_idx], sizeof(*mqd));
+bffef1cc5b3d97 Frank Min 2026-04-13  3047  		/* reset the ring */
+bffef1cc5b3d97 Frank Min 2026-04-13  3048  		ring->wptr = 0;
+bffef1cc5b3d97 Frank Min 2026-04-13  3049  		*(u64 *)ring->wptr_cpu_addr = 0;
+bffef1cc5b3d97 Frank Min 2026-04-13  3050  		amdgpu_ring_clear_ring(ring);
+bffef1cc5b3d97 Frank Min 2026-04-13  3051  	}
+bffef1cc5b3d97 Frank Min 2026-04-13  3052  
+bffef1cc5b3d97 Frank Min 2026-04-13  3053  	return 0;
+bffef1cc5b3d97 Frank Min 2026-04-13  3054  }
+bffef1cc5b3d97 Frank Min 2026-04-13  3055  
 
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
