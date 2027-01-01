@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798789425;
-	b=SA47DRk5bUIYKtTjeh4pW4ji8U0ZuvKMbxBhzLZWG2Wx9xS7fM/0SqgkxBtwsBsgbif5
-	 AJTYCjHnShVP0v+IRrEPRcDT9xjIuv2+NCx608tPZQ/dwqmUcrkz/RI8BLMlCY3bIbhBc
-	 OxVdLHxA4q/u2WKp+q9AVLPcyOIUUOYaC9vCR90/85OiPp/smv+Ii52RAQwbrX7/YwTVV
-	 I4Afk0eGOQlBTi+6uHXR6OaXRFhXuQSU4VfzqF5EoCYK4nx6ORSKqWj9Nx1vLR6ArzunC
-	 S9CIqZipqU9pM1J6+Eh0nqoDS/wvuh+fqF0Y8lHgTAum2pZcKs90lHmGCSuYeMpbTFg==
+	t=1798790319;
+	b=PvrNJlahaocTC4xM33r4vpSp9cSnWk6ok92M/PM3nILbuc4uDClJlGlR7cBTMf8p90KR
+	 eciMnt+5wOWFJtEZYvyRBP2tcP0w0w73lI1E2ChJ4EzrxTJjmF0/cW4KIy0RDzBgr6I4+
+	 JbGWI/ddeJQUhBgy8x6xDLlK50dkUlEDtluKkEXg4MpiEJcc1CwsEHiVGjiWUjRnGyPEj
+	 Wk2XoxLUfPxhZGRjv3flnE+b2mg7PZj/l9BqN7+bLJGIqfg3NJsfndoRMqmLyyEpsyTQW
+	 W9Fxz9LpDFZkxnjUDLFYuc2X4gd9X40ApWuDAlFf5GFO7TvCKbiTCzpvo50SiulZqyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798789425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790319;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=LPQXg/EPipE+mRa1ZQ1W3SKMzducPYlyC5eW9shg9CA=;
-	b=EiS+SkzmJR37yv5r6vBuHAH1k16TCeIgwTykPm17YCqkv3b3dgoWbkJ6v394BE6aNkhB
-	 LvJxCXiBlr2MHQCKQgInAuQMmnkTdNuGfsXp6QXPJRR/DVN2Jyf7zYdG1JTx81PN6aZNi
-	 ljYNrHMmv3AKEUAxyLvm70m0UM7iMQ7e/JAdmcJOIjsTdu3/OLHppoyN9EIjamUm/wZ9F
-	 qXyCZxS0G957cPOlGGGhOY6ka8IOvjB476KKf5xL9scb+ChZ97IElv8zE32IOdaxQNiow
-	 jHc8oKVZ3xbztArf9Q4jjepI2K6pknh4NP9JHyMYsQmGIfbvj81Sax+PgiI3ey/gSZw==
+	bh=eGj0GU3zQ6SCTPxuWh0ylEGG0wjKW05fBkuVem2/G6A=;
+	b=fYcCT4SzLNPL8zetrWKYeup+wqmPt+656/xBqi2i76bJdvRfBshZqClxGISz/+Asoc1z
+	 ZV10jqQyQIcsg6txhjPUFs2+Y5v4mfEgQmM+AbGbwhWLaaUVdVUFEGO0Qk3ZmC5zZPpdy
+	 LkuLNJfYZ5PFkd06vBdJZmqLKlZbDdacBJ825Z0fXLhGTZTrEVwq6NjSxK/OCkob24Hl2
+	 7sooG5VlKG7xcsO6jv/z6BtnwGeBwiRc17oJOKQYOgZ5y2blwM9o7HWL7o8BNLMNRrVHH
+	 g40IPPwswHXwY5+VwNtP+EMvEn9IwPwhErsUTF3STCJDwFiBb0A1YBGmJndXWP+pzuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFDW1n13;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WeWY91BL;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAA2606A683
-	for <oe-kbuild@lists.linux.dev>; Fri,  1 Jan 2027 07:43:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CAA2606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B3A606A31F
+	for <oe-kbuild@lists.linux.dev>; Fri,  1 Jan 2027 07:58:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B3A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFDW1n13
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WeWY91BL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798789424; x=1830325424;
+  t=1798790318; x=1830326318;
   h=date:from:to:cc:subject:message-id;
-  bh=LPQXg/EPipE+mRa1ZQ1W3SKMzducPYlyC5eW9shg9CA=;
-  b=WFDW1n132LkMk4QiZEU4eTKwXechWgIgdHnfF5qY4/69N8Lwf6NQ3zp8
-   s14KNU73gA8HkY7GfTX/lK4ZE8oflUWzr9QwYw1MtaOlfZMT0t4xUZ91G
-   xGC+DMuSH871VrqjBnJDceaR27y5U/3/jyOCP1xAX7Kii58CYpgPl/fk7
-   YhNkDT2np5KMMTlJc5lLZDiVesKpFbO2Tt2K0aQDKgJnP5t4T5OGn3lcc
-   fPWEhWVskvlCyRECwa4u7ua5gHi7wR8ZVjST4PYH58qHlmueQt37STItb
-   ojQUe4KpQppJaQX1MoQGN9GdB0RK5CqYmO/7z+VPWoy+ky9i9619KFvPQ
-   A==;
-X-CSE-ConnectionGUID: I+t8ZhsyQ9KbbPW0lwwq0Q==
-X-CSE-MsgGUID: Bh/nO8V5QhOYw56EbF3dXQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7738359"
+  bh=eGj0GU3zQ6SCTPxuWh0ylEGG0wjKW05fBkuVem2/G6A=;
+  b=WeWY91BLtvl9rl+mPwFQ9W7m8pK5RFMakpTJ8XexHoOFe2ciLvZSY9EY
+   W5T5PULLBrvplR5ok6nGv0ZNF5de4LN0HNaB5V2VR//Oa0jQsSaB4zAJM
+   j4tLGQsFzSO0sWWzqRNA9SmBUbvTy33E8dgEARq9YN+T0OmGrj0pJrShF
+   g+1MRBt1VjYZspcLMQVS2RDRoiL6AVpVmiUDMb1YWoRLT/QCWJP3Dg7GN
+   Ci0YoZgbbjijJ4XxduSuK2d8YDAiIN4xE4/oXqSspAy/7+Xb00skCAqjD
+   h5AU2PyBYUeLol+C5lXp6sARcb+71HPHFGHp8VNPBj+M/jhtQIzPjYqrR
+   g==;
+X-CSE-ConnectionGUID: uvbYxeFvRVSrj6COW5ahtA==
+X-CSE-MsgGUID: FvNEHqM3STOlkZb+5T3vrA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7584014"
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7738359"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 23:43:44 -0800
-X-CSE-ConnectionGUID: VuSFUJU6RLu5Xwo51LT4FQ==
-X-CSE-MsgGUID: MXsZNo/nRGmNdrjuLH5IUQ==
+   d="scan'208";a="7584014"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 23:58:38 -0800
+X-CSE-ConnectionGUID: RMvKD7k+Qj+l4eep1lahOg==
+X-CSE-MsgGUID: iRBaa3dJRhuwveoqjRWxMQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="21728975"
-Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 23:43:43 -0800
-Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+   d="scan'208";a="21362978"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa007.fm.intel.com with ESMTP; 31 Dec 2026 23:58:37 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjXIa-0000000035X-3It6;
-	Fri, 01 Jan 2027 07:43:40 +0000
-Date: Fri, 01 Jan 2027 15:43:06 +0800
+	id 1xjXX1-000000000r9-02dR;
+	Fri, 01 Jan 2027 07:58:35 +0000
+Date: Fri, 01 Jan 2027 08:58:31 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [android-common:android14-6.1]
- arch/x86/kernel/apic/io_apic.o: warning: objtool:
- __acpi_get_override_irq+0xc3: can't find switch jump table
-Message-ID: <20270101153206.X27F6nJJ-lkp@intel.com>
+Subject: tree-checker.c:(.text+0xe2abe): dangerous relocation: cannot
+ decode instruction format
+Message-ID: <20270101085158.WNbyTbJN-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -82,31 +81,137 @@ List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
 :::::: 
-:::::: Manual check reason: "too many reports for this commit"
+:::::: Manual check reason: "xtensa: dangerous relocation"
 :::::: 
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: cros-kernel-buildreports@googlegroups.com
+CC: linux-kernel@vger.kernel.org
+TO: Filipe Manana <fdmanana@suse.com>
+CC: David Sterba <dsterba@suse.com>
+CC: Boris Burkov <boris@bur.io>
+CC: Qu Wenruo <wqu@suse.com>
 
-tree:   https://android.googlesource.com/kernel/common android14-6.1
-head:   55c4cdd7af47e3f623de3de344a4600651348277
-commit: 38f17d1fbb5bfb56ca1419e2d06376d57a9396f9 cpu: Re-enable CPU mitigations by default for !X86 architectures
-date:   2 years, 8 months ago
-:::::: branch date: 2 days ago
-:::::: commit date: 2 years, 8 months ago
-config: x86_64-allnoconfig (https://download.01.org/0day-ci/archive/20270101/20270101153206.X27F6nJJ-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101153206.X27F6nJJ-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 2a4513ab53361360329b7ad1496d666b7433289e btrfs: tree-checker: validate key offset for inode ref keys
+date:   4 months ago
+:::::: branch date: 8 hours ago
+:::::: commit date: 4 months ago
+config: xtensa-randconfig-r2303-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101085158.WNbyTbJN-lkp@intel.com/config)
+compiler: xtensa-linux-gcc (GCC) 15.3.0
+sparse: v0.6.5-rc1-508-g28d5bf99
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101085158.WNbyTbJN-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 2a4513ab5336 ("btrfs: tree-checker: validate key offset for inode ref keys")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20270101153206.X27F6nJJ-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20270101085158.WNbyTbJN-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
->> arch/x86/kernel/apic/io_apic.o: warning: objtool: __acpi_get_override_irq+0xc3: can't find switch jump table
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0247): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0320): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0378): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0394): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe048e): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0524): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe054e): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe057d): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe05b4): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe05d9): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe05f8): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0705): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe07d8): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0830): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0854): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0965): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe09a1): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0a08): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0a21): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0a8d): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0aa8): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0af9): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0b6d): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0bda): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0cf1): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0d26): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0d60): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0d8e): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0df8): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0e20): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0eb9): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0ed1): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0f0c): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0f51): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe0f88): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe116c): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe124e): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe154e): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe15ea): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe160a): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1625): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe16a5): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1735): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1831): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1880): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1921): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe19fd): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1a5c): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1aa8): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1b2d): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1b60): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1b95): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1c1c): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1cb2): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1ef9): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1f4f): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe1f9d): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2099): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2105): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2139): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2259): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe23c6): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe242d): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe246e): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2536): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe25c8): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe25f4): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe26bc): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe274e): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe282d): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2868): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe28dd): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2911): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe297d): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2a64): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2c44): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2ce3): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2d2f): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2de5): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2dfc): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2e46): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe2f98): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe3005): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe302a): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe3068): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe3285): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe32a1): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe333b): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe33a0): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe33d3): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe34e6): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe36cd): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe378b): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe383d): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe38f8): could not decode instruction; possible configuration mismatch
+   xtensa-linux-ld: fs/btrfs/btrfs.o(.text+0xe3a48): could not decode instruction; possible configuration mismatch
+   fs/btrfs/btrfs.o: in function `check_extent_item':
+   tree-checker.c:(.text+0xe0afb): dangerous relocation: movi.n: cannot encode
+   fs/btrfs/btrfs.o: in function `check_leaf_item':
+   tree-checker.c:(.text+0xe2a70): dangerous relocation: unexpected relocation
+>> tree-checker.c:(.text+0xe2abe): dangerous relocation: cannot decode instruction format
 
 -- 
 0-DAY CI Kernel Test Service
