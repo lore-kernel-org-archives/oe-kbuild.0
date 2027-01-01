@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798782217;
-	b=QmuNL5q1DYzQB8W9rjfIgELTqei5MutE3OdZAUojlR5WRZa+NLY4xHrQ13S/YeZOrNPT
-	 aXQqHeYGfUow7btG9LhGuwe043BQFThxOSqYFyXnpKDaowiYsT/81ty8HWPE5pNhook0e
-	 3cEmf1EirojeutRTOgfpt1b8nGSohu5nLYFZPrah9x7gCWkb36ciI46NBChz+xVk46bwQ
-	 2Q8Z/nrMDCJKvY0Ndv3I7Ec5ggya7YPIoVgcrZu9J5PSh4vZspSk5+0JfoLUEQ+NbIgtS
-	 9GzormofXoXxnujnvSREh3kxT5Wl6ktzxLwilixMIg7qM8v/tVELQnOGDUmPbVXlNEw==
+	t=1798789060;
+	b=SzyaN3MbcDA2b0AZ8FKLWHMBnWi+bm89O/lc7HhoREwpOgF/nN6JnFZHgSOfbPKzMaLj
+	 pjmOZ7EUilEKSlrLggODTzzGgI69q/hhW/OhzLAw3k6XOpIthoRqkyYC8pOFBKLsOWjMH
+	 IIVz6rem6ul3bbeSwSEiCOTgaeLSWStZEq5tra33iFjPQboyUjJWqlm++7fswHGulLwoc
+	 RYi881p5p7BPnUl84vUwCwdKl5OYkG6Li3kZcSPBE38yWMOufv67NniUa4ka+tGUYV+nW
+	 dD4BVlBRMWafcDHaTrUVLyCMGSkp/ymwoe54GQg9TZydD1707HyotrFP4zrKbGMY2aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798782217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798789060;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=x8EqpTxWnbYJooNWHm2szVpVnVOIAhsAa59x1z2ZnXs=;
-	b=UaRqYSEWBONiqD5cESTSLu6KE2Uh/yW93iyJkX/ZaooZ580tLsmGnuyNJw+Fn2zEI1EP
-	 sZ4mAOX7fqfoTJcqMfuZioJKS8poMOsibBZHWSafuhuX8Zi1RtbBTz41PuU8xtqNLT1C1
-	 kVCStLMKZac9jpBxDjqsZdwjtZWNfjGoQDXJ4/LWSD4fGrbzc1127NJnJDELWgq1oI2u2
-	 +uvfEIB61+1/kd8WZ0DsqSa7c82bBPLg96gi0VNw0AZ6ZKdvOUbKxMs0Drf1FZzYoaL61
-	 QuKJZSKG05tZXEuAzGZyGxgE8kuM/BF3j1G5W3hyRyXqcbzrNE4u/3FRafEJhzM763Q==
+	bh=rt9pC/xLt/AXXCT1hhPzD7srPirIx0LnX9obwh4uEv0=;
+	b=vbm7IRZ34VrXYCUkQqYmU6PsubPGymiYmKHR06XalWtNv1goPKafuwzOC9f5V/lzFgu4
+	 fMInXTmxAymugumXGxVpfmVkZ28OQSiSbZ/B+he2y6WXUr2gxuzg2w8mXroXcUkma2l71
+	 CdKIt1cUOFwei7RhIvtK7l5Fk3shbSW9J65LeBouMpmu1xiSEEPRa8LiIUbd6UxX0mNzG
+	 Yciiun7FHeqE/+y/KzZUe4lvOZKVUBL4mLT2m9WVcTHhnVbVrhHQcSG2wzT8dqT+s4FIX
+	 jSO/S6OcgC0LJjnN0/jXpw+Xr8RX1VFexeyYlDrkk1IcNpcfP7ucv967+7pqBtcivyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="RHtkxS/n";
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=APaJ6fX2;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456EC606A31F
-	for <oe-kbuild@lists.linux.dev>; Fri,  1 Jan 2027 05:43:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 456EC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC9A606A684
+	for <oe-kbuild@lists.linux.dev>; Fri,  1 Jan 2027 07:37:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC9A606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RHtkxS/n
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=APaJ6fX2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798782217; x=1830318217;
+  t=1798789058; x=1830325058;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=x8EqpTxWnbYJooNWHm2szVpVnVOIAhsAa59x1z2ZnXs=;
-  b=RHtkxS/nv/TPTYxyMjJwhSWLNIakBqzvepyKU4I2hu6pHAYqGmRSztoM
-   Wp2nnHwI3Dfp5spZzISSa5Sd/kVmDoLyfmzAbZiLs2O+LDjZa9j63EI8U
-   0xkcHyaWCN910FvjLPg7CltQzxl5MsXSHuAcIBV4NByKgb9coVkTn5RkI
-   Oo1kECk5UJWPLgzxwv9jK9hHrP/Zrhf/410wNA56OtyNtstSVR1+mWyXO
-   l6318C7kDSmUEW8u/3SOb4GmQVuEzPfqocj4j5ismCOr84eMifLDLJB81
-   QYBH1ik/xNNCIEo/Q/TU9NBxzuY0xWu/4YtVWXwdXnmbK4qmGmjrDpgCl
-   g==;
-X-CSE-ConnectionGUID: BtqZFJIGRTmyI9RCoGQOJA==
-X-CSE-MsgGUID: vrm8r3/gScKbB0dOondaCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7708350"
+  bh=rt9pC/xLt/AXXCT1hhPzD7srPirIx0LnX9obwh4uEv0=;
+  b=APaJ6fX2HemOjBaihFSvfrg1HlxU5NlQjOhcacAJUjLK6NXneAzJiXoA
+   y+VKxXGgRdk82nL6eGD/gV4wByEgqg/3u3nd4uMsDxzI/ENrNhB1MyKXf
+   wFO/Kcr5MsvCNyoXmaM7wpnTif7jaO9ppNtyHgWL++XRf98G7DYKXAfVX
+   5qGSdLLQd9DnUyQi3QEFy2FmiFyk3f7tXLEAWR8J+aU+8gBZ5fzCp9X4B
+   Z+l2xHt0vKeuF/A0GP6GglMvw9vbQZ1BDHkv5oYDnyBIi6x+R7ddVB40t
+   0DyIiw3gQrdrsTNXpLhPIVctyDg3X0Be6y3kDahp9RDPA7r7cXACuzLxs
+   w==;
+X-CSE-ConnectionGUID: /Kcb4htkTwW/aY/bz+ih5w==
+X-CSE-MsgGUID: oFiiJOK9Qnqm2+ay2KFrBg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7668404"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7708350"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 21:43:37 -0800
-X-CSE-ConnectionGUID: 6eSsvTWkQMSFy0ZLQ19nnQ==
-X-CSE-MsgGUID: ovsAtBFeQQ+5dDtq75wP5w==
+   d="scan'208";a="7668404"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 23:37:38 -0800
+X-CSE-ConnectionGUID: Zh1ZPzuTQiODFeVjnY5zPw==
+X-CSE-MsgGUID: Slg8u91VT3S6arAZzXP5kQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="17803012"
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="20776438"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 21:43:36 -0800
+  by orviesa004.jf.intel.com with ESMTP; 31 Dec 2026 23:37:36 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjVQL-000000000pD-1iDK;
-	Fri, 01 Jan 2027 05:43:33 +0000
-Date: Fri, 1 Jan 2027 06:42:38 +0100
+	id 1xjXCg-000000000qd-2ZHa;
+	Fri, 01 Jan 2027 07:37:34 +0000
+Date: Fri, 1 Jan 2027 08:37:29 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: Re: [PATCH v3 3/3] ALSA: virtio: Synchronise message allocation and
- freeing with ack callbacks
-Message-ID: <20270101064204.5M0RXlFX-lkp@intel.com>
+Subject: Re: [patch v6 2/2] mm: slab_bench: add synthetic benchmark for the
+ slab allocator
+Message-ID: <20270101083539.E8B6Pac4-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -84,72 +84,88 @@ Content-Disposition: inline
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261223134658.1910378-4-lee@kernel.org>
-References: <20261223134658.1910378-4-lee@kernel.org>
-TO: Lee Jones <lee@kernel.org>
-TO: lee@kernel.org
-TO: Anton Yakovlev <anton.yakovlev@opensynergy.com>
-TO: "Michael S. Tsirkin" <mst@redhat.com>
-TO: Jaroslav Kysela <perex@perex.cz>
-TO: Takashi Iwai <tiwai@suse.com>
-TO: "Ting-Han Hou" <ue081723@gmail.com>
-TO: Eric Curtin <ericcurtin17@gmail.com>
-TO: Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
-TO: virtualization@lists.linux.dev
-TO: linux-sound@vger.kernel.org
+In-Reply-To: <20261230191633.796421-3-rientjes@google.com>
+References: <20261230191633.796421-3-rientjes@google.com>
+TO: David Rientjes <rientjes@google.com>
+TO: Andrew Morton <akpm@linux-foundation.org>
+CC: Linux Memory Management List <linux-mm@kvack.org>
+TO: David Hildenbrand <david@kernel.org>
+TO: Vlastimil Babka <vbabka@kernel.org>
+CC: Christoph Lameter <cl@linux-foundation.org>
+CC: Sarthak Sharma <sarthak.sharma@arm.com>
+CC: Johannes Weiner <hannes@cmpxchg.org>
+CC: Suren Baghdasaryan <surenb@google.com>
+CC: Brendan Jackman <brendan.jackman@linux.dev>
+CC: Zi Yan <ziy@nvidia.com>
+CC: Harry Yoo <harry@kernel.org>
+CC: Hao Li <hao.li@linux.dev>
+CC: Roman Gushchin <roman.gushchin@linux.dev>
 CC: linux-kernel@vger.kernel.org
-CC: stable@vger.kernel.org
 
-Hi Lee,
+Hi David,
 
 kernel test robot noticed the following build warnings:
 
-[auto build test WARNING on tiwai-sound/for-next]
-[also build test WARNING on tiwai-sound/for-linus lee-leds/for-leds-next mst-vhost/linux-next linus/master v7.4 next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+[auto build test WARNING on akpm-mm/mm-everything]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Lee-Jones/ALSA-pcm-Reject-drain-during-non-atomic-buffer-operations/20261223-134631
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git for-next
-patch link:    https://lore.kernel.org/r/20261223134658.1910378-4-lee%40kernel.org
-patch subject: [PATCH v3 3/3] ALSA: virtio: Synchronise message allocation and freeing with ack callbacks
-:::::: branch date: 9 days ago
-:::::: commit date: 9 days ago
-config: hexagon-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101064204.5M0RXlFX-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
+url:    https://github.com/intel-lab-lkp/linux/commits/David-Rientjes/mm-page_alloc_bench-add-synthetic-benchmark-for-the-page-allocator/20261230-111632
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-everything
+patch link:    https://lore.kernel.org/r/20261230191633.796421-3-rientjes%40google.com
+patch subject: [patch v6 2/2] mm: slab_bench: add synthetic benchmark for the slab allocator
+:::::: branch date: 2 days ago
+:::::: commit date: 2 days ago
+config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101083539.E8B6Pac4-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20270101064204.5M0RXlFX-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20270101083539.E8B6Pac4-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> sound/virtio/virtio_pcm_msg.c:214:1-20: virtsnd_pcm_msg_reset() asserts &vss->lock is held but lacks __must_hold(&vss->lock) or __must_hold_shared(&vss->lock); check prototype
+>> mm/tests/slab_bench.c:272:8-9: ERROR: reference preceded by free on line 272
 
-vim +214 sound/virtio/virtio_pcm_msg.c
+vim +272 mm/tests/slab_bench.c
 
-f40a28679e0b7cb Anton Yakovlev 2021-03-02  199  
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  200  /**
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  201   * virtsnd_pcm_msg_reset() - Reset the fill level of all I/O messages.
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  202   * @vss: VirtIO PCM substream.
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  203   *
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  204   * Messages that were only partially filled by the application when the
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  205   * substream was stopped are never sent to the device, so their length must be
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  206   * cleared before the substream is started again.
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  207   *
-172897e7b83bd9e Lee Jones      2026-12-23  208   * Context: Any context. Caller must hold the VirtIO substream spinlock.
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  209   */
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  210  void virtsnd_pcm_msg_reset(struct virtio_pcm_substream *vss)
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  211  {
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  212  	unsigned int i;
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  213  
-172897e7b83bd9e Lee Jones      2026-12-23 @214  	lockdep_assert_held(&vss->lock);
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  215  	for (i = 0; vss->msgs && i < vss->nmsgs; ++i)
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  216  		vss->msgs[i]->length = 0;
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  217  }
-f0e9db0f84249b6 Ting-Han Hou   2026-10-11  218  
+7272d3fd168c7fb Christoph Lameter 2026-12-30  240  
+7272d3fd168c7fb Christoph Lameter 2026-12-30  241  static void alloc_n_free_consume(struct bench_thread *t)
+7272d3fd168c7fb Christoph Lameter 2026-12-30  242  {
+7272d3fd168c7fb Christoph Lameter 2026-12-30  243  	struct bench_ctx *ctx = t->ctx;
+7272d3fd168c7fb Christoph Lameter 2026-12-30  244  	unsigned long *producer_done = &ctx->threads[ctx->single_cpu].data;
+7272d3fd168c7fb Christoph Lameter 2026-12-30  245  	void **objs = t->objs;
+7272d3fd168c7fb Christoph Lameter 2026-12-30  246  	unsigned int nr;
+7272d3fd168c7fb Christoph Lameter 2026-12-30  247  	void *p;
+7272d3fd168c7fb Christoph Lameter 2026-12-30  248  
+7272d3fd168c7fb Christoph Lameter 2026-12-30  249  	bench_start(&t->free);
+7272d3fd168c7fb Christoph Lameter 2026-12-30  250  	for (nr = 0; nr < TEST_COUNT; nr++) {
+7272d3fd168c7fb Christoph Lameter 2026-12-30  251  		for (;;) {
+7272d3fd168c7fb Christoph Lameter 2026-12-30  252  			/*
+7272d3fd168c7fb Christoph Lameter 2026-12-30  253  			 * Check whether the producer is done before looking
+7272d3fd168c7fb Christoph Lameter 2026-12-30  254  			 * for the object so that no object is missed.
+7272d3fd168c7fb Christoph Lameter 2026-12-30  255  			 */
+7272d3fd168c7fb Christoph Lameter 2026-12-30  256  			unsigned long done = smp_load_acquire(producer_done);
+7272d3fd168c7fb Christoph Lameter 2026-12-30  257  
+7272d3fd168c7fb Christoph Lameter 2026-12-30  258  			/* Pairs with smp_store_release() in the producer */
+7272d3fd168c7fb Christoph Lameter 2026-12-30  259  			p = smp_load_acquire(&objs[nr]);
+7272d3fd168c7fb Christoph Lameter 2026-12-30  260  			if (p)
+7272d3fd168c7fb Christoph Lameter 2026-12-30  261  				break;
+7272d3fd168c7fb Christoph Lameter 2026-12-30  262  			if (done)
+7272d3fd168c7fb Christoph Lameter 2026-12-30  263  				goto out;
+7272d3fd168c7fb Christoph Lameter 2026-12-30  264  			cpu_relax();
+7272d3fd168c7fb Christoph Lameter 2026-12-30  265  			/*
+7272d3fd168c7fb Christoph Lameter 2026-12-30  266  			 * The producer may sleep in the allocator: do not
+7272d3fd168c7fb Christoph Lameter 2026-12-30  267  			 * hog this CPU on kernels without preemption.
+7272d3fd168c7fb Christoph Lameter 2026-12-30  268  			 */
+7272d3fd168c7fb Christoph Lameter 2026-12-30  269  			cond_resched();
+7272d3fd168c7fb Christoph Lameter 2026-12-30  270  		}
+7272d3fd168c7fb Christoph Lameter 2026-12-30  271  
+7272d3fd168c7fb Christoph Lameter 2026-12-30 @272  		kfree(p);
+7272d3fd168c7fb Christoph Lameter 2026-12-30  273  	}
+7272d3fd168c7fb Christoph Lameter 2026-12-30  274  out:
+7272d3fd168c7fb Christoph Lameter 2026-12-30  275  	bench_stop(&t->free, nr);
+7272d3fd168c7fb Christoph Lameter 2026-12-30  276  }
+7272d3fd168c7fb Christoph Lameter 2026-12-30  277  
 
 -- 
 0-DAY CI Kernel Test Service
