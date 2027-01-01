@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798791580;
-	b=zE+OTfk1PwdnByYyYdYYdI3XymFV7eF3cfxuYL6STWY8hxJrwqAMmgiPLyu7GQjwmLXN
-	 PSlqLMbxr43M4ohUew6oI5YtgiYG7j6DI208at8uQ5V0bHd67rngWGSvaHXxbuO0poPRe
-	 ZNjTCkuDNggwFxymr2EyoTqv6zVfr+haXsvWZH3/u9kAeAvgw0QS/kg4gVcqJWiWrM163
-	 gXojHA5PpGObrajQf10l9QM4WCW8R1a0BZjajMtLmjHwVv7pANWibwWS78pZzGQPoJDlB
-	 bDN3ICb0JePqsZDkh13Z4/T2NtgVLJ1rc9Ey13Kahqj6j+p66oDwyS4dpHP/Ek+g41Q==
+	t=1798792902;
+	b=jdEheW9V/8NqwLGj1sF5br+bZDuHJxlTEaH7Q8ya0FDBHYdXqNjnSvNp0OSyEZXbzY3G
+	 3IJVqZdJePSxePAT2LSMgdNHIklGJh9+BWd4vOjzIVVZ3eTQ57vBikDCdQa8vlkK8evSW
+	 UMP/hZSIDOOWVKy9P43BueyjhzgYs6oyDE4zqENbmLTRkOnWLKLtIpLi8lM6REf5YQ1zv
+	 oaTa1GUCkTveas4xnRHfBRsV6dfE134agRfK9sJRPs6eGO4UnJMlMF792YuhPLjIynep9
+	 ULP78LwU7i5X1z9MFqQXp2eM/0+jURQFvAcFMi2zG+LnsJucZSP6FOtbhuNpPR9tdUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798791580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798792902;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=b9qlvornxv99Cin/e90lcJs4Ctvbweo6o/XwRbvqUP0=;
-	b=Dir9dELxUwJKCRuUiuK/wJ0mIpknC5hxZgHwTQpTUvha59lkfUpCn7qTWqlljE+K7Mzv
-	 DvBDwXEJT30iS3QSNhqjV/4faiwitC/7YIgRBkdOQML4bS/ADS81wTlzvPr+CReOXfaRd
-	 +TM2XmvjuJwF7GLqEOmgB4luFafU7RAmFc4a/mMGlVZ2nJD1m95rQODWtepdVEJlFyK3W
-	 seafOssS005jQJ47dCZDIFsdVx22/keBXJnbeEZ4nUfmVP1qcAg4Bl6U3GPz2W6Qq0wnL
-	 Ue5sFXH/UxlQubEutHruzu7j706BJvZFUZ3f5muy2tGWCop3QoxC4AKpwzJy9IKb/8Q==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=kyn7HD2WIOjvp5OX/eNtHk2dCsGkludq+zQcwthW1Wo=;
+	b=Z1GLSXGLWCPd+JrCr2bj1UfeWd7Go96CMefh5UZF7MHeLQShHN0R0bpwwa8QWVxXhr9d
+	 OXks2Rn8xtkgA6B2XukO56B/UlIeFd/8gRpT3z7hGs+xgRinKE5mhBmwSJRtWVX5RCP/w
+	 JIqYoUqQFL4HEZ7UQVlSs8k7HXs1a3uGGf5rtcM2nXMzI/CANikpC2YSiDwudtuAc2rf/
+	 CY1yWKiikYtLuCAsCGKzFZYHDcCn+xm8rOnQYD007jabCJjL53g/8U687rwSRhRzHTB5Q
+	 AMLw1trN0hVRWj3RJVU5GJhGYUb8v/bkJ8NxUiHWK55b1U/3C9au+QLslX6XaftjNhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KpmgwQaq;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="mtU1/rgo";
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BE8606A31F
-	for <oe-kbuild@lists.linux.dev>; Fri,  1 Jan 2027 08:19:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84BE8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC8EA606A684
+	for <oe-kbuild@lists.linux.dev>; Fri,  1 Jan 2027 08:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC8EA606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KpmgwQaq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mtU1/rgo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798791580; x=1830327580;
-  h=date:from:to:cc:subject:message-id;
-  bh=b9qlvornxv99Cin/e90lcJs4Ctvbweo6o/XwRbvqUP0=;
-  b=KpmgwQaqMN6+YL5b4JbNgbajQObrejT/bTJxhutzj/7P3BYqAaAOIZYX
-   uHJhqiMVgrNI3K8ewldA3Maa+Yok7yuOHm0Bo3pMqxd9AxogF4x0pXIAs
-   Jb0vi51Q0wXhOInkkZoKGU+vQejnwv0mZN5XOyv9IW517Sh7vWbJepcJg
-   x8cXLogXk2a5Wgv5zJOHjAZONQFHVgiP7mEgcNslz9vFYxjBZ86JgFlhw
-   i5DfNiQVS0OjM0Yc0MAEGORgNCOF7UlwpGRxDLKz8xVtkKNdJ9kE3s706
-   w3ZdwVs342QkX/raqgcggCMMobStDuXuh3RBnqvDrN7JojTz/d+rbNypj
-   g==;
-X-CSE-ConnectionGUID: +tPDdXraSKOZU8xErOWUuQ==
-X-CSE-MsgGUID: KyYdP9GYSD+AnDrSx1juZg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7570331"
+  t=1798792900; x=1830328900;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=kyn7HD2WIOjvp5OX/eNtHk2dCsGkludq+zQcwthW1Wo=;
+  b=mtU1/rgoQOdVZRDvKgBClXjRjC7mnPz1JQ4p8e1X426b8l1SgoAggcPS
+   y39vzH75IIGYFUpDqYBthrkbVQ37gI7QHvd9MEOGxpQeDX3s2VLEjVxgp
+   j391Fk3On8q1KEloxND9AVXTHQrY3XmTD4W2t0XwN4gLYGDYfoAzdpBWH
+   NG3C1iYf7adWXid76NhrU2AHT/ds7YlbqnOrVvR3QwgnQwVV/DuC6vgj1
+   M4Uxz73or5cRnsnPIGU/GJ8T+XcGqsh6fzGhn1GNF4QXFYLJmfmDerY0e
+   +dYlIIZB5O/pINj6KhRcoDdbsIHKMNCfBdnTxsq2JTsi/TKqxi+imIR+S
+   w==;
+X-CSE-ConnectionGUID: 7yK1qA0eQX6CXaNmB0FzfQ==
+X-CSE-MsgGUID: ahwUTj2fTeCrcjGv8iy09g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7693135"
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7570331"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 00:19:39 -0800
-X-CSE-ConnectionGUID: KmrOL4kuTvS9exw1h62Nyg==
-X-CSE-MsgGUID: OJFv2oeWSZG+CmnqLWxV+w==
+   d="scan'208";a="7693135"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 00:41:39 -0800
+X-CSE-ConnectionGUID: ytM9Q7C0Qlm3xoo/Q3sHSA==
+X-CSE-MsgGUID: dS9q66m8TQ+MLgLUMAMM3A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="21366424"
+   d="scan'208";a="20892446"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 01 Jan 2027 00:19:38 -0800
+  by orviesa003.jf.intel.com with ESMTP; 01 Jan 2027 00:41:38 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjXrL-000000000rT-1DrX;
-	Fri, 01 Jan 2027 08:19:35 +0000
-Date: Fri, 01 Jan 2027 09:19:22 +0100
+	id 1xjYCd-000000000s3-3EvP;
+	Fri, 01 Jan 2027 08:41:35 +0000
+Date: Fri, 1 Jan 2027 09:40:43 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [ceph-client:testing 28/68] fs/ceph/mds_client.c:1124:1-20:
- ceph_mdsc_session_alive() asserts &s->s_mutex is held but lacks
- __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex); check prototype
-Message-ID: <20270101091019.IvvCPMvP-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH linux 1/2] sched/cache: Fix CPU epoch drift when changing
+ llc_epoch_period
+Message-ID: <20270101093227.9HtuEzTT-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -80,55 +78,80 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: ceph-devel@vger.kernel.org
-TO: Max Kellermann <max.kellermann@ionos.com>
-CC: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261222033719.3446273-2-luogengkun@huaweicloud.com>
+References: <20261222033719.3446273-2-luogengkun@huaweicloud.com>
+TO: Luo Gengkun <luogengkun@huaweicloud.com>
+TO: Ingo Molnar <mingo@redhat.com>
+TO: Peter Zijlstra <peterz@infradead.org>
+TO: Chen Yu <yu.c.chen@intel.com>
+TO: Tim Chen <tim.c.chen@intel.com>
+CC: Juri Lelli <juri.lelli@redhat.com>
+CC: Vincent Guittot <vincent.guittot@linaro.org>
+CC: Dietmar Eggemann <dietmar.eggemann@arm.com>
+CC: Steven Rostedt <rostedt@goodmis.org>
+CC: Ben Segall <bsegall@google.com>
+CC: Mel Gorman <mgorman@suse.de>
+CC: Valentin Schneider <vschneid@redhat.com>
+CC: K Prateek Nayak <kprateek.nayak@amd.com>
+CC: linux-kernel@vger.kernel.org
+CC: Luo Gengkun <luogengkun@huaweicloud.com>
 
-tree:   https://github.com/ceph/ceph-client.git testing
-head:   127058de295206664fadfb9e80398bc4975ac0f5
-commit: 0b3c4124d0d102c40e5fb0b2518d363b21a42265 [28/68] ceph: drop cap messages of sessions that were torn down
-:::::: branch date: 24 hours ago
-:::::: commit date: 24 hours ago
-config: x86_64-randconfig-2104-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101091019.IvvCPMvP-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+Hi Luo,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on linux/master]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Luo-Gengkun/sched-cache-Fix-CPU-epoch-drift-when-changing-llc_epoch_period/20261222-033718
+base:   linux/master
+patch link:    https://lore.kernel.org/r/20261222033719.3446273-2-luogengkun%40huaweicloud.com
+patch subject: [PATCH linux 1/2] sched/cache: Fix CPU epoch drift when changing llc_epoch_period
+:::::: branch date: 10 days ago
+:::::: commit date: 10 days ago
+config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101093227.9HtuEzTT-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20270101091019.IvvCPMvP-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20270101093227.9HtuEzTT-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   fs/ceph/mds_client.c:1107:1-20: __verify_registered_session() asserts &mdsc->mutex is held but lacks __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
->> fs/ceph/mds_client.c:1124:1-20: ceph_mdsc_session_alive() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex); check prototype
-   fs/ceph/mds_client.c:6557:1-20: inc_session_sequence() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex); check prototype
-   fs/ceph/mds_client.c:1949:1-20: detach_cap_releases() asserts &session->s_cap_lock is held but lacks __must_hold(&session->s_cap_lock) or __must_hold_shared(&session->s_cap_lock)
+   kernel/sched/fair.c:15881:1-20: __sched_group_set_shares() asserts &cpu_weight_mutex is held but lacks __must_hold(&cpu_weight_mutex) or __must_hold_shared(&cpu_weight_mutex)
+   kernel/sched/fair.c:15920:1-20: sched_group_set_shares_locked() asserts &cpu_weight_mutex is held but lacks __must_hold(&cpu_weight_mutex) or __must_hold_shared(&cpu_weight_mutex); check prototype
+   kernel/sched/fair.c:15975:1-20: sched_group_set_idle() asserts &cpu_weight_mutex is held but lacks __must_hold(&cpu_weight_mutex) or __must_hold_shared(&cpu_weight_mutex); check prototype
+   kernel/sched/fair.c:6955:1-20: __assign_cfs_rq_runtime() asserts &cfs_b->lock is held but lacks __must_hold(&cfs_b->lock) or __must_hold_shared(&cfs_b->lock)
+   kernel/sched/fair.c:7879:1-20: start_cfs_bandwidth() asserts &cfs_b->lock is held but lacks __must_hold(&cfs_b->lock) or __must_hold_shared(&cfs_b->lock); check prototype
+   kernel/sched/fair.c:10072:1-20: select_task_rq_fair() asserts &p->pi_lock is held but lacks __must_hold(&p->pi_lock) or __must_hold_shared(&p->pi_lock)
+>> kernel/sched/fair.c:1804:1-20: advance_cpu_epoch() asserts &rq->cpu_epoch_lock is held but lacks __must_hold(&rq->cpu_epoch_lock) or __must_hold_shared(&rq->cpu_epoch_lock)
 
-vim +1124 fs/ceph/mds_client.c
+vim +1804 kernel/sched/fair.c
 
-2600d2dd5085ab6 Sage Weil      2010-02-22  1114  
-0b3c4124d0d102c Max Kellermann 2026-12-21  1115  /*
-0b3c4124d0d102c Max Kellermann 2026-12-21  1116   * Called under s_mutex: whether the session still has its caps.  Its
-0b3c4124d0d102c Max Kellermann 2026-12-21  1117   * teardown, CLOSE and REJECT remove them under s_mutex.
-0b3c4124d0d102c Max Kellermann 2026-12-21  1118   */
-0b3c4124d0d102c Max Kellermann 2026-12-21  1119  bool ceph_mdsc_session_alive(struct ceph_mds_client *mdsc,
-0b3c4124d0d102c Max Kellermann 2026-12-21  1120  			     struct ceph_mds_session *s)
-0b3c4124d0d102c Max Kellermann 2026-12-21  1121  {
-0b3c4124d0d102c Max Kellermann 2026-12-21  1122  	bool alive;
-0b3c4124d0d102c Max Kellermann 2026-12-21  1123  
-0b3c4124d0d102c Max Kellermann 2026-12-21 @1124  	lockdep_assert_held(&s->s_mutex);
-0b3c4124d0d102c Max Kellermann 2026-12-21  1125  
-0b3c4124d0d102c Max Kellermann 2026-12-21  1126  	mutex_lock(&mdsc->mutex);
-0b3c4124d0d102c Max Kellermann 2026-12-21  1127  	alive = __verify_registered_session(mdsc, s) == 0 &&
-0b3c4124d0d102c Max Kellermann 2026-12-21  1128  		s->s_state != CEPH_MDS_SESSION_CLOSED &&
-0b3c4124d0d102c Max Kellermann 2026-12-21  1129  		s->s_state != CEPH_MDS_SESSION_REJECTED;
-0b3c4124d0d102c Max Kellermann 2026-12-21  1130  	mutex_unlock(&mdsc->mutex);
-0b3c4124d0d102c Max Kellermann 2026-12-21  1131  	return alive;
-0b3c4124d0d102c Max Kellermann 2026-12-21  1132  }
-0b3c4124d0d102c Max Kellermann 2026-12-21  1133  
+df0d98475954d65 Peter Zijlstra (Intel  2026-04-01  1797) 
+e59e2e2c15d0c0c Luo Gengkun            2026-12-22  1798  static inline void advance_cpu_epoch(struct rq *rq, unsigned long now,
+e59e2e2c15d0c0c Luo Gengkun            2026-12-22  1799  				     unsigned int period)
+df0d98475954d65 Peter Zijlstra (Intel  2026-04-01  1800) {
+e59e2e2c15d0c0c Luo Gengkun            2026-12-22  1801  	long delta = now - rq->cpu_epoch_next;
+e59e2e2c15d0c0c Luo Gengkun            2026-12-22  1802  	unsigned long n;
+e59e2e2c15d0c0c Luo Gengkun            2026-12-22  1803  
+df0d98475954d65 Peter Zijlstra (Intel  2026-04-01 @1804) 	lockdep_assert_held(&rq->cpu_epoch_lock);
+df0d98475954d65 Peter Zijlstra (Intel  2026-04-01  1805) 
+e59e2e2c15d0c0c Luo Gengkun            2026-12-22  1806  	if (delta <= 0 || unlikely(rq->cpu_epoch_frozen))
+e59e2e2c15d0c0c Luo Gengkun            2026-12-22  1807  		return;
+df0d98475954d65 Peter Zijlstra (Intel  2026-04-01  1808) 
+c1e7fe5e75ed11f Chen Yu                2026-05-13  1809  	n = (delta + period - 1) / period;
+df0d98475954d65 Peter Zijlstra (Intel  2026-04-01  1810) 	rq->cpu_epoch += n;
+c1e7fe5e75ed11f Chen Yu                2026-05-13  1811  	rq->cpu_epoch_next += n * period;
+df0d98475954d65 Peter Zijlstra (Intel  2026-04-01  1812) 	__shr_u64(&rq->cpu_runtime, n);
+df0d98475954d65 Peter Zijlstra (Intel  2026-04-01  1813) }
+df0d98475954d65 Peter Zijlstra (Intel  2026-04-01  1814) 
 
 -- 
 0-DAY CI Kernel Test Service
