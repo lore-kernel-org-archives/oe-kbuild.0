@@ -1,76 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798789060;
-	b=y9zbwX+eDOd3qPcdHrhT6/Xqp/yMgPssuGeUHBZmMeuyh0OzW4+M25g3kmQtWpHgp1dY
-	 OuI791TogRLh9AQryzNOCYwi6CARrNiIh0g/rJKAOg7OkTf//d+Uuslg0Obct/QhlFNsP
-	 rOqMeBSjNNFxeFnawHKwRgLcrdC2URoDU6pOeU9aQBe8Oa0qtPrf3s5WadaPqqXTIVBgr
-	 mC83OojgevBjpiZsN8LyEqtlHJ0++PzdxF247naCxA3t/vXkgC0ssI3Fd4qSmchJ7slHA
-	 RVgyMVzut/XXW4fZohdo97iaPdEnYudjCqMNnis1hRVRbB4CB04hx+uhEk0nBRW1N1Q==
+	b=N5pggYFPdHOk4YrPH6WNlUNuYfW441ceq2n/IZWwIzyQ3AUSpOLipWVhk9Q41bS2afyM
+	 RfCrmZ+6zHlIqwLkNiQETShlUsqqtbukh5SOlMCljoiM71fHJaZAl7TOpKREZgwJZOLyb
+	 W+MM+cErYETR3BiK6UsJNAkVlSWRXihw5rG4R8RBBddnIwfMTqFCC7SSm+jb1MtNhMNA+
+	 jhjKhasKpAMs7qVjbcusRy9SFGw9IOBg9AvOE9C7kB+i1wtG0n4DXdWhstcfqP/NNbGm3
+	 ofU2c95YnGXsSdRBjbxmLK/xQDMShXmnxKxjpGhLVnM6W7LX8OgNczqrzPN6MJbmdVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798789060;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=XFI1n6fWTHlNF7nq6UVlmAIJ9liezTuZ9esVSWEtmGU=;
-	b=CFjjuIHviZH4c9IjNNsaN55dCnJnI0m/oeVIzNpCp+QmB4zQ5fRWCxnuWUo0IrMXUlQQ
-	 Am2r1wvOla6+U3xv6N6Yb3t+FGRfVfryv+vdsrWDyHCGEcRlDrn19Qmg8fKb2vOnm0HT7
-	 phqiNnI64OS0bJEKgcVI6DJQnMo+X0F+JMdeY5Ng15cUJthGykBRmBtAmxFB4dCESLO9B
-	 o1yiylhX+iyBR1YBNryNLXxNe32sdRZEmWTEGxlAOTFhf5M7SrRHrpf/q0DwADYiarFmN
-	 PNmFcpkkqcNZCBGd31TPmH/683qwkXZEnCCG0eus7FCMuGqqoP4wNS6qIoIP8a50Rxw==
+	bh=q1xq9RTwD74p7IiqPmDIOmhr9Hr1rXqxL+oMNrQfYUg=;
+	b=dk/bRVXrpdW8N4ytLqk/ih/XT0l7HBCyx/UI4mC1IATt+L8E19cyRBZXuYBnKkKki6dm
+	 7VsG6Ejyr79eW9Uc02nJpXy/yj/7/wvCvdasAdN6OWRFQ7jKOyvor/6fmCqu3uNtckKsy
+	 KJ+2ZCr0evBpSVbTSslBWd447THZ5D7zxtdicQwU9Hxn3l+1hriPY0Qr3aC9L/iuhwso+
+	 tmoHcHLEkxAYA2zkI9UvFKANRh3T5sD2vNg0Jm+nhyh4QqzHY4n0P7H2PLYuXdPkBh9+5
+	 SbztTN5VpThvehi2czQPakoM+qIfA0BGsgrelwPy2aYTrqFW8N2CkIcQQNPhyNx1vNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IisWOPPs;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kn8UflHm;
 	arc=none smtp.remote-ip=198.175.65.11
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7A8606A31F
-	for <oe-kbuild@lists.linux.dev>; Fri,  1 Jan 2027 07:37:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D7A8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0E7606A686
+	for <oe-kbuild@lists.linux.dev>; Fri,  1 Jan 2027 07:37:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A0E7606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IisWOPPs
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kn8UflHm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798789059; x=1830325059;
+  t=1798789061; x=1830325061;
   h=date:from:to:cc:subject:message-id;
-  bh=XFI1n6fWTHlNF7nq6UVlmAIJ9liezTuZ9esVSWEtmGU=;
-  b=IisWOPPsHRllIHbYbHVEbdG+KeuIpCbDxt9p72oWiIo7tf1xz8InMAi2
-   iVMU9rR70tzEXf9U2G0XMMkHen/HFcOP2jhSeiC+jPiSHIcQzrhxGlzNF
-   1sdPQ2GGPhO7QYGV2inuGeuLqcc1SOTn04p+TjlZxNs97PvTqCo5PIcnj
-   OcQULWsq4HpvElmi/nqnMft0EFfjI024Z4ItlQXXhcf/wVSu7xDlPit+H
-   kUyo8BgqtGBUiBlwqIK1ji3uBvIVBdkIujUF8cBUHAyjc8DvQFA8WSHGP
-   UNiIEQxCCoaYswth9TpwggJabSNP2k1/PPKf8SfU8dLwg7KoLZTTvXaey
-   A==;
-X-CSE-ConnectionGUID: jeEr9FQET1ypDN63wivDoA==
-X-CSE-MsgGUID: LfR/A8baTvuVPEV/g1noLA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7569178"
+  bh=q1xq9RTwD74p7IiqPmDIOmhr9Hr1rXqxL+oMNrQfYUg=;
+  b=Kn8UflHmqhtgB5p9BnGkO4YkDkKHR7Riws6Re+ZaJuhFWySFmQBrQwCA
+   MNesyUZXoNGJE5UgKN40FeXHOkvfVgmDF4znmnrQPw+ZVYY7EMeFJmccn
+   emba7PRjJW13Vqc8vsHpobnLVAHc3GXNrV8eVE1S5icqigHhzcUOxrEqG
+   d3vn0RabW4uju0FB6qWMIcvjsSrdMU/P8vMwPKSL2uB0pOR4p6v25youv
+   QiOvyOzlQkcym4XATlTSlZ+X3WLOPT/8cJRbiK2oUoWlq8PMdyhQYLdKJ
+   aYZhiyZR7XxLpasE4vhia/Sv0KORVBTvZiyw/gBfBtYPLQIpHhUEWO/Ou
+   g==;
+X-CSE-ConnectionGUID: tjWQXgNLR8uSCOOc8HVMdg==
+X-CSE-MsgGUID: DzfQADSRR1qrzrijjZrKSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7569179"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7569178"
+   d="scan'208";a="7569179"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
   by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 23:37:38 -0800
-X-CSE-ConnectionGUID: V9wC1CwWSA+YnIGnsARLgg==
-X-CSE-MsgGUID: AKPc1Hu+SSi8nkllGRMacg==
+X-CSE-ConnectionGUID: WxE0FeNASkiBiV7YaUWJcA==
+X-CSE-MsgGUID: DlF74gOgQkigLLXIblZvvw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21081994"
+   d="scan'208";a="21081996"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
   by fmviesa005.fm.intel.com with ESMTP; 31 Dec 2026 23:37:37 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjXCg-000000000qi-2uY0;
+	id 1xjXCg-000000000ql-34oA;
 	Fri, 01 Jan 2027 07:37:34 +0000
-Date: Fri, 01 Jan 2027 08:37:30 +0100
+Date: Fri, 01 Jan 2027 08:37:24 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com
-Subject: [frank-w-bpi-r2-4.14:pr/239]
- drivers/interconnect/qcom/bcm-voter.c:102:77: sparse: sparse: restricted
- __le16 degrades to integer
-Message-ID: <20270101083556.7NYfJd03-lkp@intel.com>
+Subject: [zen:7.4/prjc 681/746] kernel/sched/alt_core.c:7248:58:
+ sparse: sparse: incorrect type in argument 1 (different address spaces)
+Message-ID: <20270101083114.lYN4OcSV-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -87,87 +86,182 @@ Precedence: list
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Frank Wunderlich <frank-w@public-files.de>
+TO: steven@liquorix.net
 
-tree:   https://github.com/frank-w/BPI-R2-4.14 pr/239
-head:   c2d16d462690310ee8fe226b4470ece74b5eb8ea
-commit: c96fc14322cee45cdf751cb4ae62c9eab25bc643 interconnect: qcom: add COMPILE_TEST
-date:   5 months ago
-:::::: branch date: 16 hours ago
-:::::: commit date: 5 months ago
-config: arm-randconfig-r2305-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101083556.7NYfJd03-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 15.3.0
+Hi Alfred,
+
+First bad commit (maybe != root cause):
+
+tree:   https://github.com/zen-kernel/zen-kernel 7.4/prjc
+head:   6505a662fd774a42498cf79772805e51b3d10dba
+commit: 43af57f0b72cbdb7c6b2f4bee4f2cb7b6b28b2d8 [681/746] sched/alt: [Sync] a5576ebce920 sched: Convert paravirt_steal to new static key APIs
+:::::: branch date: 15 hours ago
+:::::: commit date: 11 days ago
+config: i386-randconfig-2300-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101083114.lYN4OcSV-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 sparse: v0.6.5-rc1-508-g28d5bf99
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101083556.7NYfJd03-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101083114.lYN4OcSV-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: c96fc14322ce ("interconnect: qcom: add COMPILE_TEST")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20270101083556.7NYfJd03-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20270101083114.lYN4OcSV-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/interconnect/qcom/bcm-voter.c:102:77: sparse: sparse: restricted __le16 degrades to integer
-   drivers/interconnect/qcom/bcm-voter.c:106:78: sparse: sparse: restricted __le16 degrades to integer
->> drivers/interconnect/qcom/bcm-voter.c:112:66: sparse: sparse: incorrect type in argument 2 (different base types) @@     expected unsigned int [usertype] base @@     got restricted __le32 [usertype] unit @@
-   drivers/interconnect/qcom/bcm-voter.c:112:66: sparse:     expected unsigned int [usertype] base
-   drivers/interconnect/qcom/bcm-voter.c:112:66: sparse:     got restricted __le32 [usertype] unit
-   drivers/interconnect/qcom/bcm-voter.c:115:66: sparse: sparse: incorrect type in argument 2 (different base types) @@     expected unsigned int [usertype] base @@     got restricted __le32 [usertype] unit @@
-   drivers/interconnect/qcom/bcm-voter.c:115:66: sparse:     expected unsigned int [usertype] base
-   drivers/interconnect/qcom/bcm-voter.c:115:66: sparse:     got restricted __le32 [usertype] unit
---
->> drivers/interconnect/qcom/icc-rpmh.c:176:28: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __le32 [usertype] unit @@     got unsigned int [usertype] @@
-   drivers/interconnect/qcom/icc-rpmh.c:176:28: sparse:     expected restricted __le32 [usertype] unit
-   drivers/interconnect/qcom/icc-rpmh.c:176:28: sparse:     got unsigned int [usertype]
->> drivers/interconnect/qcom/icc-rpmh.c:177:29: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __le16 [usertype] width @@     got unsigned short [usertype] @@
-   drivers/interconnect/qcom/icc-rpmh.c:177:29: sparse:     expected restricted __le16 [usertype] width
-   drivers/interconnect/qcom/icc-rpmh.c:177:29: sparse:     got unsigned short [usertype]
+   kernel/sched/alt_core.c:114:1: sparse: sparse: symbol 'sched_cpu_topo_end_mask' was not declared. Should it be static?
+   kernel/sched/alt_core.c:2539:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct const *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:2539:36: sparse:     expected struct task_struct const *p
+   kernel/sched/alt_core.c:2539:36: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:5756:43: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *push_task @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:5756:43: sparse:     expected struct task_struct *push_task
+   kernel/sched/alt_core.c:5756:43: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:3848:14: sparse: sparse: symbol 'nr_iowait_cpu' was not declared. Should it be static?
+   kernel/sched/alt_core.c:3958:15: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:3958:15: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:3958:15: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c:4052:14: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:4052:14: sparse:     expected struct task_struct *curr
+   kernel/sched/alt_core.c:4052:14: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:4687:14: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *prev @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:4687:14: sparse:     expected struct task_struct *prev
+   kernel/sched/alt_core.c:4687:14: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:5187:17: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:5187:17: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:5187:17: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c:5613:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:5613:25: sparse:     expected struct task_struct *p
+   kernel/sched/alt_core.c:5613:25: sparse:     got struct task_struct [noderef] __rcu *curr
+>> kernel/sched/alt_core.c:7248:58: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *t @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:7248:58: sparse:     expected struct task_struct *t
+   kernel/sched/alt_core.c:7248:58: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:7291:38: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:7291:38: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c:7291:38: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:1864:38: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:1864:38: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c:1864:38: sparse:    struct task_struct const *
+   kernel/sched/alt_core.c:936:38: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:936:38: sparse:     expected struct task_struct *curr
+   kernel/sched/alt_core.c:936:38: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:936:38: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:936:38: sparse:     expected struct task_struct *curr
+   kernel/sched/alt_core.c:936:38: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:1158:37: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c:1864:38: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:1864:38: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c:1864:38: sparse:    struct task_struct const *
+   kernel/sched/alt_core.c:1158:37: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c:1158:37: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c:936:38: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:936:38: sparse:     expected struct task_struct *curr
+   kernel/sched/alt_core.c:936:38: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:1158:37: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c:3149:11: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:3150:27: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:3152:28: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:3152:28: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:936:38: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:936:38: sparse:     expected struct task_struct *curr
+   kernel/sched/alt_core.c:936:38: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:1158:37: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_core.c: note: in included file (through kernel/sched/sched.h):
+   kernel/sched/alt_sched.h:334:25: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_sched.h:334:25: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_sched.h:334:25: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:936:38: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:936:38: sparse:     expected struct task_struct *curr
+   kernel/sched/alt_core.c:936:38: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:3971:35: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:3971:35: sparse:     expected struct task_struct *p
+   kernel/sched/alt_core.c:3971:35: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:4391:42: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *skip @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:4391:42: sparse:     expected struct task_struct *skip
+   kernel/sched/alt_core.c:4391:42: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:4523:34: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/alt_core.c:4523:34: sparse:     expected struct task_struct *p
+   kernel/sched/alt_core.c:4523:34: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/alt_core.c:1158:37: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_sched.h:334:25: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_sched.h:334:25: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/alt_sched.h:334:25: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:7247:31: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:7247:53: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:7252:30: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:7252:52: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:7253:46: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:7269:35: sparse: sparse: dereference of noderef expression
+   kernel/sched/alt_core.c:1158:37: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct *
+   kernel/sched/alt_core.c:1158:37: sparse:    struct task_struct [noderef] __rcu *
 
-vim +102 drivers/interconnect/qcom/bcm-voter.c
+vim +7248 kernel/sched/alt_core.c
 
-a1f4170dec440f Konrad Dybcio 2023-08-12   90  
-976daac4a1c581 David Dai     2020-02-28   91  static void bcm_aggregate(struct qcom_icc_bcm *bcm)
-976daac4a1c581 David Dai     2020-02-28   92  {
-91e045b93db79a Mike Tipton   2020-09-03   93  	struct qcom_icc_node *node;
-976daac4a1c581 David Dai     2020-02-28   94  	size_t i, bucket;
-976daac4a1c581 David Dai     2020-02-28   95  	u64 agg_avg[QCOM_ICC_NUM_BUCKETS] = {0};
-976daac4a1c581 David Dai     2020-02-28   96  	u64 agg_peak[QCOM_ICC_NUM_BUCKETS] = {0};
-976daac4a1c581 David Dai     2020-02-28   97  	u64 temp;
-976daac4a1c581 David Dai     2020-02-28   98  
-976daac4a1c581 David Dai     2020-02-28   99  	for (bucket = 0; bucket < QCOM_ICC_NUM_BUCKETS; bucket++) {
-976daac4a1c581 David Dai     2020-02-28  100  		for (i = 0; i < bcm->num_nodes; i++) {
-91e045b93db79a Mike Tipton   2020-09-03  101  			node = bcm->nodes[i];
-91e045b93db79a Mike Tipton   2020-09-03 @102  			temp = bcm_div(node->sum_avg[bucket] * bcm->aux_data.width,
-91e045b93db79a Mike Tipton   2020-09-03  103  				       node->buswidth * node->channels);
-976daac4a1c581 David Dai     2020-02-28  104  			agg_avg[bucket] = max(agg_avg[bucket], temp);
-976daac4a1c581 David Dai     2020-02-28  105  
-91e045b93db79a Mike Tipton   2020-09-03  106  			temp = bcm_div(node->max_peak[bucket] * bcm->aux_data.width,
-91e045b93db79a Mike Tipton   2020-09-03  107  				       node->buswidth);
-976daac4a1c581 David Dai     2020-02-28  108  			agg_peak[bucket] = max(agg_peak[bucket], temp);
-976daac4a1c581 David Dai     2020-02-28  109  		}
-976daac4a1c581 David Dai     2020-02-28  110  
-cb30e0292db258 Mike Tipton   2020-09-03  111  		temp = agg_avg[bucket] * bcm->vote_scale;
-91e045b93db79a Mike Tipton   2020-09-03 @112  		bcm->vote_x[bucket] = bcm_div(temp, bcm->aux_data.unit);
-976daac4a1c581 David Dai     2020-02-28  113  
-cb30e0292db258 Mike Tipton   2020-09-03  114  		temp = agg_peak[bucket] * bcm->vote_scale;
-91e045b93db79a Mike Tipton   2020-09-03  115  		bcm->vote_y[bucket] = bcm_div(temp, bcm->aux_data.unit);
-976daac4a1c581 David Dai     2020-02-28  116  	}
-976daac4a1c581 David Dai     2020-02-28  117  
-976daac4a1c581 David Dai     2020-02-28  118  	if (bcm->keepalive && bcm->vote_x[QCOM_ICC_BUCKET_AMC] == 0 &&
-976daac4a1c581 David Dai     2020-02-28  119  	    bcm->vote_y[QCOM_ICC_BUCKET_AMC] == 0) {
-976daac4a1c581 David Dai     2020-02-28  120  		bcm->vote_x[QCOM_ICC_BUCKET_AMC] = 1;
-976daac4a1c581 David Dai     2020-02-28  121  		bcm->vote_x[QCOM_ICC_BUCKET_WAKE] = 1;
-976daac4a1c581 David Dai     2020-02-28  122  		bcm->vote_y[QCOM_ICC_BUCKET_AMC] = 1;
-976daac4a1c581 David Dai     2020-02-28  123  		bcm->vote_y[QCOM_ICC_BUCKET_WAKE] = 1;
-976daac4a1c581 David Dai     2020-02-28  124  	}
-976daac4a1c581 David Dai     2020-02-28  125  }
-976daac4a1c581 David Dai     2020-02-28  126  
+fe2119c4b325cda Alfred Chen 2023-06-09  7229  
+e40967808589f1e Alfred Chen 2026-01-02  7230  static void mm_cid_fixup_cpus_to_tasks(struct mm_struct *mm)
+fe2119c4b325cda Alfred Chen 2023-06-09  7231  {
+e40967808589f1e Alfred Chen 2026-01-02  7232  	unsigned int cpu;
+fe2119c4b325cda Alfred Chen 2023-06-09  7233  
+e40967808589f1e Alfred Chen 2026-01-02  7234  	/* Walk the CPUs and fixup all stale CIDs */
+e40967808589f1e Alfred Chen 2026-01-02  7235  	for_each_possible_cpu(cpu) {
+e40967808589f1e Alfred Chen 2026-01-02  7236  		struct mm_cid_pcpu *pcp = per_cpu_ptr(mm->mm_cid.pcpu, cpu);
+e40967808589f1e Alfred Chen 2026-01-02  7237  		struct rq *rq = cpu_rq(cpu);
+fe2119c4b325cda Alfred Chen 2023-06-09  7238  
+e40967808589f1e Alfred Chen 2026-01-02  7239  		/* Remote access to mm::mm_cid::pcpu requires rq_lock */
+e40967808589f1e Alfred Chen 2026-01-02  7240  		guard(rq_lock_irq)(rq);
+e40967808589f1e Alfred Chen 2026-01-02  7241  		/* Is the CID still owned by the CPU? */
+e40967808589f1e Alfred Chen 2026-01-02  7242  		if (cid_on_cpu(pcp->cid)) {
+fe2119c4b325cda Alfred Chen 2023-06-09  7243  			/*
+e40967808589f1e Alfred Chen 2026-01-02  7244  			 * If rq->curr has @mm, transfer it with the
+e40967808589f1e Alfred Chen 2026-01-02  7245  			 * transition bit set. Otherwise drop it.
+fe2119c4b325cda Alfred Chen 2023-06-09  7246  			 */
+e40967808589f1e Alfred Chen 2026-01-02  7247  			if (rq->curr->mm == mm && rq->curr->mm_cid.active)
+e40967808589f1e Alfred Chen 2026-01-02 @7248  				mm_cid_transit_to_task(rq->curr, pcp);
+e40967808589f1e Alfred Chen 2026-01-02  7249  			else
+e40967808589f1e Alfred Chen 2026-01-02  7250  				mm_drop_cid_on_cpu(mm, pcp);
+fe2119c4b325cda Alfred Chen 2023-06-09  7251  
+e40967808589f1e Alfred Chen 2026-01-02  7252  		} else if (rq->curr->mm == mm && rq->curr->mm_cid.active) {
+e40967808589f1e Alfred Chen 2026-01-02  7253  			unsigned int cid = rq->curr->mm_cid.cid;
+fe2119c4b325cda Alfred Chen 2023-06-09  7254  
+cfd7999105f1481 Alfred Chen 2026-07-06  7255  			/*
+cfd7999105f1481 Alfred Chen 2026-07-06  7256  			 * Set the transition bit only on a genuine task-owned
+cfd7999105f1481 Alfred Chen 2026-07-06  7257  			 * CID. A running active task can legitimately have
+cfd7999105f1481 Alfred Chen 2026-07-06  7258  			 * MM_CID_UNSET here: in per-CPU mode CIDs are assigned
+cfd7999105f1481 Alfred Chen 2026-07-06  7259  			 * lazily on schedule-in, so the fork()/execve() window
+cfd7999105f1481 Alfred Chen 2026-07-06  7260  			 * leaves the task active with no owned CID. Setting the
+cfd7999105f1481 Alfred Chen 2026-07-06  7261  			 * transition bit on MM_CID_UNSET would later feed
+cfd7999105f1481 Alfred Chen 2026-07-06  7262  			 * clear_bit() an out-of-bounds bit number via
+cfd7999105f1481 Alfred Chen 2026-07-06  7263  			 * mm_cid_schedout(), so exclude it. A CPU-owned
+cfd7999105f1481 Alfred Chen 2026-07-06  7264  			 * (MM_CID_ONCPU) CID is handled by the cid_on_cpu()
+cfd7999105f1481 Alfred Chen 2026-07-06  7265  			 * branch above and never reaches here.
+cfd7999105f1481 Alfred Chen 2026-07-06  7266  			 */
+cfd7999105f1481 Alfred Chen 2026-07-06  7267  			if (cid != MM_CID_UNSET && !cid_in_transit(cid)) {
+e40967808589f1e Alfred Chen 2026-01-02  7268  				cid = cid_to_transit_cid(cid);
+e40967808589f1e Alfred Chen 2026-01-02  7269  				rq->curr->mm_cid.cid = cid;
+e40967808589f1e Alfred Chen 2026-01-02  7270  				pcp->cid = cid;
+e40967808589f1e Alfred Chen 2026-01-02  7271  			}
+e40967808589f1e Alfred Chen 2026-01-02  7272  		}
+e40967808589f1e Alfred Chen 2026-01-02  7273  	}
+8ef70c2da3c19ca Alfred Chen 2026-02-09  7274  	mm_cid_complete_transit(mm, 0);
+fe2119c4b325cda Alfred Chen 2023-06-09  7275  }
+fe2119c4b325cda Alfred Chen 2023-06-09  7276  
 
-:::::: The code at line 102 was first introduced by commit
-:::::: 91e045b93db79a2ef66e045ad0d1f8f9d348e1f4 interconnect: qcom: Fix small BW votes being truncated to zero
+:::::: The code at line 7248 was first introduced by commit
+:::::: e40967808589f1ecef3a60c0ed4ed9787e0f9513 sched/mmcid/alt: Sync mainline mmcid code changes
 
-:::::: TO: Mike Tipton <mdtipton@codeaurora.org>
-:::::: CC: Georgi Djakov <georgi.djakov@linaro.org>
+:::::: TO: Alfred Chen <cchalpha@gmail.com>
+:::::: CC: Alfred Chen <cchalpha@gmail.com>
 
 -- 
 0-DAY CI Kernel Test Service
