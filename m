@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798881009;
-	b=yb2SyitOo0YJWYpGLCUN2MU7dKDTsgzrscGGuy2OkY/6KZatfeUW0FCVBtPnlsfLaEHd
-	 D73EysfPmeSymJ/voMK3rv9zBtNKt1vX+gulxarxh8q3OoGhdXA5jesJsF3L35xMUmA19
-	 kIgxmWiau474rSKMG5kuxZbAXxqh8hwda9MpxziasXIfu9E5yKC14vuRCdM/DohYLWrXm
-	 Y6e5HDwcWOWg5WwW02POsXMGd0URS0oC+uWWnR/4ZGAMGS0dd9qMZisfCdUrjfVhS545a
-	 OCJtjtb4L+hrIPAyx/cDvU8gHFGQks71bMxB5cX4oMwzvoIyNMPTBOPR4OqMbSFOZBA==
+	t=1798881010;
+	b=JyIwFgQZJoFUA3cmDsyoQNIxlPxJCozAOvFVjTE6Cns7TZfS/2JW2556LXXxAv+gQPtS
+	 Vx/9tGGNWIWTcawPMIls5DihkcwtMbKSTrkd8/Z4sNmqt0QsBH/xE3x6tbHWoTlWCScAm
+	 kwGYLzP2Iuf2woayNfRu3oYA92Esm4w0UT/IpxtqolSvaMx5cpyKZPpbupfl3F9pWAqzn
+	 j2bMKARVfTj7tpDMWgIR61BJvQClIFxayB2sfG1+l/AbmJdEseotJ216ohi22xgOkZbk5
+	 gZWFB42YO4fWcjdTuclL98pPL/9IHcAC2zgu31ljBF+wp2DjWyQj9DCdzDvJZ+505ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798881009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798881010;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=Ka1P1iZXePzA1EAz4KtSqtbdaizLqtwWpsY9RAhB8+A=;
-	b=l0qd43gP/SpFWqW+5MMgIDVSzy9QHHm05OBfjBVQX2i9T9XxkSOvXD0Fii55+PLmCiVz
-	 z6/korq18ybcj3cFoIlhLzoQk6AP67NWHBwAUCOEO116xguFYJpVC10rsAl4JxatpvzDY
-	 T7Pm1/hfXHy1PaxUAbp5UQERGc7XH5CTyHLeaWh8/x4NLcSioJcwwR0/4sPHd8HoG/SEo
-	 y641OkCEEF9EOOEHTj0bCCxMF7/sHgLvfFqUWBNdRxbw20rwJsDeJlXnpHPDO7D2cm25u
-	 VMcSnCPA0PpvIQxToelqr6QAT/uxWnHZjqtcIfEDv2JJZDCwj2zBp7ECRl0nmNulgnQ==
+	bh=54+97ZEoRF7RHo9ELmAGIhxD98Hrhf4UxanMK1V3ObY=;
+	b=G4/kpzYWoBWa/Zu2EIsjLSKOVL3mR499P/e9wqGljqQIGOHE6B5EluDY2Zz3A4b4cfIM
+	 lhjAzH+AmPCvdHz5X5lknuXz1hEf93I36r1oUwkYTQwLWZvMQC1o/Z+ogVYWiVw9tuh0U
+	 44qRy8YwcFLjCVeV0Al1Wy0ZBTcPtGRUac+HegGKgXr1N6ruAd6OXuQleLineNdldmM2v
+	 r0PlWctbAw1VdgOCrTScKDg5ytDqf/alrWHCeW2Y2Gj6RINdbA5jdeAlduzMdYMcMD8qR
+	 b4PfyR4M7AGzfRaBFUt6A+RkyQe9RY0csrBW5wkmUDVngsgMPFhrPeyq57FWOW0IRqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=il1ICwyG;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LV7992no;
 	arc=none smtp.remote-ip=192.198.163.4
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FFE606A31F
-	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 09:10:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9FFE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1715606A685
+	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 09:10:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1715606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=il1ICwyG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LV7992no
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798881009; x=1830417009;
+  t=1798881010; x=1830417010;
   h=date:from:to:cc:subject:message-id;
-  bh=QOihagKL7YOeWHlxAwBGFc5lGMe/MG+gh2VC7ceevZA=;
-  b=il1ICwyGh+/Vj/DiKAizqpICPCXkDtZE4w+5fwVOQcuaf8RqXpRcdnD1
-   vwCB/wFQ0eYe/X40Dc8QyvKlvRWXuNSh3ky9vHQl7XH/r6bfheaZ+2iZC
-   wla28Y7BE1TdaRwHg5QEIKCi9R/ckwPlOKkkGIZLnSQMUiwMmbxB0SQor
-   5Ki0c9Hn5Xc1bvSNXnnjYs9diw57zAt3Ly1GO/WnpmKtI57pqpDL4apEg
-   r3LGyxoizYGUa0fgjWbg+FhPfHiG7FqyYcJi8tXM+f9fim3HqJQrMYfDK
-   pHhpIAAPCxVwRf3Yjhpix6zK398wIfteQ7Uw3Wu2cxOnkWQ1PeGROX4cB
-   g==;
-X-CSE-ConnectionGUID: yDJreHhURMaoJ5ldmKV6eg==
-X-CSE-MsgGUID: Wkw0TkieQDe/82hz//Ic5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="2450275"
+  bh=bq6vi1i4M7TBm+WFjI7Ki7ufOu6o64K8y2+30/swkM8=;
+  b=LV7992nokVUqX6SO6wORwjxOjZH8BYB7yFPvaASjNnS59RARINftw9sl
+   mfwaRbnsoS7f4m+50GA1jjpqNwYzf0SbrCnS8jC3TAxXbluBnEaeR9IO2
+   AtC5pElgj4fdXO5ouRf4es+GocLulUJB8B+U4b+bntLL1gpoMKwnvRUp3
+   kHQHeFoVduPrLrXRGKSwPhsicPlEPSMoUWS/NRQ6s/5mj/oOSO6rVwBa9
+   fUMoRY+JHHCkqZ6Q7M469AvBkMMgpq7jcYdjyMIw71zawSGtfE5gzSq9c
+   lH474AQOeTU85PeqJmBqGnhoBlbBXf1JF/IhXr+S8Q1f1+bO4DeBSxYdR
+   A==;
+X-CSE-ConnectionGUID: FrnRx64SRzagvzvHXQnoVQ==
+X-CSE-MsgGUID: s+HD17+BSp+sN1W11tsxHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="2450272"
 X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="2450275"
+   d="scan'208";a="2450272"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
   by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 01:10:08 -0800
-X-CSE-ConnectionGUID: xBpXUtuxRGGbaQDbGeqAaA==
-X-CSE-MsgGUID: KeBbcwKJRhyoYDlEB1ZThw==
+X-CSE-ConnectionGUID: SRdbdJWxTcar3d2q4NksCA==
+X-CSE-MsgGUID: aKYD523RQSqEdnEZqGwpdg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="21690473"
+   d="scan'208";a="21690471"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
   by fmviesa006.fm.intel.com with ESMTP; 02 Jan 2027 01:10:08 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjv7l-000000001DD-08BU;
+	id 1xjv7l-000000001DF-0NEA;
 	Sat, 02 Jan 2027 09:10:05 +0000
-Date: Sat, 02 Jan 2027 10:09:40 +0100
+Date: Sat, 02 Jan 2027 10:09:41 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [bvanassche:thread-safety 20/612] fs/jffs2/fs.c:491
- jffs2_new_inode() warn: inconsistent returns '&f->sem'.
-Message-ID: <20270102095839.UZQktW5B-lkp@intel.com>
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/accel/amdxdna/amdxdna_gem.c:380:6-10: ERROR: invalid
+ reference to the index variable of the iterator on line 349
+Message-ID: <20270102100208.rzYzLAMq-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -80,113 +80,116 @@ List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
 
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
-
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Bart Van Assche <bvanassche@acm.org>
+CC: linux-kernel@vger.kernel.org
+TO: David Zhang <yidong.zhang@amd.com>
+CC: Lizhi Hou <lizhi.hou@amd.com>
 
-tree:   https://github.com/bvanassche/linux thread-safety
-head:   35e14830d90c56a0763055cff0ffd7b081c403ab
-commit: fa2d71f28dd627853564a772c8718b72db10e006 [20/612] err.h: Convert error-pointer helpers to macros
-:::::: branch date: 15 hours ago
-:::::: commit date: 15 hours ago
-config: arm64-randconfig-2200-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102095839.UZQktW5B-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 8.5.0
-smatch: v0.5.0-9187-g5189e3fb
+Hi David,
+
+FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 2cd0fa4c0f4ed9cba065f64fc11a27e47994806f accel/amdxdna: Make populate_range common for AIE2 and AIE4
+date:   2 months ago
+:::::: branch date: 34 hours ago
+:::::: commit date: 2 months ago
+config: x86_64-randconfig-2100-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102100208.rzYzLAMq-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 2cd0fa4c0f4e ("accel/amdxdna: Make populate_range common for AIE2 and AIE4")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20270102095839.UZQktW5B-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20270102100208.rzYzLAMq-lkp@intel.com/
 
-smatch warnings:
-fs/jffs2/fs.c:491 jffs2_new_inode() warn: inconsistent returns '&f->sem'.
+cocci warnings: (new ones prefixed by >>)
+>> drivers/accel/amdxdna/amdxdna_gem.c:380:6-10: ERROR: invalid reference to the index variable of the iterator on line 349
 
-vim +491 fs/jffs2/fs.c
+vim +380 drivers/accel/amdxdna/amdxdna_gem.c
 
-^1da177e4c3f415 Linus Torvalds    2005-04-16  420  
-^1da177e4c3f415 Linus Torvalds    2005-04-16  421  /* jffs2_new_inode: allocate a new inode and inocache, add it to the hash,
-^1da177e4c3f415 Linus Torvalds    2005-04-16  422     fill in the raw_inode while you're at it. */
-d3fb612076eebec Al Viro           2011-07-23  423  struct inode *jffs2_new_inode (struct inode *dir_i, umode_t mode, struct jffs2_raw_inode *ri)
-^1da177e4c3f415 Linus Torvalds    2005-04-16  424  {
-^1da177e4c3f415 Linus Torvalds    2005-04-16  425  	struct inode *inode;
-^1da177e4c3f415 Linus Torvalds    2005-04-16  426  	struct super_block *sb = dir_i->i_sb;
-^1da177e4c3f415 Linus Torvalds    2005-04-16  427  	struct jffs2_sb_info *c;
-^1da177e4c3f415 Linus Torvalds    2005-04-16  428  	struct jffs2_inode_info *f;
-^1da177e4c3f415 Linus Torvalds    2005-04-16  429  	int ret;
-^1da177e4c3f415 Linus Torvalds    2005-04-16  430  
-0b2600f81cefcdf Jeff Layton       2026-03-04  431  	jffs2_dbg(1, "%s(): dir_i %llu, mode 0x%x\n",
-9c261b33a9c417c Joe Perches       2012-02-15  432  		  __func__, dir_i->i_ino, mode);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  433  
-^1da177e4c3f415 Linus Torvalds    2005-04-16  434  	c = JFFS2_SB_INFO(sb);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  435  
-^1da177e4c3f415 Linus Torvalds    2005-04-16  436  	inode = new_inode(sb);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  437  
-^1da177e4c3f415 Linus Torvalds    2005-04-16  438  	if (!inode)
-^1da177e4c3f415 Linus Torvalds    2005-04-16  439  		return ERR_PTR(-ENOMEM);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  440  
-^1da177e4c3f415 Linus Torvalds    2005-04-16  441  	f = JFFS2_INODE_INFO(inode);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  442  	jffs2_init_inode_info(f);
-ced22070363ef50 David Woodhouse   2008-04-22  443  	mutex_lock(&f->sem);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  444  
-^1da177e4c3f415 Linus Torvalds    2005-04-16  445  	memset(ri, 0, sizeof(*ri));
-^1da177e4c3f415 Linus Torvalds    2005-04-16  446  	/* Set OS-specific defaults for new inodes */
-0cfe53d3c3875e1 Eric W. Biederman 2012-02-07  447  	ri->uid = cpu_to_je16(from_kuid(&init_user_ns, current_fsuid()));
-^1da177e4c3f415 Linus Torvalds    2005-04-16  448  
-^1da177e4c3f415 Linus Torvalds    2005-04-16  449  	if (dir_i->i_mode & S_ISGID) {
-0cfe53d3c3875e1 Eric W. Biederman 2012-02-07  450  		ri->gid = cpu_to_je16(i_gid_read(dir_i));
-^1da177e4c3f415 Linus Torvalds    2005-04-16  451  		if (S_ISDIR(mode))
-^1da177e4c3f415 Linus Torvalds    2005-04-16  452  			mode |= S_ISGID;
-^1da177e4c3f415 Linus Torvalds    2005-04-16  453  	} else {
-0cfe53d3c3875e1 Eric W. Biederman 2012-02-07  454  		ri->gid = cpu_to_je16(from_kgid(&init_user_ns, current_fsgid()));
-^1da177e4c3f415 Linus Torvalds    2005-04-16  455  	}
-9ed437c50d89eab David Woodhouse   2007-08-22  456  
-9ed437c50d89eab David Woodhouse   2007-08-22  457  	/* POSIX ACLs have to be processed now, at least partly.
-9ed437c50d89eab David Woodhouse   2007-08-22  458  	   The umask is only applied if there's no default ACL */
-cfc8dc6f6f69ede KaiGai Kohei      2007-09-14  459  	ret = jffs2_init_acl_pre(dir_i, inode, &mode);
-cfc8dc6f6f69ede KaiGai Kohei      2007-09-14  460  	if (ret) {
-01887a3a2353f1c Wang Guoli        2014-02-12  461  		mutex_unlock(&f->sem);
-9ed437c50d89eab David Woodhouse   2007-08-22  462  		make_bad_inode(inode);
-9ed437c50d89eab David Woodhouse   2007-08-22  463  		iput(inode);
-cfc8dc6f6f69ede KaiGai Kohei      2007-09-14  464  		return ERR_PTR(ret);
-9ed437c50d89eab David Woodhouse   2007-08-22  465  	}
-^1da177e4c3f415 Linus Torvalds    2005-04-16  466  	ret = jffs2_do_new_inode (c, f, mode, ri);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  467  	if (ret) {
-01887a3a2353f1c Wang Guoli        2014-02-12  468  		mutex_unlock(&f->sem);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  469  		make_bad_inode(inode);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  470  		iput(inode);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  471  		return ERR_PTR(ret);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  472  	}
-bfe8684869601da Miklos Szeredi    2011-10-28  473  	set_nlink(inode, 1);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  474  	inode->i_ino = je32_to_cpu(ri->ino);
-^1da177e4c3f415 Linus Torvalds    2005-04-16  475  	inode->i_mode = jemode_to_cpu(ri->mode);
-0cfe53d3c3875e1 Eric W. Biederman 2012-02-07  476  	i_gid_write(inode, je16_to_cpu(ri->gid));
-0cfe53d3c3875e1 Eric W. Biederman 2012-02-07  477  	i_uid_write(inode, je16_to_cpu(ri->uid));
-95af66c4979b08c Jeff Layton       2023-10-04  478  	simple_inode_init_ts(inode);
-95af66c4979b08c Jeff Layton       2023-10-04  479  	ri->atime = ri->mtime = ri->ctime = cpu_to_je32(I_SEC(inode_get_mtime(inode)));
-^1da177e4c3f415 Linus Torvalds    2005-04-16  480  
-^1da177e4c3f415 Linus Torvalds    2005-04-16  481  	inode->i_blocks = 0;
-^1da177e4c3f415 Linus Torvalds    2005-04-16  482  	inode->i_size = 0;
-^1da177e4c3f415 Linus Torvalds    2005-04-16  483  
-e72e6497e74811e David Woodhouse   2010-06-03  484  	if (insert_inode_locked(inode) < 0) {
-01887a3a2353f1c Wang Guoli        2014-02-12  485  		mutex_unlock(&f->sem);
-e72e6497e74811e David Woodhouse   2010-06-03  486  		make_bad_inode(inode);
-e72e6497e74811e David Woodhouse   2010-06-03  487  		iput(inode);
-e72e6497e74811e David Woodhouse   2010-06-03  488  		return ERR_PTR(-EINVAL);
-e72e6497e74811e David Woodhouse   2010-06-03  489  	}
-^1da177e4c3f415 Linus Torvalds    2005-04-16  490  
-^1da177e4c3f415 Linus Torvalds    2005-04-16 @491  	return inode;
-^1da177e4c3f415 Linus Torvalds    2005-04-16  492  }
-^1da177e4c3f415 Linus Torvalds    2005-04-16  493  
-
-:::::: The code at line 491 was first introduced by commit
-:::::: 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 Linux-2.6.12-rc2
-
-:::::: TO: Linus Torvalds <torvalds@ppc970.osdl.org>
-:::::: CC: Linus Torvalds <torvalds@ppc970.osdl.org>
+e486147c912f653 Lizhi Hou   2025-03-25  335  
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  336  int amdxdna_populate_range(struct amdxdna_gem_obj *abo)
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  337  {
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  338  	struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  339  	struct amdxdna_umap *mapp;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  340  	unsigned long timeout;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  341  	struct mm_struct *mm;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  342  	bool found;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  343  	int ret;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  344  
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  345  	timeout = msecs_to_jiffies(HMM_RANGE_DEFAULT_TIMEOUT);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  346  again:
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  347  	found = false;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  348  	down_write(&xdna->notifier_lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19 @349  	list_for_each_entry(mapp, &abo->mem.umap_list, node) {
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  350  		/*
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  351  		 * Skip entries that have already been unmapped.
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  352  		 *
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  353  		 * If userspace unmaps the address and later submits I/O using
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  354  		 * it, the IOMMU will reject the access and report a fault.
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  355  		 * Ignore such entries here.
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  356  		 */
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  357  		if (mapp->unmapped)
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  358  			continue;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  359  
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  360  		if (mapp->invalid && kref_get_unless_zero(&mapp->refcnt)) {
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  361  			found = true;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  362  			break;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  363  		}
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  364  	}
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  365  
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  366  	if (!found) {
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  367  		/*
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  368  		 * This also covers the case where all mappings have been
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  369  		 * removed. There are no invalid mappings left to process.
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  370  		 * Any subsequent I/O using the unmapped address will be
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  371  		 * rejected by the IOMMU.
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  372  		 */
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  373  		abo->mem.map_invalid = false;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  374  		up_write(&xdna->notifier_lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  375  		return 0;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  376  	}
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  377  
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  378  	up_write(&xdna->notifier_lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  379  
+2cd0fa4c0f4ed9c David Zhang 2026-10-19 @380  	mm = mapp->notifier.mm;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  381  	if (!mmget_not_zero(mm)) {
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  382  		amdxdna_umap_put(mapp);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  383  		return -EFAULT;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  384  	}
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  385  
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  386  	mutex_lock(&mapp->lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  387  	ret = hmm_range_fault_unlocked_timeout(&mapp->range, timeout);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  388  	if (ret) {
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  389  		mutex_unlock(&mapp->lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  390  		goto put_mm;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  391  	}
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  392  
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  393  	down_write(&xdna->notifier_lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  394  	if (mmu_interval_read_retry(&mapp->notifier, mapp->range.notifier_seq)) {
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  395  		up_write(&xdna->notifier_lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  396  		mutex_unlock(&mapp->lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  397  		amdxdna_umap_put(mapp);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  398  		mmput(mm);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  399  		goto again;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  400  	}
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  401  	mapp->invalid = false;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  402  	up_write(&xdna->notifier_lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  403  	mutex_unlock(&mapp->lock);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  404  	amdxdna_umap_put(mapp);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  405  	mmput(mm);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  406  	goto again;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  407  
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  408  put_mm:
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  409  	amdxdna_umap_put(mapp);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  410  	mmput(mm);
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  411  	return ret == -EBUSY ? -ETIME : ret;
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  412  }
+2cd0fa4c0f4ed9c David Zhang 2026-10-19  413  
 
 -- 
 0-DAY CI Kernel Test Service
