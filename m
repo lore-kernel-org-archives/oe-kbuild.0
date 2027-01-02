@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798882871;
-	b=unGyhtwa94iXQ9J5EetYfOpUCA54dcBi5NZsagNJFS3QNjvDHYlQEXp5BSqvTf66nbPq
-	 8Xl+gTr5bzJvWTQ+7GN40kia41CjF2EJFJnKG4t/bGlfMzJzPk1xLChZiyww91Q2KHi+z
-	 k0mNi/f3wKyN9bVS9Y72+xARGwy0coYI2+mPVU3DvDDzd0C6C+5DojmD2lQGZGICNr5vY
-	 E+4Qzssf+qr3GizD2RtXuROPgtwh5v1gsjvJi6Ua1Qx5IfaURGDC/O5ZyLNNmQKw0cenE
-	 IjQqhf+/euEUa04HdXGVv3KRZwKs2MBmKLdUslyp8okP70dVaDKgfosgNyOChvU1InA==
+	t=1798884131;
+	b=eeAuohZyO2H1SxuchnBxF7qaOas97TgMvyMiiEhID7hid/trXdU1/yzDnmY0sK/tz9CU
+	 d5I5uQpLBDkiLjYSNDrZXpPZ98u6UMtd00EkrM86fLMAjtWqY7Mw7Rn9brVqxtUtUdErN
+	 r7IbnjpvDcLe+yWXgI5v/oKEaxP/FQvJFVZCyrwVI0v8AG+ho3r9GN8Xf5799tXVihpz+
+	 3OQEERJzaBeTScESJ9621uxum/rcsLAalgtSk5qNOPoU57TX8sHizh/L6weaK81FT6og7
+	 Wx6vE1tSsjSlvCysbwF5U6In4Uad1TOM6mXOv0Kcq9c3BfOT3+ulitD/XmHEJjOyQ9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798882871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884131;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=FnF5KGfqV+zhVd0AlWlOT/S7w+WnWL37rxnAfVMcnms=;
-	b=Fisq99Ags6H3r23CmjMG74psDksjUrRyNk/7WjSxnCB4vVwWcS3RUP/CD10OXHhVCOAL
-	 TFXuQAW8dwaXsPJYeACxv3Dv9fi4DDjKkpTBQ62+FKb64iT44LFA8opo+YjlGv+I/uE/0
-	 Q5GBPbGNoctQ988Baz1b9FafHApJ9gcT9MxirtwG2wZ2zormFZNgcbaF8F9/bPgWdQ1J3
-	 v8h0pnMgDiOOgigckcM7WAvEAN2QLuotG++iQ4MxVGN+kFdUapTk6kizGvQOaK3k7EdVr
-	 hITVZoWWemGhA1VcB/lL94LQtRfs1PTCtL/0uv/MKeWjnrua5AVfZMBbeQfqupVYpYQ==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MPl0QtWe5ZODln6Sf/VOIo82YJ+2+GfjgGEyr1Or6Hg=;
+	b=b8nIxzKohHkjFvME87rnFpmF20wwb+YS5TihZ9NIz7NeBfKFJPWoYZSSbcYegMlpWT4Q
+	 FMhstPNn//DTSfSue8CHcv5ladJDtctd5gMwVP/+SQLIrWUx3H7Y3aTAjkI92VOJjamBo
+	 InEQdjTu9cboCL5zcCbXTOdwpPTeSHJxf0NHC9QhYj1PtE1ke7B+Y6CyY4N7ibhYa5EAk
+	 fHdtKLicsO+ydQU1DGZMz8psC2fffxeuFF8I4mMuCCEul68xdZWpudrKn4lANCmVn0Vsr
+	 G8B9+K+wNyRAOu7uwt0YXEMkVx8IKgVsIDsBSevL4YE+oTDnHNtUVuTwpVObLjHC+bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="CjUDv/29";
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VrzOnTaL;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E719606A31F
-	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 09:41:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E719606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F46606A684
+	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 10:02:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F46606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CjUDv/29
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VrzOnTaL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798882869; x=1830418869;
-  h=date:from:to:cc:subject:message-id;
-  bh=FnF5KGfqV+zhVd0AlWlOT/S7w+WnWL37rxnAfVMcnms=;
-  b=CjUDv/29A2uQufKfEZgoWz0RvYmEpAm0sf8qqOcRdnvixuyjSqoE+tTt
-   QamVNa8qAZei4G4fC2eVI2Hff8n7sXw+a+t+04spz9hOgwkoyKPdylGEm
-   JjxgMLH+FB9Qv6bJnUObnqznLEjtil9TXBqp2R7kuyAO5fY78OC+kRIq7
-   QE5phcEm+ogXYJDMZUpHq3tDaPbDTShYPXJ6DbXKW4FDRDXOmF/jjdWVG
-   3PtNbCgJ7Wi8TalGxJ8ccazC9ABValu5JEUU+j5mhABPhG5w1MLxWqKMe
-   9iB+B19/aK6vYas1rsckDxYYHJQ4HJpZX1R7pFFD9VYcZfVrA+LsCHYbG
-   g==;
-X-CSE-ConnectionGUID: WB21YKjgQJi5g0nC+jWBKw==
-X-CSE-MsgGUID: bQWhCPz5QEW97t9vwOCE8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7592591"
+  t=1798884131; x=1830420131;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=1HqakDK5svvFgBJOLI9rEyXLMS+J/uCCcO9IJ5AioFs=;
+  b=VrzOnTaLxffJhV09DZVc55WPdcY3G4cbrJjs9wfQsSXGhU0SpuP9+nNj
+   ap+30sr+1lVsgWhW7JnmSe40kuNhT7SJJ6abD7ncDfVYiU7bVvhbASuet
+   aDsvldHzIXHBqhjBENX9DMANUM8I7f7qvPZvEZUAKF7L5gmUmEFwYTzqy
+   6H37H4UzHo8fUW95+alElmCakMenmtcYjtXOj2nDpEK83GaDpgpbervA3
+   RMJgKQAFxy6ycKiV3QC6hSOMea1yjqJ2IT0EyRBNWMyrkSO0IQ4Xm/cj1
+   ds4x5fSL/eEBXUHssBEL2BcvFp0dvO/zR33xXWycA/HU8+rdB4fclgSmF
+   w==;
+X-CSE-ConnectionGUID: mbvQPLHCSa6dK/XOiyUaDw==
+X-CSE-MsgGUID: 7Ng/t3myR2SDWqOQ+KQoTA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="1356928"
 X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="7592591"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 01:41:08 -0800
-X-CSE-ConnectionGUID: I7iFTGBWQ7Oy5ptYSk6GrA==
-X-CSE-MsgGUID: eWUoTsZYQJa7AgPQzR9ewA==
+   d="scan'208";a="1356928"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 02:02:09 -0800
+X-CSE-ConnectionGUID: kKu9FFB5RkWsh/wvKWuWOQ==
+X-CSE-MsgGUID: 71aN5BQQTiuotdOSs5oDVA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="17980367"
+   d="scan'208";a="22841348"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 02 Jan 2027 01:41:08 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 02 Jan 2027 02:02:08 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjvbl-000000001Dj-22Tc;
-	Sat, 02 Jan 2027 09:41:05 +0000
-Date: Sat, 02 Jan 2027 10:40:58 +0100
+	id 1xjvw5-000000001ED-3vLJ;
+	Sat, 02 Jan 2027 10:02:05 +0000
+Date: Sat, 02 Jan 2027 11:01:52 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [bvanassche:thread-safety 533/612]
- drivers/net/ethernet/mellanox/mlx5/core/fs_core.c:2489 _mlx5_add_flow_rules()
- warn: inconsistent returns '&ft->node.lock'.
-Message-ID: <20270102103738.04UtvaVM-lkp@intel.com>
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: [stefandoesinger-zx297520:dlink 40/154]
+ drivers/dma/zx_dma.c:480:22-23: WARNING opportunity for min()
+Message-ID: <20270102105514.jehX6mZV-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
@@ -80,87 +81,116 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Bart Van Assche <bvanassche@acm.org>
+TO: "Stefan D=C3=B6singer" <stefandoesinger@gmail.com>
 
-tree:   https://github.com/bvanassche/linux thread-safety
-head:   35e14830d90c56a0763055cff0ffd7b081c403ab
-commit: 0f89aa512edab57d1ac4e70c0edd545a6549f0bf [533/612] net: Replace __context_unsafe() with context annotations
-:::::: branch date: 16 hours ago
-:::::: commit date: 16 hours ago
-config: powerpc64-randconfig-2200-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102103738.04UtvaVM-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://gitlab.com/stefandoesinger/zx297520-kernel dlink
+head:   e670c28bf33fb8a93621dd2537cffbcac687087d
+commit: e6daba888c9fd6daa01d1fc3315d227b030cda56 [40/154] ARM: zte: Reintro=
+duce zx29 DMA support.
+:::::: branch date: 13 hours ago
+:::::: commit date: 15 hours ago
+config: csky-randconfig-r2107-20270102 (https://download.01.org/0day-ci/arc=
+hive/20270102/20270102105514.jehX6mZV-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20270102103738.04UtvaVM-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20270102105514.jehX6mZV-lkp@intel.com/
 
-New smatch warnings:
-drivers/net/ethernet/mellanox/mlx5/core/fs_core.c:2489 _mlx5_add_flow_rules() warn: inconsistent returns '&ft->node.lock'.
+cocci warnings: (new ones prefixed by >>)
+>> drivers/dma/zx_dma.c:480:22-23: WARNING opportunity for min()
+>> drivers/dma/zx_dma.c:491:22-23: WARNING opportunity for min()
 
-Old smatch warnings:
-drivers/net/ethernet/mellanox/mlx5/core/fs_core.c:2051 dest_is_valid() error: we previously assumed 'dest' could be null (see line 2039)
+vim +480 drivers/dma/zx_dma.c
 
-vim +2489 drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  456 =20
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  457  static int zx_pre_conf=
+ig(struct zx_dma_chan *c, enum dma_transfer_direction dir)
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  458  {
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  459  	struct dma_slave_conf=
+ig *cfg =3D &c->slave_cfg;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  460  	enum zx_dma_burst_wid=
+th src_width;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  461  	enum zx_dma_burst_wid=
+th dst_width;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  462  	u32 maxburst =3D 0;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  463 =20
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  464  	switch (dir) {
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  465  	case DMA_MEM_TO_MEM:
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  466  		c->ccfg =3D ZX_CH_EN=
+ABLE | ZX_SOFT_REQ
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  467  			| ZX_SRC_BURST_LEN(=
+ZX_MAX_BURST_LEN - 1)
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  468  			| ZX_SRC_BURST_WIDT=
+H(ZX_DMA_WIDTH_32BIT)
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  469  			| ZX_DST_BURST_WIDT=
+H(ZX_DMA_WIDTH_32BIT);
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  470  		break;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  471  	case DMA_MEM_TO_DEV:
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  472  		c->dev_addr =3D cfg-=
+>dst_addr;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  473  		/* dst len is calcul=
+ated from src width, len and dst width.
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  474  		 * We need make sure=
+ dst len not exceed MAX LEN.
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  475  		 * Trailing single t=
+ransaction that does not fill a full
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  476  		 * burst also requir=
+e identical src/dst data width.
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  477  		 */
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  478  		dst_width =3D zx_dma=
+_burst_width(cfg->dst_addr_width);
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  479  		maxburst =3D cfg->ds=
+t_maxburst;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10 @480  		maxburst =3D maxburs=
+t < ZX_MAX_BURST_LEN ?
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  481  				maxburst : ZX_MAX_=
+BURST_LEN;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  482  		c->ccfg =3D ZX_DST_F=
+IFO_MODE | ZX_CH_ENABLE
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  483  			| ZX_SRC_BURST_LEN(=
+maxburst - 1)
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  484  			| ZX_SRC_BURST_WIDT=
+H(dst_width)
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  485  			| ZX_DST_BURST_WIDT=
+H(dst_width);
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  486  		break;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  487  	case DMA_DEV_TO_MEM:
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  488  		c->dev_addr =3D cfg-=
+>src_addr;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  489  		src_width =3D zx_dma=
+_burst_width(cfg->src_addr_width);
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  490  		maxburst =3D cfg->sr=
+c_maxburst;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  491  		maxburst =3D maxburs=
+t < ZX_MAX_BURST_LEN ?
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  492  				maxburst : ZX_MAX_=
+BURST_LEN;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  493  		c->ccfg =3D ZX_SRC_F=
+IFO_MODE | ZX_CH_ENABLE
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  494  			| ZX_SRC_BURST_LEN(=
+maxburst - 1)
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  495  			| ZX_SRC_BURST_WIDT=
+H(src_width)
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  496  			| ZX_DST_BURST_WIDT=
+H(src_width);
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  497  		break;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  498  	default:
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  499  		return -EINVAL;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  500  	}
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  501  	return 0;
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  502  }
+e6daba888c9fd6 Stefan D=C3=B6singer 2026-01-10  503 =20
 
-b3638e1a76648db Maor Gottlieb   2016-03-07  2444  
-0f89aa512edab57 Bart Van Assche 2026-12-29  2445  static struct mlx5_flow_handle *
-0f89aa512edab57 Bart Van Assche 2026-12-29  2446  _mlx5_add_flow_rules(struct mlx5_flow_table *ft,
-0f89aa512edab57 Bart Van Assche 2026-12-29  2447  		     const struct mlx5_flow_spec *spec,
-0f89aa512edab57 Bart Van Assche 2026-12-29  2448  		     struct mlx5_flow_act *flow_act,
-0f89aa512edab57 Bart Van Assche 2026-12-29  2449  		     struct mlx5_flow_destination *dest,
-0f89aa512edab57 Bart Van Assche 2026-12-29  2450  		     int dest_num)
-0f89aa512edab57 Bart Van Assche 2026-12-29  2451  
-0f89aa512edab57 Bart Van Assche 2026-12-29  2452  {
-0f89aa512edab57 Bart Van Assche 2026-12-29  2453  	struct mlx5_flow_handle *rule;
-0f89aa512edab57 Bart Van Assche 2026-12-29  2454  	struct match_list match_head;
-0f89aa512edab57 Bart Van Assche 2026-12-29  2455  	int version;
-0f89aa512edab57 Bart Van Assche 2026-12-29  2456  	int err;
-0f89aa512edab57 Bart Van Assche 2026-12-29  2457  	int i;
-0f89aa512edab57 Bart Van Assche 2026-12-29  2458  
-0f89aa512edab57 Bart Van Assche 2026-12-29  2459  	if (!check_valid_spec(spec))
-0f89aa512edab57 Bart Van Assche 2026-12-29  2460  		return ERR_PTR(-EINVAL);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2461  
-0f89aa512edab57 Bart Van Assche 2026-12-29  2462  	if (flow_act->fg && ft->autogroup.active)
-0f89aa512edab57 Bart Van Assche 2026-12-29  2463  		return ERR_PTR(-EINVAL);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2464  
-0f89aa512edab57 Bart Van Assche 2026-12-29  2465  	if (dest && dest_num <= 0)
-0f89aa512edab57 Bart Van Assche 2026-12-29  2466  		return ERR_PTR(-EINVAL);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2467  
-0f89aa512edab57 Bart Van Assche 2026-12-29  2468  	for (i = 0; i < dest_num; i++) {
-0f89aa512edab57 Bart Van Assche 2026-12-29  2469  		if (!dest_is_valid(&dest[i], flow_act, ft))
-0f89aa512edab57 Bart Van Assche 2026-12-29  2470  			return ERR_PTR(-EINVAL);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2471  	}
-0f89aa512edab57 Bart Van Assche 2026-12-29  2472  	nested_down_read_ref_node(&ft->node, FS_LOCK_GRANDPARENT);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2473  	version = atomic_read(&ft->node.version);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2474  
-0f89aa512edab57 Bart Van Assche 2026-12-29  2475  	/* Collect all fgs which has a matching match_criteria */
-0f89aa512edab57 Bart Van Assche 2026-12-29  2476  	err = build_match_list(&match_head, ft, spec, flow_act->fg, false);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2477  	up_read_ref_node(&ft->node);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2478  	if (err)
-0f89aa512edab57 Bart Van Assche 2026-12-29  2479  		return ERR_PTR(err);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2480  
-0f89aa512edab57 Bart Van Assche 2026-12-29  2481  	rule = try_add_to_existing_fg(ft, &match_head.list, spec, flow_act, dest,
-0f89aa512edab57 Bart Van Assche 2026-12-29  2482  				      dest_num, version);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2483  	free_match_list(&match_head, false);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2484  	if (!IS_ERR(rule) ||
-0f89aa512edab57 Bart Van Assche 2026-12-29  2485  	    (PTR_ERR(rule) != -ENOENT && PTR_ERR(rule) != -EAGAIN))
-0f89aa512edab57 Bart Van Assche 2026-12-29  2486  		return rule;
-0f89aa512edab57 Bart Van Assche 2026-12-29  2487  
-0f89aa512edab57 Bart Van Assche 2026-12-29  2488  	nested_down_write_ref_node(&ft->node, FS_LOCK_GRANDPARENT);
-0f89aa512edab57 Bart Van Assche 2026-12-29 @2489  	return _mlx5_add_flow_rules_write_locked(ft, spec, flow_act, dest,
-0f89aa512edab57 Bart Van Assche 2026-12-29  2490  						 dest_num, version, rule);
-0f89aa512edab57 Bart Van Assche 2026-12-29  2491  }
-0f89aa512edab57 Bart Van Assche 2026-12-29  2492  
-
--- 
+--=20
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
