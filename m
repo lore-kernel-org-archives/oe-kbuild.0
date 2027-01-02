@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798871406;
-	b=rVD01YQR7cDLlq88ZfXkdLv3WRXj2F8xVMkM1JE5MB9Vs1a+Ym00+Dd8uGSUlLrq2BZd
-	 xiHBhODBLtpm3aKc/LUF7zpGZm2u84OFFzqmjI1pFkGi3ZgIXaRWt35NLbaAUqeamO56q
-	 wR9YLRGm18Qh/BXQNiwbfGxhholFoqqpGpNfHYZ9DweVwv38ITBGKG3UBozCBRCnRUYuX
-	 yXVCcZZwQrWmww+s8DwOSFLMdIXk78ZW1MAsvJLr9dLxbquYiU+O7cV66S707/7qNb48G
-	 EHEyMJLX4auN/5zJjdW98mvKqu/BMzQlMnlNb7ZUNSpwx1Hw58IgRD0tfAQBoUqOxTg==
+	t=1798872727;
+	b=YHUukk5O0WrucM2RSQNCLQOJO0iICFZW829Dk01ZP8QBu35iI08fw4d0Yn9nBs6ysRP7
+	 fGROtKW9FPdGyN4lW7SuFJSDX15vB7U1yobx0mwTFtargvvqWnygCqqjYyyYNlyWFuOnl
+	 bzeCYT2O5OwS60YwVas1ju4M/jfD1dPGN+81p9uaPg0zoH3LG76RJCaUtfzGNfB3w3X9c
+	 iSrSxpXGr99BySAzEbn4AccC72DXqMQ0tWp/F8bRQeUFRRbWwAfoErVes+Jdhc1uC5dIH
+	 3F2jCeOkyDpBJrEZK6QM1zSVNBFcDCwbdp0Vr/s3nDi+vz98NPm5GMrcz2+ch/ozTPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798871406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798872727;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=MmsOUa+9UqBv5mMWSvJfjrDPDHvTOqoE/Z+HyQ3tJcw=;
-	b=1uWS5pr3+QieSnoMyaLvO8ZrLf9MJ2lwI1K/O7WDK42CSM7yZyOgyDkNbDTaorDLucM8
-	 flkjttOO95Cmkq8Zs//Lo7a/PfSjr+ClTughZypiT7b4stvQ+9JjO5Kx355mzp9qjfDNQ
-	 Fpg6I71aR6JgPJVJHo6AVObRGsmlNZE5pGjWbBlb5zkYKB4QzaGsAmzDZzhEKP5giZYyq
-	 Lf46lUkGdVkkxaW/waKHRxEXBOiYPrdM1gdSpHmVzCoZNViSJygszklD6MsSNGzBIFdA9
-	 eGg3ramHSznfUp5P1HKdtk1ohwBABxdwrA3EIzFtUwffOy9xQ7WN/vt4+ZROdqOeATg==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=6mGBpGadmysxmQ50e7LPc/tV0MaRQeWdsd0Z+2pha/U=;
+	b=f/GXzlwWfDuyyqYr6RUHVe/KPB4w7+LWL44BjFm3mPnFSEHPzhTNwt88ILrOpM7uhhY5
+	 wpaTMOc5gsLtyi6w+oCCXeYJJ3EPuZu91eBKb4DXc9bn1bLUSQYSJucdr4LX45hpVMcGR
+	 FBk0yg2lyO2shw8IyEoYT1ytXzo2NB8iu/lHtA0/OrlrTt+aBJwVXAamESHHreY+2FjSP
+	 y/IaXVSqv5g+MZaCIiIZcbVdWxyYCu2xlBeJamNQvo25wPENoyV+Y/HAbUNcNi011JfEF
+	 efGKRomrNZk7VdpXPtBPON/6/a6A4XsAVSVPFp5d7DDchyqKdsKdnhoSukWDXfUG9hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SWA51aLe;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=czWRUSac;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F80606A31F
-	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 06:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F80606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49254606A684
+	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 06:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49254606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SWA51aLe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=czWRUSac
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798871405; x=1830407405;
-  h=date:from:to:cc:subject:message-id;
-  bh=MmsOUa+9UqBv5mMWSvJfjrDPDHvTOqoE/Z+HyQ3tJcw=;
-  b=SWA51aLehknqPZPyZYGJGTxvZJhWpeIhnmq/RLiLO5oPovIkmjS5KnrM
-   3xtGMygdjdR/uyVBTicYqwVf8Wcbq/857xJxmEx3n+dryZB6KucwNZw30
-   9i3v92KQXVTx/9XNuDuneMmvBiLLziEDlSAaMLOZACVZjNN2lH1SYWzCJ
-   XU1FOweoYvMX+El53l9kXn9W8LLEfmIK/S+P7RB6PxMZzHKA4HdprOtsd
-   UEIlYSboVCZDF6E8YiyKBM9Z1XUXYlRrkBVK5lq6go7C+07rQm/INPLUX
-   H4ioFAk+ifNMmLrX9NDv2DnLidqj+cvmaqP6eeNl6zJivM2K5gOq21MOn
+  t=1798872727; x=1830408727;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=6mGBpGadmysxmQ50e7LPc/tV0MaRQeWdsd0Z+2pha/U=;
+  b=czWRUSacT69cKcWOoSI3GIHUOAoPUZLWJV0TcBIB19XrYStit0FDPk7q
+   1Si8tjlK46kndrC9xRekpk3d8XJ81FvW8fbb3U3nyYyneirERqn4igYdr
+   UPW2mA5IB3Sf/qCYark+P1pT1DH5cYPW3fre9NKgzuEXWREszKS68KdQY
+   KwxPqA1KkWnvzwwPqijLEtteHsHBPuGe8GjFnDdf/WWCF8U6pd1gri6Si
+   G6/y09IxXAKGTYFq30zIpkwz0itDkd6qtTYVWrONiDvjr+oPYFuvYfGvr
+   fTqCDODJ+TPUatb7JRWLDh3vnuNZu9L+yg6chdVaqot0xrEv+RZNiG6fW
    Q==;
-X-CSE-ConnectionGUID: shI5e1yCS9yKzrcqvZqM0g==
-X-CSE-MsgGUID: o2tjg/JERMWoL5mp6T7Evw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7772248"
+X-CSE-ConnectionGUID: KRv2XHLMSoaqgvCE543FLQ==
+X-CSE-MsgGUID: ADwele55STiMszIfgDSO4g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7558219"
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7772248"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 22:30:04 -0800
-X-CSE-ConnectionGUID: G98a/LhBTF2XJ8LnX9et4Q==
-X-CSE-MsgGUID: Ir4BxnEQTUm1NIpUXf3WeA==
+   d="scan'208";a="7558219"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 22:52:05 -0800
+X-CSE-ConnectionGUID: XX7AA27nQai7HQSaexdZ0w==
+X-CSE-MsgGUID: Qmp9vONDRNm22Y0oGuHQag==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="22818071"
+   d="scan'208";a="18371405"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 01 Jan 2027 22:30:04 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 01 Jan 2027 22:52:05 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjscr-000000001A7-30mo;
-	Sat, 02 Jan 2027 06:30:01 +0000
-Date: Sat, 02 Jan 2027 07:29:59 +0100
+	id 1xjsy9-000000001AV-3s6n;
+	Sat, 02 Jan 2027 06:52:01 +0000
+Date: Sat, 2 Jan 2027 07:51:51 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com
-Subject: [krzk-github:track/x1e-t14s-v7.4 11/11]
- arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtb: /connector-1:
- failed to match any schema with compatible: ['pcie-m2-1620-lga-connector',
- 'pcie-m2-e-connector']
-Message-ID: <20270102072546.FK7yx0CT-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: Re: [PATCH v8 5/6] nvmem: disconnect cells before removing their
+ layout
+Message-ID: <20270102074335.O7RP9Dlg-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -81,55 +80,68 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-
-:::::: 
-:::::: Manual check reason: "dtcheck: binding changes may go via different trees"
-:::::: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-CC: Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261219-submit-nvmem-provider-lifetime-v1-v8-5-fefead5f6833@gmail.com>
+References: <20261219-submit-nvmem-provider-lifetime-v1-v8-5-fefead5f6833@gmail.com>
+TO: James Hilliard <james.hilliard1@gmail.com>
+TO: Srinivas Kandagatla <srini@kernel.org>
+TO: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
+TO: Michael Walle <mwalle@kernel.org>
+TO: "Rafał Miłecki" <rafal@milecki.pl>
+TO: Linus Walleij <linusw@kernel.org>
+TO: Bartosz Golaszewski <brgl@kernel.org>
+CC: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+CC: Miquel Raynal <miquel.raynal@bootlin.com>
+CC: Paul Cercueil <paul@crapouillou.net>
+CC: linux-kernel@vger.kernel.org
+CC: linux-mtd@lists.infradead.org
+CC: James Hilliard <james.hilliard1@gmail.com>
+CC: stable+noautosel@kernel.org
 
-tree:   https://github.com/krzk/linux track/x1e-t14s-v7.4
-head:   7c9964d7d4d3ecbd06f0a914fcd899e23f34d616
-commit: 7c9964d7d4d3ecbd06f0a914fcd899e23f34d616 [11/11] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Describe PCIe M.2 1620 LGA connector
-:::::: branch date: 5 days ago
-:::::: commit date: 5 days ago
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20270102/20270102072546.FK7yx0CT-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102072546.FK7yx0CT-lkp@intel.com/reproduce)
+Hi James,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 63b268a54b726430b613a61fd1582d8b20edfe3d]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/James-Hilliard/nvmem-disconnect-published-devices-before-registration-rollback/20261219-155441
+base:   63b268a54b726430b613a61fd1582d8b20edfe3d
+patch link:    https://lore.kernel.org/r/20261219-submit-nvmem-provider-lifetime-v1-v8-5-fefead5f6833%40gmail.com
+patch subject: [PATCH v8 5/6] nvmem: disconnect cells before removing their layout
+:::::: branch date: 13 days ago
+:::::: commit date: 13 days ago
+config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102074335.O7RP9Dlg-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20270102072546.FK7yx0CT-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20270102074335.O7RP9Dlg-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtb: connector-1 (pcie-m2-1620-lga-connector): compatible:0: 'pcie-m2-e-connector' was expected
-   	from schema $id: http://devicetree.org/schemas/connector/pcie-m2-e-connector.yaml
-   arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtb: connector-1 (pcie-m2-1620-lga-connector): compatible: ['pcie-m2-1620-lga-connector', 'pcie-m2-e-connector'] is too long
-   	from schema $id: http://devicetree.org/schemas/connector/pcie-m2-e-connector.yaml
->> arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtb: /connector-1: failed to match any schema with compatible: ['pcie-m2-1620-lga-connector', 'pcie-m2-e-connector']
---
-   arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled.dtb: connector-1 (pcie-m2-1620-lga-connector): compatible:0: 'pcie-m2-e-connector' was expected
-   	from schema $id: http://devicetree.org/schemas/connector/pcie-m2-e-connector.yaml
-   arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled.dtb: connector-1 (pcie-m2-1620-lga-connector): compatible: ['pcie-m2-1620-lga-connector', 'pcie-m2-e-connector'] is too long
-   	from schema $id: http://devicetree.org/schemas/connector/pcie-m2-e-connector.yaml
->> arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled.dtb: /connector-1: failed to match any schema with compatible: ['pcie-m2-1620-lga-connector', 'pcie-m2-e-connector']
---
-   arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-el2.dtb: connector-1 (pcie-m2-1620-lga-connector): compatible:0: 'pcie-m2-e-connector' was expected
-   	from schema $id: http://devicetree.org/schemas/connector/pcie-m2-e-connector.yaml
-   arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-el2.dtb: connector-1 (pcie-m2-1620-lga-connector): compatible: ['pcie-m2-1620-lga-connector', 'pcie-m2-e-connector'] is too long
-   	from schema $id: http://devicetree.org/schemas/connector/pcie-m2-e-connector.yaml
->> arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-el2.dtb: /connector-1: failed to match any schema with compatible: ['pcie-m2-1620-lga-connector', 'pcie-m2-e-connector']
---
-   arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled-el2.dtb: connector-1 (pcie-m2-1620-lga-connector): compatible:0: 'pcie-m2-e-connector' was expected
-   	from schema $id: http://devicetree.org/schemas/connector/pcie-m2-e-connector.yaml
-   arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled-el2.dtb: connector-1 (pcie-m2-1620-lga-connector): compatible: ['pcie-m2-1620-lga-connector', 'pcie-m2-e-connector'] is too long
-   	from schema $id: http://devicetree.org/schemas/connector/pcie-m2-e-connector.yaml
->> arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled-el2.dtb: /connector-1: failed to match any schema with compatible: ['pcie-m2-1620-lga-connector', 'pcie-m2-e-connector']
+cocci warnings: (new ones prefixed by >>)
+>> drivers/nvmem/core.c:853:1-20: nvmem_cell_entry_missing_error() asserts &nvmem_mutex is held but lacks __must_hold(&nvmem_mutex) or __must_hold_shared(&nvmem_mutex)
+
+vim +853 drivers/nvmem/core.c
+
+bee1138bea15a6 Bartosz Golaszewski 2018-09-21  850  
+9b520171a054e1 James Hilliard      2026-12-19  851  static int nvmem_cell_entry_missing_error(struct nvmem_device *nvmem)
+9b520171a054e1 James Hilliard      2026-12-19  852  {
+9b520171a054e1 James Hilliard      2026-12-19 @853  	lockdep_assert_held(&nvmem_mutex);
+9b520171a054e1 James Hilliard      2026-12-19  854  
+9b520171a054e1 James Hilliard      2026-12-19  855  	/* device_add() makes the provider visible before registration completes. */
+9b520171a054e1 James Hilliard      2026-12-19  856  	if (!(nvmem->flags & FLAG_REGISTERED) || READ_ONCE(nvmem->layout))
+9b520171a054e1 James Hilliard      2026-12-19  857  		return -EPROBE_DEFER;
+9b520171a054e1 James Hilliard      2026-12-19  858  
+9b520171a054e1 James Hilliard      2026-12-19  859  	return -ENOENT;
+9b520171a054e1 James Hilliard      2026-12-19  860  }
+9b520171a054e1 James Hilliard      2026-12-19  861  
 
 -- 
 0-DAY CI Kernel Test Service
