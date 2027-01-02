@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798857725;
-	b=kwBMvYxxjyUb5XZ5XJCc3qY8m6OMpeM5kTW+dpzJdoS2IzOW5DiRVvzOb+Ao1trqGjQX
-	 t/AjwRQkQw0WEWzP7A1v1RWV8pZHqrimnzVPLsIjbCaJmSg1qPrrF2A/0FWboae4JBXGb
-	 Agmncy7LLMs03N1CCERx7CHiRGEfQV1KpKJLe1xWUTCKSuChQ5peU56rlcAkdBwNMetpz
-	 0AyNNrBBpgblTBROnlBQfqBQrCIO+R71b11+Xr2pouTs91JEIoDvYh7hB8H2axV9bmWJq
-	 gziiB/zCHefPinqS0tNSp+znNiIsRRZUTsHWuMjHQVy4Y6AQDVh/2RVbB+hgSVewNuA==
+	t=1798859584;
+	b=nnz0kq5l1/1gUwbSB4ZeVPykPz+Z/IStMVhF2D6o6wESifEg3ZJhm9zLP6iRz0p8EDTD
+	 f7IJ6tKl/UEyI8tYCIITbQvbrXzZ8OLEgUDIgv3ioeWh9exUQ3gxMVHYE1ywF0d4xo5yW
+	 CGklkhpw0SVB+030AVdxIjEmA3AefMsLz7LPHipORAQKQYAMJMvD7VsCj1wjWnWcvkpoX
+	 8v+YHxWENTz6OXUBEOolNXXI9+7JyuLgn7Xv2qdYIA3AVKIEIcduLRmlN/D6FNnM7aQnX
+	 1zzTN/heXkkxHGN0wqMhA8aY8B9tDRZVA2wuSAMO7ZNvjRn23Odu8cKRn7K+RYfOSrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798857725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798859584;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=7xhrBOWCNS3QjnhtX6lAsANu10lct3ZMdSIgCG5cBW8=;
-	b=hHY4AW2+y4e8AEEIxyWbcDiJOiSpuEIJwOOj0bZn2rR1V5Acdxxakenyb5TbrN9QHniD
-	 M2HBl7iqWilel6FxGEm+EELef9k7s1PCFLd+CljHI6XTLkNk71axcM17aPcpookNcwlhk
-	 8q2cHTx/RMh9w7BWTIDcmcjB024CdXQO5XRimQ0BsPf1xVi9BFCRgKdef+tDODhlvqRvF
-	 e7VYUBe7kcltdN5ao8QyeWNlTUs0p6GDrOBhRmZqxBSZf8ZePVnPpACsLDSoc0WRG7Stc
-	 7de0WZWC3yepqJNlzgMWQojt5HzGVaVRltxfHzbRX/QXVUIhiX2UBMhysGIBDrcDV8w==
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=oWykqsm/2N2gd1r4xnsJ1FXS5uV89EITWcbVgRZoCec=;
+	b=keN8r4DORHR7HcnRoaW4KrXTQsYHsnF1YVnboFpR5dsPoJSPWasym+NLxokWLFnaZ716
+	 POYn9pYyTvczSxFRuf/JWxIJH6UEUPb5gOlYrsadLGWJZPW17Obw3PKqne2SnChTDh/Uq
+	 65Jz8yLjCQFqWlp3zkxjghDkiG6igcBjN7Gl5Z33SBSWqkf+muXf5qlyMfwK3PaBAEGCU
+	 0FvUqJZw9cNCWqjRPceXifmg5oPUtZZI+8/F2ULJtJnIoNMYIMUcM5b4gzMioLffSKvd/
+	 WnKvwtCFwsNa0DCZVZrPJdwUUg7KyRYeqrN8CIeaUmuCN8BmMfo6Eq/yYFimC3pEizQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="GTwE7/im";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mHFPx2hE;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCC5606A31F
-	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 02:42:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBCC5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB0F606A31F
+	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 03:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB0F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GTwE7/im
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mHFPx2hE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798857723; x=1830393723;
-  h=date:from:to:cc:subject:message-id;
-  bh=7xhrBOWCNS3QjnhtX6lAsANu10lct3ZMdSIgCG5cBW8=;
-  b=GTwE7/imG7cILbQrDaDQc2GlTpWklKeiu2Ajdzav6Vep+srYjVNsjuY8
-   +gCKhx94AnzfA84lPvFpCJ98c4W93C790O5cFhg1ZaPVRubiwbFShjV0f
-   H5v0kf+2TV1UEVVBPi7G2fX8QwqUdfzuopkUAnXaYH/yNpgIarrPAyxbc
-   U4FAmkIkf/thX+JBat+olPM0QA34CU2h95c8s0GXcOj7GOpgLVL9Xq8XR
-   4bhVNLsiUPb1cpcTrnhhwHFqZXBTU59Yh6chghVrbsrjsM2WwlLmdN7E+
-   iWveN9QSHO1NcbV/UTGuogEitBo4NRb/S9+m/TCRyMB1TNKYHWX0el7Kh
+  t=1798859583; x=1830395583;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=oWykqsm/2N2gd1r4xnsJ1FXS5uV89EITWcbVgRZoCec=;
+  b=mHFPx2hE8u9490i37+M17OFlHPHLATI/RhZS6k/WT25jVMi0PC7SQ8Xe
+   EMAuc/m43y3yNZvFeIk31QCei4ClLxmyUZa47F0qC3xiL6HH8Td2PZOyH
+   e7ct9uKAzNZ+seOIoWTBz4mCLiX+WJBhoTUAxNCBmyDfMqaAygYvoABxR
+   Rn1RCbxM+Wm3/MB8GZn1XsPXs6m9ifFhaJaXwmawc/hFmLU0j7DtyACiB
+   BcNIoIh5ju6bzurX+PPSxWnoyGu6QMMRHQc0561rBSXS28T2F4CB8tpeX
+   RwkgiWAW/l3Fj26/Tm8MdRmcaDknD2n1VGj1kEN5WLLFnvRdfY41yzX9n
    g==;
-X-CSE-ConnectionGUID: OLvM6Ph3TBWgLb0yTYEojA==
-X-CSE-MsgGUID: 6XXj+tyATNmZj5ps1dRF9g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7587368"
+X-CSE-ConnectionGUID: INV0+Y9mTMiWhyJTnfimfg==
+X-CSE-MsgGUID: jNhYDwpdRb+f+we0FmPCCA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7608696"
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7587368"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 18:42:03 -0800
-X-CSE-ConnectionGUID: OTB7lC3gS+Ghr/LazvUntQ==
-X-CSE-MsgGUID: dggMZ50bStyc9cnl/z5W4A==
+   d="scan'208";a="7608696"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 19:13:02 -0800
+X-CSE-ConnectionGUID: 6oA7ef4MQwyp4NpGX4uZzg==
+X-CSE-MsgGUID: KMpy2vFTRY6PskSOxq+DmA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="18346239"
+   d="scan'208";a="19026651"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 01 Jan 2027 18:42:01 -0800
+  by orviesa009.jf.intel.com with ESMTP; 01 Jan 2027 19:13:02 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjp4A-00000000175-2BUv;
-	Sat, 02 Jan 2027 02:41:58 +0000
-Date: Sat, 02 Jan 2027 03:41:25 +0100
+	id 1xjpYB-0000000017z-1nHI;
+	Sat, 02 Jan 2027 03:12:59 +0000
+Date: Sat, 2 Jan 2027 04:12:09 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
-Subject: [bvanassche:net-wireless-nl80211 1/6]
- kernel/bpf/verifier.c:22823 unwind_frame() warn: variable dereferenced before
- check 'plan' (see line 22747)
-Message-ID: <20270102034004.nhSIGWbO-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: Re: [PATCH linux 1/2] sched/cache: Fix CPU epoch drift when changing
+ llc_epoch_period
+Message-ID: <20270102040322.nKWSNy1f-lkp@intel.com>
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -80,201 +78,80 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-
-Unfiltered warning: this smatch report is sent as-is and has not been
-reviewed for false positives, so please treat it with due skepticism.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261222033719.3446273-2-luogengkun@huaweicloud.com>
+References: <20261222033719.3446273-2-luogengkun@huaweicloud.com>
+TO: Luo Gengkun <luogengkun@huaweicloud.com>
+TO: Ingo Molnar <mingo@redhat.com>
+TO: Peter Zijlstra <peterz@infradead.org>
+TO: Chen Yu <yu.c.chen@intel.com>
+TO: Tim Chen <tim.c.chen@intel.com>
+CC: Juri Lelli <juri.lelli@redhat.com>
+CC: Vincent Guittot <vincent.guittot@linaro.org>
+CC: Dietmar Eggemann <dietmar.eggemann@arm.com>
+CC: Steven Rostedt <rostedt@goodmis.org>
+CC: Ben Segall <bsegall@google.com>
+CC: Mel Gorman <mgorman@suse.de>
+CC: Valentin Schneider <vschneid@redhat.com>
+CC: K Prateek Nayak <kprateek.nayak@amd.com>
+CC: linux-kernel@vger.kernel.org
+CC: Luo Gengkun <luogengkun@huaweicloud.com>
 
-tree:   https://github.com/bvanassche/linux net-wireless-nl80211
-head:   cb6ace2215c9ef07416506dbdc151f29cd798ca6
-commit: 4a67b99537a614118beb995cad8b9b8bea782324 [1/6] err.h, sched/signal.h: Convert error and restart helpers to macros
-:::::: branch date: 9 hours ago
-:::::: commit date: 9 hours ago
-config: sh-randconfig-2200-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102034004.nhSIGWbO-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 13.5.0
-smatch: v0.5.0-9187-g5189e3fb
+Hi Luo,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on linux/master]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Luo-Gengkun/sched-cache-Fix-CPU-epoch-drift-when-changing-llc_epoch_period/20261222-033718
+base:   linux/master
+patch link:    https://lore.kernel.org/r/20261222033719.3446273-2-luogengkun%40huaweicloud.com
+patch subject: [PATCH linux 1/2] sched/cache: Fix CPU epoch drift when changing llc_epoch_period
+:::::: branch date: 11 days ago
+:::::: commit date: 11 days ago
+config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102040322.nKWSNy1f-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20270102034004.nhSIGWbO-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20270102040322.nKWSNy1f-lkp@intel.com/
 
-smatch warnings:
-kernel/bpf/verifier.c:22823 unwind_frame() warn: variable dereferenced before check 'plan' (see line 22747)
+cocci warnings: (new ones prefixed by >>)
+   kernel/sched/fair.c:15881:1-20: __sched_group_set_shares() asserts &cpu_weight_mutex is held but lacks __must_hold(&cpu_weight_mutex) or __must_hold_shared(&cpu_weight_mutex)
+   kernel/sched/fair.c:15920:1-20: sched_group_set_shares_locked() asserts &cpu_weight_mutex is held but lacks __must_hold(&cpu_weight_mutex) or __must_hold_shared(&cpu_weight_mutex); check prototype
+   kernel/sched/fair.c:15975:1-20: sched_group_set_idle() asserts &cpu_weight_mutex is held but lacks __must_hold(&cpu_weight_mutex) or __must_hold_shared(&cpu_weight_mutex); check prototype
+   kernel/sched/fair.c:6955:1-20: __assign_cfs_rq_runtime() asserts &cfs_b->lock is held but lacks __must_hold(&cfs_b->lock) or __must_hold_shared(&cfs_b->lock)
+   kernel/sched/fair.c:7879:1-20: start_cfs_bandwidth() asserts &cfs_b->lock is held but lacks __must_hold(&cfs_b->lock) or __must_hold_shared(&cfs_b->lock); check prototype
+   kernel/sched/fair.c:10072:1-20: select_task_rq_fair() asserts &p->pi_lock is held but lacks __must_hold(&p->pi_lock) or __must_hold_shared(&p->pi_lock)
+>> kernel/sched/fair.c:1804:1-20: advance_cpu_epoch() asserts &rq->cpu_epoch_lock is held but lacks __must_hold(&rq->cpu_epoch_lock) or __must_hold_shared(&rq->cpu_epoch_lock)
 
-vim +/plan +22823 kernel/bpf/verifier.c
+vim +1804 kernel/sched/fair.c
 
-45b176498507af Alexei Starovoitov      2026-12-01  22702  
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22703  /*
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22704   * The current frame of @st leaves at @insn_idx, a site of @kind, and @st is consumed. No insn
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22705   * stands for the landing pad in the main pass: the verifier generates it afterwards, see
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22706   * kernel/bpf/pads.c. So record what the frame holds, see bpf_pad_visit(), and do to @st what the
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22707   * pad will do: release what the frame holds, put the value of the cancellation into R0 and leave
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22708   * the frame as an exit does, marked as cancelled. At BPF_SITE_CALL the program unwinds instead:
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22709   * the pad ends in unwind_exit and can pass R0 on, see bpf_pad_passes_on().
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22710   *
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22711   * If the verifier cannot generate the pad, @st ends here. That is an error of the pass, recorded
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22712   * as an unproven insn, only at a site that the program is certain to keep, see site_is_certain().
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22713   * Otherwise bpf_pads_settle() raises it if the site is still there. A call in a frame that cannot
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22714   * be cancelled is no error if its callees can skip their sites, see bpf_pad_skip_faults().
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22715   */
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22716  static int unwind_frame(struct bpf_verifier_env *env, struct bpf_verifier_state *st, int insn_idx,
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22717  			enum bpf_site_kind kind)
-1672958500c732 Alexei Starovoitov      2026-12-01  22718  {
-1672958500c732 Alexei Starovoitov      2026-12-01  22719  	struct bpf_func_state *frame = st->frame[st->curframe];
-527c7c11072785 Alexei Starovoitov      2026-12-01  22720  	struct bpf_subprog_info *sub = &env->subprog_info[frame->subprogno];
-1672958500c732 Alexei Starovoitov      2026-12-01  22721  	struct bpf_verifier_state *cur = env->cur_state;
-e1e72c9051ca3a Kumar Kartikeya Dwivedi 2026-12-01  22722  	int cur_idx = env->insn_idx, err = 0;
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22723  	bool kernel = bpf_site_is_cancel(kind), passes_on, late;
-e1e72c9051ca3a Kumar Kartikeya Dwivedi 2026-12-01  22724  	struct bpf_pad_plan *plan = NULL;
-c308731016f712 Kumar Kartikeya Dwivedi 2026-12-01  22725  	bool print_state, certain = true, stuck;
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22726  	enum bpf_pad_conflict conflict;
-1672958500c732 Alexei Starovoitov      2026-12-01  22727  	u32 cnt;
-1672958500c732 Alexei Starovoitov      2026-12-01  22728  
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22729  	env->cur_state = st;
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22730  	env->insn_idx = insn_idx;
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22731  	passes_on = bpf_pad_passes_on(env, frame->subprogno, kind);
-e1e72c9051ca3a Kumar Kartikeya Dwivedi 2026-12-01  22732  	if (kind != BPF_SITE_FAULT) {
-e1e72c9051ca3a Kumar Kartikeya Dwivedi 2026-12-01  22733  		/* Keep the suspects for an error that only bpf_pads_settle() raises. */
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22734  		env->insn_aux_data[insn_idx].suspect_loops |= st->suspect_loops;
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22735  		plan = bpf_pad_visit(env, st, insn_idx, kind);
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22736  		err = PTR_ERR_OR_ZERO(plan);
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22737  		if (err)
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22738  			goto out;
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22739  		conflict = frame_cannot_unwind(env, st);
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22740  		/*
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22741  		 * The frame cannot be cancelled. If the site can be skipped, that replaces any
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22742  		 * other reason: no landing pad runs in this frame, see bpf_pads_settle().
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22743  		 */
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22744  		if (conflict && (!plan->conflict || !bpf_pad_must_unwind(env, plan)))
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22745  			plan->conflict = conflict;
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22746  		/* The value becomes the return value of the program, so it has to be a scalar. */
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01 @22747  		if (!plan->conflict && !passes_on &&
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22748  		    bpf_site_has_value(env, frame->subprogno, kind) &&
-af5311c370d8eb Alexei Starovoitov      2026-12-01  22749  		    frame->regs[bpf_site_value_reg(kind)].type != SCALAR_VALUE)
-e935c59c3ff12f Alexei Starovoitov      2026-12-01  22750  			plan->conflict = BPF_CONFLICT_NO_VALUE;
-45b176498507af Alexei Starovoitov      2026-12-01  22751  		certain = site_is_certain(env, plan, insn_idx);
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22752  		stuck = plan->conflict == BPF_CONFLICT_CANNOT_UNWIND ||
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22753  			plan->conflict == BPF_CONFLICT_NO_EXIT;
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22754  		/*
-c308731016f712 Kumar Kartikeya Dwivedi 2026-12-01  22755  		 * There is no other way out. Not for may_goto of the program, an access to arena
-c308731016f712 Kumar Kartikeya Dwivedi 2026-12-01  22756  		 * and a call above them either, but in a subprog that cannot unwind, and whether
-c308731016f712 Kumar Kartikeya Dwivedi 2026-12-01  22757  		 * it is one may be found later in the pass. Then this error was none, see
-c308731016f712 Kumar Kartikeya Dwivedi 2026-12-01  22758  		 * do_check_all().
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22759  		 */
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22760  		if (plan->conflict && certain && (bpf_pad_must_unwind(env, plan) || !stuck)) {
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22761  			bpf_pad_log(env, insn_idx, plan);
-3cb2e97f646c36 Kumar Kartikeya Dwivedi 2026-12-01  22762  			/* for bpf_pads_note_causes() */
-3cb2e97f646c36 Kumar Kartikeya Dwivedi 2026-12-01  22763  			plan->failed = true;
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22764  			err = -EINVAL;
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22765  			goto unproven;
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22766  		}
-c308731016f712 Kumar Kartikeya Dwivedi 2026-12-01  22767  		/*
-c308731016f712 Kumar Kartikeya Dwivedi 2026-12-01  22768  		 * The frame of the call cannot be cancelled, and its callees were cancelled only at
-c308731016f712 Kumar Kartikeya Dwivedi 2026-12-01  22769  		 * sites that can be skipped. Mark them 'stuck', which stuck_frame_calls() missed.
-c308731016f712 Kumar Kartikeya Dwivedi 2026-12-01  22770  		 */
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22771  		if (stuck && bpf_site_is_call(kind) && !bpf_pad_must_unwind(env, plan))
-06fee2f8f7ceab Kumar Kartikeya Dwivedi 2026-12-01  22772  			err = bpf_pad_skip_faults(env, plan, insn_idx);
-45b176498507af Alexei Starovoitov      2026-12-01  22773  		if (plan->conflict)
-45b176498507af Alexei Starovoitov      2026-12-01  22774  			goto out;
-e1e72c9051ca3a Kumar Kartikeya Dwivedi 2026-12-01  22775  	}
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22776  
-e1e72c9051ca3a Kumar Kartikeya Dwivedi 2026-12-01  22777  	/* At an access to arena check_arena_site() has recorded the state, if anything is held. */
-e1e72c9051ca3a Kumar Kartikeya Dwivedi 2026-12-01  22778  	err = release_frame_resources(env, bpf_pad_plan(&env->insn_aux_data[insn_idx], kind));
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22779  	if (err)
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22780  		goto out;
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22781  	if (passes_on) {
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22782  		/* R0 stays as the callee left it, unless a release invalidated it. */
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22783  	} else if (!bpf_site_has_value(env, frame->subprogno, kind)) {
-e935c59c3ff12f Alexei Starovoitov      2026-12-01  22784  		bpf_mark_reg_known_scalar(&frame->regs[BPF_REG_0], bpf_cancelled_retval(env));
-e935c59c3ff12f Alexei Starovoitov      2026-12-01  22785  		bpf_equations_forget_xreg(env, st, bpf_xreg(st->curframe, BPF_REG_0));
-af5311c370d8eb Alexei Starovoitov      2026-12-01  22786  	} else if (bpf_site_value_reg(kind) != BPF_REG_0) {
-af5311c370d8eb Alexei Starovoitov      2026-12-01  22787  		frame->regs[BPF_REG_0] = frame->regs[bpf_site_value_reg(kind)];
-af5311c370d8eb Alexei Starovoitov      2026-12-01  22788  		bpf_equations_forget_xreg(env, st, bpf_xreg(st->curframe, BPF_REG_0));
-e935c59c3ff12f Alexei Starovoitov      2026-12-01  22789  	}
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22790  	/* A pad that does not pass R2 on clears it. R2 matters only for a returned pair. */
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22791  	if (!bpf_pad_passes_r2(env, frame->subprogno, kind)) {
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22792  		if (bpf_ret_reg_pair(env, frame->subprogno))
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22793  			__mark_reg_const_zero(&frame->regs[BPF_REG_2]);
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22794  		bpf_equations_forget_xreg(env, st, bpf_xreg(st->curframe, BPF_REG_2));
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22795  	}
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22796  
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22797  	st->unwound = 0;
-8021b5d6fe0b94 Alexei Starovoitov      2026-12-02  22798  	if (sub->bail_unwinds && !frame_is_top(env, st))
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22799  		st->unwound = bpf_unwound_mark(kernel, false);
-782f1b24ba7828 Alexei Starovoitov      2026-12-01  22800  	/*
-782f1b24ba7828 Alexei Starovoitov      2026-12-01  22801  	 * The callers of a global subprog were verified before it. Mark them, and start the pass
-782f1b24ba7828 Alexei Starovoitov      2026-12-01  22802  	 * again if the subprog still unwinds when the pass ends, see settle_late_unwinds().
-782f1b24ba7828 Alexei Starovoitov      2026-12-01  22803  	 */
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22804  	late = st->unwound && bpf_subprog_is_global(env, frame->subprogno) &&
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22805  	       !(kernel ? sub->did_cancel : sub->did_unwind);
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22806  	if (st->unwound && kernel)
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22807  		sub->did_cancel = true;
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22808  	else if (st->unwound)
-782f1b24ba7828 Alexei Starovoitov      2026-12-01  22809  		sub->did_unwind = true;
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22810  	if (late) {
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22811  		err = mark_unwind_above(env);
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22812  		if (err)
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22813  			goto out;
-782f1b24ba7828 Alexei Starovoitov      2026-12-01  22814  		env->pads_late = true;
-782f1b24ba7828 Alexei Starovoitov      2026-12-01  22815  	}
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22816  	if (st->unwound)
-16a4ef70ff7345 Kumar Kartikeya Dwivedi 2026-12-01  22817  		bpf_pad_note_left(env, sub, plan, kind);
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22818  	/* Recorded per way of leaving: a caller asks about cancel_exit or about unwind_exit. */
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22819  	if (st->unwound && kernel) {
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22820  		sub->must_cancel |= plan && bpf_pad_must_unwind(env, plan);
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22821  		sub->cancels_for_sure |= certain;
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22822  	} else if (st->unwound) {
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01 @22823  		sub->must_unwind |= plan && bpf_pad_must_unwind(env, plan);
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22824  		sub->unwinds_for_sure |= certain;
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22825  	}
-1672958500c732 Alexei Starovoitov      2026-12-01  22826  	if (env->log.level & BPF_LOG_LEVEL2)
-1672958500c732 Alexei Starovoitov      2026-12-01  22827  		verbose(env, "from %d to %s of func#%d\n", insn_idx,
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22828  			!st->unwound ? "exit" : kernel ? "cancel_exit" : "unwind_exit",
-dff82cb24ee463 Kumar Kartikeya Dwivedi 2026-12-01  22829  			frame->subprogno);
-8021b5d6fe0b94 Alexei Starovoitov      2026-12-02  22830  	if (frame_is_top(env, st)) {
-e935c59c3ff12f Alexei Starovoitov      2026-12-01  22831  		err = PROCESS_BPF_EXIT;
-e935c59c3ff12f Alexei Starovoitov      2026-12-01  22832  	} else if (!st->curframe && st->instance_id) {
-1672958500c732 Alexei Starovoitov      2026-12-01  22833  		/*
-1672958500c732 Alexei Starovoitov      2026-12-01  22834  		 * The states that leave the function are compared as if they were at one exit, so
-1672958500c732 Alexei Starovoitov      2026-12-01  22835  		 * leave the loops first. A recursion is not left, see loop_stack_pop().
-1672958500c732 Alexei Starovoitov      2026-12-01  22836  		 */
-1672958500c732 Alexei Starovoitov      2026-12-01  22837  		cnt = frame->loop_stack_cnt &&
-1672958500c732 Alexei Starovoitov      2026-12-01  22838  		      frame->loop_stack[0].loop->kind == BPF_LOOP_RECURSION;
-1672958500c732 Alexei Starovoitov      2026-12-01  22839  		if (frame->loop_stack_cnt != cnt) {
-1672958500c732 Alexei Starovoitov      2026-12-01  22840  			leave_loops(frame, cnt);
-1672958500c732 Alexei Starovoitov      2026-12-01  22841  			bpf_equations_clean(env, st);
-1672958500c732 Alexei Starovoitov      2026-12-01  22842  		}
-e935c59c3ff12f Alexei Starovoitov      2026-12-01  22843  		err = exit_func_on_its_own(env, sub->exit_idx);
-1672958500c732 Alexei Starovoitov      2026-12-01  22844  	} else {
-af5311c370d8eb Alexei Starovoitov      2026-12-01  22845  		err = process_bpf_exit_full(env, &print_state);
-1672958500c732 Alexei Starovoitov      2026-12-01  22846  	}
-1672958500c732 Alexei Starovoitov      2026-12-01  22847  	if (err == INSN_IDX_UPDATED)
-1672958500c732 Alexei Starovoitov      2026-12-01  22848  		err = bpf_flow_deliver(env, st, env->insn_idx, insn_idx, false);
-1672958500c732 Alexei Starovoitov      2026-12-01  22849  	else if (err == PROCESS_BPF_EXIT)
-1672958500c732 Alexei Starovoitov      2026-12-01  22850  		err = 0;
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22851  unproven:
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22852  	/* The site is an unproven insn for @st, also if a check of the exit failed. */
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22853  	if (err < 0 && st->frame[0])
-1672958500c732 Alexei Starovoitov      2026-12-01  22854  		err = min(bpf_flow_edge_unproven(env, st, insn_idx, err), 0);
-e9f9a2e203ae30 Alexei Starovoitov      2026-12-01  22855  out:
-1672958500c732 Alexei Starovoitov      2026-12-01  22856  	env->cur_state = cur;
-1672958500c732 Alexei Starovoitov      2026-12-01  22857  	/* On an error env->insn_idx stays at the site, where the error is recorded. */
-1672958500c732 Alexei Starovoitov      2026-12-01  22858  	if (err >= 0)
-1672958500c732 Alexei Starovoitov      2026-12-01  22859  		env->insn_idx = cur_idx;
-1672958500c732 Alexei Starovoitov      2026-12-01  22860  	return err;
-1672958500c732 Alexei Starovoitov      2026-12-01  22861  }
-1672958500c732 Alexei Starovoitov      2026-12-01  22862  
-
-:::::: The code at line 22823 was first introduced by commit
-:::::: dff82cb24ee46322fcc8f5acdb19c264f918a40b bpf: Use cancel_exit to leave a frame that the kernel cancels
-
-:::::: TO: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-:::::: CC: Alexei Starovoitov <ast@kernel.org>
+df0d98475954d6 Peter Zijlstra (Intel  2026-04-01  1797) 
+e59e2e2c15d0c0 Luo Gengkun            2026-12-22  1798  static inline void advance_cpu_epoch(struct rq *rq, unsigned long now,
+e59e2e2c15d0c0 Luo Gengkun            2026-12-22  1799  				     unsigned int period)
+df0d98475954d6 Peter Zijlstra (Intel  2026-04-01  1800) {
+e59e2e2c15d0c0 Luo Gengkun            2026-12-22  1801  	long delta = now - rq->cpu_epoch_next;
+e59e2e2c15d0c0 Luo Gengkun            2026-12-22  1802  	unsigned long n;
+e59e2e2c15d0c0 Luo Gengkun            2026-12-22  1803  
+df0d98475954d6 Peter Zijlstra (Intel  2026-04-01 @1804) 	lockdep_assert_held(&rq->cpu_epoch_lock);
+df0d98475954d6 Peter Zijlstra (Intel  2026-04-01  1805) 
+e59e2e2c15d0c0 Luo Gengkun            2026-12-22  1806  	if (delta <= 0 || unlikely(rq->cpu_epoch_frozen))
+e59e2e2c15d0c0 Luo Gengkun            2026-12-22  1807  		return;
+df0d98475954d6 Peter Zijlstra (Intel  2026-04-01  1808) 
+c1e7fe5e75ed11 Chen Yu                2026-05-13  1809  	n = (delta + period - 1) / period;
+df0d98475954d6 Peter Zijlstra (Intel  2026-04-01  1810) 	rq->cpu_epoch += n;
+c1e7fe5e75ed11 Chen Yu                2026-05-13  1811  	rq->cpu_epoch_next += n * period;
+df0d98475954d6 Peter Zijlstra (Intel  2026-04-01  1812) 	__shr_u64(&rq->cpu_runtime, n);
+df0d98475954d6 Peter Zijlstra (Intel  2026-04-01  1813) }
+df0d98475954d6 Peter Zijlstra (Intel  2026-04-01  1814) 
 
 -- 
 0-DAY CI Kernel Test Service
