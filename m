@@ -1,74 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798876568;
-	b=mQw6e6q38SVaEMF3a4lmm+KC0eGsc3Be4aaDxbdIm7qjQzRGpJkoOQxL/+Q5AizBLc4U
-	 t1ZxGSiSOTINYABODr3wWGieML3lJpCeMY0amai7DXXVCGJ5e5KEMbtKMBGR5iTV6pokk
-	 ekAK5obRqTtUSCpFd7AUQMxwRZlu3zEwihe0zH0xQbV19fTtQGu1fLXITLaNbe2P/XzKy
-	 I4ensyi/GM3rKAY3jROUEcPqe+vbprRWq+JXtPvtAhnXMtGocwst8P/TpX9ZtfjUN2Nq7
-	 +CNOfWsCM+Q4/cMCdoEK4hSpp1kZqr+HLj0kCgCuftVR2KlOH/QWa//+z05CGqQpGWg==
+	b=cBdlMHbcCEFwrmRx7XLLaQviad0A2og9m7lUJu+tkqzzWbkfNJzDkuM7oF+V9BQS45oh
+	 WF3R/1/Z/GRY3xdRNwTrBfRmJWzgEHmTnzH1sJxB1bLrF/YNx6/soM8y+Ew5Lz6BhxlcI
+	 xPtqowMnsUcXn4jdqQmh6mDkW0hC6lVVc0oMjP046hj7CzNX3GjAEMwj8c0Stapw566Zv
+	 FInHjzswPlIgCVAQo+i+/dhLdjFCGTEOLjJfryy5k32kCjzZ5VDJbfkgJiCCRamiY4WLF
+	 bMjDYWQN+oMAjiFR1UucybpuHKA7XIExFFVKs5n4fTpVvIu9wJiFzM72cGVtP0juotQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798876568;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=2EL/LaIiREkI4hUIYBhy4xDHFcY6astlaa3JXEn2PzI=;
-	b=wj58BtIxUa1OImEi5pADaaaFzmXDEPnEgPq/e+yXOBw398maRb3AS7HcN9yJLlHBK/J3
-	 yzW3pCKWT+bpb2areA2IauiMWir5iB3RlDP8SwYX4yOSnxsox0LuoZJbABhE0gB4knUxH
-	 dV97ESceGm0A8wKA+Ydmxs8wQAOmNE+VLziYqwMiQcb2FL+8jyHqr+OfBPmmvoTkSC0jL
-	 lsM31JZqz9Uj8tzF/svgGsXWUN2FKFClmialbomIP+GWOnYrCaW2OhtZwnyNA4HJkbj8M
-	 3+lXxDlF4fACDdKbHXWx33Go6F5IN64jW3PvLLMDcMC/THRH5mm25s9OYLagXyOArlw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=KWecP513DdG5ibNZUJXvzvOW+TM7aS+zYAv4Vfj/32o=;
+	b=TPZd32P08yR6E07RVVQ5Fg8Fiv39ZXUPBPrJiI5Kr4DkUwHZykKbqf3G4vzVfkpb44vW
+	 VrwZ32U2VVnK8oa0XkmuAMVWGNMi2JM4niic4jDMXQHrKradY/3/yZsjXyYHQM8Ei55vn
+	 tALIBunk9nuh5I3aFNQAaaLKyEvmP3hZGdU6aAz6YO6GQ0tYVW690iOSbnW+k8/8JfJsF
+	 qZ4bpkejkpjH0JNwlA4A6EFsPDYs6XHXlZ3RcIXyKTYvApKruCiY4grnonekDAi2+mIGb
+	 WVciv3i+8u0kVdUkdbsNsJM6UTzmkU+L+ka4sfZk6uQUZd2QzJyOt8XppCQ8T7uE0Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZRmF55y3;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="R/mXDZfQ";
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D74606A31F
-	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 07:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D74606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C7E606A684
+	for <oe-kbuild@lists.linux.dev>; Sat,  2 Jan 2027 07:56:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C7E606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZRmF55y3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R/mXDZfQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798876567; x=1830412567;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=2EL/LaIiREkI4hUIYBhy4xDHFcY6astlaa3JXEn2PzI=;
-  b=ZRmF55y3DdxxDna0bI5SqjSKvktlcTpausTndT1ypoDFGGi7gA21uClG
-   0R00QLLH9xqr6NJfCZlTnsvSYt71h3srYk6E3HfJy4VvD3D7O0P/hPR2v
-   EQsAd/O/imbxq9uFzrn3LGVIWh9+cB9ZQ8e1pKl8EynBKZtL4ge3/skHz
-   1lyozNgNHbwAcFRKxv05wt2POqhrkGdnbxGlTbKmLFSlycGbejuzeLkAK
-   lXaLpaCQKs6EKk37O1Jj/EZ1BxL7ftS/3cRr5rvViElUeEr5L2MlcEID+
-   rVuCvOMA0SeqJ62yTkjM/F9efYjFe2FD8jZlsPlAi5NS/N4CPKEdjLThL
+  t=1798876568; x=1830412568;
+  h=date:from:to:cc:subject:message-id;
+  bh=KWecP513DdG5ibNZUJXvzvOW+TM7aS+zYAv4Vfj/32o=;
+  b=R/mXDZfQdA8fhTJe+IPbNlV2Xqn5SC/YwvgcDDeSNUipoxJUkSRGSY1+
+   jH8u650IakR7mYlIp2bCkEwjaKiz5Ueru965HZnWzOnFAfcqcoKUCULKj
+   c67Jtpbnhi1CS1KXOAI34xpPLWbLxb8UndsIDruTpcGON1lXCn80B+dmE
+   htCxjUiV2G3f6YezT5WM5kjgPHnJCMXG5s5KQ2L0Lbd/1l6FBhNnAuOD+
+   ibHEJXnIamcJa8PyZOWpbhD4BKT5SqOGiT5euBR13sqxHttyk7wJL6ENT
+   3dfz1arfXeeBwMpJlxOp/kFc2iW+VvSDy+DUDRHykI8UGpJnnSZ4k+BJx
    w==;
-X-CSE-ConnectionGUID: 4/wTewiXTqyi159iVDdHIw==
-X-CSE-MsgGUID: diUqM+EtTgiJBFIVm/xNCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7657947"
+X-CSE-ConnectionGUID: UkyxecGIQuqdKraCu2/6fg==
+X-CSE-MsgGUID: O7EDG87tRCeZ06FUKVbG1w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7657948"
 X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="7657947"
+   d="scan'208";a="7657948"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
   by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 23:56:07 -0800
-X-CSE-ConnectionGUID: Q3dWx3SNRCa3VVGJ3iCSpQ==
-X-CSE-MsgGUID: 2YSSqd+2RHqUZt9srJe7jw==
+X-CSE-ConnectionGUID: c1MV+i/kTn2QFfy4Bj60pA==
+X-CSE-MsgGUID: DPLtu2f+QlOken9xva0fjw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="21036416"
+   d="scan'208";a="21036418"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
   by orviesa003.jf.intel.com with ESMTP; 01 Jan 2027 23:56:06 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjty7-000000001Br-2tkl;
+	id 1xjty7-000000001Bt-38Rd;
 	Sat, 02 Jan 2027 07:56:03 +0000
-Date: Sat, 2 Jan 2027 08:55:52 +0100
+Date: Sat, 02 Jan 2027 08:55:51 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: Re: [PATCH v2] HID: add Lenovo Legion M600s battery driver
-Message-ID: <20270102085334.dvLrZoGV-lkp@intel.com>
+Cc: lkp@intel.com, Dan Carpenter <error27@gmail.com>
+Subject: [bvanassche:thread-safety 591/612] mm/mmap_lock.c:261
+ vma_start_read() warn: missing unwind goto?
+Message-ID: <20270102084931.bScCiKPG-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild@lists.linux.dev
 List-Id: <oe-kbuild.lists.linux.dev>
 List-Post: <mailto:oe-kbuild@lists.linux.dev>
@@ -77,139 +79,139 @@ List-Subscribe: <mailto:oe-kbuild+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+
+Unfiltered warning: this smatch report is sent as-is and has not been
+reviewed for false positives, so please treat it with due skepticism.
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261226023231.514759-1-listout@listout.xyz>
-References: <20261226023231.514759-1-listout@listout.xyz>
-TO: Brahmajit Das <listout@listout.xyz>
-TO: jikos@kernel.org
-TO: bentiss@kernel.org
-CC: linux-input@vger.kernel.org
-CC: linux-kernel@vger.kernel.org
+TO: Bart Van Assche <bvanassche@acm.org>
 
-Hi Brahmajit,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on hid/for-next]
-[also build test WARNING on linus/master v7.4 next-20261229]
-[cannot apply to linux-review/Brahmajit-Das/HID-add-Lenovo-Legion-M600s-battery-driver/20261225-233121]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Brahmajit-Das/HID-add-Lenovo-Legion-M600s-battery-driver/20261226-080231
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git for-next
-patch link:    https://lore.kernel.org/r/20261226023231.514759-1-listout%40listout.xyz
-patch subject: [PATCH v2] HID: add Lenovo Legion M600s battery driver
-:::::: branch date: 7 days ago
-:::::: commit date: 7 days ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102085334.dvLrZoGV-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+tree:   https://github.com/bvanassche/linux thread-safety
+head:   35e14830d90c56a0763055cff0ffd7b081c403ab
+commit: 7b991d7a4f5ebcb65f264a32f506f2f47c71b8cc [591/612] mm: Replace __context_unsafe() with context annotations
+:::::: branch date: 14 hours ago
+:::::: commit date: 14 hours ago
+config: microblaze-randconfig-2200-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102084931.bScCiKPG-lkp@intel.com/config)
+compiler: microblaze-linux-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20270102085334.dvLrZoGV-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20270102084931.bScCiKPG-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/hid/hid-lenovo-legion-mouse.c:87:1-20: legion_mouse_cmd() asserts &lm->lock is held but lacks __must_hold(&lm->lock) or __must_hold_shared(&lm->lock)
->> drivers/hid/hid-lenovo-legion-mouse.c:136:1-20: legion_mouse_update_battery() asserts &lm->lock is held but lacks __must_hold(&lm->lock) or __must_hold_shared(&lm->lock)
+smatch warnings:
+mm/mmap_lock.c:261 vma_start_read() warn: missing unwind goto?
 
-vim +87 drivers/hid/hid-lenovo-legion-mouse.c
+vim +261 mm/mmap_lock.c
 
-258f7b60e4f362 Brahmajit Das 2026-12-26   80  
-258f7b60e4f362 Brahmajit Das 2026-12-26   81  static int legion_mouse_cmd(struct legion_mouse *lm, u8 cmd, u8 *resp)
-258f7b60e4f362 Brahmajit Das 2026-12-26   82  {
-258f7b60e4f362 Brahmajit Das 2026-12-26   83  	unsigned long flags;
-258f7b60e4f362 Brahmajit Das 2026-12-26   84  	u8 *buf;
-258f7b60e4f362 Brahmajit Das 2026-12-26   85  	int ret;
-258f7b60e4f362 Brahmajit Das 2026-12-26   86  
-258f7b60e4f362 Brahmajit Das 2026-12-26  @87  	lockdep_assert_held(&lm->lock);
-258f7b60e4f362 Brahmajit Das 2026-12-26   88  
-258f7b60e4f362 Brahmajit Das 2026-12-26   89  	/* leading 0 = unnumbered report, stripped by the transport */
-258f7b60e4f362 Brahmajit Das 2026-12-26   90  	buf = kzalloc(LEGION_REPORT_LEN + 1, GFP_KERNEL);
-258f7b60e4f362 Brahmajit Das 2026-12-26   91  	if (!buf)
-258f7b60e4f362 Brahmajit Das 2026-12-26   92  		return -ENOMEM;
-258f7b60e4f362 Brahmajit Das 2026-12-26   93  	buf[1] = cmd;
-258f7b60e4f362 Brahmajit Das 2026-12-26   94  
-258f7b60e4f362 Brahmajit Das 2026-12-26   95  	/* usbhid does not resume an autosuspended device for output reports */
-258f7b60e4f362 Brahmajit Das 2026-12-26   96  	ret = hid_hw_power(lm->hdev, PM_HINT_FULLON);
-258f7b60e4f362 Brahmajit Das 2026-12-26   97  	if (ret < 0) {
-258f7b60e4f362 Brahmajit Das 2026-12-26   98  		kfree(buf);
-258f7b60e4f362 Brahmajit Das 2026-12-26   99  		return ret;
-258f7b60e4f362 Brahmajit Das 2026-12-26  100  	}
-258f7b60e4f362 Brahmajit Das 2026-12-26  101  
-258f7b60e4f362 Brahmajit Das 2026-12-26  102  	spin_lock_irqsave(&lm->rx_lock, flags);
-258f7b60e4f362 Brahmajit Das 2026-12-26  103  	reinit_completion(&lm->resp_done);
-258f7b60e4f362 Brahmajit Das 2026-12-26  104  	lm->pending_cmd = cmd;
-258f7b60e4f362 Brahmajit Das 2026-12-26  105  	spin_unlock_irqrestore(&lm->rx_lock, flags);
-258f7b60e4f362 Brahmajit Das 2026-12-26  106  
-258f7b60e4f362 Brahmajit Das 2026-12-26  107  	ret = hid_hw_output_report(lm->hdev, buf, LEGION_REPORT_LEN + 1);
-258f7b60e4f362 Brahmajit Das 2026-12-26  108  	kfree(buf);
-258f7b60e4f362 Brahmajit Das 2026-12-26  109  	if (ret < 0)
-258f7b60e4f362 Brahmajit Das 2026-12-26  110  		goto out;
-258f7b60e4f362 Brahmajit Das 2026-12-26  111  
-258f7b60e4f362 Brahmajit Das 2026-12-26  112  	if (!wait_for_completion_timeout(&lm->resp_done,
-258f7b60e4f362 Brahmajit Das 2026-12-26  113  					 msecs_to_jiffies(LEGION_CMD_TIMEOUT_MS))) {
-258f7b60e4f362 Brahmajit Das 2026-12-26  114  		ret = -ETIMEDOUT;
-258f7b60e4f362 Brahmajit Das 2026-12-26  115  		goto out;
-258f7b60e4f362 Brahmajit Das 2026-12-26  116  	}
-258f7b60e4f362 Brahmajit Das 2026-12-26  117  
-258f7b60e4f362 Brahmajit Das 2026-12-26  118  	spin_lock_irqsave(&lm->rx_lock, flags);
-258f7b60e4f362 Brahmajit Das 2026-12-26  119  	memcpy(resp, lm->resp, sizeof(lm->resp));
-258f7b60e4f362 Brahmajit Das 2026-12-26  120  	spin_unlock_irqrestore(&lm->rx_lock, flags);
-258f7b60e4f362 Brahmajit Das 2026-12-26  121  	ret = 0;
-258f7b60e4f362 Brahmajit Das 2026-12-26  122  
-258f7b60e4f362 Brahmajit Das 2026-12-26  123  out:
-258f7b60e4f362 Brahmajit Das 2026-12-26  124  	spin_lock_irqsave(&lm->rx_lock, flags);
-258f7b60e4f362 Brahmajit Das 2026-12-26  125  	lm->pending_cmd = 0;
-258f7b60e4f362 Brahmajit Das 2026-12-26  126  	spin_unlock_irqrestore(&lm->rx_lock, flags);
-258f7b60e4f362 Brahmajit Das 2026-12-26  127  	hid_hw_power(lm->hdev, PM_HINT_NORMAL);
-258f7b60e4f362 Brahmajit Das 2026-12-26  128  	return ret;
-258f7b60e4f362 Brahmajit Das 2026-12-26  129  }
-258f7b60e4f362 Brahmajit Das 2026-12-26  130  
-258f7b60e4f362 Brahmajit Das 2026-12-26  131  static void legion_mouse_update_battery(struct legion_mouse *lm)
-258f7b60e4f362 Brahmajit Das 2026-12-26  132  {
-258f7b60e4f362 Brahmajit Das 2026-12-26  133  	u8 resp[8];
-258f7b60e4f362 Brahmajit Das 2026-12-26  134  	int ret;
-258f7b60e4f362 Brahmajit Das 2026-12-26  135  
-258f7b60e4f362 Brahmajit Das 2026-12-26 @136  	lockdep_assert_held(&lm->lock);
-258f7b60e4f362 Brahmajit Das 2026-12-26  137  
-258f7b60e4f362 Brahmajit Das 2026-12-26  138  	/*
-258f7b60e4f362 Brahmajit Das 2026-12-26  139  	 * Rate-limit queries rather than successes: a sleeping mouse does not
-258f7b60e4f362 Brahmajit Das 2026-12-26  140  	 * answer, and every property read would otherwise wait for the timeout.
-258f7b60e4f362 Brahmajit Das 2026-12-26  141  	 */
-258f7b60e4f362 Brahmajit Das 2026-12-26  142  	if (lm->queried && time_before(jiffies, lm->last_query + LEGION_CACHE_TIME))
-258f7b60e4f362 Brahmajit Das 2026-12-26  143  		return;
-258f7b60e4f362 Brahmajit Das 2026-12-26  144  
-258f7b60e4f362 Brahmajit Das 2026-12-26  145  	lm->queried = true;
-258f7b60e4f362 Brahmajit Das 2026-12-26  146  	lm->last_query = jiffies;
-258f7b60e4f362 Brahmajit Das 2026-12-26  147  
-258f7b60e4f362 Brahmajit Das 2026-12-26  148  	ret = legion_mouse_cmd(lm, LEGION_CMD_BATTERY, resp);
-258f7b60e4f362 Brahmajit Das 2026-12-26  149  	if (ret) {
-258f7b60e4f362 Brahmajit Das 2026-12-26  150  		/* mouse asleep or out of range: keep the last known values */
-258f7b60e4f362 Brahmajit Das 2026-12-26  151  		hid_dbg(lm->hdev, "battery query failed: %d\n", ret);
-258f7b60e4f362 Brahmajit Das 2026-12-26  152  		return;
-258f7b60e4f362 Brahmajit Das 2026-12-26  153  	}
-258f7b60e4f362 Brahmajit Das 2026-12-26  154  
-258f7b60e4f362 Brahmajit Das 2026-12-26  155  	hid_dbg(lm->hdev, "battery response: %*ph\n", (int)sizeof(resp), resp);
-258f7b60e4f362 Brahmajit Das 2026-12-26  156  
-258f7b60e4f362 Brahmajit Das 2026-12-26  157  	if (resp[1] != LEGION_STATUS_OK ||
-258f7b60e4f362 Brahmajit Das 2026-12-26  158  	    FIELD_GET(LEGION_BATT_CAPACITY, resp[4]) > 100)
-258f7b60e4f362 Brahmajit Das 2026-12-26  159  		return;
-258f7b60e4f362 Brahmajit Das 2026-12-26  160  
-258f7b60e4f362 Brahmajit Das 2026-12-26  161  	lm->charging = resp[4] & LEGION_BATT_CHARGING;
-258f7b60e4f362 Brahmajit Das 2026-12-26  162  	lm->capacity = FIELD_GET(LEGION_BATT_CAPACITY, resp[4]);
-258f7b60e4f362 Brahmajit Das 2026-12-26  163  	lm->voltage_mv = get_unaligned_le16(&resp[2]);
-258f7b60e4f362 Brahmajit Das 2026-12-26  164  	lm->valid = true;
-258f7b60e4f362 Brahmajit Das 2026-12-26  165  }
-258f7b60e4f362 Brahmajit Das 2026-12-26  166  
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  213) 
+cc483b328881bb Suren Baghdasaryan    2025-08-04  214  /*
+cc483b328881bb Suren Baghdasaryan    2025-08-04  215   * Try to read-lock a vma. The function is allowed to occasionally yield false
+cc483b328881bb Suren Baghdasaryan    2025-08-04  216   * locked result to avoid performance overhead, in which case we fall back to
+cc483b328881bb Suren Baghdasaryan    2025-08-04  217   * using mmap_lock. The function should never yield false unlocked result.
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  218)  * False locked result is possible if vma gets reused and attached to a
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  219)  * different mm before we lock it.
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  220   * Returns 0 on success, -EBUSY on failure to lock and -EAGAIN if vma got
+cc483b328881bb Suren Baghdasaryan    2025-08-04  221   * detached.
+cc483b328881bb Suren Baghdasaryan    2025-08-04  222   *
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  223   * IMPORTANT: RCU lock must be held upon entering the function, but upon error
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  224   *            IT IS RELEASED. The caller must handle this correctly.
+cc483b328881bb Suren Baghdasaryan    2025-08-04  225   */
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  226  static int vma_start_read(struct mm_struct *mm, struct vm_area_struct *vma)
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  227  	__releases_shared(RCU)
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  228  	__cond_acquires_shared(0, RCU)
+cc483b328881bb Suren Baghdasaryan    2025-08-04  229  {
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  230) 	unsigned int vma_seq;
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  231) 	unsigned int mm_seq;
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  232  	struct mm_struct *other_mm;
+cc483b328881bb Suren Baghdasaryan    2025-08-04  233  	int oldcnt;
+cc483b328881bb Suren Baghdasaryan    2025-08-04  234  
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  235  	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu lock held");
+cc483b328881bb Suren Baghdasaryan    2025-08-04  236  	/*
+cc483b328881bb Suren Baghdasaryan    2025-08-04  237  	 * Check before locking. A race might cause false locked result.
+cc483b328881bb Suren Baghdasaryan    2025-08-04  238  	 * We can use READ_ONCE() for the mm_lock_seq here, and don't need
+cc483b328881bb Suren Baghdasaryan    2025-08-04  239  	 * ACQUIRE semantics, because this is just a lockless check whose result
+cc483b328881bb Suren Baghdasaryan    2025-08-04  240  	 * we don't rely on for anything - the mm_lock_seq read against which we
+cc483b328881bb Suren Baghdasaryan    2025-08-04  241  	 * need ordering is below.
+cc483b328881bb Suren Baghdasaryan    2025-08-04  242  	 */
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  243) 	vma_seq = READ_ONCE(vma->vm_lock_seq);
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  244) 	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  245  	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  246  		goto err;
+cc483b328881bb Suren Baghdasaryan    2025-08-04  247  
+cc483b328881bb Suren Baghdasaryan    2025-08-04  248  	/*
+25faccd69977d9 Lorenzo Stoakes       2026-01-23  249  	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
+25faccd69977d9 Lorenzo Stoakes       2026-01-23  250  	 * __refcount_inc_not_zero_limited_acquire() will fail because
+25faccd69977d9 Lorenzo Stoakes       2026-01-23  251  	 * VM_REFCNT_LIMIT is less than VM_REFCNT_EXCLUDE_READERS_FLAG.
+25faccd69977d9 Lorenzo Stoakes       2026-01-23  252  	 *
+cc483b328881bb Suren Baghdasaryan    2025-08-04  253  	 * Acquire fence is required here to avoid reordering against later
+cc483b328881bb Suren Baghdasaryan    2025-08-04  254  	 * vm_lock_seq check and checks inside lock_vma_under_rcu().
+cc483b328881bb Suren Baghdasaryan    2025-08-04  255  	 */
+cc483b328881bb Suren Baghdasaryan    2025-08-04  256  	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+25faccd69977d9 Lorenzo Stoakes       2026-01-23  257  							      VM_REFCNT_LIMIT))) {
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  258  		/* return -EAGAIN if vma got detached from under us */
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  259  		if (!oldcnt) {
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  260  			rcu_read_unlock();
+7b991d7a4f5ebc Bart Van Assche       2026-12-29 @261  			return -EAGAIN;
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  262  		}
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  263  		goto err;
+cc483b328881bb Suren Baghdasaryan    2025-08-04  264  	}
+cc483b328881bb Suren Baghdasaryan    2025-08-04  265  
+1f2e7efc3ee9b3 Lorenzo Stoakes       2026-01-23  266  	__vma_lockdep_acquire_read(vma);
+cc483b328881bb Suren Baghdasaryan    2025-08-04  267  
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  268  	if (unlikely(vma->vm_mm != mm))
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  269  		goto err_unstable;
+cc483b328881bb Suren Baghdasaryan    2025-08-04  270  
+cc483b328881bb Suren Baghdasaryan    2025-08-04  271  	/*
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  272) 	 * False unlocked result is impossible because a write lock sets
+cc483b328881bb Suren Baghdasaryan    2025-08-04  273  	 * vma->vm_lock_seq under vma->vm_refcnt protection and mm->mm_lock_seq
+cc483b328881bb Suren Baghdasaryan    2025-08-04  274  	 * modification invalidates all existing locks.
+cc483b328881bb Suren Baghdasaryan    2025-08-04  275  	 *
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  276) 	 * ACQUIRE semantics are required for both reads.
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  277) 	 *
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  278) 	 * __mm_reset_vma_seqcounts() might reset vma->vm_lock_seq to zero
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  279) 	 * after an overflow. A reader observing that zero must also observe
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  280) 	 * the VMA modifications made under the write lock which just ended, so
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  281) 	 * the ACQUIRE pairs with the smp_wmb() in do_raw_write_seqcount_end()
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  282) 	 * that precedes the reset stores.
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  283) 	 *
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  284) 	 * The ACQUIRE semantics for the mm_lock_seq read is required so that,
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  285) 	 * if we are racing with vma_end_write_all(), we only start reading from
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  286) 	 * the VMA after it has been unlocked. This pairs with the RELEASE
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  287) 	 * semantics in vma_end_write_all().
+cc483b328881bb Suren Baghdasaryan    2025-08-04  288  	 */
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  289) 	vma_seq = smp_load_acquire(&vma->vm_lock_seq);
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  290) 	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
+7135a05838e858 Lorenzo Stoakes (ARM  2026-10-16  291) 	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
+cc483b328881bb Suren Baghdasaryan    2025-08-04  292  		vma_refcount_put(vma);
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  293  		goto err;
+cc483b328881bb Suren Baghdasaryan    2025-08-04  294  	}
+cc483b328881bb Suren Baghdasaryan    2025-08-04  295  
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  296  	return 0;
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  297  err:
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  298  	rcu_read_unlock();
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  299  
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  300  	return -EBUSY;
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  301  err_unstable:
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  302  	/*
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  303  	 * If vma got attached to another mm from under us, that mm is not
+44926897b6c21a Lorenzo Stoakes (ARM  2026-11-24  304) 	 * stable and can be reused in the narrow window after vma->vm_refcnt
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  305  	 * is dropped and before rcuwait_wake_up(mm) is called. Grab it before
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  306  	 * releasing vma->vm_refcnt.
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  307  	 */
+44926897b6c21a Lorenzo Stoakes (ARM  2026-11-24  308) 	other_mm = vma->vm_mm; /* use a copy as vma can be reused after we drop vm_refcnt */
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  309  
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  310  	mmgrab(other_mm);
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  311  	vma_refcount_put(vma);
+44926897b6c21a Lorenzo Stoakes (ARM  2026-11-24  312) 	mmdrop_async(other_mm);
+44926897b6c21a Lorenzo Stoakes (ARM  2026-11-24  313) 	rcu_read_unlock();
+0b16f8bed19c6a Suren Baghdasaryan    2025-08-04  314  
+7b991d7a4f5ebc Bart Van Assche       2026-12-29  315  	return -EBUSY;
+cc483b328881bb Suren Baghdasaryan    2025-08-04  316  }
+cc483b328881bb Suren Baghdasaryan    2025-08-04  317  
 
 -- 
 0-DAY CI Kernel Test Service
